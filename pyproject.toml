@@ -7,10 +7,10 @@ dependencies = [
     "openai>=1.50",
     "pyyaml>=6.0",
     "python-dotenv>=1.0",
+    "gdown>=5.2",
 ]
 
 [project.optional-dependencies]
-data = ["gdown>=5.2"]
 app = ["streamlit>=1.39", "pandas>=2.2"]
 
 [build-system]
