@@ -11,7 +11,7 @@ question_ids: null
 
 # Throughput
 workers: 16
-max_requests_per_minute: 90   # the two other Spark runs use about 30 each; the team limit is 150
+max_requests_per_minute: 80   # throughput only; Spark contributor allows 150 per team, Ember 3000
 
 # Execution
 sql_timeout_s: 30             # same meta time-out as the official evaluation
