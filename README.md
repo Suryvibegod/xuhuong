@@ -29,15 +29,17 @@ with the database only. The model never sees the gold SQL or the gold result.
 ```bash
 # 1. secrets and local paths, outside the repository
 mkdir -p ~/.config/co5179-text2sql && cp .env.example ~/.config/co5179-text2sql/.env   # then edit it
-# 2. data (about 0.8 GB download, 1.4 GB on disk)
-uv run --locked --extra data python scripts/prepare_data.py
+# 2. optional: fetch and verify the data now (about 0.8 GB download, 1.4 GB on disk);
+#    the runner downloads it by itself when it is missing
+uv run --locked python scripts/prepare_data.py
 # 3. run the configuration in configs/run.yaml
 uv run --locked python -m t2s.run --config configs/run.yaml
 ```
 
 The run prints one line per question and a summary (accuracy overall, by difficulty and by database, outcome
 breakdown, model calls, tokens, estimated cost, latency). Per-question logs with full traces go to
-`$T2S_OUT_DIR/<run id>/predictions.jsonl`.
+`$T2S_OUT_DIR/<run id>/predictions.jsonl`, and a compact copy of each record is printed as a
+`RECORD_JSON:` line so that a remote run can be analysed from its log alone.
 
 ## Layout
 
@@ -48,6 +50,7 @@ src/t2s/methods/        fixed.py, refine.py, agent.py
 src/t2s/evaluate.py     strict execution accuracy
 src/t2s/db.py           read-only SQLite execution with a time limit
 src/t2s/llm.py          Meta Model API client (OpenAI-compatible), retries, usage and cost estimate
+src/t2s/prepare.py      download the benchmark when missing
 scripts/prepare_data.py download and verify the benchmark
 ```
 
