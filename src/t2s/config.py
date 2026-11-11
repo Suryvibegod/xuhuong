@@ -43,10 +43,9 @@ class RunConfig:
 
 
 def data_dir() -> Path:
+    """Where the benchmark lives. Defaults to a cache folder that the runner fills on first use."""
     value = os.environ.get("T2S_DATA_DIR")
-    if not value:
-        raise RuntimeError("T2S_DATA_DIR is not set. See .env.example and scripts/prepare_data.py.")
-    return Path(value)
+    return Path(value) if value else Path.home() / ".cache" / "co5179-text2sql" / "bird"
 
 
 def out_dir() -> Path:
