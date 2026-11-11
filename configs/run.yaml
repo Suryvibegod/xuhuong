@@ -12,8 +12,8 @@ limit: null
 question_ids: null
 
 # Throughput
-workers: 8
-max_requests_per_minute: 120  # throughput only
+workers: 48
+max_requests_per_minute: 900  # throughput only; the gateway spreads calls over ten accounts
 
 # Execution
 sql_timeout_s: 30             # same meta time-out as the official evaluation
