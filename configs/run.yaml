@@ -23,7 +23,7 @@ agent:
   max_steps: 12               # model turns
   rows_shown: 20              # result rows returned to the model per query
   explore_timeout_s: 15
-  checklist: false            # add the pre-submit checklist to the agent prompt
+  checklist: true             # add the pre-submit checklist to the agent prompt
 
 vote:
   base: agent                 # method that is run k times
