@@ -10,8 +10,8 @@ limit: null
 question_ids: null
 
 # Throughput
-workers: 8
-max_requests_per_minute: 45   # contributor tier allows 150 per team; three runs may overlap
+workers: 16
+max_requests_per_minute: 90   # the two other Spark runs use about 30 each; the team limit is 150
 
 # Execution
 sql_timeout_s: 30             # same meta time-out as the official evaluation
