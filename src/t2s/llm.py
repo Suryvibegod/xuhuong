@@ -68,7 +68,7 @@ class LLM:
     max_completion_tokens: int = 16000
     seed: int | None = None
     per_minute: int = 120
-    max_retries: int = 6
+    max_retries: int = 14  # with 60 s back-off this waits out about ten minutes of rate limiting
     client: OpenAI = field(init=False)
     limiter: RateLimiter = field(init=False)
 
