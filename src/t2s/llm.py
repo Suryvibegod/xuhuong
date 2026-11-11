@@ -82,6 +82,7 @@ class LLM:
             "model": self.model,
             "messages": messages,
             "max_completion_tokens": self.max_completion_tokens,
+            "stream": False,  # some gateways stream unless told not to
         }
         if self.reasoning_effort:
             kwargs["reasoning_effort"] = self.reasoning_effort

@@ -24,6 +24,8 @@ class RunConfig:
     reasoning_effort: str | None = "medium"
     max_completion_tokens: int = 16000
     seed: int | None = 7
+    api_key_env: str = "META_API_KEY"      # environment variable that holds the API key
+    base_url_env: str = "META_BASE_URL"    # environment variable that holds the OpenAI-compatible base URL
     limit: int | None = None
     question_ids: list[int] | None = None
     workers: int = 8
@@ -53,8 +55,10 @@ def out_dir() -> Path:
     return Path(os.environ.get("T2S_OUT_DIR") or (Path.cwd() / "results"))
 
 
-def api_settings() -> tuple[str, str]:
-    key = os.environ.get("META_API_KEY")
+def api_settings(cfg: RunConfig | None = None) -> tuple[str, str]:
+    key_env = cfg.api_key_env if cfg else "META_API_KEY"
+    url_env = cfg.base_url_env if cfg else "META_BASE_URL"
+    key = os.environ.get(key_env)
     if not key:
-        raise RuntimeError("META_API_KEY is not set. Put it in ~/.config/co5179-text2sql/.env")
-    return key, os.environ.get("META_BASE_URL", "https://api.meta.ai/v1")
+        raise RuntimeError(f"{key_env} is not set. Set it in the environment or in ~/.config/co5179-text2sql/.env")
+    return key, os.environ.get(url_env, "https://api.meta.ai/v1")

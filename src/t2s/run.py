@@ -107,7 +107,7 @@ def main() -> int:
     cfg = RunConfig.from_yaml(args.config)
     if cfg.method not in METHODS:
         raise SystemExit(f"Unknown method {cfg.method!r}; choose from {sorted(METHODS)}")
-    key, base_url = api_settings()
+    key, base_url = api_settings(cfg)
     run_id = os.environ.get("ORX_RUN_ID") or time.strftime("local-%Y%m%d-%H%M%S")
     print("CONFIG:", json.dumps({**asdict(cfg), "base_url": base_url, "run_id": run_id,
                                  "commit": os.environ.get("ORX_COMMIT"), "dataset": "BIRD Mini-Dev 2026-10 (SQLite)"}))

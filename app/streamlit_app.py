@@ -57,8 +57,8 @@ def preset_questions() -> list[dict]:
 
 
 def run_method(method: str, example, model: str, effort: str) -> dict:
-    key, base_url = api_settings()
     cfg = RunConfig(method=method, model=model, reasoning_effort=effort)
+    key, base_url = api_settings(cfg)
     llm = LLM(key, base_url, model, effort, cfg.max_completion_tokens, cfg.seed, per_minute=600)
     start = time.monotonic()
     try:
