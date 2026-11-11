@@ -98,7 +98,10 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="configs/run.yaml")
     args = parser.parse_args()
-    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+    # ASCII only on the console: the log is the record of a remote run, and some log collectors
+    # (the Modal log stream on Windows) stop when they meet a non-ASCII byte.
+    sys.stdout.reconfigure(encoding="ascii", errors="backslashreplace", line_buffering=True)
+    sys.stderr.reconfigure(encoding="ascii", errors="backslashreplace")
 
     load_env()
     cfg = RunConfig.from_yaml(args.config)
@@ -136,7 +139,7 @@ def main() -> int:
             print(f"[{done}/{len(examples)}] qid={r['question_id']} db={r['db_id']} diff={r['difficulty']} ex={r['ex']} "
                   f"outcome={r['outcome']} calls={r['usage']['calls']} sql_exec={r['sql_executions']} "
                   f"tok={r['usage']['prompt_tokens']}/{r['usage']['completion_tokens']} t={r['seconds']}s running_ex={running}")
-            print("RECORD_JSON:", json.dumps(compact(r), ensure_ascii=False))
+            print("RECORD_JSON:", json.dumps(compact(r)))
 
     records.sort(key=lambda r: r["question_id"])
     summary = summarize(records, cfg)
