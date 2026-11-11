@@ -137,7 +137,9 @@ def main() -> int:
             "model": cfg["model"], "method": cfg["method"], "variant": variant_of(cfg), "reasoning_effort": cfg["reasoning_effort"],
             "run_ids": [r["config"]["run_id"] for r in rs],
             "ex": mean_sd([r["result"]["ex"] for r in rs]),
-            "cost_usd_per_q": mean_sd([r["result"]["estimated_cost_usd_per_question"] for r in rs]),
+            # None for models without a per-token price (subscription gateway)
+            "cost_usd_per_q": (mean_sd([r["result"]["estimated_cost_usd_per_question"] for r in rs])
+                               if all(r["result"]["estimated_cost_usd_per_question"] is not None for r in rs) else None),
             "sec_mean": mean_sd([r["result"]["seconds_per_question"]["mean"] for r in rs]),
             "sec_median": mean_sd([r["result"]["seconds_per_question"]["median"] for r in rs]),
             "calls_per_q": mean_sd([r["result"]["llm_calls_per_question"] for r in rs]),
@@ -166,7 +168,7 @@ def main() -> int:
         if "refine_first_answer_ex" in e:
             extra = f"  first-answer EX={e['refine_first_answer_ex']['mean']:.2f} repairs {e['repairs_fixed_per_run']}/{e['repairs_tried_per_run']}"
         print(f"{key:<46} runs={ex['n_runs']} EX={ex['mean']:.2f} sd={ex['sd']} [{ex['min']}, {ex['max']}] "
-              f"$/q={e['cost_usd_per_q']['mean']:.5f} sec={e['sec_mean']['mean']:.1f} calls={e['calls_per_q']['mean']:.2f}{extra}")
+              f"$/q={e['cost_usd_per_q']['mean'] if e['cost_usd_per_q'] else float('nan'):.5f} sec={e['sec_mean']['mean']:.1f} calls={e['calls_per_q']['mean']:.2f}{extra}")
     return 0
 
 
