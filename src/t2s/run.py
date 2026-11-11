@@ -21,6 +21,7 @@ from .data import Example, load_examples
 from .evaluate import gold_rows, judge
 from .llm import LLM, Usage
 from .methods import METHODS
+from .prepare import ensure_data
 
 
 def solve(example: Example, gold: set, llm: LLM, cfg: RunConfig) -> dict:
@@ -45,6 +46,18 @@ def solve(example: Example, gold: set, llm: LLM, cfg: RunConfig) -> dict:
                       usage=asdict(Usage()), cost_usd=0.0, trace=[], api_error=traceback.format_exc()[-1500:])
     record["seconds"] = round(time.monotonic() - start, 2)
     return record
+
+
+def compact(record: dict) -> dict:
+    """Per-question record for the run log: everything except the long question text, with a trimmed trace.
+
+    The log is the only thing that survives a remote run, so error analysis and the demo read these lines.
+    """
+    keep = ("question_id", "db_id", "difficulty", "ex", "outcome", "detail", "pred_sql", "pred_rows", "gold_rows",
+            "rounds", "sql_executions", "stop_reason", "usage", "cost_usd", "seconds")
+    out = {k: record[k] for k in keep}
+    out["trace"] = [{k: (v[:700] if isinstance(v, str) else v) for k, v in step.items()} for step in record["trace"]]
+    return out
 
 
 def pct(numer: int, denom: int) -> float:
@@ -96,6 +109,7 @@ def main() -> int:
     print("CONFIG:", json.dumps({**asdict(cfg), "base_url": base_url, "run_id": run_id,
                                  "commit": os.environ.get("ORX_COMMIT"), "dataset": "BIRD Mini-Dev 2026-10 (SQLite)"}))
 
+    ensure_data(data_dir())
     examples = load_examples(data_dir(), cfg.limit, cfg.question_ids)
     print(f"Loaded {len(examples)} questions from {data_dir()}")
 
@@ -122,6 +136,7 @@ def main() -> int:
             print(f"[{done}/{len(examples)}] qid={r['question_id']} db={r['db_id']} diff={r['difficulty']} ex={r['ex']} "
                   f"outcome={r['outcome']} calls={r['usage']['calls']} sql_exec={r['sql_executions']} "
                   f"tok={r['usage']['prompt_tokens']}/{r['usage']['completion_tokens']} t={r['seconds']}s running_ex={running}")
+            print("RECORD_JSON:", json.dumps(compact(r), ensure_ascii=False))
 
     records.sort(key=lambda r: r["question_id"])
     summary = summarize(records, cfg)
