@@ -1,7 +1,7 @@
 # One experiment = one value of this file. The run command never changes.
 method: agent                 # fixed | refine | agent | vote
 model: muse-ember-1.0
-reasoning_effort: medium      # minimal | low | medium | high | xhigh | max
+reasoning_effort: high        # minimal | low | medium | high | xhigh | max
 max_completion_tokens: 16000
 seed: 7
 
