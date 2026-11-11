@@ -18,6 +18,7 @@ from pathlib import Path
 
 METHOD_ORDER = {"fixed": 0, "refine": 1, "agent": 2, "vote": 3}
 N = 500
+MAX_API_ERRORS = 5  # up to 1% of questions may fail on the API; they stay in the run, scored as wrong
 
 
 def read_run(path: Path) -> dict | None:
@@ -78,7 +79,7 @@ def main() -> int:
         run = read_run(path)
         if not run or run["result"]["n"] != N:
             continue
-        if run["result"]["api_errors"]:
+        if run["result"]["api_errors"] > MAX_API_ERRORS:
             # The API failed for some questions, so the score is not a measurement of the method. Never averaged in.
             excluded.append((run["config"]["run_id"], key_of(run["config"]), run["result"]["api_errors"]))
             continue
