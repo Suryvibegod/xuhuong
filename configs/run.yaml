@@ -1,19 +1,19 @@
 # One experiment = one value of this file. The run command never changes.
 method: fixed                 # fixed | refine | agent | vote
-model: muse-spark-1.3-contributor
-reasoning_effort: medium      # minimal | low | medium | high | xhigh | max
+model: ag/gemini-3.8-flash-high
+reasoning_effort: null         # the effort level is part of this model name
 max_completion_tokens: 16000
 seed: 7
-api_key_env: META_API_KEY     # which environment variables hold the key and the base URL
-base_url_env: META_BASE_URL
+api_key_env: LOCAL_API_KEY    # which environment variables hold the key and the base URL
+base_url_env: LOCAL_BASE_URL
 
 # Data selection: null = all 500 questions of BIRD Mini-Dev (2026-10, SQLite)
 limit: null
 question_ids: null
 
 # Throughput
-workers: 8
-max_requests_per_minute: 45   # contributor tier allows 150 per team; three runs may overlap
+workers: 12
+max_requests_per_minute: 120  # throughput only
 
 # Execution
 sql_timeout_s: 30             # same meta time-out as the official evaluation
