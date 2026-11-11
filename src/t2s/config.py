@@ -1,0 +1,60 @@
+"""Configuration: YAML run config plus machine-local settings from .env files."""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+from dotenv import load_dotenv
+
+USER_ENV = Path.home() / ".config" / "co5179-text2sql" / ".env"
+
+
+def load_env() -> None:
+    """Load secrets and local paths. Real environment variables win over files."""
+    load_dotenv(USER_ENV, override=False)
+    load_dotenv(Path.cwd() / ".env", override=False)
+
+
+@dataclass
+class RunConfig:
+    method: str = "fixed"
+    model: str = "muse-spark-1.3-contributor"
+    reasoning_effort: str | None = "medium"
+    max_completion_tokens: int = 16000
+    seed: int | None = 7
+    limit: int | None = None
+    question_ids: list[int] | None = None
+    workers: int = 8
+    max_requests_per_minute: int = 120
+    sql_timeout_s: float = 30.0
+    refine: dict = field(default_factory=lambda: {"max_rounds": 3})
+    agent: dict = field(default_factory=lambda: {"max_steps": 12, "rows_shown": 20, "explore_timeout_s": 15})
+
+    @classmethod
+    def from_yaml(cls, path: str | Path) -> "RunConfig":
+        raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+        known = {k: v for k, v in raw.items() if k in cls.__dataclass_fields__}
+        unknown = sorted(set(raw) - set(known))
+        if unknown:
+            raise ValueError(f"Unknown config keys: {unknown}")
+        return cls(**known)
+
+
+def data_dir() -> Path:
+    value = os.environ.get("T2S_DATA_DIR")
+    if not value:
+        raise RuntimeError("T2S_DATA_DIR is not set. See .env.example and scripts/prepare_data.py.")
+    return Path(value)
+
+
+def out_dir() -> Path:
+    return Path(os.environ.get("T2S_OUT_DIR") or (Path.cwd() / "results"))
+
+
+def api_settings() -> tuple[str, str]:
+    key = os.environ.get("META_API_KEY")
+    if not key:
+        raise RuntimeError("META_API_KEY is not set. Put it in ~/.config/co5179-text2sql/.env")
+    return key, os.environ.get("META_BASE_URL", "https://api.meta.ai/v1")
