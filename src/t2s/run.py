@@ -124,6 +124,11 @@ def main() -> int:
 
     llm = LLM(key, base_url, cfg.model, cfg.reasoning_effort, cfg.max_completion_tokens, cfg.seed,
               cfg.max_requests_per_minute)
+    try:  # fail fast: an unreachable model would otherwise produce a finished run that scores zero
+        llm.chat([{"role": "user", "content": "Reply with OK"}])
+    except Exception as e:
+        print(f"API check failed for model {cfg.model}: {type(e).__name__}: {e}")
+        return 2
     target = out_dir() / run_id
     target.mkdir(parents=True, exist_ok=True)
     records: list[dict] = []
