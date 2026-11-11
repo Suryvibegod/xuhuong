@@ -1577,6 +1577,7 @@ name = "t2s"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "gdown" },
     { name = "openai" },
     { name = "python-dotenv" },
     { name = "pyyaml" },
@@ -1587,20 +1588,17 @@ app = [
     { name = "pandas" },
     { name = "streamlit" },
 ]
-data = [
-    { name = "gdown" },
-]
 
 [package.metadata]
 requires-dist = [
-    { name = "gdown", marker = "extra == 'data'", specifier = ">=5.2" },
+    { name = "gdown", specifier = ">=5.2" },
     { name = "openai", specifier = ">=1.50" },
     { name = "pandas", marker = "extra == 'app'", specifier = ">=2.2" },
     { name = "python-dotenv", specifier = ">=1.0" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "streamlit", marker = "extra == 'app'", specifier = ">=1.39" },
 ]
-provides-extras = ["data", "app"]
+provides-extras = ["app"]
 
 [[package]]
 name = "tqdm"
