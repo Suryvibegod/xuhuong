@@ -16,7 +16,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-METHOD_ORDER = {"fixed": 0, "refine": 1, "agent": 2}
+METHOD_ORDER = {"fixed": 0, "refine": 1, "agent": 2, "vote": 3}
 N = 500
 
 
@@ -36,8 +36,19 @@ def read_run(path: Path) -> dict | None:
     return {"config": config, "result": result, "records": records}
 
 
+def variant_of(cfg: dict) -> str:
+    """Method name as reported: agent+checklist, vote3, vote3+checklist, ..."""
+    name = cfg["method"]
+    if name == "vote":
+        members = cfg.get("vote", {}).get("members")
+        name = "vote" + (str(sum(int(m["k"]) for m in members)) if members else str(cfg.get("vote", {}).get("k", 3)))
+    if cfg["method"] in ("agent", "vote") and cfg.get("agent", {}).get("checklist"):
+        name += "+checklist"
+    return name
+
+
 def key_of(cfg: dict) -> str:
-    return f"{cfg['model']}|{cfg['method']}|{cfg['reasoning_effort']}"
+    return f"{cfg['model']}|{variant_of(cfg)}|{cfg['reasoning_effort']}"
 
 
 def mean_sd(values: list[float]) -> dict:
@@ -72,18 +83,18 @@ def main() -> int:
             excluded.append((run["config"]["run_id"], key_of(run["config"]), run["result"]["api_errors"]))
             continue
         runs.append(run)
-    runs.sort(key=lambda r: (r["config"]["model"], METHOD_ORDER[r["config"]["method"]], r["config"]["reasoning_effort"],
+    runs.sort(key=lambda r: (r["config"]["model"], METHOD_ORDER[r["config"]["method"]], variant_of(r["config"]), r["config"]["reasoning_effort"],
                              r["config"]["run_id"]))
 
     with (out / "runs.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["run_id", "commit", "model", "method", "reasoning_effort", "n", "ex", "ex_first_answer", "repairs_tried",
+        w.writerow(["run_id", "commit", "model", "method", "variant", "reasoning_effort", "n", "ex", "ex_first_answer", "repairs_tried",
                     "repairs_fixed", "calls_per_q", "sql_runs_per_q", "cost_usd", "cost_usd_per_q", "sec_mean", "sec_median", "sec_p95",
                     "prompt_tokens", "cached_tokens", "completion_tokens", "reasoning_tokens", "outcomes", "api_errors"])
         for r in runs:
             c, s = r["config"], r["result"]
             first, tried, fixed = refine_counts(r["records"]) if c["method"] == "refine" else ("", "", "")
-            w.writerow([c["run_id"], c.get("commit"), c["model"], c["method"], c["reasoning_effort"], s["n"], s["ex"],
+            w.writerow([c["run_id"], c.get("commit"), c["model"], c["method"], variant_of(c), c["reasoning_effort"], s["n"], s["ex"],
                         round(100 * first / s["n"], 2) if first != "" else "", tried, fixed,
                         s["llm_calls_per_question"], s["sql_executions_per_question"], s["estimated_cost_usd"],
                         s["estimated_cost_usd_per_question"], s["seconds_per_question"]["mean"], s["seconds_per_question"]["median"],
@@ -122,7 +133,7 @@ def main() -> int:
             outcomes.update(r["result"]["outcomes"])
         cfg = rs[0]["config"]
         entry = {
-            "model": cfg["model"], "method": cfg["method"], "reasoning_effort": cfg["reasoning_effort"],
+            "model": cfg["model"], "method": cfg["method"], "variant": variant_of(cfg), "reasoning_effort": cfg["reasoning_effort"],
             "run_ids": [r["config"]["run_id"] for r in rs],
             "ex": mean_sd([r["result"]["ex"] for r in rs]),
             "cost_usd_per_q": mean_sd([r["result"]["estimated_cost_usd_per_question"] for r in rs]),
