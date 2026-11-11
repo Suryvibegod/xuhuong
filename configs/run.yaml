@@ -1,7 +1,7 @@
 # One experiment = one value of this file. The run command never changes.
 method: agent                 # fixed | refine | agent | vote
 model: muse-spark-1.3-contributor
-reasoning_effort: medium      # minimal | low | medium | high | xhigh | max
+reasoning_effort: low         # minimal | low | medium | high | xhigh | max
 max_completion_tokens: 16000
 seed: 7
 
@@ -11,7 +11,7 @@ question_ids: null
 
 # Throughput
 workers: 16
-max_requests_per_minute: 50   # throughput only; the contributor tier allows 150 per team across all runs
+max_requests_per_minute: 100  # throughput only; the contributor tier allows 150 per team across all runs
 
 # Execution
 sql_timeout_s: 30             # same meta time-out as the official evaluation
