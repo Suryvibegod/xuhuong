@@ -30,7 +30,8 @@ class RunConfig:
     max_requests_per_minute: int = 120
     sql_timeout_s: float = 30.0
     refine: dict = field(default_factory=lambda: {"max_rounds": 3})
-    agent: dict = field(default_factory=lambda: {"max_steps": 12, "rows_shown": 20, "explore_timeout_s": 15})
+    agent: dict = field(default_factory=lambda: {"max_steps": 12, "rows_shown": 20, "explore_timeout_s": 15, "checklist": False})
+    vote: dict = field(default_factory=lambda: {"base": "agent", "k": 3})
 
     @classmethod
     def from_yaml(cls, path: str | Path) -> "RunConfig":

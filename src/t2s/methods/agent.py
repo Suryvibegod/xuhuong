@@ -25,6 +25,20 @@ are replaced by the following:
   question asks for: no extra columns, no missing columns.
 - Do not ask the user anything. You have a limited number of turns, so explore only what matters."""
 
+CHECKLIST = """
+
+Before you call `submit_sql`, check your final query against this list, running more queries if you need to:
+1. Conditions: list every condition stated in the question and the evidence. Each one must be in the query, and
+   the query must not add any filter, join or restriction that the question does not state.
+2. Definitions: when the question or the evidence defines a quantity or a term, compute it exactly as defined,
+   from the base columns.
+3. Values and units: confirm with a query how the values you compare are stored (text or number, fraction or
+   percent, date format, NULLs, spelling) and that your comparisons use the same form.
+4. Counting: decide whether the question counts rows or distinct things, and whether a join duplicates rows.
+5. Result shape: return exactly the requested columns in the order the question lists them; do not round,
+   format or rename values unless the question asks for it; keep every tied row unless the question asks for
+   a single one."""
+
 TOOLS = [
     {"type": "function", "function": {
         "name": "run_sql",
@@ -52,7 +66,8 @@ def run_agent(example: Example, llm: LLM, cfg: RunConfig) -> MethodResult:
     max_steps = int(cfg.agent.get("max_steps", 12))
     rows_shown = int(cfg.agent.get("rows_shown", 20))
     explore_timeout = float(cfg.agent.get("explore_timeout_s", 15))
-    messages: list[dict] = [{"role": "user", "content": example.prompt + AGENT_NOTE}]
+    note = AGENT_NOTE + (CHECKLIST if cfg.agent.get("checklist") else "")
+    messages: list[dict] = [{"role": "user", "content": example.prompt + note}]
     last_good_sql: str | None = None
 
     for step in range(1, max_steps + 1):
