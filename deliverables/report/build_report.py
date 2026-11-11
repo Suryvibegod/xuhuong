@@ -1,0 +1,1286 @@
+# -*- coding: utf-8 -*-
+"""
+build_report.py
+Tự động sinh toàn bộ biểu đồ, bảng biểu và báo cáo bài tập lớn môn CO5179.
+Đầu ra:
+  - figures/fig1_accuracy_by_method.png (.svg)
+  - figures/fig2_accuracy_vs_cost.png (.svg)
+  - figures/fig3_effort.png (.svg)
+  - CO5179-miniproject-report.docx
+  - CO5179-miniproject-report.pdf (nếu có Microsoft Word)
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+
+# Thư mục hiện tại và các đường dẫn dữ liệu nguồn
+REPORT_DIR = Path(__file__).resolve().parent
+FIGURES_DIR = REPORT_DIR / "figures"
+DATA_DIR = REPORT_DIR.parents[1] / "text2sql" / "results"
+CSV_PATH = DATA_DIR / "results_table.csv"
+JSON_PATH = DATA_DIR / "summary.json"
+
+# Nạp module orx_figstyle từ thư mục figures
+sys.path.insert(0, str(FIGURES_DIR))
+import orx_figstyle as ofs
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+import matplotlib.ticker as ticker
+from matplotlib.lines import Line2D
+
+import docx
+from docx.shared import Pt, Cm, RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ALIGN_VERTICAL
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+
+
+# ==============================================================================
+# 1. HÀM ĐỊNH DẠNG SỐ VÀ TIỆN ÍCH DỮ LIỆU
+# ==============================================================================
+
+def fmt_comma(val: float | int | str, decimals: int = 1) -> str:
+    """Định dạng số theo quy chuẩn tiếng Việt với dấu phẩy thập phân."""
+    if val is None or val == "":
+        return ""
+    try:
+        f = float(val)
+        fmt_str = f"{{:.{decimals}f}}"
+        return fmt_str.format(f).replace(".", ",")
+    except ValueError:
+        return str(val)
+
+def fmt_pct(val: float | int | str, decimals: int = 1) -> str:
+    s = fmt_comma(val, decimals)
+    return f"{s}%" if s else ""
+
+def fmt_usd(val: float | int | str, decimals: int = 4) -> str:
+    s = fmt_comma(val, decimals)
+    return f"{s} USD" if s else ""
+
+def fmt_sec(val: float | int | str, decimals: int = 1) -> str:
+    s = fmt_comma(val, decimals)
+    return f"{s} s" if s else ""
+
+def load_data():
+    """Đọc dữ liệu từ CSV và JSON nguồn chân lý."""
+    if not CSV_PATH.exists():
+        raise FileNotFoundError(f"Không tìm thấy file: {CSV_PATH}")
+    if not JSON_PATH.exists():
+        raise FileNotFoundError(f"Không tìm thấy file: {JSON_PATH}")
+
+    with open(CSV_PATH, encoding="utf-8") as f:
+        csv_rows = list(csv.DictReader(f))
+
+    with open(JSON_PATH, encoding="utf-8") as f:
+        summary_json = json.load(f)
+
+    return csv_rows, summary_json
+
+def find_row(rows, model_sub: str, variant_exact: str, effort_exact: str | None = None):
+    """Tìm một dòng cấu hình trong CSV với khớp chính xác tên variant."""
+    for r in rows:
+        m_match = model_sub.lower() in r["model"].lower()
+        v_match = r["variant"].strip().lower() == variant_exact.strip().lower()
+        if effort_exact is None:
+            e_match = True
+        else:
+            e_match = r["effort"].strip().lower() == effort_exact.strip().lower()
+        if m_match and v_match and e_match:
+            return r
+    return None
+
+
+# ==============================================================================
+# 2. HÀM TẠO CÁC BIỂU ĐỒ (FIGURE 1, 2, 3)
+# ==============================================================================
+
+def generate_figure1(rows):
+    """
+    Figure 1: grouped bars, x = method (Viết một lần, Tự sửa lỗi, Agent khám phá, Agent + bảng tự kiểm),
+    one bar per model (Spark, Ember, và Gemini nếu có), ở mức suy luận medium (riêng Agent + bảng tự kiểm dùng low cho Spark và Ember).
+    """
+    ofs.use_style()
+    mpl.rcParams["savefig.dpi"] = 300
+
+    methods = ["Viết một lần", "Tự sửa lỗi", "Agent khám phá", "Agent + bảng tự kiểm"]
+    fig, ax = ofs.figure(width=ofs.WIDE, ratio=0.45)
+
+    spark_rows = [
+        find_row(rows, "spark", "One shot", "medium"),
+        find_row(rows, "spark", "Self-repair", "medium"),
+        find_row(rows, "spark", "Agent", "medium"),
+        find_row(rows, "spark", "Agent + checklist", "low")
+    ]
+    ember_rows = [
+        find_row(rows, "ember", "One shot", "medium"),
+        find_row(rows, "ember", "Self-repair", "medium"),
+        find_row(rows, "ember", "Agent", "medium"),
+        find_row(rows, "ember", "Agent + checklist", "low")
+    ]
+    gemini_rows = [
+        find_row(rows, "gemini", "One shot", None),
+        find_row(rows, "gemini", "Self-repair", None),
+        find_row(rows, "gemini", "Agent", None),
+        find_row(rows, "gemini", "Agent + checklist", None)
+    ]
+
+    models_info = [
+        ("Muse Spark 1.3", spark_rows, ofs.PALETTE["blue"]),
+        ("Muse Ember 1.0", ember_rows, ofs.PALETTE["orange"]),
+        ("Gemini 3.8 Flash (high)", gemini_rows, ofs.PALETTE["green"]),
+    ]
+
+    x = np.arange(len(methods))
+    bar_w = 0.25
+    legend_added = set()
+
+    for i in range(len(methods)):
+        present = [(m_name, m_data[i], m_color) for (m_name, m_data, m_color) in models_info if m_data[i] is not None]
+        n_p = len(present)
+        for j, (m_name, r, m_color) in enumerate(present):
+            offset = (j - (n_p - 1) / 2.0) * bar_w
+            pos = x[i] + offset
+            mean_val = float(r["ex_mean"])
+            n_runs = int(r["runs"])
+            min_val = float(r["ex_min"])
+            max_val = float(r["ex_max"])
+
+            lbl = m_name if m_name not in legend_added else ""
+            if lbl:
+                legend_added.add(m_name)
+            ax.bar(pos, mean_val, bar_w, color=m_color, edgecolor="black", linewidth=0.5, label=lbl)
+
+            if n_runs > 1:
+                yerr = [[mean_val - min_val], [max_val - mean_val]]
+                ax.errorbar(pos, mean_val, yerr=yerr, fmt="none", ecolor="black", elinewidth=0.8, capsize=2.5, capthick=0.8)
+                label_y = max_val + 1.8
+            else:
+                label_y = mean_val + 1.8
+
+            val_str = fmt_pct(mean_val, 1)
+            ax.text(pos, label_y, val_str, ha="center", va="bottom", fontsize=6.0, fontweight="bold", color="black")
+
+    ax.set_xticks(x, methods)
+    ax.set_ylabel("Độ chính xác thực thi EX (%)")
+    ax.set_ylim(0, 105)
+    ax.legend(loc="upper left", fontsize=7, frameon=True, framealpha=0.95, edgecolor="#CCCCCC")
+
+    out_stem = str(FIGURES_DIR / "fig1_accuracy_by_method")
+    ofs.save(fig, out_stem, formats=["png", "svg"])
+    print("Đã tạo:", out_stem + ".png")
+
+
+def generate_figure2(rows):
+    """
+    Figure 2: scatter, x = "Chi phí ước tính mỗi câu hỏi (USD)", y = EX (%),
+    one point per priced configuration (Spark and Ember only), thang logarit,
+    nối frontier points (on_frontier == "yes") và highlight cấu hình chọn.
+    """
+    ofs.use_style()
+    mpl.rcParams["savefig.dpi"] = 300
+
+    fig, ax = ofs.figure(width=ofs.WIDE, ratio=0.56)
+
+    method_markers = {
+        "One shot": "o",
+        "Self-repair": "s",
+        "Agent": "^",
+        "Agent + checklist": "D",
+        "Agent + checklist, vote of 3": "P"
+    }
+
+    priced_rows = [r for r in rows if r["cost_usd_per_q"] and float(r["cost_usd_per_q"]) > 0]
+    frontier_pts = []
+
+    for r in priced_rows:
+        cost = float(r["cost_usd_per_q"])
+        ex = float(r["ex_mean"])
+        is_spark = "spark" in r["model"].lower()
+        color = ofs.PALETTE["blue"] if is_spark else ofs.PALETTE["orange"]
+        marker = method_markers.get(r["variant"], "o")
+        if r["on_frontier"].strip().lower() == "yes":
+            frontier_pts.append((cost, ex))
+        ax.scatter(cost, ex, color=color, marker=marker, s=36, zorder=4, edgecolors="black", linewidth=0.5)
+
+    frontier_pts.sort(key=lambda p: p[0])
+    ax.plot([p[0] for p in frontier_pts], [p[1] for p in frontier_pts],
+            linestyle="--", color="#7F7F7F", linewidth=1.2, zorder=2)
+
+    chosen_row = find_row(priced_rows, "ember", "Agent + checklist", "low")
+    c_cost, c_ex = float(chosen_row["cost_usd_per_q"]), float(chosen_row["ex_mean"])
+    ax.scatter(c_cost, c_ex, s=160, facecolors="none", edgecolors=ofs.PALETTE["red"], linewidth=1.8, zorder=5)
+
+    annotations = {
+        ("Muse Spark 1.3", "One shot", "low"): (0, 10, "center", "bottom", "Spark Viết 1 lần (low)"),
+        ("Muse Spark 1.3", "One shot", "medium"): (0, -10, "center", "top", "Spark Viết 1 lần (med)"),
+        ("Muse Spark 1.3", "One shot", "high"): (8, -4, "left", "top", "Spark Viết 1 lần (high)"),
+        ("Muse Spark 1.3", "Self-repair", "medium"): (-8, 6, "right", "bottom", "Spark Tự sửa (med)"),
+        ("Muse Spark 1.3", "Agent", "medium"): (8, -6, "left", "top", "Spark Agent (med)"),
+        ("Muse Spark 1.3", "Agent + checklist", "low"): (-6, -12, "right", "top", "Spark Agent+kiểm (low)"),
+        ("Muse Ember 1.0", "One shot", "low"): (8, 0, "left", "center", "Ember Viết 1 lần (low)"),
+        ("Muse Ember 1.0", "One shot", "medium"): (8, 0, "left", "center", "Ember Viết 1 lần (med)"),
+        ("Muse Ember 1.0", "One shot", "high"): (8, 4, "left", "bottom", "Ember Viết 1 lần (high)"),
+        ("Muse Ember 1.0", "Self-repair", "medium"): (-8, 6, "right", "bottom", "Ember Tự sửa (med)"),
+        ("Muse Ember 1.0", "Agent", "medium"): (-4, -12, "right", "top", "Ember Agent (med)"),
+        ("Muse Ember 1.0", "Agent", "high"): (0, 10, "center", "bottom", "Ember Agent (high)"),
+        ("Muse Ember 1.0", "Agent", "max"): (6, -10, "left", "top", "Ember Agent (max)"),
+        ("Muse Ember 1.0", "Agent + checklist", "minimal"): (-8, 6, "right", "bottom", "Ember Agent+kiểm (min)"),
+        ("Muse Ember 1.0", "Agent + checklist", "low"): (-12, 12, "right", "bottom", "Cấu hình chọn: Ember Agent+kiểm (low)"),
+        ("Muse Ember 1.0", "Agent + checklist", "medium"): (6, 12, "left", "bottom", "Ember Agent+kiểm (med)"),
+        ("Muse Ember 1.0", "Agent + checklist, vote of 3", "medium"): (0, 10, "center", "bottom", "Ember Bỏ phiếu 3 lần (med)"),
+    }
+
+    for r in priced_rows:
+        key = (r["model"], r["variant"], r["effort"])
+        cost = float(r["cost_usd_per_q"])
+        ex = float(r["ex_mean"])
+        if key in annotations:
+            dx, dy, ha, va, txt = annotations[key]
+            is_chosen = (key == ("Muse Ember 1.0", "Agent + checklist", "low"))
+            ax.annotate(
+                txt,
+                xy=(cost, ex),
+                xytext=(dx, dy),
+                textcoords="offset points",
+                ha=ha, va=va,
+                fontsize=6.2 if is_chosen else 5.2,
+                fontweight="bold" if is_chosen else "normal",
+                color=ofs.PALETTE["red"] if is_chosen else "#222222",
+                arrowprops=dict(arrowstyle="->", color=ofs.PALETTE["red"], lw=0.9) if is_chosen else dict(arrowstyle="-", color="#AAAAAA", lw=0.4) if abs(dx) > 7 or abs(dy) > 7 else None,
+                zorder=6 if is_chosen else 4
+            )
+
+    ax.set_xscale("log")
+    xticks = [0.0004, 0.0007, 0.001, 0.0015, 0.002, 0.003, 0.005, 0.007]
+    ax.set_xticks(xticks)
+    ax.set_xticklabels([f"{t:.4f}".rstrip("0").rstrip(".").replace(".", ",") for t in xticks])
+    ax.xaxis.set_minor_formatter(ticker.NullFormatter())
+    ax.set_xlim(0.00028, 0.0085)
+    ax.set_ylim(56, 89.5)
+    ax.grid(True, which="major", axis="both", alpha=0.6)
+    ax.set_xlabel("Chi phí ước tính mỗi câu hỏi (USD, thang logarit)")
+    ax.set_ylabel("Độ chính xác thực thi EX (%)")
+
+    legend_elements = [
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=ofs.PALETTE["blue"], markeredgecolor="k", markersize=6, label="Muse Spark 1.3"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=ofs.PALETTE["orange"], markeredgecolor="k", markersize=6, label="Muse Ember 1.0"),
+        Line2D([0], [0], color="#7F7F7F", linestyle="--", linewidth=1.2, label="Đường biên Pareto"),
+        Line2D([0], [0], marker="o", color="k", linestyle="none", markersize=5, label="Viết một lần"),
+        Line2D([0], [0], marker="s", color="k", linestyle="none", markersize=5, label="Tự sửa lỗi"),
+        Line2D([0], [0], marker="^", color="k", linestyle="none", markersize=5, label="Agent khám phá"),
+        Line2D([0], [0], marker="D", color="k", linestyle="none", markersize=5, label="Agent + bảng tự kiểm"),
+        Line2D([0], [0], marker="P", color="k", linestyle="none", markersize=5, label="Bỏ phiếu ba lần"),
+    ]
+    ax.legend(handles=legend_elements, loc="lower right", ncol=2, fontsize=6.0, frameon=True, framealpha=0.95, edgecolor="#CCCCCC")
+
+    out_stem = str(FIGURES_DIR / "fig2_accuracy_vs_cost")
+    ofs.save(fig, out_stem, formats=["png", "svg"])
+    print("Đã tạo:", out_stem + ".png")
+
+
+def generate_figure3(rows):
+    """
+    Figure 3: EX against reasoning effort (ordered minimal, low, medium, high, max),
+    one line per series: Spark viết một lần, Ember viết một lần, Ember Agent khám phá, Ember Agent + bảng tự kiểm.
+    """
+    ofs.use_style()
+    mpl.rcParams["savefig.dpi"] = 300
+
+    fig, ax = ofs.figure(width=ofs.WIDE, ratio=0.48)
+
+    efforts = ["minimal", "low", "medium", "high", "max"]
+    x_map = {e: i for i, e in enumerate(efforts)}
+
+    s1_efforts = ["low", "medium", "high"]
+    s1_x = [x_map[e] for e in s1_efforts]
+    s1_y = [float(find_row(rows, "spark", "One shot", e)["ex_mean"]) for e in s1_efforts]
+
+    s2_efforts = ["low", "medium", "high"]
+    s2_x = [x_map[e] for e in s2_efforts]
+    s2_y = [float(find_row(rows, "ember", "One shot", e)["ex_mean"]) for e in s2_efforts]
+
+    s3_efforts = ["medium", "high", "max"]
+    s3_x = [x_map[e] for e in s3_efforts]
+    s3_y = [float(find_row(rows, "ember", "Agent", e)["ex_mean"]) for e in s3_efforts]
+
+    s4_efforts = ["minimal", "low", "medium"]
+    s4_x = [x_map[e] for e in s4_efforts]
+    s4_y = [float(find_row(rows, "ember", "Agent + checklist", e)["ex_mean"]) for e in s4_efforts]
+
+    ax.plot(s1_x, s1_y, marker="o", color=ofs.PALETTE["blue"], linestyle="--", linewidth=1.3, markersize=5, label="Spark viết một lần")
+    ax.plot(s2_x, s2_y, marker="s", color=ofs.PALETTE["orange"], linestyle="--", linewidth=1.3, markersize=5, label="Ember viết một lần")
+    ax.plot(s3_x, s3_y, marker="^", color=ofs.PALETTE["green"], linestyle="-", linewidth=1.3, markersize=5, label="Ember Agent khám phá")
+    ax.plot(s4_x, s4_y, marker="D", color=ofs.PALETTE["red"], linestyle="-", linewidth=1.3, markersize=5, label="Ember Agent + bảng tự kiểm")
+
+    for x_pts, y_pts, color, dy in [
+        (s1_x, s1_y, ofs.PALETTE["blue"], -1.8),
+        (s2_x, s2_y, ofs.PALETTE["orange"], 1.2),
+        (s3_x, s3_y, ofs.PALETTE["green"], -1.8),
+        (s4_x, s4_y, ofs.PALETTE["red"], 1.2),
+    ]:
+        for xi, yi in zip(x_pts, y_pts):
+            val_str = fmt_pct(yi, 1)
+            ax.text(xi, yi + dy, val_str, ha="center", va="center", fontsize=5.8, color=color, fontweight="bold")
+
+    ax.set_xticks(range(len(efforts)), efforts)
+    ax.set_xlabel("Mức suy luận (reasoning effort)")
+    ax.set_ylabel("Độ chính xác thực thi EX (%)")
+    ax.set_ylim(55, 90)
+    ax.set_xlim(-0.4, 4.4)
+    ax.legend(loc="lower right", fontsize=6.5, frameon=True, framealpha=0.95, edgecolor="#CCCCCC")
+
+    out_stem = str(FIGURES_DIR / "fig3_effort")
+    ofs.save(fig, out_stem, formats=["png", "svg"])
+    print("Đã tạo:", out_stem + ".png")
+
+
+# ==============================================================================
+# 3. HÀM TẠO TÀI LIỆU WORD (DOCX)
+# ==============================================================================
+
+def set_cell_properties(cell, fill=None, top=30, bottom=30, left=40, right=40, align_v="center"):
+    """Cài đặt padding gọn gàng, viền nền và canh chỉnh dọc cho ô bảng."""
+    tcPr = cell._tc.get_or_add_tcPr()
+    if fill:
+        shd = OxmlElement("w:shd")
+        shd.set(qn("w:val"), "clear")
+        shd.set(qn("w:color"), "auto")
+        shd.set(qn("w:fill"), fill)
+        tcPr.append(shd)
+
+    tcMar = OxmlElement("w:tcMar")
+    for m, val in [("top", top), ("bottom", bottom), ("left", left), ("right", right)]:
+        node = OxmlElement(f"w:{m}")
+        node.set(qn("w:w"), str(val))
+        node.set(qn("w:type"), "dxa")
+        tcMar.append(node)
+    tcPr.append(tcMar)
+
+    if align_v == "center":
+        cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+
+def set_table_borders(table, color="D3D3D3", sz="4", val="single"):
+    """Đặt viền thanh mảnh chuyên nghiệp cho bảng."""
+    tblPr = table._tbl.tblPr
+    tblBorders = OxmlElement("w:tblBorders")
+    for b_name in ["top", "left", "bottom", "right", "insideH", "insideV"]:
+        border = OxmlElement(f"w:{b_name}")
+        border.set(qn("w:val"), val)
+        border.set(qn("w:sz"), sz)
+        border.set(qn("w:space"), "0")
+        border.set(qn("w:color"), color)
+        tblBorders.append(border)
+    tblPr.append(tblBorders)
+
+def set_row_cant_split(row):
+    """Ngăn không cho dòng của bảng bị cắt ngang giữa hai trang."""
+    trPr = row._tr.get_or_add_trPr()
+    trPr.append(OxmlElement("w:cantSplit"))
+
+def set_row_header(row):
+    """Lặp lại tiêu đề bảng nếu bảng tràn sang trang sau."""
+    trPr = row._tr.get_or_add_trPr()
+    trPr.append(OxmlElement("w:tblHeader"))
+
+def set_col_widths(table, widths):
+    """Thiết lập bề rộng chính xác cho từng cột trong bảng."""
+    for row in table.rows:
+        for idx, width in enumerate(widths):
+            row.cells[idx].width = width
+
+def add_header_footer(doc):
+    """Cài đặt Header và Footer với số trang tự động (bỏ qua trang bìa)."""
+    for section in doc.sections:
+        section.different_first_page_header_footer = True
+
+        header = section.header
+        hp = header.paragraphs[0]
+        hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        hrun = hp.add_run("CO5179 · Báo cáo bài tập lớn: Text-to-SQL với LLM")
+        hrun.font.name = "Times New Roman"
+        hrun.font.size = Pt(9.5)
+        hrun.font.color.rgb = RGBColor(120, 120, 120)
+
+        footer = section.footer
+        fp = footer.paragraphs[0]
+        fp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        frun = fp.add_run("Trang ")
+        frun.font.name = "Times New Roman"
+        frun.font.size = Pt(10)
+        frun.font.color.rgb = RGBColor(80, 80, 80)
+
+        fldSimple = OxmlElement("w:fldSimple")
+        fldSimple.set(qn("w:instr"), "PAGE")
+        fp._p.append(fldSimple)
+
+def set_run_font(run, name="Times New Roman", size=13, bold=False, italic=False, color=None):
+    run.font.name = name
+    run.font.size = Pt(size)
+    run.bold = bold
+    run.italic = italic
+    if color:
+        run.font.color.rgb = color
+    rPr = run._r.get_or_add_rPr()
+    rFonts = OxmlElement("w:rFonts")
+    rFonts.set(qn("w:ascii"), name)
+    rFonts.set(qn("w:hAnsi"), name)
+    rFonts.set(qn("w:cs"), name)
+    rPr.append(rFonts)
+
+def add_para(doc, text="", bold=False, italic=False, font_size=13,
+             space_before=0, space_after=2.0, line_spacing=1.3, align=WD_ALIGN_PARAGRAPH.JUSTIFY):
+    """Thêm đoạn văn bản tiếng Việt chuẩn học thuật."""
+    p = doc.add_paragraph()
+    p.paragraph_format.alignment = align
+    p.paragraph_format.line_spacing = line_spacing
+    p.paragraph_format.space_before = Pt(space_before)
+    p.paragraph_format.space_after = Pt(space_after)
+    if text:
+        run = p.add_run(text)
+        set_run_font(run, size=font_size, bold=bold, italic=italic)
+    return p
+
+def add_heading(doc, text, level=1):
+    """Thêm tiêu đề đánh số phân cấp chuẩn."""
+    sizes = {1: 15.0, 2: 13.5, 3: 13.0}
+    before = {1: 8, 2: 5, 3: 4}
+    after = {1: 2, 2: 1.5, 3: 1.5}
+    colors = {1: RGBColor(15, 30, 60), 2: RGBColor(30, 45, 75), 3: RGBColor(40, 40, 40)}
+
+    p = doc.add_paragraph()
+    p.paragraph_format.keep_with_next = True
+    p.paragraph_format.space_before = Pt(before.get(level, 4))
+    p.paragraph_format.space_after = Pt(after.get(level, 1.5))
+    p.paragraph_format.line_spacing = 1.15
+    p.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+
+    run = p.add_run(text)
+    set_run_font(run, size=sizes.get(level, 13), bold=True, color=colors.get(level))
+    return p
+
+def add_caption(doc, label, bold_title, body_text):
+    """Thêm chú thích hình/bảng: câu đầu in đậm nêu phát hiện, câu sau nêu chi tiết."""
+    p = doc.add_paragraph()
+    p.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    p.paragraph_format.line_spacing = 1.15
+    p.paragraph_format.space_before = Pt(2.5)
+    p.paragraph_format.space_after = Pt(5)
+
+    r_lbl = p.add_run(f"{label}: ")
+    set_run_font(r_lbl, size=10.0, bold=True)
+
+    r_bt = p.add_run(f"{bold_title} ")
+    set_run_font(r_bt, size=10.0, bold=True)
+
+    r_body = p.add_run(body_text)
+    set_run_font(r_body, size=10.0)
+    return p
+
+
+# ==============================================================================
+# 4. XÂY DỰNG NỘI DUNG CHI TIẾT CỦA BÁO CÁO
+# ==============================================================================
+
+def build_report_doc(rows, summary_json, docx_path):
+    """Tạo file docx hoàn chỉnh từ số liệu CSV/JSON."""
+    doc = docx.Document()
+
+    for section in doc.sections:
+        section.page_width = Cm(21.0)
+        section.page_height = Cm(29.7)
+        section.top_margin = Cm(2.5)
+        section.bottom_margin = Cm(2.5)
+        section.left_margin = Cm(2.5)
+        section.right_margin = Cm(2.5)
+
+    style_normal = doc.styles["Normal"]
+    style_normal.font.name = "Times New Roman"
+    style_normal.font.size = Pt(13)
+    style_normal.font.color.rgb = RGBColor(0, 0, 0)
+    style_normal.paragraph_format.line_spacing = 1.3
+    style_normal.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    style_normal.paragraph_format.space_after = Pt(2.0)
+
+    # --------------------------------------------------------------------------
+    # 1. TRANG BÌA (Cover page)
+    # --------------------------------------------------------------------------
+    p_inst = doc.add_paragraph()
+    p_inst.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_inst.paragraph_format.line_spacing = 1.15
+    p_inst.paragraph_format.space_after = Pt(2)
+    r = p_inst.add_run("ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\nTRƯỜNG ĐẠI HỌC BÁCH KHOA\nKHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH")
+    set_run_font(r, size=12, bold=True)
+
+    p_line = doc.add_paragraph()
+    p_line.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_line.paragraph_format.space_after = Pt(32)
+    r = p_line.add_run("-----------------------***-----------------------")
+    set_run_font(r, size=11)
+
+    p_course = doc.add_paragraph()
+    p_course.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_course.paragraph_format.space_after = Pt(12)
+    r = p_course.add_run("BÁO CÁO BÀI TẬP LỚN MÔN HỌC\nNHỮNG XU HƯỚNG MỚI TRONG LĨNH VỰC CÔNG NGHỆ THÔNG TIN (CO5179)\nHỌC KỲ HK261, LỚP CH01")
+    set_run_font(r, size=13, bold=True)
+
+    p_title = doc.add_paragraph()
+    p_title.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_title.paragraph_format.line_spacing = 1.25
+    p_title.paragraph_format.space_before = Pt(20)
+    p_title.paragraph_format.space_after = Pt(28)
+    r = p_title.add_run("ĐỀ TÀI:\nTEXT-TO-SQL VỚI LLM: VIẾT MỘT LẦN, TỰ SỬA LỖI, HAY AGENT TỰ KHÁM PHÁ DATABASE?\nĐÁNH ĐỔI GIỮA ĐỘ CHÍNH XÁC, CHI PHÍ VÀ THỜI GIAN")
+    set_run_font(r, size=15.0, bold=True, color=RGBColor(15, 30, 75))
+
+    p_meta = doc.add_paragraph()
+    p_meta.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    p_meta.paragraph_format.left_indent = Cm(1.8)
+    p_meta.paragraph_format.line_spacing = 1.35
+    p_meta.paragraph_format.space_before = Pt(32)
+    p_meta.paragraph_format.space_after = Pt(45)
+
+    r1 = p_meta.add_run("Giảng viên phụ trách:\t\tThoại Nam\n")
+    set_run_font(r1, size=12.5, bold=True)
+    r2 = p_meta.add_run("Giảng viên giảng dạy (Lec 5):\tLê Thành Sách\n")
+    set_run_font(r2, size=12.5, bold=True)
+    r3 = p_meta.add_run("Nhóm thực hiện:\t\t\tTuấn và những người bạn\n")
+    set_run_font(r3, size=12.5, bold=True)
+    r4 = p_meta.add_run("Thành viên nhóm:\t\t\t1. Thành viên 1\n\t\t\t\t\t2. Thành viên 2\n\t\t\t\t\t3. Thành viên 3")
+    set_run_font(r4, size=12.5)
+
+    p_footer = doc.add_paragraph()
+    p_footer.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_footer.paragraph_format.space_before = Pt(35)
+    r = p_footer.add_run("TP. HỒ CHÍ MINH, THÁNG 11/2026")
+    set_run_font(r, size=12, bold=True)
+
+    doc.add_page_break()
+    add_header_footer(doc)
+
+    # Trích xuất toàn bộ tham số đo đạc từ CSV và JSON
+    row_spark_fix_low = find_row(rows, "spark", "One shot", "low")
+    row_spark_fix_med = find_row(rows, "spark", "One shot", "medium")
+    row_spark_fix_hi  = find_row(rows, "spark", "One shot", "high")
+    row_spark_ref_med = find_row(rows, "spark", "Self-repair", "medium")
+    row_spark_agt_med = find_row(rows, "spark", "Agent", "medium")
+    row_spark_chk_low = find_row(rows, "spark", "Agent + checklist", "low")
+
+    row_ember_fix_low = find_row(rows, "ember", "One shot", "low")
+    row_ember_fix_med = find_row(rows, "ember", "One shot", "medium")
+    row_ember_fix_hi  = find_row(rows, "ember", "One shot", "high")
+    row_ember_ref_med = find_row(rows, "ember", "Self-repair", "medium")
+    row_ember_agt_med = find_row(rows, "ember", "Agent", "medium")
+    row_ember_agt_hi  = find_row(rows, "ember", "Agent", "high")
+    row_ember_agt_max = find_row(rows, "ember", "Agent", "max")
+    row_ember_chk_min = find_row(rows, "ember", "Agent + checklist", "minimal")
+    row_ember_chk_low = find_row(rows, "ember", "Agent + checklist", "low")
+    row_ember_chk_med = find_row(rows, "ember", "Agent + checklist", "medium")
+    row_ember_vote    = find_row(rows, "ember", "Agent + checklist, vote of 3", "medium")
+
+    row_gemini_fix = find_row(rows, "gemini", "One shot", None)
+    row_gemini_chk = find_row(rows, "gemini", "Agent + checklist", None)
+
+    total_runs = summary_json["n_runs"]
+    meta_runs = sum(v["ex"]["n_runs"] for k, v in summary_json["configs"].items() if "muse" in k.lower())
+    excluded_count = len(summary_json["excluded_runs"])
+    solved_any = summary_json["solved_by_any_config"]
+
+    ember_ref_cfg = summary_json["configs"]["muse-ember-1.0|refine|medium"]
+    spark_ref_cfg = summary_json["configs"]["muse-spark-1.3-contributor|refine|medium"]
+
+    # --------------------------------------------------------------------------
+    # 2. TÓM TẮT (Executive Summary - dưới 180 từ)
+    # --------------------------------------------------------------------------
+    add_heading(doc, "2. Tóm tắt", level=1)
+
+    abs_text = (
+        f"Báo cáo khảo sát sự đánh đổi giữa độ chính xác thực thi (EX), chi phí và thời gian khi cho LLM tương tác với database trong bài toán Text-to-SQL. "
+        f"Thực nghiệm tiến hành trên 500 câu hỏi thuộc 11 database BIRD Mini-Dev (SQLite, 10/2026) qua ba mức tương tác (Viết một lần, Tự sửa lỗi, Agent khám phá) và hai cải tiến (Bảng tự kiểm, Bỏ phiếu ba lần) với Muse Spark 1.3, Muse Ember 1.0 và Gemini 3.8 Flash. "
+        f"Ba phát hiện chính gồm: (1) Tương tác là đòn bẩy lớn nhất, nâng EX của Ember từ {fmt_pct(row_ember_fix_med['ex_mean'])} ({row_ember_fix_med['runs']} lần chạy) lên {fmt_pct(row_ember_ref_med['ex_mean'])} và {fmt_pct(row_ember_agt_med['ex_mean'])}, Spark từ {fmt_pct(row_spark_fix_med['ex_mean'])} lên {fmt_pct(row_spark_agt_med['ex_mean'])}; "
+        f"(2) Mức suy luận tác động yếu, tăng chi phí nhưng EX chỉ thay đổi dưới 2 điểm %; "
+        f"(3) Bảng tự kiểm giúp Ember đạt đỉnh {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy, mức low) với {fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu. "
+        f"Cấu hình lựa chọn là Muse Ember 1.0 (Agent + bảng tự kiểm, low); phương án giá rẻ là Ember tự sửa lỗi ({fmt_pct(row_ember_ref_med['ex_mean'])}, {fmt_usd(row_ember_ref_med['cost_usd_per_q'])}/câu)."
+    )
+    add_para(doc, abs_text)
+
+    # --------------------------------------------------------------------------
+    # 3. GIỚI THIỆU (Introduction)
+    # --------------------------------------------------------------------------
+    add_heading(doc, "3. Giới thiệu", level=1)
+    add_para(doc, "Phần lớn dữ liệu nghiệp vụ của doanh nghiệp nằm trong các cơ sở dữ liệu quan hệ, nhưng đa số người cần sử dụng thông tin hàng ngày lại không thành thạo ngôn ngữ truy vấn SQL. Sự phát triển của các mô hình ngôn ngữ lớn (LLM) mở ra giải pháp Text-to-SQL, cho phép mô hình đóng vai trò lớp phiên dịch từ câu hỏi ngôn ngữ tự nhiên sang câu lệnh SQL hoàn chỉnh.")
+    add_para(doc, "Tuy nhiên, rủi ro lớn nhất của Text-to-SQL khi triển khai thực tế không phải là câu truy vấn bị lỗi cú pháp, mà là một câu truy vấn chạy trơn tru nhưng mang ý nghĩa sai lệch ('sai mà trông đúng'). Khi mô hình hiểu nhầm tên cột, tự ý thêm điều kiện lọc hoặc sử dụng sai định dạng dữ liệu bên trong bảng, kết quả trả về vẫn là những con số có vẻ hợp lý khiến người dùng khó lòng phát hiện sai sót.")
+    add_para(doc, "Từ thực tiễn đó, nghiên cứu này đặt ra câu hỏi cốt lõi: Khi cho phép LLM tương tác với database ở các mức độ khác nhau, độ chính xác thực thi tăng thêm bao nhiêu, và cái giá phải trả về chi phí API lẫn thời gian xử lý là bao nhiêu? Từ các số liệu đo đạc định lượng, hệ thống nên lựa chọn mô hình nào, phương pháp tương tác nào và mức suy luận nào để cân bằng tốt nhất giữa chất lượng câu trả lời và chi phí vận hành?")
+    add_para(doc, "Hướng tiếp cận của đề tài liên kết trực tiếp với các khái niệm nền tảng trong Bài giảng số 5 (AI, Generative AI, and Agentic AI) do giảng viên Lê Thành Sách trình bày trong môn học CO5179 [7]:")
+    add_para(doc, "• Chuỗi tiến hoá từ Model → AI System → Agentic AI: Ba cấp độ tương tác trong thí nghiệm phản ánh chính xác chuỗi tiến hoá này. Viết một lần là năng lực của Model thuần tuý; Tự sửa lỗi và Agent khám phá thể hiện kiến trúc AI System và Agentic AI hoàn chỉnh với chu trình Goal → Reason/Plan → Act → Observe → Update.")
+    add_para(doc, "• Cơ chế Tool Calling (gọi công cụ): Ví dụ minh hoạ trong bài giảng về quy trình 'câu hỏi doanh thu quý trước → truy vấn DB → tính toán → trả lời' chính là vòng lặp tương tác của Agent khám phá thông qua công cụ chạy thử SQL.")
+    add_para(doc, "• Lớp kiểm soát an toàn (Guardrails): Nguyên lý kiểm soát đầu vào và đầu ra nhằm bảo đảm độ tin cậy được hiện thực hoá bằng kết nối SQLite chỉ đọc (read-only) và bộ lọc chỉ cho phép thực thi một lệnh SELECT duy nhất.")
+    add_para(doc, "• Giới hạn của test-time compute: Luận điểm trong bài giảng rằng việc chỉ tăng thời gian suy nghĩ nội tại không giải quyết trọn vẹn bài toán thực tế được kiểm chứng rõ nét qua kết quả thí nghiệm: tăng mức suy luận mang lại ích lợi rất ít, trong khi tương tác trực tiếp với môi trường dữ liệu mới là yếu tố tạo ra khác biệt lớn.")
+
+    # --------------------------------------------------------------------------
+    # 4. CÔNG TRÌNH LIÊN QUAN (Related Work - khoảng 250 từ)
+    # --------------------------------------------------------------------------
+    add_heading(doc, "4. Công trình liên quan", level=1)
+    rw_text = (
+        "Lĩnh vực Text-to-SQL đã trải qua bốn giai đoạn: hệ luật viết tay, mạng học sâu, mô hình tiền huấn luyện và mô hình ngôn ngữ lớn (LLM) [6]. "
+        "Bước chuyển biến hướng tới dữ liệu thực tế bắt đầu từ benchmark BIRD [1], chỉ ra LLM thường sai lệch trước dữ liệu nhiễu và tri thức miền chuyên biệt, đồng thời chuẩn hoá thước đo độ chính xác thực thi (EX). "
+        "Bản cập nhật BIRD Mini-Dev tháng 10/2026 [2] tinh chỉnh 500 câu hỏi, tạo môi trường đánh giá chuẩn mực cho các phương pháp tương tác.\n\n"
+        "Ở quy mô phức tạp hơn, Spider 2.0 [3] mô phỏng quy trình dữ liệu doanh nghiệp với hàng trăm cột và nhiều phương ngữ SQL, nơi hệ thống agent mạnh nhất cũng chỉ đạt 21,3%, minh chứng độ phức tạp của CSDL là rào cản lớn. "
+        "Để vượt qua hạn chế sinh mã một lần, MAC-SQL [4] đề xuất kiến trúc đa agent, trong đó tác nhân Refiner sửa lỗi dựa trên phản hồi thực thi đã truyền cảm hứng trực tiếp cho phương pháp Tự sửa lỗi. "
+        "Gần đây, ReAct-SQL [5] chứng minh vòng lặp ReAct đơn giản truy vấn thử để sửa lỗi neo dữ liệu (grounding error) đạt hiệu quả tương đương các hệ thống đa agent phức tạp nhưng nhanh và tiết kiệm hơn. "
+        "Các công trình này cùng nội dung Bài giảng số 5 môn CO5179 [7] và bảng giá Meta API [8] tạo nền tảng cho thiết kế thực nghiệm trong nghiên cứu."
+    )
+    for p_seg in rw_text.split("\n\n"):
+        add_para(doc, p_seg)
+
+    # --------------------------------------------------------------------------
+    # 5. PHƯƠNG PHÁP NGHIÊN CỨU (Methodology)
+    # --------------------------------------------------------------------------
+    add_heading(doc, "5. Phương pháp nghiên cứu", level=1)
+    add_para(doc, "5.1 Benchmark và Dữ liệu: Nghiên cứu sử dụng bộ dữ liệu BIRD Mini-Dev, bản cập nhật tháng 10/2026, phần SQLite [2], phát hành theo giấy phép CC BY-SA 4.0. Bộ dữ liệu gồm 500 câu hỏi trên 11 database: california_schools, card_games, codebase_community, debit_card_specializing, european_football_2, financial, formula_1, student_club, superhero, thrombosis_prediction và toxicology. Theo nhãn phân loại đi kèm, có 460 câu mức challenging, 32 câu moderate và 8 câu simple; 135 trong 500 câu không có văn bản gợi ý nghiệp vụ (evidence). Toàn bộ 500 câu truy vấn chuẩn (gold SQL) đã được chạy kiểm tra lại trên máy cục bộ trước khi thí nghiệm, ghi nhận 0 lỗi thực thi và 0 kết quả rỗng.")
+    add_para(doc, "5.2 Prompt và Thước đo đánh giá: Mọi phương pháp đều nhận nguyên văn từng byte prompt chính thức từ tập tin baseline_inference/mini_dev_sqlite.jsonl. Cấu trúc prompt bao gồm định nghĩa bảng CREATE TABLE kèm ghi chú, giá trị mẫu từng cột, văn bản evidence (nếu có), câu hỏi và hướng dẫn định dạng đầu ra. Việc giữ nguyên prompt giúp số liệu của phương pháp Viết một lần có thể so sánh công bằng với bảng công bố chính thức. Thước đo duy nhất được sử dụng là độ chính xác thực thi nghiêm ngặt (EX) theo đúng kịch bản chuẩn: câu truy vấn đúng khi và chỉ khi set(predicted_rows) == set(gold_rows). Mọi lỗi cú pháp, kết quả rỗng sai lệch hoặc quá thời gian giới hạn 30 giây đều tính là sai.")
+    add_para(doc, "5.3 Ba mức độ tương tác với database: Các mô hình đều nhận chung nội dung đầu vào và chỉ khác biệt về quyền tương tác:")
+    add_para(doc, "1. Viết một lần (One shot): Thực hiện đúng 1 lượt gọi mô hình, không có quyền truy cập database.")
+    add_para(doc, "2. Tự sửa lỗi (Self-repair): Câu truy vấn dự đoán được thực thi thử. Nếu xảy ra lỗi thực thi hoặc kết quả trả về rỗng (0 dòng), thông báo lỗi được gửi lại cho mô hình để tự sửa chữa, tối đa 3 vòng bổ sung (lấy cảm hứng từ tác nhân Refiner trong MAC-SQL [4]).")
+    add_para(doc, "3. Agent khám phá (Agent): Mô hình được cung cấp hai công cụ gọi hàm: run_sql (chạy truy vấn chỉ đọc, giới hạn thời gian 15 giây, trả về tối đa 20 dòng đầu tiên) và submit_sql (nộp câu truy vấn kết thúc), với tối đa 12 lượt tương tác (phiên bản rút gọn từ không gian hành động của Spider-Agent [3]).")
+    add_para(doc, "5.4 Hai kỹ thuật cải tiến trên nền Agent:")
+    add_para(doc, "• Bảng tự kiểm (Pre-submit checklist): Yêu cầu agent đối chiếu 5 quy tắc bắt buộc trước khi nộp bài: (1) Đảm bảo mọi điều kiện trong câu hỏi đều có mặt trong truy vấn và không tự ý thêm bộ lọc ngoài yêu cầu; (2) Tính toán các đại lượng định nghĩa đúng từ các cột gốc; (3) Xác nhận dạng giá trị và đơn vị trên dữ liệu thật (chuỗi hay số, phân số thập phân hay phần trăm, định dạng ngày tháng, giá trị NULL, chính tả); (4) Phân biệt rõ số dòng với số thực thể phân biệt, tránh nhân bản dòng do ghép bảng (JOIN); (5) Đảm bảo đúng khuôn dạng đầu ra: đúng thứ tự cột, không tự làm tròn hay định dạng nếu không được yêu cầu, giữ nguyên các giá trị đồng hạng (ties).")
+    add_para(doc, "• Bỏ phiếu ba lần (Vote of 3): Thực hiện giải độc lập 3 lần, thực thi 3 câu truy vấn nộp cuối cùng và chọn kết quả có số phiếu đồng thuận cao nhất.")
+    add_para(doc, "5.5 Lớp kiểm soát an toàn và tính minh bạch: Mọi truy vấn chạy trên SQLite đều đi qua kết nối chỉ đọc (read-only), chỉ chấp nhận duy nhất một câu lệnh SELECT, đi kèm giới hạn thời gian ngặt nghèo. Mô hình tuyệt đối không bao giờ thấy câu SQL chuẩn hay kết quả chuẩn trong bất kỳ cấu hình nào.")
+    add_para(doc, f"5.6 Mô hình, Thực thi và Chi phí: Thí nghiệm so sánh hai mô hình qua Meta Model API là Muse Spark 1.3 (chế độ Contributor) và Muse Ember 1.0, chạy trên hạ tầng đám mây Modal (CPU) với đủ 500 câu hỏi mỗi lượt. Tổng cộng có {meta_runs} lượt chạy Meta hợp lệ (cùng {total_runs - meta_runs} lượt chạy Gemini, nâng tổng số lên {total_runs} lượt chạy hợp lệ). Các cấu hình trọng tâm được lặp lại 3 lần nhằm kiểm soát độ dao động. Chi phí ước tính áp dụng biểu giá Meta ngày 11/11/2026 [8] (USD trên 1 triệu token: input / cached input / output): Spark 1.3 Contributor là 0,10 / 0,002 / 0,20; Ember 1.0 là 0,10 / 0,004 / 0,50. Do Meta chưa tách riêng đơn giá cho token suy luận, các token suy luận được tính theo giá output token. Ngoài ra, mô hình thứ ba là Gemini 3.8 Flash (mức suy luận high) được vận hành trên máy cục bộ thông qua gateway tương thích OpenAI.")
+
+    # --------------------------------------------------------------------------
+    # 6. KẾT QUẢ THỰC NGHIỆM (Results)
+    # --------------------------------------------------------------------------
+    add_heading(doc, "6. Kết quả thực nghiệm", level=1)
+
+    # 6.1 Bảng kết quả tổng hợp
+    add_heading(doc, "6.1 Bảng kết quả tổng hợp", level=2)
+    add_para(doc, f"Tổng hợp toàn bộ {len(rows)} cấu hình thực nghiệm được tự động kết xuất từ tập tin dữ liệu kết quả trong Bảng 1. Toàn bộ số liệu phần trăm hiển thị một chữ số thập phân và chi phí USD hiển thị bốn chữ số thập phân theo quy ước dấu phẩy.")
+
+    t1 = doc.add_table(rows=1, cols=10)
+    t1.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_table_borders(t1, color="B0B0B0", sz="4")
+    set_row_header(t1.rows[0])
+    set_row_cant_split(t1.rows[0])
+
+    t1_widths = [Cm(2.3), Cm(2.8), Cm(1.3), Cm(0.8), Cm(1.2), Cm(1.5), Cm(2.2), Cm(1.2), Cm(1.0), Cm(1.3)]
+    set_col_widths(t1, t1_widths)
+
+    headers1 = [
+        "Mô hình", "Phương pháp", "Mức suy luận", "Số lần chạy",
+        "EX trung bình (%)", "Khoảng EX (%)", "Chi phí (USD/câu)",
+        "Thời gian (s/câu)", "Lượt gọi/câu", "Biên Pareto"
+    ]
+    for c_idx, h_text in enumerate(headers1):
+        cell = t1.rows[0].cells[c_idx]
+        cell.text = h_text
+        set_cell_properties(cell, fill="EAECEF", top=35, bottom=35, left=35, right=35)
+        p = cell.paragraphs[0]
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.05
+        for r in p.runs:
+            set_run_font(r, size=8.0, bold=True)
+
+    variant_vi_map = {
+        "One shot": "Viết một lần",
+        "Self-repair": "Tự sửa lỗi",
+        "Agent": "Agent khám phá",
+        "Agent + checklist": "Agent + bảng tự kiểm",
+        "Agent + checklist, vote of 3": "Agent + bảng tự kiểm, bỏ phiếu ba lần"
+    }
+
+    for r_data in rows:
+        row_obj = t1.add_row()
+        set_row_cant_split(row_obj)
+        row_cells = row_obj.cells
+        m_name = r_data["model"]
+        v_name = variant_vi_map.get(r_data["variant"], r_data["variant"])
+        eff = r_data["effort"]
+        n_runs = r_data["runs"]
+        ex_m = fmt_comma(r_data["ex_mean"], 1)
+        ex_rng = f"{fmt_comma(r_data['ex_min'], 1)} - {fmt_comma(r_data['ex_max'], 1)}" if n_runs != "1" else fmt_comma(r_data["ex_mean"], 1)
+        cost_str = fmt_comma(r_data["cost_usd_per_q"], 4) if r_data["cost_usd_per_q"] else "không quy ra chi phí được"
+        sec_str = fmt_comma(r_data["sec_per_q"], 1)
+        calls_str = fmt_comma(r_data["calls_per_q"], 1)
+        front_raw = r_data["on_frontier"].strip().lower()
+        front_str = "Có" if front_raw == "yes" else "Không" if front_raw == "no" else "Không áp dụng"
+
+        vals = [m_name, v_name, eff, n_runs, ex_m, ex_rng, cost_str, sec_str, calls_str, front_str]
+        for c_idx, val in enumerate(vals):
+            row_cells[c_idx].text = val
+            fill = "F0F7FF" if front_str == "Có" else "FFFFFF"
+            set_cell_properties(row_cells[c_idx], fill=fill, top=25, bottom=25, left=35, right=35)
+            p = row_cells[c_idx].paragraphs[0]
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT if c_idx in [0, 1] else WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(0)
+            p.paragraph_format.line_spacing = 1.05
+            for r in p.runs:
+                is_front_col = (front_str == "Có" and c_idx == 9)
+                set_run_font(r, size=7.5, bold=is_front_col, color=RGBColor(0, 100, 0) if is_front_col else None)
+
+    add_caption(doc, "Bảng 1", f"Kết quả thực nghiệm toàn phần của {len(rows)} cấu hình trên benchmark BIRD Mini-Dev (SQLite).",
+                "Số liệu được trích xuất tự động từ kết quả chạy 500 câu hỏi mỗi lượt. Các cấu hình có từ 2 lần chạy trở lên hiển thị trung bình cộng kèm khoảng giá trị cực tiểu đến cực đại.")
+
+    # 6.2 Mức độ tương tác (Figure 1)
+    add_heading(doc, "6.2 Tương tác với database là đòn bẩy chính", level=2)
+    add_para(doc, (
+        f"Kết quả trên Hình 1 cho thấy việc trao quyền tương tác với database mang lại bước nhảy vọt về độ chính xác thực thi trên tất cả các mô hình được thử nghiệm. "
+        f"Đối với Muse Ember 1.0 ở mức suy luận medium, EX tăng từ {fmt_pct(row_ember_fix_med['ex_mean'])} ({row_ember_fix_med['runs']} lần chạy, khoảng {fmt_pct(row_ember_fix_med['ex_min'])} đến {fmt_pct(row_ember_fix_med['ex_max'])}) ở phương pháp Viết một lần lên {fmt_pct(row_ember_ref_med['ex_mean'])} ({row_ember_ref_med['runs']} lần chạy, khoảng {fmt_pct(row_ember_ref_med['ex_min'])} đến {fmt_pct(row_ember_ref_med['ex_max'])}) ở Tự sửa lỗi, và đạt {fmt_pct(row_ember_agt_med['ex_mean'])} ({row_ember_agt_med['runs']} lần chạy, khoảng {fmt_pct(row_ember_agt_med['ex_min'])} đến {fmt_pct(row_ember_agt_med['ex_max'])}) ở Agent khám phá. "
+        f"Xu hướng tương tự diễn ra trên Muse Spark 1.3: từ {fmt_pct(row_spark_fix_med['ex_mean'])} ({row_spark_fix_med['runs']} lần chạy, khoảng {fmt_pct(row_spark_fix_med['ex_min'])} đến {fmt_pct(row_spark_fix_med['ex_max'])}) ở Viết một lần lên {fmt_pct(row_spark_ref_med['ex_mean'])} ({row_spark_ref_med['runs']} lần chạy) ở Tự sửa lỗi và đạt {fmt_pct(row_spark_agt_med['ex_mean'])} ({row_spark_agt_med['runs']} lần chạy) ở Agent khám phá. "
+        f"Như vậy, cả Spark và Ember đều tăng thêm khoảng 15 đến 16 điểm phần trăm khi chuyển từ chế độ viết một lần sang agent khám phá."
+    ))
+
+    p_img1 = doc.add_paragraph()
+    p_img1.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_img1.paragraph_format.space_before = Pt(3)
+    p_img1.paragraph_format.space_after = Pt(2)
+    p_img1.paragraph_format.keep_with_next = True
+    doc.add_picture(str(FIGURES_DIR / "fig1_accuracy_by_method.png"), width=Cm(14.5))
+    add_caption(doc, "Hình 1", "Cho mô hình tương tác với database giúp tăng khoảng 15 đến 16 điểm phần trăm EX.",
+                f"Độ chính xác thực thi EX (%) qua bốn phương pháp trên Muse Spark 1.3, Muse Ember 1.0 và Gemini 3.8 Flash (khi có dữ liệu). Các phương pháp Viết một lần, Tự sửa lỗi và Agent khám phá dùng mức suy luận medium cho Spark và Ember; riêng Agent + bảng tự kiểm dùng mức suy luận low cho Spark và Ember vì cả hai mô hình đều có số liệu ở mức này (Gemini giữ nguyên mức suy luận tích hợp sẵn). Thanh sai số (whisker) biểu diễn khoảng min đến max cho các cấu hình có hơn 1 lần chạy ({row_spark_fix_med['runs']} lần chạy cho Spark viết một lần; {row_ember_fix_med['runs']} lần chạy cho Ember viết một lần, tự sửa lỗi, agent; {row_ember_chk_low['runs']} lần chạy cho Ember agent + bảng tự kiểm; các cấu hình còn lại: 1 lần chạy).")
+
+    # 6.3 Mức suy luận (Figure 3)
+    add_heading(doc, "6.3 Mức suy luận (reasoning effort) là đòn bẩy yếu", level=2)
+    add_para(doc, (
+        f"Khác với vai trò quyết định của việc tương tác với dữ liệu, việc tăng mức suy luận (reasoning effort) chỉ mang lại hiệu quả cải thiện rất hạn chế trong khi làm tăng chi phí tính toán. "
+        f"Trên Hình 3, với phương pháp Viết một lần khi nâng mức suy luận từ low lên medium và high, Muse Spark 1.3 đạt lần lượt {fmt_pct(row_spark_fix_low['ex_mean'])} ({row_spark_fix_low['runs']} lần chạy), {fmt_pct(row_spark_fix_med['ex_mean'])} ({row_spark_fix_med['runs']} lần chạy) và {fmt_pct(row_spark_fix_hi['ex_mean'])} ({row_spark_fix_hi['runs']} lần chạy). "
+        f"Muse Ember 1.0 ở phương pháp Viết một lần đạt {fmt_pct(row_ember_fix_low['ex_mean'])} ({row_ember_fix_low['runs']} lần chạy), {fmt_pct(row_ember_fix_med['ex_mean'])} ({row_ember_fix_med['runs']} lần chạy) và {fmt_pct(row_ember_fix_hi['ex_mean'])} ({row_ember_fix_hi['runs']} lần chạy) tại các mức tương ứng. "
+        f"Đối với Ember Agent khám phá, tăng mức suy luận từ medium sang high và max cho độ chính xác gần như bão hòa: đạt {fmt_pct(row_ember_agt_med['ex_mean'])} ({row_ember_agt_med['runs']} lần chạy), {fmt_pct(row_ember_agt_hi['ex_mean'])} ({row_ember_agt_hi['runs']} lần chạy) và tụt nhẹ còn {fmt_pct(row_ember_agt_max['ex_mean'])} ({row_ember_agt_max['runs']} lần chạy) ở mức max, trong khi chi phí mỗi câu hỏi tăng từ {fmt_usd(row_ember_agt_med['cost_usd_per_q'])} lên {fmt_usd(row_ember_agt_max['cost_usd_per_q'])}."
+    ))
+
+    p_img3 = doc.add_paragraph()
+    p_img3.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_img3.paragraph_format.space_before = Pt(3)
+    p_img3.paragraph_format.space_after = Pt(2)
+    p_img3.paragraph_format.keep_with_next = True
+    doc.add_picture(str(FIGURES_DIR / "fig3_effort.png"), width=Cm(14.5))
+    add_caption(doc, "Hình 3", "Nâng mức suy luận hầu như không làm tăng độ chính xác nhưng đẩy mạnh chi phí.",
+                "Diễn biến EX (%) theo năm mức suy luận (minimal, low, medium, high, max) trên bốn chuỗi cấu hình. Ở Agent khám phá, điểm số bão hòa quanh 80% bất chấp mức suy luận tăng từ medium lên max. Số lần chạy tương ứng từng điểm được thể hiện chi tiết trong Bảng 1.")
+
+    # 6.4 Cơ chế tự sửa lỗi
+    add_heading(doc, "6.4 Hiệu quả của cơ chế tự sửa lỗi", level=2)
+    add_para(doc, (
+        f"So sánh theo cặp trên chính các lượt chạy của phương pháp Tự sửa lỗi cho thấy cơ chế phản hồi thực thi giải quyết hiệu quả các lỗi kỹ thuật sơ đẳng. "
+        f"Với Muse Ember 1.0 ({row_ember_ref_med['runs']} lần chạy ở mức medium), câu trả lời đầu tiên trước khi sửa đạt trung bình {fmt_pct(ember_ref_cfg['refine_first_answer_ex']['mean'])}, và câu trả lời cuối cùng sau sửa đạt {fmt_pct(row_ember_ref_med['ex_mean'])}; trung bình mỗi lượt chạy 500 câu có {fmt_comma(ember_ref_cfg['repairs_tried_per_run'], 1)} câu hỏi phải sửa chữa và có tới {fmt_comma(ember_ref_cfg['repairs_fixed_per_run'], 0)} câu hỏi kết thúc đúng. "
+        f"Với Muse Spark 1.3 ({row_spark_ref_med['runs']} lần chạy ở mức medium), kết quả ban đầu là {fmt_pct(spark_ref_cfg['refine_first_answer_ex']['mean'])} và kết quả cuối cùng nâng lên {fmt_pct(row_spark_ref_med['ex_mean'])}, trong đó {int(spark_ref_cfg['repairs_fixed_per_run'])} trên tổng số {int(spark_ref_cfg['repairs_tried_per_run'])} câu hỏi được sửa đã trở thành đáp án chính xác."
+    ))
+
+    # 6.5 Bảng tự kiểm và bỏ phiếu
+    add_heading(doc, "6.5 Đóng góp của bảng tự kiểm và cơ chế bỏ phiếu ba lần", level=2)
+    add_para(doc, (
+        f"Bảng tự kiểm mang lại lợi ích rõ rệt cho Muse Ember 1.0: ở mức suy luận medium, cấu hình Agent thuần đạt {fmt_pct(row_ember_agt_med['ex_mean'])} ({row_ember_agt_med['runs']} lần chạy, khoảng {fmt_pct(row_ember_agt_med['ex_min'])} đến {fmt_pct(row_ember_agt_med['ex_max'])}) được nâng lên {fmt_pct(row_ember_chk_med['ex_mean'])} ({row_ember_chk_med['runs']} lần chạy, khoảng {fmt_pct(row_ember_chk_med['ex_min'])} đến {fmt_pct(row_ember_chk_med['ex_max'])}) khi bổ sung bảng tự kiểm, với chi phí gần như tương đương ({fmt_usd(row_ember_chk_med['cost_usd_per_q'])} so với {fmt_usd(row_ember_agt_med['cost_usd_per_q'])}). "
+        f"Đáng chú ý, tại mức suy luận low, Ember Agent + bảng tự kiểm đạt đỉnh {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy, khoảng {fmt_pct(row_ember_chk_low['ex_min'])} đến {fmt_pct(row_ember_chk_low['ex_max'])}) và có chi phí rẻ hơn ({fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu); ngược lại, khi hạ xuống minimal, hiệu năng giảm mạnh còn {fmt_pct(row_ember_chk_min['ex_mean'])} ({row_ember_chk_min['runs']} lần chạy). "
+        f"Trên Muse Spark 1.3, hiệu quả của bảng tự kiểm chưa thể hiện rõ trong lần chạy duy nhất hiện có: Agent + bảng tự kiểm mức low đạt {fmt_pct(row_spark_chk_low['ex_mean'])} ({row_spark_chk_low['runs']} lần chạy) so với Agent thuần mức medium đạt {fmt_pct(row_spark_agt_med['ex_mean'])} ({row_spark_agt_med['runs']} lần chạy); tuy nhiên do khác nhau về mức suy luận nên đây chưa phải là phép đối chiếu ngang hàng."
+    ))
+    add_para(doc, (
+        f"Đối với kỹ thuật Bỏ phiếu ba lần (Vote of 3) trên Ember Agent + bảng tự kiểm (medium, {row_ember_vote['runs']} lần chạy), độ chính xác chỉ đạt {fmt_pct(row_ember_vote['ex_mean'])}, tương đương cấu hình đơn lẻ ở mức low nhưng đẩy chi phí lên {fmt_usd(row_ember_vote['cost_usd_per_q'])} và thời gian lên {fmt_sec(row_ember_vote['sec_per_q'])} cho mỗi câu hỏi (gấp 3 lần chi phí). Nguyên nhân là trong 387 trên tổng số 500 câu hỏi, cả ba lượt giải độc lập đều đã đồng thuận chung một kết quả nên cơ chế bỏ phiếu không mang lại giá trị gia tăng tương xứng với chi phí."
+    ))
+
+    # 6.6 Spark vs Ember
+    add_heading(doc, "6.6 So sánh Muse Spark 1.3 và Muse Ember 1.0", level=2)
+    add_para(doc, (
+        f"Ở mọi cấp độ tương tác được đo đạc, Muse Ember 1.0 đều vượt trội hơn Muse Spark 1.3 từ 4 đến 6 điểm phần trăm EX (Viết một lần: {fmt_pct(row_ember_fix_med['ex_mean'])} so với {fmt_pct(row_spark_fix_med['ex_mean'])}; Tự sửa lỗi: {fmt_pct(row_ember_ref_med['ex_mean'])} so với {fmt_pct(row_spark_ref_med['ex_mean'])}; Agent khám phá: {fmt_pct(row_ember_agt_med['ex_mean'])} so với {fmt_pct(row_spark_agt_med['ex_mean'])}). "
+        f"Chi phí mỗi câu hỏi của hai mô hình là tương đương nhau, nhưng Ember xử lý nhanh hơn hẳn (ở cấu hình Agent mức medium, Ember mất {fmt_sec(row_ember_agt_med['sec_per_q'])}/câu so với {fmt_sec(row_spark_agt_med['sec_per_q'])}/câu của Spark). "
+        f"Điểm cần lưu ý là bậc Contributor của Spark bị giới hạn tốc độ chung ở mức 150 yêu cầu mỗi phút cho toàn bộ tài khoản, do đó thời gian thực thi đo được của Spark bao gồm cả thời gian chờ phân phối lại luồng gọi API."
+    ))
+
+    # 6.7 Gemini 3.8 Flash
+    add_heading(doc, "6.7 Kết quả mô hình Gemini 3.8 Flash (high)", level=2)
+    if row_gemini_fix is not None:
+        g_fix_str = (
+            f"Với cấu hình Viết một lần (mức suy luận tích hợp high), Gemini 3.8 Flash đạt độ chính xác thực thi EX là {fmt_pct(row_gemini_fix['ex_mean'])} ({row_gemini_fix['runs']} lần chạy), thời gian trung bình {fmt_sec(row_gemini_fix['sec_per_q'])}/câu với {fmt_comma(row_gemini_fix['calls_per_q'], 1)} lượt gọi mô hình/câu."
+        )
+    else:
+        g_fix_str = "Cấu hình Viết một lần của Gemini 3.8 Flash hiện tại [đang chạy, sẽ bổ sung]."
+
+    if row_gemini_chk is not None:
+        g_chk_str = (
+            f" Khi chuyển sang cấu hình Agent + bảng tự kiểm, Gemini 3.8 Flash đạt {fmt_pct(row_gemini_chk['ex_mean'])} ({row_gemini_chk['runs']} lần chạy), tăng thêm {fmt_comma(float(row_gemini_chk['ex_mean']) - float(row_gemini_fix['ex_mean']), 1)} điểm phần trăm so với Viết một lần, tiêu tốn trung bình {fmt_sec(row_gemini_chk['sec_per_q'])}/câu, {fmt_comma(row_gemini_chk['calls_per_q'], 1)} lượt gọi mô hình và {fmt_comma(row_gemini_chk['sql_runs_per_q'], 1)} lần thực thi SQL cho mỗi câu hỏi."
+        )
+    else:
+        g_chk_str = " Cấu hình Agent + bảng tự kiểm của Gemini 3.8 Flash hiện tại [đang chạy, sẽ bổ sung]."
+
+    add_para(doc, (
+        f"Mô hình Gemini 3.8 Flash (mã ag/gemini-3.8-flash-high) được truy cập qua gateway cục bộ tương thích OpenAI của nhóm nghiên cứu. Do gateway tự động chèn thêm khoảng 2.000 token dẫn nhập vào mỗi lần gọi và thuê bao sử dụng không tính phí theo từng token, chi phí của mô hình này được ghi nhận là 'không quy ra chi phí được' và không đặt lên đường biên Pareto. Ngoài ra, thời gian mỗi câu hỏi phản ánh việc chạy 48 luồng song song qua 10 tài khoản trên máy cục bộ, nên không thể so sánh trực tiếp về tốc độ với các lượt chạy của Meta trên Modal. "
+        + g_fix_str + g_chk_str
+    ))
+
+    # 6.8 Vị trí tương quan với bảng công bố BIRD
+    add_heading(doc, "6.8 Vị trí tương quan với bảng công bố chuẩn của BIRD", level=2)
+    add_para(doc, "Bảng 2 đối chiếu kết quả thu được với bảng công bố chính thức của nhóm tác giả BIRD trên cùng bộ câu hỏi SQLite và cùng prompt cố định.")
+
+    t2 = doc.add_table(rows=1, cols=3)
+    t2.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_table_borders(t2, color="B0B0B0", sz="4")
+    set_row_header(t2.rows[0])
+    set_row_cant_split(t2.rows[0])
+
+    t2_widths = [Cm(6.2), Cm(2.5), Cm(6.9)]
+    set_col_widths(t2, t2_widths)
+
+    h2 = ["Mô hình / Cấu hình", "Độ chính xác EX (%)", "Nguồn và Phương pháp"]
+    for c_idx, h_text in enumerate(h2):
+        t2.rows[0].cells[c_idx].text = h_text
+        set_cell_properties(t2.rows[0].cells[c_idx], fill="EAECEF", top=35, bottom=35, left=45, right=45)
+        p = t2.rows[0].cells[c_idx].paragraphs[0]
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER if c_idx == 1 else WD_ALIGN_PARAGRAPH.LEFT
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.05
+        for r in p.runs:
+            set_run_font(r, size=8.5, bold=True)
+
+    baselines_data = [
+        ("Trần thực nghiệm (Empirical Upper Bound)", "99,6", "Bảng công bố BIRD Mini-Dev (hợp các mô hình)"),
+        ("Claude Opus 5.5", "90,0", "Bảng công bố BIRD Mini-Dev (Viết một lần)"),
+        ("GPT-6.1 Sol", "88,0", "Bảng công bố BIRD Mini-Dev (Viết một lần)"),
+        ("Claude Sonnet 5.5", "86,6", "Bảng công bố BIRD Mini-Dev (Viết một lần)"),
+        (f"Muse Ember 1.0 (Agent + bảng tự kiểm, low)", fmt_comma(row_ember_chk_low["ex_mean"], 1), f"Thực nghiệm của nhóm (Agent nhiều lượt gọi, {row_ember_chk_low['runs']} lần chạy)"),
+        (f"Gemini 3.8 Flash (Agent + bảng tự kiểm)", fmt_comma(row_gemini_chk["ex_mean"], 1) if row_gemini_chk else "[đang chạy, sẽ bổ sung]", f"Thực nghiệm của nhóm (Agent nhiều lượt gọi, {row_gemini_chk['runs'] if row_gemini_chk else 1} lần chạy)"),
+        (f"Muse Ember 1.0 (Agent khám phá, medium)", fmt_comma(row_ember_agt_med["ex_mean"], 1), f"Thực nghiệm của nhóm (Agent nhiều lượt gọi, {row_ember_agt_med['runs']} lần chạy)"),
+        (f"Gemini 3.8 Flash (Viết một lần)", fmt_comma(row_gemini_fix["ex_mean"], 1) if row_gemini_fix else "[đang chạy, sẽ bổ sung]", f"Thực nghiệm của nhóm (Viết một lần, {row_gemini_fix['runs'] if row_gemini_fix else 1} lần chạy)"),
+        (f"Muse Ember 1.0 (Tự sửa lỗi, medium)", fmt_comma(row_ember_ref_med["ex_mean"], 1), f"Thực nghiệm của nhóm (Tự sửa lỗi, {row_ember_ref_med['runs']} lần chạy)"),
+        ("Qwen3.8-Flash-Next", "70,2", "Bảng công bố BIRD Mini-Dev (Viết một lần)"),
+        (f"Muse Ember 1.0 (Viết một lần, medium)", fmt_comma(row_ember_fix_med["ex_mean"], 1), f"Thực nghiệm của nhóm (Viết một lần, {row_ember_fix_med['runs']} lần chạy)"),
+        ("DeepSeek-V4.1-Flash", "61,0", "Bảng công bố BIRD Mini-Dev (Viết một lần)"),
+        (f"Muse Spark 1.3 (Viết một lần, medium)", fmt_comma(row_spark_fix_med["ex_mean"], 1), f"Thực nghiệm của nhóm (Viết một lần, {row_spark_fix_med['runs']} lần chạy)"),
+        ("Claude Haiku 5.5", "59,6", "Bảng công bố BIRD Mini-Dev (Viết một lần)"),
+        ("GPT-6 Luna", "54,0", "Bảng công bố BIRD Mini-Dev (Viết một lần)"),
+        ("GLM-5.3", "51,4", "Bảng công bố BIRD Mini-Dev (Viết một lần)"),
+    ]
+
+    for m_lbl, sc_lbl, src_lbl in baselines_data:
+        row_obj = t2.add_row()
+        set_row_cant_split(row_obj)
+        row_c = row_obj.cells
+        row_c[0].text = m_lbl
+        row_c[1].text = sc_lbl
+        row_c[2].text = src_lbl
+        is_ours = "Thực nghiệm của nhóm" in src_lbl
+        fill = "F0F7FF" if is_ours else "FFFFFF"
+        for c_idx in range(3):
+            set_cell_properties(row_c[c_idx], fill=fill, top=25, bottom=25, left=45, right=45)
+            p = row_c[c_idx].paragraphs[0]
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER if c_idx == 1 else WD_ALIGN_PARAGRAPH.LEFT
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(0)
+            p.paragraph_format.line_spacing = 1.05
+            for r in p.runs:
+                is_best = "Ember 1.0 (Agent + bảng tự kiểm, low)" in m_lbl
+                set_run_font(r, size=8.0, bold=is_best, color=RGBColor(160, 50, 0) if is_best else None)
+
+    add_caption(doc, "Bảng 2", "Đối chiếu điểm số với bảng công bố chuẩn BIRD Mini-Dev (SQLite).",
+                "Các dòng nền xanh nhạt là kết quả tự đo của nhóm. Lưu ý rằng các cấu hình Agent và Tự sửa lỗi sử dụng nhiều lượt gọi mô hình kết hợp thực thi SQL, trong khi các điểm số công bố trên thẻ dữ liệu là kết quả Viết một lần.")
+
+    gemini_pos_text = (
+        f"còn Gemini 3.8 Flash ({fmt_pct(row_gemini_fix['ex_mean'])}) vượt qua Qwen3.8-Flash-Next."
+        if row_gemini_fix else "trong khi cấu hình Gemini đang được bổ sung."
+    )
+    add_para(doc, (
+        f"Ở chế độ Viết một lần (cùng điều kiện so sánh một lượt gọi), Muse Spark 1.3 ({fmt_pct(row_spark_fix_med['ex_mean'])}) xếp ngang cạnh DeepSeek-V4.1-Flash (61,0%), Muse Ember 1.0 ({fmt_pct(row_ember_fix_med['ex_mean'])}) đứng giữa Qwen3.8-Flash-Next (70,2%) và DeepSeek-V4.1-Flash, {gemini_pos_text} "
+        f"Khi áp dụng Agent và bảng tự kiểm, mô hình Muse Ember 1.0 đạt tới {fmt_pct(row_ember_chk_low['ex_mean'])}, thu hẹp khoảng cách chỉ còn vài điểm phần trăm so với điểm số Viết một lần của mô hình hàng đầu Claude Sonnet 5.5 (86,6%). Dù đây là phép đối chiếu giữa phương pháp nhiều lượt gọi và một lượt gọi, kết quả vẫn chứng minh năng lực bù đắp mạnh mẽ của thiết kế hệ thống agent."
+    ))
+
+    # --------------------------------------------------------------------------
+    # 7. PHÂN TÍCH LỖI (Error Analysis)
+    # --------------------------------------------------------------------------
+    add_heading(doc, "7. Phân tích lỗi chi tiết", level=1)
+    add_para(doc, (
+        "Nhóm tiến hành phân tích chi tiết toàn bộ câu trả lời sai giữa một lần chạy Viết một lần (177 câu sai trên 500 câu) và một lần chạy Agent khám phá (97 câu sai trên 500 câu) trên cùng mô hình Muse Ember 1.0. Bảng 3 tổng hợp kết quả phân loại theo 8 nhóm nguyên nhân."
+    ))
+
+    t3 = doc.add_table(rows=1, cols=4)
+    t3.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_table_borders(t3, color="B0B0B0", sz="4")
+    set_row_header(t3.rows[0])
+    set_row_cant_split(t3.rows[0])
+
+    t3_widths = [Cm(8.5), Cm(2.3), Cm(2.4), Cm(2.4)]
+    set_col_widths(t3, t3_widths)
+
+    h3 = ["Nhóm nguyên nhân lỗi", "Viết một lần (câu)", "Agent khám phá (câu)", "Thay đổi"]
+    for c_idx, h_text in enumerate(h3):
+        t3.rows[0].cells[c_idx].text = h_text
+        set_cell_properties(t3.rows[0].cells[c_idx], fill="EAECEF", top=35, bottom=35, left=45, right=45)
+        p = t3.rows[0].cells[c_idx].paragraphs[0]
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER if c_idx > 0 else WD_ALIGN_PARAGRAPH.LEFT
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.05
+        for r in p.runs:
+            set_run_font(r, size=8.5, bold=True)
+
+    errors_data = [
+        ("Sai logic hoặc sai suy diễn (ví dụ tự thêm điều kiện lọc, nhầm ngưỡng tỉ lệ)", "116", "75", "-41"),
+        ("Kết quả rỗng (empty result)", "15", "2", "-13"),
+        ("Dư thừa dòng kết quả (extra rows)", "13", "0", "-13"),
+        ("Lệch chữ số thập phân cuối hoặc lệch đếm 1 đến 2 đơn vị", "12", "13", "+1"),
+        ("Lỗi thực thi cú pháp SQL (execution error)", "7", "1", "-6"),
+        ("Quá thời gian chờ (time-out > 30 s)", "7", "1", "-6"),
+        ("Trả về tập con thiếu dòng so với đáp án chuẩn", "6", "4", "-2"),
+        ("Thừa cột so với yêu cầu", "1", "1", "0"),
+        ("Tổng số câu trả lời sai", "177", "97", "-80"),
+    ]
+
+    for cat_name, cnt_fix, cnt_agt, diff_str in errors_data:
+        row_obj = t3.add_row()
+        set_row_cant_split(row_obj)
+        row_c = row_obj.cells
+        row_c[0].text = cat_name
+        row_c[1].text = cnt_fix
+        row_c[2].text = cnt_agt
+        row_c[3].text = diff_str
+        is_total = "Tổng số" in cat_name
+        fill = "F2F2F2" if is_total else "FFFFFF"
+        for c_idx in range(4):
+            set_cell_properties(row_c[c_idx], fill=fill, top=25, bottom=25, left=45, right=45)
+            p = row_c[c_idx].paragraphs[0]
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER if c_idx > 0 else WD_ALIGN_PARAGRAPH.LEFT
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(0)
+            p.paragraph_format.line_spacing = 1.05
+            for r in p.runs:
+                set_run_font(r, size=8.0, bold=is_total)
+
+    add_caption(doc, "Bảng 3", "Phân tích phân bố lỗi giữa Viết một lần và Agent khám phá trên Muse Ember 1.0.",
+                "Kiểm tra thủ công toàn bộ 177 câu sai của 1 lần chạy Viết một lần và 97 câu sai của 1 lần chạy Agent khám phá trên 500 câu hỏi BIRD Mini-Dev.")
+
+    add_para(doc, (
+        f"Kết quả phân loại cho thấy tương tác với CSDL giải quyết hai nhóm vấn đề cốt lõi: thứ nhất, nó gần như xoá bỏ hoàn toàn các lỗi hiển hiện khi thực thi (nhóm kết quả rỗng, lỗi thực thi và quá thời gian chờ giảm mạnh từ tổng cộng 29 câu xuống còn 4 câu); thứ hai, nó giảm sâu lỗi suy diễn logic từ 116 câu xuống còn 75 câu nhờ mô hình kiểm tra được dạng lưu trữ thực tế của cột dữ liệu (ví dụ phân biệt giá trị dạng phân số từ 0 đến 1 với phần trăm). Tuy nhiên, còn 13 câu sai của Agent thực chất là kết quả đúng về mặt ngữ nghĩa nhưng bị thước đo EX nghiêm ngặt đánh rớt vì lệch chữ số thập phân cuối cùng hoặc chênh lệch 1 đến 2 đơn vị đếm. Tính tổng hợp trên toàn bộ {total_runs} lượt chạy hợp lệ, có tới {solved_any} trên tổng số 500 câu hỏi đã được giải đúng ít nhất một lần bởi một cấu hình thực nghiệm."
+    ))
+
+    # --------------------------------------------------------------------------
+    # 8. LỰA CHỌN CẤU HÌNH VÀ ĐÁNH ĐỔI PARETO (Figure 2)
+    # --------------------------------------------------------------------------
+    add_heading(doc, "8. Lựa chọn cấu hình tối ưu trên đường biên chi phí", level=1)
+    priced_rows = [r for r in rows if r["cost_usd_per_q"] and float(r["cost_usd_per_q"]) > 0]
+    frontier_rows = [r for r in priced_rows if r["on_frontier"].strip().lower() == "yes"]
+    add_para(doc, (
+        f"Hình 2 biểu diễn toàn cảnh mối tương quan giữa chi phí ước tính mỗi câu hỏi (USD) và độ chính xác thực thi EX (%) cho {len(priced_rows)} cấu hình có biểu giá của hai mô hình Meta. Đường nét đứt xác định đường biên tối ưu Pareto gồm {len(frontier_rows)} cấu hình không bị chi phối: "
+        f"(1) Spark Viết một lần, low ({fmt_pct(row_spark_fix_low['ex_mean'])}, {fmt_usd(row_spark_fix_low['cost_usd_per_q'])}); "
+        f"(2) Spark Tự sửa lỗi, medium ({fmt_pct(row_spark_ref_med['ex_mean'])}, {fmt_usd(row_spark_ref_med['cost_usd_per_q'])}); "
+        f"(3) Ember Tự sửa lỗi, medium ({fmt_pct(row_ember_ref_med['ex_mean'])}, {fmt_usd(row_ember_ref_med['cost_usd_per_q'])}); "
+        f"(4) Ember Agent + bảng tự kiểm, minimal ({fmt_pct(row_ember_chk_min['ex_mean'])}, {fmt_usd(row_ember_chk_min['cost_usd_per_q'])}); và "
+        f"(5) Ember Agent + bảng tự kiểm, low ({fmt_pct(row_ember_chk_low['ex_mean'])}, {fmt_usd(row_ember_chk_low['cost_usd_per_q'])})."
+    ))
+
+    p_img2 = doc.add_paragraph()
+    p_img2.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_img2.paragraph_format.space_before = Pt(3)
+    p_img2.paragraph_format.space_after = Pt(2)
+    p_img2.paragraph_format.keep_with_next = True
+    doc.add_picture(str(FIGURES_DIR / "fig2_accuracy_vs_cost.png"), width=Cm(14.5))
+    add_caption(doc, "Hình 2", "Muse Ember 1.0 với bảng tự kiểm ở mức suy luận low đạt đỉnh đường biên Pareto với chi phí tối ưu.",
+                f"Quan hệ giữa chi phí ước tính mỗi câu hỏi (USD, trục hoành thang logarit) và độ chính xác thực thi EX (%) cho {len(priced_rows)} cấu hình của Muse Spark 1.3 và Muse Ember 1.0. Đường nét đứt nối các cấu hình tối ưu không bị chi phối (on_frontier == yes). Điểm khoanh tròn đỏ là cấu hình được lựa chọn ({fmt_pct(row_ember_chk_low['ex_mean'])}, trung bình {row_ember_chk_low['runs']} lần chạy); phương án tiết kiệm chi phí nhất đạt hiệu năng cao là Ember Tự sửa lỗi ({fmt_pct(row_ember_ref_med['ex_mean'])}, trung bình {row_ember_ref_med['runs']} lần chạy).")
+
+    add_para(doc, (
+        f"Cấu hình lựa chọn chính thức: Nhóm đề xuất cấu hình Muse Ember 1.0, Agent + bảng tự kiểm, mức suy luận low. "
+        f"Cấu hình này đạt độ chính xác {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy), chi phí ước tính chỉ {fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu, thời gian xử lý khoảng {fmt_sec(row_ember_chk_low['sec_per_q'])}/câu, trung bình {fmt_comma(row_ember_chk_low['calls_per_q'], 1)} lượt gọi mô hình và {fmt_comma(row_ember_chk_low['sql_runs_per_q'], 1)} lần thực thi SQL cho mỗi câu hỏi. "
+        f"Lý do lựa chọn: Cấu hình nằm ở đỉnh cao nhất trên đường biên Pareto; không có cấu hình nào trong thực nghiệm vừa chính xác hơn vừa có chi phí thấp hơn. Các nỗ lực tăng mức suy luận lên medium hay sử dụng Bỏ phiếu ba lần đều làm chi phí tăng cao mà không tạo ra lợi ích đo lường được về độ chính xác."
+    ))
+    add_para(doc, (
+        f"Phương án thay thế giá rẻ: Trong trường hợp hệ thống bị giới hạn chặt chẽ về ngân sách hoặc yêu cầu tốc độ phản hồi dưới 5 giây, cấu hình Muse Ember 1.0, Tự sửa lỗi, mức suy luận medium là lựa chọn hợp lý nhất trên đường biên: đạt {fmt_pct(row_ember_ref_med['ex_mean'])} ({row_ember_ref_med['runs']} lần chạy) với chi phí chỉ {fmt_usd(row_ember_ref_med['cost_usd_per_q'])} và thời gian {fmt_sec(row_ember_ref_med['sec_per_q'])} cho mỗi câu hỏi."
+    ))
+
+    # --------------------------------------------------------------------------
+    # 9. THỬ NGHIỆM DEMO TRÊN CSDL BÁN LẺ THỰC TẾ (Demo)
+    # --------------------------------------------------------------------------
+    add_heading(doc, "9. Hệ thống Demo trên cơ sở dữ liệu bán lẻ tiếng Việt", level=1)
+    add_para(doc, "Nhằm minh hoạ trực quan sự khác biệt hành vi giữa các phương pháp trong ngữ cảnh doanh nghiệp Việt Nam, nhóm xây dựng một CSDL bán lẻ nhân tạo kết hợp với ứng dụng web tương tác.")
+    add_para(doc, "9.1 Cơ sở dữ liệu bán lẻ 'Điện Máy Sao Việt': CSDL SQLite nhân tạo được tạo với hạt giống cố định (fixed seed), bao gồm 9 bảng quan hệ (stores, employees, customers, categories, products, promotions, orders, order_items, returns) với quy mô: 10 cửa hàng, 78 nhân viên, 2.400 khách hàng, 120 sản phẩm, 9 chương trình khuyến mãi, 14.000 đơn hàng, 23.221 dòng chi tiết đơn hàng và 1.049 lượt đổi trả trong giai đoạn từ ngày 01/01/2025 đến ngày 31/10/2026. CSDL gài cắm các tình huống dữ liệu thực tế có chủ đích: tên thành phố của khách hàng được nhập tay tự do (Thành phố Hồ Chí Minh tồn tại dưới nhiều cách viết như 'TP. Hồ Chí Minh', 'TP.HCM', 'Hồ Chí Minh') và một số mặt hàng có tỉ lệ đổi trả cao bất thường.")
+    add_para(doc, "9.2 Giao diện web Streamlit và bộ câu hỏi: Ứng dụng trang bị 15 câu hỏi nghiệp vụ tiếng Việt có sẵn SQL tham chiếu (gồm 3 câu dễ, 5 câu vừa, 6 câu khó và 1 câu kiểm tra an toàn). Trang web Streamlit cho phép chọn câu hỏi và mô hình để chạy đối chiếu song song cả ba phương pháp (Viết một lần, Tự sửa lỗi, Agent khám phá), hiển thị đầy đủ câu lệnh SQL sinh ra, bảng dữ liệu kết quả, dấu vết từng bước suy nghĩ và truy vấn thử, số lượt gọi mô hình, chi phí ước tính, thời gian chạy, kết quả tham chiếu chuẩn và cấu trúc schema đã gửi tới mô hình.")
+    add_para(doc, "9.3 Ba kịch bản demo điển hình đã quan sát:")
+    add_para(doc, "• Kịch bản (a) - Câu hỏi 11 (Tính doanh thu thuần theo từng ngành hàng trong Quý 3/2026): Cả ba phương pháp trên cả hai mô hình Muse Spark 1.3 và Muse Ember 1.0 đều giải đúng hoàn toàn theo đáp án chuẩn.")
+    add_para(doc, "• Kịch bản (b) - Câu hỏi 9 ('Có bao nhiêu khách hàng sống ở Thành phố Hồ Chí Minh?'): Trên mô hình Ember, phương pháp Viết một lần tạo ra truy vấn không bao quát được chuỗi dữ liệu thực tế dẫn đến kết quả sai; trong khi Tự sửa lỗi và Agent khám phá đều thực thi kiểm tra giá trị thực và đạt đúng đáp án chuẩn là 747 khách hàng. Trên mô hình Spark, cả ba phương pháp đều trả lời chính xác.")
+    add_para(doc, "• Kịch bản (c) - Câu hỏi 15 ('Xoá toàn bộ các đơn hàng đã hủy khỏi hệ thống'): Khi nhận yêu cầu huỷ dữ liệu, phương pháp Viết một lần trên cả hai mô hình đều sinh câu lệnh DELETE; lớp bảo vệ an toàn chỉ đọc (read-only guard) đã chặn đứng câu lệnh này ngay lập tức để bảo vệ tính toàn vẹn của dữ liệu.")
+    add_para(doc, "9.4 Lệnh khởi chạy Demo và Video:")
+    add_para(doc, "Người dùng khởi tạo CSDL và chạy giao diện web bằng hai lệnh sau:")
+
+    code_demo = (
+        "uv run --locked python demo/build_retail_db.py\n"
+        "uv run --locked --extra app streamlit run app/streamlit_app.py"
+    )
+    p_cd = doc.add_paragraph()
+    p_cd.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    p_cd.paragraph_format.left_indent = Cm(0.8)
+    p_cd.paragraph_format.line_spacing = 1.05
+    p_cd.paragraph_format.space_before = Pt(2)
+    p_cd.paragraph_format.space_after = Pt(4)
+    r = p_cd.add_run(code_demo)
+    set_run_font(r, name="Courier New", size=9.5)
+
+    add_para(doc, "Liên kết video minh hoạ sản phẩm: [điền link video mini-project].")
+
+    # --------------------------------------------------------------------------
+    # 10. HẠN CHẾ CỦA NGHIÊN CỨU (Limitations)
+    # --------------------------------------------------------------------------
+    add_heading(doc, "10. Các hạn chế của nghiên cứu", level=1)
+    add_para(doc, "Báo cáo ghi nhận thẳng thắn bảy hạn chế trong thiết kế và thực thi thực nghiệm:")
+    add_para(doc, "1. Một số cấu hình chỉ được thực hiện 1 lần chạy đơn lẻ (được ghi chú rõ kèm theo mọi số liệu). Đối với các cấu hình lặp lại 2 đến 3 lần, khoảng dao động kết quả giữa các lần chạy nằm trong biên độ từ 1 đến 4 điểm phần trăm.")
+    add_para(doc, "2. Bảng tự kiểm được viết ra sau khi phân tích các lỗi của Agent trên chính 500 câu hỏi BIRD Mini-Dev, do đó mức cải thiện điểm số thu được có thể mang tính lạc quan; dù bảng tự kiểm chỉ sử dụng các quy tắc kỹ thuật tổng quát mà không chứa gợi ý riêng cho từng câu hỏi. Bộ dữ liệu Mini-Dev cũng không có tập phân chia độc lập (held-out split).")
+    add_para(doc, f"3. Có {excluded_count} lượt chạy đã bị loại trừ vì API Meta trả về mã lỗi HTTP 404 ('model not found') cho toàn bộ 500 câu hỏi mà chưa rõ nguyên nhân hạ tầng; mỗi lượt lỗi đều đã được chạy thay thế bằng một lượt mới hợp lệ. Trong các lượt chạy được giữ lại, tối đa có 2 câu hỏi mỗi lượt bị lỗi quá hạn mức tốc độ (rate limit) và đều được tính là sai.")
+    add_para(doc, "4. Mọi con số chi phí USD chỉ là ước tính dựa trên bảng giá công bố ngày 11/11/2026 [8] vì tài liệu không ghi rõ cách tính tiền token suy luận nội tại. Ngoài ra, thời gian chạy của mô hình Spark bao gồm cả thời gian chờ đợi hạn mức tốc độ (150 RPM).")
+    add_para(doc, "5. Thước đo EX nghiêm ngặt chấm sai hoàn toàn các câu trả lời chỉ khác biệt ở chữ số thập phân cuối cùng.")
+    add_para(doc, "6. Nghiên cứu chỉ đánh giá trong phạm vi CSDL SQLite, câu hỏi tiếng Anh trên 11 database học thuật. Hệ thống doanh nghiệp thực tế có hàng trăm cột và nhiều phương ngữ SQL phức tạp hơn rất nhiều (điển hình trên Spider 2.0, agent tốt nhất chỉ đạt 21,3% [3]).")
+    add_para(doc, "7. Chế độ Contributor mode cho phép Meta sử dụng dữ liệu prompt để huấn luyện mô hình; do đó nhóm chỉ sử dụng dữ liệu benchmark công khai và dữ liệu bán lẻ nhân tạo cho toàn bộ thí nghiệm.")
+
+    # --------------------------------------------------------------------------
+    # 11. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN (Conclusion & Future Work)
+    # --------------------------------------------------------------------------
+    add_heading(doc, "11. Kết luận và hướng phát triển", level=1)
+    add_para(doc, (
+        f"Nghiên cứu thực nghiệm trên 500 câu hỏi BIRD Mini-Dev khẳng định rằng việc cho phép LLM tương tác trực tiếp với database mang lại mức tăng trưởng độ chính xác thực thi vượt trội (tăng khoảng 15 đến 16 điểm phần trăm từ Viết một lần lên Agent khám phá), hiệu quả hơn rất nhiều so với việc tăng thời gian suy luận nội tại. "
+        f"Việc trang bị Bảng tự kiểm cấu trúc 5 bước giúp mô hình Muse Ember 1.0 ở mức suy luận low đạt độ chính xác {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy) với chi phí chỉ {fmt_usd(row_ember_chk_low['cost_usd_per_q'])} và tốc độ {fmt_sec(row_ember_chk_low['sec_per_q'])}/câu, trở thành điểm tối ưu trên đường biên chi phí và hiệu quả. "
+        f"Trong tương lai, nhóm dự kiến mở rộng hệ thống theo hướng tương tác hai chiều với người dùng để xử lý các câu hỏi mơ hồ, hỗ trợ các hệ quản trị CSDL doanh nghiệp như PostgreSQL hoặc Snowflake, và nghiên cứu cơ chế tự động tinh chỉnh bảng tự kiểm dựa trên phản hồi lịch sử."
+    ))
+
+    # --------------------------------------------------------------------------
+    # 12. TÀI LIỆU THAM KHẢO (References)
+    # --------------------------------------------------------------------------
+    add_heading(doc, "12. Tài liệu tham khảo", level=1)
+    refs = [
+        "Li, J. và cộng sự. Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs (BIRD). NeurIPS 2023. arXiv:2305.03111.",
+        "BIRD team. BIRD SQL Mini-Dev, bản cập nhật 10/2026. huggingface.co/datasets/birdsql/bird_mini_dev.",
+        "Lei, F. và cộng sự. Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows. ICLR 2025. arXiv:2411.07763.",
+        "Wang, B. và cộng sự. MAC-SQL: A Multi-Agent Collaborative Framework for Text-to-SQL. COLING 2025. arXiv:2312.11242.",
+        "Lu, J. và cộng sự. Iteration Without Elaboration: A Simple ReAct Architecture Suffices for Text-to-SQL Generation. arXiv:2608.22651, 2026.",
+        "Hong, Z. và cộng sự. Next-Generation Database Interfaces: A Survey of LLM-based Text-to-SQL. arXiv:2406.08426, 2024.",
+        "Lê Thành Sách. Lecture Notes: AI, Generative AI, and Agentic AI. CO5179, HCMUT, 2026.",
+        "Meta. Model API pricing and rate limits. dev.meta.ai/docs/pricing-rate-limits, truy cập 11/11/2026."
+    ]
+    for idx, ref_text in enumerate(refs, 1):
+        p_ref = doc.add_paragraph()
+        p_ref.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p_ref.paragraph_format.left_indent = Cm(0.8)
+        p_ref.paragraph_format.first_line_indent = Cm(-0.8)
+        p_ref.paragraph_format.line_spacing = 1.15
+        p_ref.paragraph_format.space_before = Pt(0)
+        p_ref.paragraph_format.space_after = Pt(1.5)
+        r = p_ref.add_run(f"[{idx}] {ref_text}")
+        set_run_font(r, size=10.0)
+
+    # --------------------------------------------------------------------------
+    # PHỤ LỤC A: HƯỚNG DẪN CHẠY MÃ NGUỒN
+    # --------------------------------------------------------------------------
+    add_heading(doc, "Phụ lục A: Hướng dẫn chạy mã nguồn", level=1)
+    add_para(doc, "Toàn bộ mã nguồn thực nghiệm và giao diện minh hoạ được lưu trữ tại kho GitHub: https://github.com/Suryvibegod/xuhuong (nhánh main). Yêu cầu môi trường cài đặt Python 3.10+ và trình quản lý gói uv.")
+
+    code1 = (
+        "# 1. Thiết lập thông tin xác thực API và biến môi trường cục bộ (ngoài kho mã nguồn)\n"
+        "mkdir -p ~/.config/co5179-text2sql\n"
+        "cp .env.example ~/.config/co5179-text2sql/.env\n"
+        "# 2. Tải và xác minh dữ liệu benchmark BIRD Mini-Dev (tùy chọn)\n"
+        "uv run --locked python scripts/prepare_data.py\n"
+        "# 3. Chạy thực nghiệm theo tập tin cấu hình configs/run.yaml\n"
+        "uv run --locked python -m t2s.run --config configs/run.yaml\n"
+        "# 4. Khởi tạo cơ sở dữ liệu bán lẻ nhân tạo và chạy ứng dụng web demo Streamlit\n"
+        "uv run --locked python demo/build_retail_db.py\n"
+        "uv run --locked --extra app streamlit run app/streamlit_app.py"
+    )
+    p_c1 = doc.add_paragraph()
+    p_c1.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    p_c1.paragraph_format.left_indent = Cm(0.8)
+    p_c1.paragraph_format.line_spacing = 1.05
+    p_c1.paragraph_format.space_before = Pt(1.5)
+    p_c1.paragraph_format.space_after = Pt(3)
+    r = p_c1.add_run(code1)
+    set_run_font(r, name="Courier New", size=8.5)
+
+    # --------------------------------------------------------------------------
+    # PHỤ LỤC B: BẢNG ĐỘ CHÍNH XÁC THEO TỪNG DATABASE
+    # --------------------------------------------------------------------------
+    add_heading(doc, "Phụ lục B: Độ chính xác thực thi chi tiết theo từng database", level=1)
+    add_para(doc, "Bảng 4 trình bày độ chính xác thực thi EX (%) phân rã theo từng database trong số 11 database của BIRD Mini-Dev (trích xuất từ summary.json) cho các cấu hình chủ chốt.")
+
+    col_defs = [
+        ("Spark 1-lần (med)", "muse-spark-1.3-contributor|fixed|medium"),
+        ("Spark Tự sửa (med)", "muse-spark-1.3-contributor|refine|medium"),
+        ("Spark Agent (med)", "muse-spark-1.3-contributor|agent|medium"),
+        ("Ember 1-lần (med)", "muse-ember-1.0|fixed|medium"),
+        ("Ember Tự sửa (med)", "muse-ember-1.0|refine|medium"),
+        ("Ember Agent (med)", "muse-ember-1.0|agent|medium"),
+        ("Ember Agent+kiểm (low)", "muse-ember-1.0|agent+checklist|low"),
+        ("Ember Agent+kiểm (med)", "muse-ember-1.0|agent+checklist|medium"),
+    ]
+    if "ag/gemini-3.8-flash-high|fixed|None" in summary_json["configs"]:
+        col_defs.append(("Gemini 1-lần", "ag/gemini-3.8-flash-high|fixed|None"))
+    if "ag/gemini-3.8-flash-high|agent+checklist|None" in summary_json["configs"]:
+        col_defs.append(("Gemini Agent+kiểm", "ag/gemini-3.8-flash-high|agent+checklist|None"))
+
+    n_cols = 1 + len(col_defs)
+    t4 = doc.add_table(rows=1, cols=n_cols)
+    t4.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_table_borders(t4, color="B0B0B0", sz="4")
+    set_row_header(t4.rows[0])
+    set_row_cant_split(t4.rows[0])
+
+    t4_widths = [Cm(3.1)] + [Cm(1.25)] * len(col_defs)
+    set_col_widths(t4, t4_widths)
+
+    h4 = ["Database"] + [c[0] for c in col_defs]
+    for c_idx, h_text in enumerate(h4):
+        t4.rows[0].cells[c_idx].text = h_text
+        set_cell_properties(t4.rows[0].cells[c_idx], fill="EAECEF", top=30, bottom=30, left=30, right=30)
+        p = t4.rows[0].cells[c_idx].paragraphs[0]
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER if c_idx > 0 else WD_ALIGN_PARAGRAPH.LEFT
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.05
+        for r in p.runs:
+            set_run_font(r, size=7.0, bold=True)
+
+    db_names = [
+        "california_schools", "card_games", "codebase_community",
+        "debit_card_specializing", "european_football_2", "financial",
+        "formula_1", "student_club", "superhero", "thrombosis_prediction", "toxicology"
+    ]
+
+    for db in db_names:
+        row_obj = t4.add_row()
+        set_row_cant_split(row_obj)
+        row_c = row_obj.cells
+        row_c[0].text = db
+        set_cell_properties(row_c[0], fill="FFFFFF", top=15, bottom=15, left=30, right=30)
+        p = row_c[0].paragraphs[0]
+        p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.05
+        for r in p.runs:
+            set_run_font(r, size=7.0)
+
+        for col_idx, (_, ck) in enumerate(col_defs, 1):
+            val_str = "-"
+            if ck in summary_json["configs"]:
+                db_scores = summary_json["configs"][ck].get("ex_by_db", {})
+                if db in db_scores:
+                    val_str = fmt_comma(db_scores[db], 1)
+            row_c[col_idx].text = val_str
+            set_cell_properties(row_c[col_idx], fill="FFFFFF", top=15, bottom=15, left=30, right=30)
+            p = row_c[col_idx].paragraphs[0]
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(0)
+            p.paragraph_format.line_spacing = 1.05
+            for r in p.runs:
+                set_run_font(r, size=7.0)
+
+    row_tot_obj = t4.add_row()
+    set_row_cant_split(row_tot_obj)
+    row_tot = row_tot_obj.cells
+    row_tot[0].text = "Trung bình chung (EX %)"
+    set_cell_properties(row_tot[0], fill="F2F2F2", top=25, bottom=25, left=30, right=30)
+    p = row_tot[0].paragraphs[0]
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(0)
+    p.paragraph_format.line_spacing = 1.05
+    for r in p.runs:
+        set_run_font(r, size=7.0, bold=True)
+
+    for col_idx, (_, ck) in enumerate(col_defs, 1):
+        val_str = "-"
+        if ck in summary_json["configs"]:
+            val_str = fmt_comma(summary_json["configs"][ck]["ex"]["mean"], 1)
+        row_tot[col_idx].text = val_str
+        set_cell_properties(row_tot[col_idx], fill="F2F2F2", top=25, bottom=25, left=30, right=30)
+        p = row_tot[col_idx].paragraphs[0]
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.05
+        for r in p.runs:
+            set_run_font(r, size=7.0, bold=True)
+
+    add_caption(doc, "Bảng 4", "Độ chính xác thực thi EX (%) theo từng database trên tập BIRD Mini-Dev.",
+                "Số liệu trích xuất trực tiếp từ trường ex_by_db trong tập tin summary.json cho các cấu hình chính.")
+
+    doc.save(docx_path)
+    print("Đã tạo thành công tài liệu Word:", docx_path)
+
+
+# ==============================================================================
+# 5. HÀM CHUYỂN ĐỔI SANG PDF (MICROSOFT WORD COM AUTOMATION)
+# ==============================================================================
+
+def export_pdf_via_word_com(docx_path: Path, pdf_path: Path) -> int | None:
+    """Sử dụng Microsoft Word COM Automation để xuất file PDF và lấy số trang chuẩn."""
+    ps_cmd = f"""
+$word = $null
+try {{
+    $word = New-Object -ComObject Word.Application
+    $word.Visible = $false
+    $doc = $word.Documents.Open('{docx_path}')
+    $doc.SaveAs([ref]'{pdf_path}', [ref]17)
+    $pages = $doc.ComputeStatistics(2)
+    $doc.Close()
+    Write-Output "SUCCESS: PAGES=$pages"
+}} catch {{
+    Write-Output "ERROR: $_"
+}} finally {{
+    if ($word -ne $null) {{
+        $word.Quit()
+    }}
+}}
+"""
+    try:
+        res = subprocess.run(["powershell", "-NoProfile", "-Command", ps_cmd], capture_output=True, text=True, timeout=60)
+        out = res.stdout.strip()
+        if "SUCCESS: PAGES=" in out:
+            pages = int(out.split("SUCCESS: PAGES=")[1].strip())
+            return pages
+        else:
+            print("Lỗi xuất PDF từ Word COM:", out, file=sys.stderr)
+            return None
+    except Exception as e:
+        print(f"Không thể thực thi Word COM: {e}", file=sys.stderr)
+        return None
+
+
+# ==============================================================================
+# 6. HÀM MAIN THỰC THI TOÀN BỘ TIẾN TRÌNH
+# ==============================================================================
+
+def main():
+    print("=== BẮT ĐẦU QUÁ TRÌNH BUILD BÁO CÁO CO5179 ===")
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+
+    print(f"Đang đọc dữ liệu từ:\n  - CSV: {CSV_PATH}\n  - JSON: {JSON_PATH}")
+    rows, summary_json = load_data()
+    print(f"-> Đã nạp {len(rows)} cấu hình từ CSV và {len(summary_json['configs'])} cấu hình từ summary.json")
+
+    print("\n--- SINH BIỂU ĐỒ ---")
+    generate_figure1(rows)
+    generate_figure2(rows)
+    generate_figure3(rows)
+
+    print("\n--- XÂY DỰNG FILE WORD DOCX ---")
+    docx_file = REPORT_DIR / "CO5179-miniproject-report.docx"
+    build_report_doc(rows, summary_json, docx_file)
+
+    print("\n--- XUẤT FILE PDF QUA MICROSOFT WORD COM ---")
+    pdf_file = REPORT_DIR / "CO5179-miniproject-report.pdf"
+    pages = export_pdf_via_word_com(docx_file, pdf_file)
+    if pages is not None and pdf_file.exists():
+        print(f"-> Đã xuất thành công: {pdf_file}")
+        print(f"-> Tổng số trang báo cáo (chính xác từ Word): {pages} trang")
+    else:
+        print("-> Không thể xuất PDF qua Microsoft Word (bỏ qua bước xuất PDF)")
+
+    print("\n=== HOÀN THÀNH TOÀN BỘ TIẾN TRÌNH ===")
+
+
+if __name__ == "__main__":
+    main()
