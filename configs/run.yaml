@@ -1,5 +1,5 @@
 # One experiment = one value of this file. The run command never changes.
-method: fixed                 # fixed | refine | agent | vote
+method: agent                 # fixed | refine | agent | vote
 model: ag/gemini-3.8-flash-high
 reasoning_effort: null         # the effort level is part of this model name
 max_completion_tokens: 16000
@@ -12,7 +12,7 @@ limit: null
 question_ids: null
 
 # Throughput
-workers: 12
+workers: 8
 max_requests_per_minute: 120  # throughput only
 
 # Execution
@@ -25,7 +25,7 @@ agent:
   max_steps: 12               # model turns
   rows_shown: 20              # result rows returned to the model per query
   explore_timeout_s: 15
-  checklist: false            # add the pre-submit checklist to the agent prompt
+  checklist: true             # add the pre-submit checklist to the agent prompt
 
 vote:
   base: agent                 # method that is run k times
