@@ -10,8 +10,8 @@ limit: null
 question_ids: null
 
 # Throughput
-workers: 16
-max_requests_per_minute: 400  # muse-ember allows 3000 per minute
+workers: 24
+max_requests_per_minute: 600   # throughput only; Spark contributor allows 150 per team, Ember 3000
 
 # Execution
 sql_timeout_s: 30             # same meta time-out as the official evaluation
