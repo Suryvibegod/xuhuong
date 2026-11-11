@@ -59,3 +59,17 @@ scripts/prepare_data.py download and verify the benchmark
 - BIRD and BIRD Mini-Dev: Li et al., NeurIPS 2023; data, prompts and metric definition are theirs.
 - The repair loop follows the Refiner agent of MAC-SQL (Wang et al., COLING 2025).
 - The agent's tools are a reduced form of the Spider-Agent action space from Spider 2.0 (Lei et al., ICLR 2025).
+
+## Demo
+
+A small web page that asks a synthetic Vietnamese retail database in Vietnamese and shows the three methods
+side by side, with every step the model took.
+
+```bash
+uv run --locked python demo/build_retail_db.py                      # builds demo/retail_vn.sqlite (synthetic, fixed seed)
+uv run --locked --extra app streamlit run app/streamlit_app.py
+```
+
+`demo/questions_vi.jsonl` holds 15 preset questions with reference SQL: easy lookups, business definitions
+(net revenue, return rate), one data-quality trap (a city spelled three ways) and one request to delete data,
+which the read-only guard blocks.
