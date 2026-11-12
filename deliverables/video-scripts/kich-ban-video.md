@@ -22,7 +22,7 @@ Nhóm thực hiện: Nhóm Tuấn và những người bạn (`Thành viên 1`, 
 
 ## Video 1: Seminar
 
-Nguồn slide: `co5179-deliverables\seminar\CO5179-seminar-text-to-sql.pptx` (18 slide).
+Nguồn slide: `deliverables/seminar/CO5179-seminar-text-to-sql.pptx` (18 slide).
 
 ### Slide 1: LLM làm việc với dữ liệu có cấu trúc: từ Text-to-SQL đến agent phân tích dữ liệu
 
@@ -100,7 +100,7 @@ Danh sách tài liệu nhóm đã dùng.
 
 ## Video 2: Mini-project
 
-Nguồn slide: `co5179-deliverables\miniproject-slides\CO5179-miniproject-slides.pptx` (18 slide, dự kiến trình bày 12 đến 15 phút).
+Nguồn slide: `deliverables/miniproject-slides/CO5179-miniproject-slides.pptx` (18 slide, dự kiến trình bày 12 đến 15 phút).
 
 ### Slide 1: Text-to-SQL với LLM: viết một lần, tự sửa lỗi, hay agent tự khám phá database?
 

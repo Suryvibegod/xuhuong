@@ -2,6 +2,15 @@
 
 Hạn nộp trên LMS: trước 00:00 ngày 12/12/2026 (tức phải xong trong ngày 11/12).
 
+## Tiếp nối ngày 12/11/2026
+
+- Đã đồng bộ `Suryvibegod/xuhuong`, nhánh `main`, commit `f53e8314d58818a14296a3ffebc6958ecf005a28` vào worktree phiên này; giữ nguyên thư mục tài liệu học phần `CO5179_HK261/`.
+- Đã sửa `deliverables/report/build_report.py` đọc dữ liệu từ `experiments/` thay vì đường dẫn cũ `text2sql/results/`. Kiểm tra hàm `load_data()` đọc được 19 cấu hình ở cả CSV và JSON; kiểm tra cú pháp Python đạt.
+- Đã sửa hai đường dẫn slide trong kịch bản video theo bố cục repo hiện tại và xác nhận file đích tồn tại.
+- Kiểm tra cấu trúc DOCX: file ZIP hợp lệ, có trang bìa và các mục 2–12, hai phụ lục A/B, ba ảnh và bốn bảng; không có chuỗi `FACTS.md`. Vẫn còn chỗ điền tên thành viên.
+- Đối chiếu 19 dòng Bảng 1 trong DOCX với CSV: số lần chạy, EX trung bình, chi phí, thời gian và lượt gọi khớp sau làm tròn. Đây là kiểm tra tính nhất quán tài liệu, chưa xác minh lại dữ liệu từ log chạy gốc.
+- Báo cáo **chưa được duyệt hoàn chỉnh**: còn soát câu chữ, toàn bộ số liệu và nguồn trích dẫn, xem bố cục từng trang/hình, rồi chạy lại toàn bộ bộ dựng báo cáo. Các việc cá nhân như tên thành viên và link video vẫn chờ thông tin thật.
+
 ## Đã xong
 
 - **Thực nghiệm:** 32 lần chạy hợp lệ trên 500 câu BIRD Mini-Dev (bản 10/2026, SQLite), 19 cấu hình, ba model: Muse Spark 1.3 Contributor, Muse Ember 1.0, Gemini 3.8 Flash high (qua cổng 9router trên máy). Bảng tổng hợp: `experiments/results_table.md`.

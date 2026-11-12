@@ -24,7 +24,7 @@ import numpy as np
 # Thư mục hiện tại và các đường dẫn dữ liệu nguồn
 REPORT_DIR = Path(__file__).resolve().parent
 FIGURES_DIR = REPORT_DIR / "figures"
-DATA_DIR = REPORT_DIR.parents[1] / "text2sql" / "results"
+DATA_DIR = REPORT_DIR.parents[1] / "experiments"
 CSV_PATH = DATA_DIR / "results_table.csv"
 JSON_PATH = DATA_DIR / "summary.json"
 
