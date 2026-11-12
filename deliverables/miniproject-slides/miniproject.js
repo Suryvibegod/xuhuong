@@ -137,7 +137,7 @@ card(s, C, "Question", MX + 4.1, 1.8, 3.75, 3.3, "Câu hỏi nghiên cứu",
   { headSize: 22, bodySize: 16, headH: 0.6 }
 );
 card(s, C, "Goal", MX + 8.2, 1.8, 3.75, 3.3, "Mục tiêu lựa chọn",
-  "Từ dữ liệu đo đạc thực tế: mô hình nào, phương pháp nào và mức suy luận nào nằm trên đường biên tối ưu, cân bằng tốt nhất giữa chất lượng câu trả lời và chi phí vận hành?",
+  "Từ dữ liệu đo đạc thực tế: mô hình nào, phương pháp nào và mức suy luận nào nằm trên đường biên, cân bằng tốt nhất giữa chất lượng câu trả lời và chi phí vận hành?",
   { headSize: 22, bodySize: 16, headH: 0.6, fill: C.accent2 }
 );
 s.addText("Liên hệ bài giảng AI Trends: tiến hoá từ mô hình đơn lẻ (Model) sang hệ thống AI có Tool Calling và cấu trúc Agentic.",
@@ -315,7 +315,7 @@ card(s, C, "RepairMechanism", MX, 4.15, 5.85, 2.25, "Cơ chế hoạt động",
   `Trong mỗi lần chạy của Ember, trung bình có 26 câu hỏi phát sinh lỗi thực thi hoặc kết quả rỗng ở câu trả lời đầu tiên. Nhờ nhận thông báo lỗi từ SQLite, mô hình đã sửa thành công 22 câu, nâng độ chính xác từ 66,7% lên ${fmtPct(ember_refine_med.ex_mean)}.`,
   { headSize: 20, bodySize: 16, headH: 0.55 }
 );
-card(s, C, "RepairCost", MX + 6.07, 4.15, 5.86, 2.25, "Hiệu quả chi phí vượt trội",
+card(s, C, "RepairCost", MX + 6.07, 4.15, 5.86, 2.25, "Chi phí gần như không tăng",
   `Phương pháp tự sửa lỗi chỉ tiêu tốn trung bình ${fmtNum(ember_refine_med.calls_per_q, 2)} lượt gọi và ${fmtNum(ember_refine_med.sql_runs_per_q, 2)} lần chạy SQL mỗi câu. Chi phí thực tế hầu như không đổi so với viết một lần (${fmtUsd(ember_refine_med.cost_usd_per_q)} ở Ember), thời gian chỉ ${fmtSec(ember_refine_med.sec_per_q)}.`,
   { headSize: 20, bodySize: 16, headH: 0.55, fill: C.accent2 }
 );
@@ -456,7 +456,7 @@ s.addNotes(NOTES[12]);
 
 // ================================================================ Slide 14: Position against baseline
 s = add("Kết quả");
-s.addText("Vị trí trên bảng chuẩn công bố BIRD Mini-Dev: Agent đưa Ember áp sát Sonnet 5.5", { placeholder: "title" });
+s.addText("Vị trí trên bảng chuẩn công bố BIRD Mini-Dev: Agent đưa Ember đến gần Sonnet 5.5", { placeholder: "title" });
 
 // Build entries sorted ascending by score so highest sits at the top of the horizontal bar chart
 const chartEntries = [
@@ -501,12 +501,12 @@ s.addChart(pres.charts.BAR, [
 
 const baselineBullets = [
   `Viết một lần: Spark (${fmtPct(spark_oneshot_med.ex_mean)}) đứng cạnh DeepSeek (61,0%); Ember (${fmtPct(ember_oneshot_med.ex_mean)}) nằm giữa DeepSeek và Qwen.`,
-  `Agent + Bảng tự kiểm: Ember đạt ${fmtPct(ember_chk_low.ex_mean)}, áp sát điểm viết một lần của Claude Sonnet 5.5 (86,6%).`,
+  `Agent + Bảng tự kiểm: Ember đạt ${fmtPct(ember_chk_low.ex_mean)}, còn cách điểm viết một lần của Claude Sonnet 5.5 (86,6%) vài điểm.`,
 ];
 if (gemini_oneshot && gemini_chk) {
   baselineBullets.push(`Gemini 3.8 Flash (high): đạt ${fmtPct(gemini_oneshot.ex_mean)} (viết một lần) và ${fmtPct(gemini_chk.ex_mean)} (agent + kiểm, 1 lần chạy).`);
 }
-baselineBullets.push("Lưu ý: Bảng chuẩn BIRD là viết một lần (one-shot), agent là nhiều lượt gọi (multi-call). Tương tác giúp mô hình cỡ vừa thu hẹp khoảng cách với mô hình lớn.");
+baselineBullets.push("Lưu ý: bảng chuẩn BIRD là viết một lần, agent dùng nhiều lượt gọi, nên đây không phải so sánh ngang hàng.");
 
 card(s, C, "BaselineNotes", MX + 8.2, 1.6, 3.73, 4.8, "Ý nghĩa vị trí xếp hạng", [
   ...bullets(baselineBullets, { fontSize: 14 })
@@ -547,7 +547,7 @@ card(s, C, "PickCheap", MX + 6.07, 3.8, 5.86, 2.55, "Phương án thay thế gi�
     `Ember 1.0, Tự sửa lỗi, medium: đạt ${fmtPct(ember_refine_med.ex_mean)} (${fmtRuns(ember_refine_med.runs)}).`,
     `Chi phí rất thấp: ${fmtUsd(ember_refine_med.cost_usd_per_q)}/câu (khoảng ${cheapCostPct}% chi phí agent).`,
     `Thời gian trung bình: ${fmtSec(ember_refine_med.sec_per_q)}/câu (nhanh hơn ${fmtNum(speedRatio, 1)} lần so với agent).`,
-    "Điểm tối ưu trên đường biên khi bị giới hạn chặt về ngân sách hoặc thời gian."
+    "Lựa chọn trên đường biên khi ngân sách hoặc thời gian bị giới hạn chặt."
   ], { fontSize: 14.5 })
 ], { headSize: 20 });
 source(s, C, "Nguồn: results_table.csv; phân tích đường biên chi phí - độ chính xác");

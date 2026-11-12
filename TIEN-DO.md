@@ -6,6 +6,7 @@ Hướng chung: đo lợi ích và chi phí của tương tác với database; �
 
 - Số liệu benchmark lịch sử ở `experiments/`: 32 lượt hợp lệ, 19 cấu hình; mỗi lượt đủ 500 câu. Không cộng kiểm tra demo vào các bảng này.
 - Cấu hình đề xuất: Ember, Agent + bảng tự kiểm, low. `configs/run.yaml` và demo dùng cùng mặc định. Phương án thay thế là Ember tự sửa lỗi ở medium.
+- Tối 12/11: soát lại báo cáo, slide mini-project và kịch bản. Hình trong báo cáo được đánh số theo thứ tự xuất hiện (Hình 2 là mức suy luận, Hình 3 là chi phí), mục được đánh số lại từ 1, Bảng 3 ghi đúng là phân loại lỗi tự động (không phải kiểm tra thủ công), bỏ các câu nói quá. Đã dựng lại bằng `scripts/build_deliverables.ps1`; kiểm tra nhất quán và 8 bài test đều qua.
 - Báo cáo DOCX/PDF, hai bộ slide PPTX/PDF, dữ kiện và kịch bản được đồng bộ về cách diễn giải số lần lặp, chi phí ước tính, thời gian trung bình, giới hạn bảng tự kiểm và các tình huống demo.
 - Speaker notes của cả hai bộ slide được dựng trực tiếp từ `deliverables/video-scripts/kich-ban-video.md`.
 - Mã dựng slide dùng đường dẫn tương đối, thư viện dùng chung trong `deliverables/shared/`, dependency khóa trong `package-lock.json`. Dependency Python khóa trong `uv.lock`.
