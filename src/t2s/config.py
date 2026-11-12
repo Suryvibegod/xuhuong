@@ -19,9 +19,9 @@ def load_env() -> None:
 
 @dataclass
 class RunConfig:
-    method: str = "fixed"
-    model: str = "muse-spark-1.3-contributor"
-    reasoning_effort: str | None = "medium"
+    method: str = "agent"
+    model: str = "muse-ember-1.0"
+    reasoning_effort: str | None = "low"
     max_completion_tokens: int = 16000
     seed: int | None = 7
     api_key_env: str = "META_API_KEY"      # environment variable that holds the API key
@@ -32,7 +32,7 @@ class RunConfig:
     max_requests_per_minute: int = 120
     sql_timeout_s: float = 30.0
     refine: dict = field(default_factory=lambda: {"max_rounds": 3})
-    agent: dict = field(default_factory=lambda: {"max_steps": 12, "rows_shown": 20, "explore_timeout_s": 15, "checklist": False})
+    agent: dict = field(default_factory=lambda: {"max_steps": 12, "rows_shown": 20, "explore_timeout_s": 15, "checklist": True})
     vote: dict = field(default_factory=lambda: {"base": "agent", "k": 3})
 
     @classmethod

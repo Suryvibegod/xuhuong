@@ -1,0 +1,12 @@
+{
+  "title": "Text-to-SQL với LLM: viết một lần, tự sửa lỗi, hay agent tự khám phá database? Đánh đổi giữa độ chính xác, chi phí và thời gian",
+  "group": "Tuấn và những người bạn",
+  "members": ["Thành viên 1", "Thành viên 2", "Thành viên 3"],
+  "direction": "Đánh giá lợi ích và chi phí của tương tác với database; đề xuất trong phạm vi cấu hình đã thử, nêu rõ giới hạn và không bảo đảm đầu ra live lặp lại.",
+  "recommended": {"model": "muse-ember-1.0", "method": "agent", "reasoning_effort": "low", "checklist": true},
+  "data": "experiments/results_table.csv",
+  "summary": "experiments/summary.json",
+  "narration": "deliverables/video-scripts/kich-ban-video.md",
+  "benchmark": {"questions": 500, "databases": 11, "valid_runs": 32, "meta_runs": 30, "configurations": 19},
+  "evidence_policy": "Benchmark aggregates are imported historical results; live demo checks on synthetic data are separate. Original experiment logs have not been re-audited in this checkout."
+}

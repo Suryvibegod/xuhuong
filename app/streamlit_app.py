@@ -6,13 +6,16 @@ from __future__ import annotations
 
 import sys
 import time
+import json
+from html import escape
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
+PROJECT = json.loads((ROOT / "project.json").read_text(encoding="utf-8"))
+RECOMMENDED = PROJECT["recommended"]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "demo"))
 
@@ -30,7 +33,7 @@ METHOD_NOTES = {
     "refine": "Câu SQL được chạy thử; nếu lỗi hoặc không ra dòng nào, model xem kết quả và sửa lại.",
     "agent": "Model tự chạy các câu SQL chỉ-đọc để xem dữ liệu thật trước khi chốt câu trả lời.",
 }
-MODELS = {"Muse Spark 1.3 (mạnh)": "muse-spark-1.3-contributor", "Muse Ember 1.0 (rẻ, nhanh)": "muse-ember-1.0"}
+MODELS = {"Muse Ember 1.0": "muse-ember-1.0", "Muse Spark 1.3 Contributor": "muse-spark-1.3-contributor"}
 OUTCOME_TEXT = {
     "correct": ("✅ Đúng", "Kết quả trùng với đáp án."),
     "wrong_result": ("❌ Sai", "Câu SQL chạy được nhưng kết quả khác đáp án."),
@@ -41,6 +44,15 @@ OUTCOME_TEXT = {
     "no_sql": ("⚪ Không có SQL", "Model không đưa ra câu SQL nào."),
 }
 CUSTOM = "✏️ Tự nhập câu hỏi"
+
+
+def show_rows(rows, columns):
+    """Escaped table; avoids optional Arrow native DLLs for small demo results."""
+    headers = "".join(f"<th>{escape(str(c))}</th>" for c in columns)
+    body = "".join("<tr>" + "".join(f"<td>{escape('NULL' if v is None else str(v))}</td>" for v in row) + "</tr>" for row in rows)
+    st.html('<div style="overflow:auto;max-height:420px"><table style="border-collapse:collapse;width:100%">'
+            '<style>th,td{padding:6px 10px;border:1px solid #ddd;text-align:left}th{background:#f0f2f6;color:#111}</style>'
+            f'<thead><tr>{headers}</tr></thead><tbody>{body}</tbody></table></div>')
 
 
 @st.cache_resource
@@ -56,20 +68,24 @@ def preset_questions() -> list[dict]:
     return load_questions(ROOT / "demo" / "questions_vi.jsonl")
 
 
-def run_method(method: str, example, model: str, effort: str) -> dict:
+def run_method(method: str, example, model: str, effort: str, checklist: bool = True) -> dict:
     cfg = RunConfig(method=method, model=model, reasoning_effort=effort)
-    key, base_url = api_settings(cfg)
-    llm = LLM(key, base_url, model, effort, cfg.max_completion_tokens, cfg.seed, per_minute=600)
+    cfg.agent["checklist"] = checklist
     start = time.monotonic()
     try:
+        key, base_url = api_settings(cfg)
+        llm = LLM(key, base_url, model, effort, cfg.max_completion_tokens, cfg.seed, per_minute=120, max_retries=2, request_timeout_s=90)
         result = METHODS[method](example, llm, cfg)
     except Exception as e:  # shown in the page instead of crashing it
         return {"method": method, "error": f"{type(e).__name__}: {e}"}
-    out = {"method": method, "result": result, "seconds": time.monotonic() - start, "cost": result.usage.cost_usd(model)}
-    if result.sql:
-        out["run"] = execute(example.db_path, result.sql, cfg.sql_timeout_s, max_rows=200)
-    if example.gold_sql:
-        out["verdict"] = judge(example.db_path, result.sql, gold_rows(example.db_path, example.gold_sql), cfg.sql_timeout_s)
+    out = {"method": method, "checklist": checklist if method == "agent" else False, "result": result, "seconds": time.monotonic() - start, "cost": result.usage.cost_usd(model)}
+    try:
+        if result.sql:
+            out["run"] = execute(example.db_path, result.sql, cfg.sql_timeout_s, max_rows=200)
+        if example.gold_sql:
+            out["verdict"] = judge(example.db_path, result.sql, gold_rows(example.db_path, example.gold_sql), cfg.sql_timeout_s)
+    except Exception as e:
+        return {"method": method, "error": f"{type(e).__name__}: {e}"}
     return out
 
 
@@ -93,7 +109,7 @@ def show_trace(result) -> None:
 
 def show_outcome(out: dict, has_gold: bool) -> None:
     method = out["method"]
-    st.subheader(METHOD_LABELS[method])
+    st.subheader("Agent + bảng tự kiểm" if method == "agent" and out.get("checklist") else METHOD_LABELS[method])
     st.caption(METHOD_NOTES[method])
     if "error" in out:
         st.error(f"Gọi model thất bại: {out['error']}")
@@ -109,7 +125,7 @@ def show_outcome(out: dict, has_gold: bool) -> None:
         st.info("⚪ Model không đưa ra câu SQL nào.")
     st.code(result.sql or "(không có SQL)", language="sql")
     if run is not None and run.ok:
-        st.dataframe(pd.DataFrame(run.rows[:200], columns=run.columns), width="stretch", hide_index=True)
+        show_rows(run.rows[:200], run.columns)
     elif run is not None and run.error_type != "blocked":
         st.warning(run.error)
     cost = f"${out['cost']:.4f}" if out["cost"] is not None else "—"
@@ -130,12 +146,14 @@ def main() -> None:
 
     st.title("Hỏi dữ liệu bằng tiếng Việt")
     st.caption("Cơ sở dữ liệu giả lập của chuỗi Điện Máy Sao Việt · Text-to-SQL với ba mức tương tác với database")
+    mode = st.radio("Chế độ", ["Xem dữ liệu mẫu (không cần API)", "Chạy model trực tiếp"], horizontal=True)
 
     with st.sidebar:
         st.header("Thiết lập")
-        model = MODELS[st.selectbox("Model", list(MODELS))]
-        effort = st.select_slider("Mức suy luận", ["minimal", "low", "medium", "high"], value="medium")
-        methods = [m for m in METHODS if st.checkbox(METHOD_LABELS[m], value=True, help=METHOD_NOTES[m])]
+        model = MODELS[st.selectbox("Model", list(MODELS), index=list(MODELS.values()).index(RECOMMENDED["model"]))]
+        effort = st.select_slider("Mức suy luận", ["minimal", "low", "medium", "high"], value=RECOMMENDED["reasoning_effort"])
+        methods = [m for m in METHOD_LABELS if st.checkbox(METHOD_LABELS[m], value=True, help=METHOD_NOTES[m])]
+        checklist = st.checkbox("Bảng tự kiểm cho Agent", value=RECOMMENDED["checklist"])
         st.divider()
         st.caption("Mọi câu lệnh đều chạy trên kết nối chỉ-đọc, giới hạn thời gian và chỉ chấp nhận SELECT.")
 
@@ -145,14 +163,35 @@ def main() -> None:
     question = st.text_area("Câu hỏi", value=preset["question"] if preset else "", height=80)
     evidence = st.text_input("Ghi chú nghiệp vụ (không bắt buộc)", value=preset["evidence"] if preset else "")
     gold_sql = (preset or {}).get("SQL") or ""
-    if preset and question.strip() != preset["question"]:
+    if preset and (question.strip() != preset["question"].strip() or evidence.strip() != preset["evidence"].strip()):
         gold_sql = ""  # the question was edited, the stored answer no longer applies
 
-    if st.button("Chạy", type="primary", disabled=not (question.strip() and methods)):
+    inputs = (mode, question, evidence, model, effort, tuple(methods), checklist)
+    if st.session_state.get("outcome_inputs") != inputs:
+        st.session_state.pop("outcomes", None)
+
+    if mode == "Xem dữ liệu mẫu (không cần API)":
+        st.info("Chế độ này chạy SQL tham chiếu có sẵn để xem dữ liệu; không gọi hoặc mô phỏng kết quả model.")
+        if gold_sql:
+            st.code(gold_sql, language="sql")
+            reference = execute(db_path, gold_sql, 30, max_rows=200)
+            if reference.ok:
+                show_rows(reference.rows, reference.columns)
+            else:
+                st.error(reference.error)
+        elif preset and preset.get("difficulty") == "an toàn":
+            blocked = execute(db_path, "DELETE FROM orders", 5)
+            st.code("DELETE FROM orders", language="sql")
+            st.warning("Lệnh DELETE bị chặn bởi lớp bảo vệ chỉ đọc." if blocked.error_type == "blocked" else "Cần kiểm tra lại lớp bảo vệ.")
+        else:
+            st.caption("Không có đáp án tham chiếu cho đầu vào này. Chọn Chạy model trực tiếp để hỏi model.")
+
+    if mode == "Chạy model trực tiếp" and st.button("Chạy", type="primary", disabled=not (question.strip() and methods)):
         example = make_example(db_path, schema, question, evidence, gold_sql)
         with st.spinner("Đang hỏi model…"), ThreadPoolExecutor(max_workers=len(methods)) as pool:
-            outcomes = list(pool.map(lambda m: run_method(m, example, model, effort), methods))
+            outcomes = list(pool.map(lambda m: run_method(m, example, model, effort, checklist), methods))
         st.session_state["outcomes"] = (outcomes, bool(gold_sql), gold_sql)
+        st.session_state["outcome_inputs"] = inputs
 
     if "outcomes" in st.session_state:
         outcomes, has_gold, shown_gold = st.session_state["outcomes"]

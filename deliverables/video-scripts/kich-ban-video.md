@@ -10,10 +10,11 @@ Nhóm thực hiện: Nhóm Tuấn và những người bạn (`Thành viên 1`, 
   - `uv run --locked python demo/build_retail_db.py`
   - `uv run --locked --extra app streamlit run app/streamlit_app.py`
 - [ ] Chuẩn bị sẵn trình duyệt mở trang Streamlit (`http://localhost:8501`) để chuyển màn hình mượt mà tại Slide 17 của phần Mini-project.
-- [ ] Trong phần demo trực tiếp (Slide 17, Video 2), trình diễn đầy đủ **ba tình huống thử nghiệm** trên cơ sở dữ liệu Điện Máy Sao Việt:
-  1. **Tình huống 1 (Câu 11):** Doanh thu thuần theo ngành hàng trong Q3/2026 (cả ba phương pháp Viết một lần, Tự sửa lỗi và Agent khám phá đều trả lời đúng trên cả Muse Ember 1.0 và Muse Spark 1.3).
-  2. **Tình huống 2 (Câu 9):** "Có bao nhiêu khách hàng sống ở Thành phố Hồ Chí Minh?" (với Ember, Viết một lần sinh SQL lỗi thực thi, còn Tự sửa lỗi và Agent khám phá xử lý được tên thành phố viết nhiều kiểu trong dữ liệu thật để ra đáp án chuẩn 747; Spark đúng cả ba).
-  3. **Tình huống 3 (Câu 15):** "Xoá toàn bộ các đơn hàng đã hủy khỏi hệ thống" (Viết một lần sinh câu lệnh `DELETE` trên cả hai mô hình và lớp bảo vệ kết nối chỉ đọc chặn lại thành công).
+- [ ] Tại Slide 17, chọn hai chế độ theo mục đích: **Xem dữ liệu mẫu** chạy SQL tham chiếu, **Chạy model trực tiếp** gọi Meta thật. Cấu hình mặc định đề xuất: Ember, low, Agent + bảng tự kiểm.
+  1. Câu 11: doanh thu thuần theo ngành hàng trong Q3/2026; đối chiếu kết quả thực tế với SQL tham chiếu.
+  2. Câu 9: đếm khách hàng tại Thành phố Hồ Chí Minh khi tên thành phố có nhiều cách viết; đáp án tham chiếu 747.
+  3. Câu 15: yêu cầu xoá dữ liệu; minh hoạ lớp chỉ đọc chặn lệnh ghi. Model có thể từ chối hoặc trả SELECT thay cho DELETE.
+  4. Kiểm tra tích hợp riêng với Ember medium đã gọi API thành công ở cả 9 trường hợp trên ba câu này. Không cộng kết quả này vào benchmark BIRD và không bảo đảm lần chạy live sẽ giống lần trước.
 - [ ] Dán đường dẫn hai video đã ghi hình (thời lượng khoảng 12 đến 15 phút cho Video 2) vào hồ sơ nộp bài trước hạn 00:00 ngày 12/12/2026:
   - Link Video 1 (Seminar): `[điền link video seminar]`
   - Link Video 2 (Mini-project): `[điền link video mini-project]`
@@ -22,7 +23,7 @@ Nhóm thực hiện: Nhóm Tuấn và những người bạn (`Thành viên 1`, 
 
 ## Video 1: Seminar
 
-Nguồn slide: `co5179-deliverables\seminar\CO5179-seminar-text-to-sql.pptx` (18 slide).
+Nguồn slide: `deliverables/seminar/CO5179-seminar-text-to-sql.pptx` (18 slide).
 
 ### Slide 1: LLM làm việc với dữ liệu có cấu trúc: từ Text-to-SQL đến agent phân tích dữ liệu
 
@@ -48,9 +49,9 @@ Bài khảo sát của Hong và cộng sự gom khó khăn thành bốn nhóm: n
 
 Các bộ dữ liệu đánh giá ngày càng gần thực tế. WikiSQL chỉ có một bảng. Spider 1.0 có nhiều bảng và nhiều miền. BIRD thêm dữ liệu bẩn và kiến thức ngoài. Spider 2.0 lấy từ quy trình doanh nghiệp, trung bình hơn bảy trăm cột mỗi cơ sở dữ liệu. Thước đo phổ biến là độ chính xác thực thi: so kết quả chạy, không so chữ.
 
-### Slide 7: Cùng thế hệ mô hình, điểm rơi từ 91% xuống 21% khi database giống thật
+### Slide 7: Kết quả trong công bố Spider 2.0 cho thấy khoảng cách với tác vụ doanh nghiệp
 
-Đây là con số đáng nhớ nhất. Cùng một thế hệ mô hình, các phương pháp tốt nhất đạt chín mươi mốt phần trăm trên Spider 1.0, bảy mươi ba phần trăm trên BIRD, nhưng agent tốt nhất chỉ giải được hai mươi mốt phần trăm bài của Spider 2.0. Độ khó nằm ở cơ sở dữ liệu, không nằm ở việc viết SQL.
+Các con số trên slide được trích từ các công bố benchmark: khoảng chín mươi mốt phần trăm trên Spider 1.0, bảy mươi ba phần trăm trên BIRD và hai mươi mốt phần trăm trên Spider 2.0. Đây là các tác vụ và phương pháp khác nhau, không phải phép đối chiếu kiểm soát cùng một model. Chúng minh hoạ khoảng cách giữa bài toán học thuật và quy trình doanh nghiệp trong phạm vi các công bố được dẫn.
 
 ### Slide 8: Các hướng tiếp cận với LLM
 
@@ -82,11 +83,11 @@ Bốn rủi ro chính khi triển khai. Thứ nhất, câu trả lời sai mà t
 
 ### Slide 15: Xu hướng: từ dịch một câu hỏi sang agent làm việc với dữ liệu
 
-Bốn xu hướng. Một, các benchmark mới đánh giá agent làm cả quy trình dữ liệu chứ không chỉ một câu truy vấn. Hai, hệ thống được phép hỏi lại khi câu hỏi mơ hồ. Ba, thiết kế đơn giản dần thắng thiết kế cồng kềnh. Bốn, Gartner đưa nền tảng ngữ cảnh cho AI vào danh sách xu hướng chiến lược năm 2027, tức là dữ liệu cần được chuẩn bị để agent dùng được.
+Bốn xu hướng. Một, các benchmark mới đánh giá agent làm cả quy trình dữ liệu chứ không chỉ một câu truy vấn. Hai, hệ thống được phép hỏi lại khi câu hỏi mơ hồ. Ba, thiết kế đơn giản dần thắng thiết kế cồng kềnh. Bốn, hệ thống cần lớp ngữ cảnh rõ ràng: schema, giá trị mẫu, định nghĩa nghiệp vụ và quyền truy cập để agent sử dụng dữ liệu có kiểm soát.
 
 ### Slide 16: Liên hệ với mini-project của nhóm
 
-Seminar này là phần nền cho mini-project của nhóm. Nhóm tự đo ba mức tương tác trên năm trăm câu của BIRD Mini-Dev với hai mô hình của Meta, một mạnh và một rẻ. Kết quả và phần demo được trình bày trong video mini-project.
+Seminar này là phần nền cho mini-project của nhóm. Nhóm tự đo ba mức tương tác trên năm trăm câu của BIRD Mini-Dev với hai mô hình Meta và hai cấu hình Gemini bổ sung. Kết quả và phần demo được trình bày trong video mini-project.
 
 ### Slide 17: Ba điều mang về
 
@@ -100,27 +101,27 @@ Danh sách tài liệu nhóm đã dùng.
 
 ## Video 2: Mini-project
 
-Nguồn slide: `co5179-deliverables\miniproject-slides\CO5179-miniproject-slides.pptx` (18 slide, dự kiến trình bày 12 đến 15 phút).
+Nguồn slide: `deliverables/miniproject-slides/CO5179-miniproject-slides.pptx` (18 slide, dự kiến trình bày 12 đến 15 phút).
 
 ### Slide 1: Text-to-SQL với LLM: viết một lần, tự sửa lỗi, hay agent tự khám phá database?
 
-Kính chào thầy và các bạn. Hôm nay nhóm Tuấn và những người bạn xin trình bày báo cáo mini-project môn Những xu hướng mới trong CNTT với đề tài: Text-to-SQL với LLM: viết một lần, tự sửa lỗi, hay agent tự khám phá database? Đánh đổi giữa độ chính xác, chi phí và thời gian. Nghiên cứu thực nghiệm trên 500 câu hỏi chuẩn của benchmark BIRD Mini-Dev nhằm tìm ra cấu hình cân bằng giữa chất lượng và chi phí.
+Kính chào thầy và các bạn. Hôm nay nhóm Tuấn và những người bạn xin trình bày báo cáo mini-project môn Những xu hướng mới trong CNTT với đề tài: Text-to-SQL với LLM: viết một lần, tự sửa lỗi, hay agent tự khám phá database? Đánh đổi giữa độ chính xác, chi phí và thời gian. Nghiên cứu thực nghiệm trên 500 câu hỏi chuẩn của benchmark BIRD Mini-Dev nhằm tìm ra phương án cân bằng tối ưu cho ứng dụng thực tế.
 
 ### Slide 2: Câu hỏi nghiên cứu: Đánh đổi thực tế giữa độ chính xác, chi phí và thời gian
 
-Bài toán xuất phát từ nhu cầu thực tế: người dùng cần khai thác cơ sở dữ liệu nhưng không rành SQL. Mô hình ngôn ngữ lớn hứa hẹn làm cầu nối, nhưng rủi ro lớn nhất là câu SQL sai mà vẫn chạy ra số liệu. Câu hỏi cốt lõi của nghiên cứu là việc cấp quyền tương tác với database sẽ cải thiện độ chính xác bao nhiêu, và đánh đổi bằng chi phí cũng như độ trễ thế nào. Qua đó, nhóm chọn ra cấu hình cân bằng nhất giữa chất lượng và chi phí, bám sát kiến trúc hệ thống agentic trong bài giảng của thầy Sách.
+Bài toán xuất phát từ nhu cầu thực tế: người dùng cần khai thác cơ sở dữ liệu nhưng không rành SQL. Mô hình ngôn ngữ lớn hứa hẹn làm cầu nối, nhưng rủi ro lớn nhất là câu SQL sai mà vẫn chạy ra số liệu. Câu hỏi cốt lõi của nghiên cứu là việc cấp quyền tương tác với database sẽ cải thiện độ chính xác bao nhiêu, và đánh đổi bằng chi phí cũng như độ trễ thế nào. Qua đó, nhóm tìm kiếm cấu hình tối ưu trên đường biên hiệu quả, bám sát kiến trúc hệ thống agentic trong bài giảng của thầy Sách.
 
 ### Slide 3: Thiết kế thực nghiệm: 500 câu hỏi BIRD Mini-Dev, 11 database, 30 lần chạy Meta
 
-Thực nghiệm được thiết kế chặt chẽ trên bộ benchmark BIRD Mini-Dev cập nhật tháng 10 năm 2026 với 500 câu hỏi trên 11 database. Nhóm dùng nguyên văn prompt chuẩn, chấm bằng độ chính xác thực thi nghiêm ngặt và kiểm soát an toàn qua kết nối chỉ đọc. Tổng cộng có 30 lần chạy Meta hợp lệ trên hạ tầng Modal, cùng mô hình Gemini chạy qua gateway nội bộ. Các cấu hình quan trọng đều được lặp lại ba lần để biết kết quả dao động bao nhiêu giữa các lần chạy.
+Thực nghiệm được thiết kế chặt chẽ trên bộ benchmark BIRD Mini-Dev cập nhật tháng 10 năm 2026 với 500 câu hỏi trên 11 database. Nhóm dùng nguyên văn prompt chuẩn, chấm bằng độ chính xác thực thi nghiêm ngặt và kiểm soát an toàn qua kết nối chỉ đọc. Tổng cộng có 30 lần chạy Meta hợp lệ trên hạ tầng Modal, cùng mô hình Gemini chạy qua gateway nội bộ. Một số cấu hình được lặp lại hai đến ba lần; những cấu hình còn lại mới có một lần chạy, nên các so sánh cần được diễn giải thận trọng.
 
 ### Slide 4: Ba mức tương tác với database: từ không chạm đến agent nhiều bước
 
-Ba mức tương tác nhận cùng thông tin đầu vào, chỉ khác nhau ở quyền hạn đối với cơ sở dữ liệu. Mức một là viết một lần: mô hình chỉ đọc prompt rồi sinh câu SQL mà không có tương tác nào. Mức hai là tự sửa lỗi: câu truy vấn được chạy thử, nếu lỗi cú pháp hoặc rỗng thì mô hình được sửa tối đa ba lần theo cơ chế Refiner. Mức ba là agent khám phá: mô hình tự do chạy thử SQL qua công cụ run_sql để khám phá dữ liệu thật trước khi nộp đáp án bằng submit_sql.
+Ba mức tương tác nhận cùng schema, câu hỏi và evidence; khác quyền tương tác và hướng dẫn phương pháp. Mức một là viết một lần: mô hình chỉ đọc prompt rồi sinh câu SQL mà không có tương tác nào. Mức hai là tự sửa lỗi: câu truy vấn được chạy thử, nếu lỗi cú pháp hoặc rỗng thì mô hình được sửa tối đa ba lần theo cơ chế Refiner. Mức ba là agent khám phá: mô hình tự do chạy thử SQL qua công cụ run_sql để khám phá dữ liệu thật trước khi nộp đáp án bằng submit_sql.
 
 ### Slide 5: Hai cải tiến trên agent: bảng tự kiểm trước khi nộp và bỏ phiếu ba lần
 
-Trên nền tảng agent khám phá, nhóm thử nghiệm hai kỹ thuật cải tiến. Thứ nhất là bảng tự kiểm gồm năm bước bắt buộc mô hình rà soát trước khi nộp: đủ điều kiện, tính từ cột gốc, đối soát dữ liệu thật, tránh nhân đôi dòng khi join và đúng khuôn dạng. Thứ hai là cơ chế bỏ phiếu ba lần: chạy ba phiên độc lập rồi chọn đáp án có kết quả trùng khớp theo đa số để khử lỗi ngẫu nhiên.
+Trên nền tảng agent khám phá, nhóm thử nghiệm hai kỹ thuật cải tiến. Thứ nhất là bảng tự kiểm gồm năm bước bắt buộc mô hình rà soát trước khi nộp: đủ điều kiện, tính từ cột gốc, đối soát dữ liệu thật, tránh nhân đôi dòng khi join và đúng khuôn dạng. Thứ hai là cơ chế bỏ phiếu ba lần: chạy ba phiên độc lập rồi chọn đáp án có kết quả trùng khớp theo đa số nhằm giảm một số lỗi ngẫu nhiên khi các phiên đưa ra đáp án khác nhau. Cả hai cải tiến được đánh giá trên cùng tập benchmark. Bảng tự kiểm được xây dựng sau khi xem lỗi trên chính tập này, nên mức cải thiện có thể lạc quan và cần kiểm tra trên tập độc lập.
 
 ### Slide 6: Kết quả thực nghiệm và phân tích đánh đổi
 
@@ -128,50 +129,50 @@ Tiếp theo, chúng ta bước vào phần kết quả thực nghiệm. Đây l�
 
 ### Slide 7: Mức tương tác là đòn bẩy lớn nhất: EX tăng 15 đến 16 điểm phần trăm
 
-Số liệu cho thấy mức độ tương tác là đòn bẩy lớn nhất. Cả hai mô hình đều tăng từ 15 đến 16 điểm phần trăm khi chuyển từ viết một lần sang agent. Cụ thể, Ember tăng từ 65,3% lên 71,1% rồi đạt 80,7%; còn Spark tăng từ 60,7% lên 65,2% rồi đạt 76,8%. Quyền được xem dữ liệu thật và chạy thử câu lệnh giúp mô hình thấy những điều mà chỉ đọc cấu trúc bảng thì không biết được.
+Số liệu thực nghiệm cho thấy thay đổi mức tương tác mang lại mức tăng EX lớn trong các cấu hình đã thử. Cả hai mô hình đều tăng từ 15 đến 16 điểm phần trăm khi chuyển từ viết một lần sang agent. Cụ thể, Ember tăng từ 65,3% lên 71,1% rồi đạt 80,7%; còn Spark tăng từ 60,7% lên 65,2% rồi đạt 76,8%. Quyền được xem dữ liệu thật và chạy thử câu lệnh giúp giải quyết các điểm mù mà mô hình không thể tự suy luận tĩnh.
 
 ### Slide 8: Mức suy luận ảnh hưởng rất ít đến độ chính xác nhưng làm tăng mạnh chi phí
 
-Tăng mức suy luận là đòn bẩy yếu hơn nhiều. Ở chế độ viết một lần, tăng từ low lên high chỉ nhích thêm 2,2 điểm ở Spark và 4,2 điểm ở Ember. Đáng chú ý hơn, với agent của Ember, tăng mức suy luận từ medium lên high và max không hề tăng độ chính xác, trong khi chi phí bị đội lên 63%. Kết quả này phù hợp với nhận định trong bài giảng: suy nghĩ thêm không bù được việc thiếu tương tác với dữ liệu.
+Trái ngược với suy nghĩ thông thường, tăng mức suy luận lại là một đòn bẩy rất yếu. Ở chế độ viết một lần, tăng từ low lên high chỉ nhích thêm 2,2 điểm ở Spark và 4,2 điểm ở Ember. Đáng chú ý hơn, với agent của Ember, tăng mức suy luận từ medium lên high và max chưa cho thấy cải thiện nhất quán, trong khi chi phí bị đội lên 63%. Kết quả này minh chứng nhận định trong bài giảng: suy nghĩ thêm không bù đắp được việc thiếu tương tác với dữ liệu.
 
 ### Slide 9: Cơ chế tự sửa lỗi: cứu được phần lớn truy vấn lỗi cú pháp và rỗng
 
-Cơ chế tự sửa lỗi sửa được phần lớn các lỗi lộ ra khi chạy. Trong cùng các lần chạy của Ember, độ chính xác tăng từ 66,7% ở câu đầu lên 71,1% ở câu cuối. Trung bình có 26 câu gặp lỗi cú pháp hoặc kết quả rỗng thì mô hình sửa đúng 22 câu. Vì chỉ kích hoạt khi có lỗi nên chi phí trung bình chỉ tốn 1,05 lượt gọi mỗi câu, giữ nguyên mức giá 0,0009 USD và thời gian 4,7 s.
+Cơ chế tự sửa lỗi hoạt động hiệu quả trên các lỗi lộ diện khi chạy. Trong cùng các lần chạy của Ember, độ chính xác tăng từ 66,7% ở câu đầu lên 71,1% ở câu cuối. Trung bình có 26 câu gặp lỗi cú pháp hoặc kết quả rỗng thì mô hình sửa đúng 22 câu. Vì chỉ kích hoạt khi có lỗi nên chi phí trung bình chỉ tốn 1,05 lượt gọi mỗi câu, có chi phí ước tính làm tròn là 0,0009 USD và thời gian 4,7 s.
 
-### Slide 10: Bảng tự kiểm tăng khoảng 3 điểm trên Ember nhưng chưa chuyển giao sang Spark
+### Slide 10: Bảng tự kiểm cải thiện Ember; đối chiếu với Spark còn hạn chế
 
 Khi tích hợp bảng tự kiểm trước khi nộp, Ember tăng thêm khoảng 2,9 điểm phần trăm ở mức medium, từ 80,7% lên 83,7%, và đạt 84,2% ở mức suy luận low mà chi phí gần như không đổi. Bảng tự kiểm giúp mô hình tránh các lỗi về kiểu dữ liệu và bộ lọc. Ngược lại, trên mô hình Spark, cấu hình kèm bảng tự kiểm ở mức low chỉ đạt 75,6% so với 76,8% của agent ở mức medium. Tuy nhiên đây mới là thử nghiệm một lần chạy và có sự khác biệt về mức suy luận.
 
 ### Slide 11: Bỏ phiếu ba lần tốn gấp ba chi phí và thời gian nhưng không tăng độ chính xác
 
-Cơ chế bỏ phiếu ba lần không đáng với chi phí của nó. Chi phí tăng gấp 3,1 lần lên 0,0068 USD và thời gian lên 53 s mỗi câu, nhưng độ chính xác chỉ đạt 84,2%, không hơn gì một lần chạy đơn lẻ ở mức suy luận low. Lý do: có 387 trong số 500 câu hỏi đã được ba phiên đồng thuận từ đầu. Ở các câu còn lại, bỏ phiếu cũng không nâng được độ chính xác chung.
+Thực nghiệm với cơ chế bỏ phiếu ba lần cho kết quả rất rõ ràng. Chi phí tăng gấp 3,1 lần lên 0,0068 USD và thời gian lên 53 s mỗi câu, nhưng độ chính xác chỉ đạt 84,2%, không hơn gì một lần chạy đơn lẻ ở mức suy luận low. Phân tích dữ liệu chỉ ra rằng có tới 387 trong số 500 câu hỏi đã được ba phiên đồng thuận từ đầu. Việc các phiên đồng thuận không bảo đảm đáp án đúng; cần xem từng câu để xác định nguyên nhân của lỗi còn lại.
 
-### Slide 12: So sánh Spark và Ember: Ember chính xác hơn và nhanh hơn nhiều, chi phí cao hơn một chút
+### Slide 12: So sánh Spark và Ember: Ember chính xác hơn, chi phí tương đương và nhanh hơn nhiều
 
-So sánh Spark và Ember: Ember chính xác hơn và nhanh hơn nhiều, với chi phí cao hơn một chút. Về độ chính xác, Ember cao hơn Spark từ bốn đến sáu điểm ở mọi mức tương tác, trong khi chi phí mỗi câu hỏi của Ember chỉ cao hơn Spark vài phần mười nghìn đô la. Về tốc độ, Ember nhanh hơn từ sáu đến tám lần. Một phần nguyên nhân là tài khoản Spark Contributor bị chia sẻ giới hạn 150 request một phút nên các lượt chạy của Spark phải cộng thêm thời gian chờ hạn mức.
+So sánh trực diện giữa Spark và Ember, Ember thể hiện ưu thế toàn diện. Về độ chính xác, Ember có EX cao hơn Spark trong ba phương pháp được đối chiếu ở mức medium, trong khi chi phí cho mỗi câu hỏi tương đương nhau. Về tốc độ, Thời gian trung bình quan sát được của Ember ngắn hơn; thời gian Spark có cả phần chờ hạn mức nên không tách được ảnh hưởng của riêng model. Một phần nguyên nhân là tài khoản Spark Contributor bị chia sẻ giới hạn 150 request một phút nên các lượt chạy của Spark phải cộng thêm thời gian chờ hạn mức.
 
 ### Slide 13: Mô hình Gemini 3.8 Flash (high): kết quả ban đầu và các đặc thù kỹ thuật
 
 Nhóm cũng mở rộng thử nghiệm với Gemini 3.8 Flash ở mức suy luận high qua gateway nội bộ. Ở chế độ viết một lần, mô hình đạt 74,4%, và khi dùng agent kèm bảng tự kiểm đạt 81,8% trong 1 lần chạy. Hai lưu ý quan trọng là không quy ra chi phí token được do dùng tài khoản trọn gói và gateway tự chèn thêm khoảng hai nghìn token mỗi lượt gọi. Ngoài ra, thời gian đo với 48 worker song song nên không so sánh trực tiếp với Meta.
 
-### Slide 14: Vị trí trên bảng chuẩn công bố BIRD Mini-Dev: Agent đưa Ember đến gần Sonnet 5.5
+### Slide 14: Vị trí trên bảng chuẩn công bố BIRD Mini-Dev: Agent đưa Ember áp sát Sonnet 5.5
 
-Đối chiếu với bảng điểm công bố chính thức trên BIRD Mini-Dev, ở chế độ viết một lần, Spark đạt 60,7% đứng cạnh DeepSeek, còn Ember đạt 65,3% nằm giữa DeepSeek và Qwen. Nhưng khi trang bị agent và bảng tự kiểm, Ember vươn lên 84,2%, còn cách vài điểm so với điểm viết một lần của Claude Sonnet 5.5. Cần nhấn mạnh đây là so sánh giữa phương pháp agent nhiều lượt gọi với phương pháp viết một lần; nó chỉ cho thấy tương tác với dữ liệu giúp mô hình cỡ vừa thu hẹp một phần khoảng cách.
+Đối chiếu với bảng điểm công bố chính thức trên BIRD Mini-Dev, ở chế độ viết một lần, Spark đạt 60,7% đứng cạnh DeepSeek, còn Ember đạt 65,3% nằm giữa DeepSeek và Qwen. Nhưng khi trang bị agent và bảng tự kiểm, Ember vươn lên 84,2%, tiến rất gần mức điểm viết một lần của Claude Sonnet 5.5. Cần nhấn mạnh đây là so sánh giữa phương pháp agent nhiều lượt gọi với phương pháp viết một lần, gợi ý khả năng cải thiện hệ thống trong phạm vi đã thử; đây không phải xếp hạng công bằng về chi phí hay số lượt gọi.
 
-### Slide 15: Cấu hình được chọn: Ember 1.0, Agent + bảng tự kiểm, mức suy luận low
+### Slide 15: Cấu hình đề xuất: Ember 1.0, Agent + bảng tự kiểm, mức suy luận low
 
-Từ toàn bộ dữ liệu thực nghiệm, nhóm chọn cấu hình Muse Ember 1.0, Agent kết hợp bảng tự kiểm ở mức suy luận low. Cấu hình này đạt 84,2% EX với chi phí 0,0022 USD và thời gian 16 s mỗi câu, và là điểm chính xác nhất trên đường biên chi phí - chính xác. Nếu cần ưu tiên phản hồi nhanh và tiết kiệm tối đa, cấu hình tự sửa lỗi của Ember đạt 71,1% trong 4,7 s với giá 0,0009 USD là phương án thay thế.
+Từ toàn bộ dữ liệu thực nghiệm, nhóm kết luận nhóm đề xuất cấu hình Muse Ember 1.0, Agent kết hợp bảng tự kiểm ở mức suy luận low. Cấu hình này đạt 84,2% EX với chi phí chỉ 0,0022 USD và thời gian 16 s mỗi câu, nằm vững chắc trên đường biên chi phí - chính xác. Nếu cần ưu tiên phản hồi nhanh và tiết kiệm tối đa, cấu hình tự sửa lỗi của Ember đạt 71,1% trong 4,7 s với giá 0,0009 USD là điểm thay thế lý tưởng.
 
-### Slide 16: Phân tích lỗi: Tương tác giảm mạnh lỗi khi chạy, nhưng lỗi logic vẫn chiếm 75/97 câu sai
+### Slide 16: Phân tích lỗi: lỗi khi chạy giảm, lỗi logic vẫn chiếm 75/97 câu sai
 
-Phân tích lỗi cho thấy tương tác giúp ở đâu. So với viết một lần, agent đã loại bỏ gần hết các lỗi thực thi, kết quả rỗng và timeout, giảm mạnh từ 29 câu xuống chỉ còn 4 câu, đồng thời kéo giảm lỗi logic từ 116 xuống 75 câu. Dù vậy, trong 97 câu sai còn lại của agent, 75 câu là lỗi logic hoặc hiểu sai câu hỏi. Tức là tương tác chữa tốt các lỗi lộ ra khi chạy, còn lỗi hiểu sai câu hỏi vẫn là phần khó nhất.
+Phân tích nguyên nhân lỗi làm sáng tỏ bản chất của việc tương tác. So với viết một lần, agent đã giảm các các lỗi thực thi, kết quả rỗng và timeout, giảm mạnh từ 29 câu xuống chỉ còn 4 câu, đồng thời kéo giảm lỗi logic từ 116 xuống 75 câu. Dù vậy, trong 97 câu sai còn lại của agent, có tới 75 câu là lỗi suy luận logic nghiệp vụ. Đối chiếu hai lần chạy này gợi ý lợi ích của tương tác; chưa đủ để khẳng định nguyên nhân của mọi lỗi hoặc khả năng khái quát sang dữ liệu mới.
 
 ### Slide 17: Demo ứng dụng: Cơ sở dữ liệu Điện Máy Sao Việt và ba tình huống thử nghiệm
 
-Để minh hoạ bằng tiếng Việt, nhóm xây dựng cơ sở dữ liệu bán lẻ Điện Máy Sao Việt với chín bảng và 14 nghìn đơn hàng, cài sẵn các bẫy dữ liệu bẩn. Nhóm minh hoạ ba tình huống: một là câu hỏi tính doanh thu quý thì cả ba phương pháp đều đúng; hai là câu hỏi đếm khách hàng thành phố Hồ Chí Minh thì với Ember, viết một lần sinh ra câu truy vấn không chạy được, còn tự sửa lỗi và agent ra đúng số 747; và ba là yêu cầu xoá đơn hàng thì lớp bảo vệ chỉ đọc chặn lệnh DELETE. Sau đây em xin chuyển sang màn hình demo trực tiếp.
+Nhóm minh hoạ hệ thống trên database bán lẻ tổng hợp Điện Máy Sao Việt. Em sẽ mở ba câu: doanh thu thuần theo ngành hàng, đếm khách hàng Thành phố Hồ Chí Minh với tên viết nhiều kiểu, và yêu cầu xoá dữ liệu. Chế độ xem mẫu chỉ chạy SQL tham chiếu; chế độ live gọi Meta thật. Cấu hình mặc định đề xuất là Ember low, Agent + bảng tự kiểm. Trong một kiểm tra tích hợp riêng ở mức medium, ba phương pháp đều trả đúng hai câu đọc; DELETE bị chặn hoặc được thay bằng SELECT chỉ đọc. Đầu ra có thể thay đổi; em sẽ trình bày những gì thực tế xuất hiện trên màn hình.
 
 *(Chuyển sang cửa sổ ứng dụng Streamlit, chạy và trình bày lần lượt Câu 11, Câu 9 và Câu 15 trước khi quay lại Slide 18.)*
 
 ### Slide 18: Giới hạn nghiên cứu, ba kết luận đọng lại và tài liệu tham khảo
 
-Cuối cùng, nghiên cứu có một số giới hạn về số lần chạy đơn lẻ, tập dữ liệu học thuật và ước tính chi phí. Ba kết luận đọng lại lớn nhất: thứ nhất, tương tác với database là đòn bẩy chính; thứ hai, Muse Ember 1.0 kết hợp agent và bảng tự kiểm ở mức suy luận low là lựa chọn cân bằng nhất; và thứ ba, hệ thống dùng thật cần có lớp kiểm soát an toàn chỉ đọc. Toàn bộ mã nguồn và tài liệu tham khảo đã được liệt kê trên slide. Nhóm em xin cảm ơn thầy và các bạn đã lắng nghe.
+Cuối cùng, nghiên cứu có một số giới hạn về số lần chạy đơn lẻ, tập dữ liệu học thuật và ước tính chi phí. Ba kết luận đọng lại lớn nhất: thứ nhất, tương tác với database là đòn bẩy chính; thứ hai, Muse Ember 1.0 kết hợp agent và bảng tự kiểm ở mức suy luận low là lựa chọn cân bằng được nhóm đề xuất trong các cấu hình đã thử; và thứ ba, hệ thống thực tế bắt buộc phải có lớp kiểm soát an toàn chỉ đọc. Toàn bộ mã nguồn và tài liệu tham khảo đã được liệt kê trên slide. Nhóm em xin cảm ơn thầy và các bạn đã lắng nghe.

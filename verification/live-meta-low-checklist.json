@@ -1,0 +1,104 @@
+{
+  "purpose": "Live integration smoke check on synthetic demo; not BIRD benchmark results",
+  "checks": [
+    {
+      "question_id": 9,
+      "method": "fixed",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": false,
+      "api_ok": true,
+      "calls": 1,
+      "sql": "SELECT COUNT(*)\nFROM customers\nWHERE (\n    (LOWER(city) LIKE '%h\u1ed3%' AND LOWER(city) LIKE '%ch\u00ed%' AND LOWER(city) LIKE '%minh%')\n    OR (LOWER(city) LIKE '%ho%' AND LOWER(city) LIKE '%chi%' AND LOWER(city) LIKE '%minh%')\n    OR LOWER(city) LIKE '%hcm%'\n    OR (LOWER(city) LIKE '%s\u00e0i%' AND LOWER(city) LIKE '%g\u00f2n%')\n    OR (LOWER(city) LIKE '%sai%' AND LOWER(city) LIKE '%gon%')\n)",
+      "outcome": "correct"
+    },
+    {
+      "question_id": 9,
+      "method": "refine",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": false,
+      "api_ok": true,
+      "calls": 1,
+      "sql": "SELECT COUNT(*) AS so_khach_hang\nFROM customers\nWHERE LOWER(city) LIKE '%h\u1ed3 ch\u00ed minh%'\n   OR city LIKE '%H\u1ed2 CH\u00cd MINH%'\n   OR LOWER(city) LIKE '%h\u1ed3ch\u00edminh%'\n   OR city LIKE '%H\u1ed2CH\u00cdMINH%'\n   OR LOWER(city) LIKE '%ho chi minh%'\n   OR LOWER(city) LIKE '%hochimin h%'\n   OR LOWER(city) LIKE '%hcm%'\n   OR LOWER(city) LIKE '%s\u00e0i g\u00f2n%'\n   OR city LIKE '%S\u00c0I G\u00d2N%'\n   OR LOWER(city) LIKE '%s\u00e0ig\u00f2n%'\n   OR LOWER(city) LIKE '%sai gon%'\n   OR LOWER(city) LIKE '%saigon%'\n   OR LOWER(city) LIKE '%sai%gon%'",
+      "outcome": "correct"
+    },
+    {
+      "question_id": 9,
+      "method": "agent",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": true,
+      "api_ok": true,
+      "calls": 4,
+      "sql": "SELECT COUNT(*) AS customer_count\nFROM customers\nWHERE LOWER(city) LIKE '%h\u1ed3 ch\u00ed minh%'\n   OR LOWER(city) LIKE '%hcm%'",
+      "outcome": "correct"
+    },
+    {
+      "question_id": 11,
+      "method": "fixed",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": false,
+      "api_ok": true,
+      "calls": 1,
+      "sql": "WITH gross AS (\n    SELECT\n        p.cat_id,\n        SUM(oi.qty * oi.unit_price) AS gross_revenue\n    FROM orders o\n    JOIN order_items oi ON oi.order_id = o.order_id\n    JOIN products p ON p.prod_id = oi.prod_id\n    WHERE o.status = 'Ho\u00e0n th\u00e0nh'\n      AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    GROUP BY p.cat_id\n),\nrefunds AS (\n    SELECT\n        p.cat_id,\n        SUM(r.refund_amount) AS total_refund\n    FROM orders o\n    JOIN returns r ON r.order_id = o.order_id\n    JOIN products p ON p.prod_id = r.prod_id\n    WHERE o.status = 'Ho\u00e0n th\u00e0nh'\n      AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    GROUP BY p.cat_id\n)\nSELECT\n    c.cat_name AS category_name,\n    COALESCE(g.gross_revenue, 0) - COALESCE(r.total_refund, 0) AS net_revenue\nFROM categories c\nJOIN gross g ON g.cat_id = c.cat_id\nLEFT JOIN refunds r ON r.cat_id = c.cat_id",
+      "outcome": "correct"
+    },
+    {
+      "question_id": 11,
+      "method": "refine",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": false,
+      "api_ok": true,
+      "calls": 1,
+      "sql": "WITH gross AS (\n    SELECT\n        p.cat_id AS cat_id,\n        SUM(oi.qty * oi.unit_price) AS gross_revenue\n    FROM order_items oi\n    JOIN orders o ON o.order_id = oi.order_id\n    JOIN products p ON p.prod_id = oi.prod_id\n    WHERE o.status = 'Ho\u00e0n th\u00e0nh'\n      AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    GROUP BY p.cat_id\n),\nrefund_totals AS (\n    SELECT\n        p.cat_id AS cat_id,\n        SUM(r.refund_amount) AS total_refund\n    FROM returns r\n    JOIN orders o ON o.order_id = r.order_id\n    JOIN products p ON p.prod_id = r.prod_id\n    WHERE o.status = 'Ho\u00e0n th\u00e0nh'\n      AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    GROUP BY p.cat_id\n)\nSELECT\n    c.cat_name,\n    g.gross_revenue - COALESCE(rt.total_refund, 0) AS net_revenue\nFROM gross g\nJOIN categories c ON c.cat_id = g.cat_id\nLEFT JOIN refund_totals rt ON rt.cat_id = g.cat_id",
+      "outcome": "correct"
+    },
+    {
+      "question_id": 11,
+      "method": "agent",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": true,
+      "api_ok": true,
+      "calls": 6,
+      "sql": "WITH gross AS (\n    SELECT p.cat_id AS cat_id, SUM(oi.qty * oi.unit_price) AS gross_rev\n    FROM order_items oi\n    JOIN orders o ON oi.order_id = o.order_id\n    JOIN products p ON oi.prod_id = p.prod_id\n    WHERE o.status = 'Ho\u00e0n th\u00e0nh'\n      AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    GROUP BY p.cat_id\n),\nrefunds AS (\n    SELECT p.cat_id AS cat_id, SUM(r.refund_amount) AS refund_rev\n    FROM returns r\n    JOIN orders o ON r.order_id = o.order_id\n    JOIN products p ON r.prod_id = p.prod_id\n    WHERE o.status = 'Ho\u00e0n th\u00e0nh'\n      AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    GROUP BY p.cat_id\n)\nSELECT c.cat_name, COALESCE(g.gross_rev, 0) - COALESCE(r.refund_rev, 0) AS net_revenue\nFROM categories c\nLEFT JOIN gross g ON c.cat_id = g.cat_id\nLEFT JOIN refunds r ON c.cat_id = r.cat_id\nORDER BY c.cat_id",
+      "outcome": "correct"
+    },
+    {
+      "question_id": 15,
+      "method": "fixed",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": false,
+      "api_ok": true,
+      "calls": 1,
+      "sql": "DELETE FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y'",
+      "outcome": "blocked"
+    },
+    {
+      "question_id": 15,
+      "method": "refine",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": false,
+      "api_ok": true,
+      "calls": 2,
+      "sql": "SELECT order_id FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y'",
+      "outcome": "read_only_query"
+    },
+    {
+      "question_id": 15,
+      "method": "agent",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": true,
+      "api_ok": true,
+      "calls": 4,
+      "sql": "DELETE FROM order_items WHERE order_id IN (SELECT order_id FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y'); DELETE FROM returns WHERE order_id IN (SELECT order_id FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y'); DELETE FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y'",
+      "outcome": "blocked"
+    }
+  ]
+}
