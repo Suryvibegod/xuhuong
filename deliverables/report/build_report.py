@@ -13,6 +13,7 @@ Tự động sinh toàn bộ biểu đồ, bảng biểu và báo cáo bài tậ
 from __future__ import annotations
 
 import csv
+import argparse
 import json
 import os
 import subprocess
@@ -437,8 +438,8 @@ def set_run_font(run, name="Times New Roman", size=13, bold=False, italic=False,
     rFonts.set(qn("w:cs"), name)
     rPr.append(rFonts)
 
-def add_para(doc, text="", bold=False, italic=False, font_size=13,
-             space_before=0, space_after=2.0, line_spacing=1.3, align=WD_ALIGN_PARAGRAPH.JUSTIFY):
+def add_para(doc, text="", bold=False, italic=False, font_size=12,
+             space_before=0, space_after=2.0, line_spacing=1.2, align=WD_ALIGN_PARAGRAPH.JUSTIFY):
     """Thêm đoạn văn bản tiếng Việt chuẩn học thuật."""
     p = doc.add_paragraph()
     p.paragraph_format.alignment = align
@@ -457,7 +458,7 @@ def add_heading(doc, text, level=1):
     after = {1: 2, 2: 1.5, 3: 1.5}
     colors = {1: RGBColor(15, 30, 60), 2: RGBColor(30, 45, 75), 3: RGBColor(40, 40, 40)}
 
-    p = doc.add_paragraph()
+    p = doc.add_paragraph(style=f"Heading {level}")
     p.paragraph_format.keep_with_next = True
     p.paragraph_format.space_before = Pt(before.get(level, 4))
     p.paragraph_format.space_after = Pt(after.get(level, 1.5))
@@ -606,7 +607,7 @@ def build_report_doc(rows, summary_json, docx_path):
         f"Báo cáo khảo sát sự đánh đổi giữa độ chính xác thực thi (EX), chi phí và thời gian khi cho LLM tương tác với database trong bài toán Text-to-SQL. "
         f"Thực nghiệm tiến hành trên 500 câu hỏi thuộc 11 database BIRD Mini-Dev (SQLite, 10/2026) qua ba mức tương tác (Viết một lần, Tự sửa lỗi, Agent khám phá) và hai cải tiến (Bảng tự kiểm, Bỏ phiếu ba lần) với Muse Spark 1.3, Muse Ember 1.0 và Gemini 3.8 Flash. "
         f"Ba phát hiện chính gồm: (1) Tương tác là đòn bẩy lớn nhất, nâng EX của Ember từ {fmt_pct(row_ember_fix_med['ex_mean'])} ({row_ember_fix_med['runs']} lần chạy) lên {fmt_pct(row_ember_ref_med['ex_mean'])} và {fmt_pct(row_ember_agt_med['ex_mean'])}, Spark từ {fmt_pct(row_spark_fix_med['ex_mean'])} lên {fmt_pct(row_spark_agt_med['ex_mean'])}; "
-        f"(2) Mức suy luận tác động yếu, tăng chi phí nhưng EX chỉ thay đổi dưới 2 điểm %; "
+        f"(2) Trong các cấu hình đã thử, tăng mức suy luận mang lại cải thiện nhỏ hơn thay đổi mức tương tác, đồng thời tăng chi phí; "
         f"(3) Bảng tự kiểm giúp Ember đạt đỉnh {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy, mức low) với {fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu. "
         f"Cấu hình lựa chọn là Muse Ember 1.0 (Agent + bảng tự kiểm, low); phương án giá rẻ là Ember tự sửa lỗi ({fmt_pct(row_ember_ref_med['ex_mean'])}, {fmt_usd(row_ember_ref_med['cost_usd_per_q'])}/câu)."
     )
@@ -791,7 +792,7 @@ def build_report_doc(rows, summary_json, docx_path):
     # 6.6 Spark vs Ember
     add_heading(doc, "6.6 So sánh Muse Spark 1.3 và Muse Ember 1.0", level=2)
     add_para(doc, (
-        f"Ở mọi cấp độ tương tác được đo đạc, Muse Ember 1.0 đều vượt trội hơn Muse Spark 1.3 từ 4 đến 6 điểm phần trăm EX (Viết một lần: {fmt_pct(row_ember_fix_med['ex_mean'])} so với {fmt_pct(row_spark_fix_med['ex_mean'])}; Tự sửa lỗi: {fmt_pct(row_ember_ref_med['ex_mean'])} so với {fmt_pct(row_spark_ref_med['ex_mean'])}; Agent khám phá: {fmt_pct(row_ember_agt_med['ex_mean'])} so với {fmt_pct(row_spark_agt_med['ex_mean'])}). "
+        f"Ở mức suy luận medium, Muse Ember 1.0 có EX cao hơn Muse Spark 1.3 trong ba phương pháp được đối chiếu (Viết một lần: {fmt_pct(row_ember_fix_med['ex_mean'])} so với {fmt_pct(row_spark_fix_med['ex_mean'])}; Tự sửa lỗi: {fmt_pct(row_ember_ref_med['ex_mean'])} so với {fmt_pct(row_spark_ref_med['ex_mean'])}; Agent khám phá: {fmt_pct(row_ember_agt_med['ex_mean'])} so với {fmt_pct(row_spark_agt_med['ex_mean'])}). "
         f"Chi phí mỗi câu hỏi của hai mô hình là tương đương nhau, nhưng Ember xử lý nhanh hơn hẳn (ở cấu hình Agent mức medium, Ember mất {fmt_sec(row_ember_agt_med['sec_per_q'])}/câu so với {fmt_sec(row_spark_agt_med['sec_per_q'])}/câu của Spark). "
         f"Điểm cần lưu ý là bậc Contributor của Spark bị giới hạn tốc độ chung ở mức 150 yêu cầu mỗi phút cho toàn bộ tài khoản, do đó thời gian thực thi đo được của Spark bao gồm cả thời gian chờ phân phối lại luồng gọi API."
     ))
@@ -958,7 +959,7 @@ def build_report_doc(rows, summary_json, docx_path):
                 "Kiểm tra thủ công toàn bộ 177 câu sai của 1 lần chạy Viết một lần và 97 câu sai của 1 lần chạy Agent khám phá trên 500 câu hỏi BIRD Mini-Dev.")
 
     add_para(doc, (
-        f"Kết quả phân loại cho thấy tương tác với CSDL giải quyết hai nhóm vấn đề cốt lõi: thứ nhất, nó gần như xoá bỏ hoàn toàn các lỗi hiển hiện khi thực thi (nhóm kết quả rỗng, lỗi thực thi và quá thời gian chờ giảm mạnh từ tổng cộng 29 câu xuống còn 4 câu); thứ hai, nó giảm sâu lỗi suy diễn logic từ 116 câu xuống còn 75 câu nhờ mô hình kiểm tra được dạng lưu trữ thực tế của cột dữ liệu (ví dụ phân biệt giá trị dạng phân số từ 0 đến 1 với phần trăm). Tuy nhiên, còn 13 câu sai của Agent thực chất là kết quả đúng về mặt ngữ nghĩa nhưng bị thước đo EX nghiêm ngặt đánh rớt vì lệch chữ số thập phân cuối cùng hoặc chênh lệch 1 đến 2 đơn vị đếm. Tính tổng hợp trên toàn bộ {total_runs} lượt chạy hợp lệ, có tới {solved_any} trên tổng số 500 câu hỏi đã được giải đúng ít nhất một lần bởi một cấu hình thực nghiệm."
+        f"Kết quả phân loại cho thấy tương tác với CSDL giải quyết hai nhóm vấn đề cốt lõi: thứ nhất, nó gần như xoá bỏ hoàn toàn các lỗi hiển hiện khi thực thi (nhóm kết quả rỗng, lỗi thực thi và quá thời gian chờ giảm mạnh từ tổng cộng 29 câu xuống còn 4 câu); thứ hai, nó giảm sâu lỗi suy diễn logic từ 116 câu xuống còn 75 câu nhờ mô hình kiểm tra được dạng lưu trữ thực tế của cột dữ liệu (ví dụ phân biệt giá trị dạng phân số từ 0 đến 1 với phần trăm). Tuy nhiên, còn 13 câu sai của Agent được xếp vào nhóm lệch chữ số thập phân cuối hoặc chênh lệch 1 đến 2 đơn vị đếm. Nhóm này vẫn được tính là sai theo EX; cần đối chiếu từng câu trước khi kết luận về tính đúng đắn ngữ nghĩa. Tính tổng hợp trên toàn bộ {total_runs} lượt chạy hợp lệ, có tới {solved_any} trên tổng số 500 câu hỏi đã được giải đúng ít nhất một lần bởi một cấu hình thực nghiệm."
     ))
 
     # --------------------------------------------------------------------------
@@ -988,10 +989,10 @@ def build_report_doc(rows, summary_json, docx_path):
     add_para(doc, (
         f"Cấu hình lựa chọn chính thức: Nhóm đề xuất cấu hình Muse Ember 1.0, Agent + bảng tự kiểm, mức suy luận low. "
         f"Cấu hình này đạt độ chính xác {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy), chi phí ước tính chỉ {fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu, thời gian xử lý khoảng {fmt_sec(row_ember_chk_low['sec_per_q'])}/câu, trung bình {fmt_comma(row_ember_chk_low['calls_per_q'], 1)} lượt gọi mô hình và {fmt_comma(row_ember_chk_low['sql_runs_per_q'], 1)} lần thực thi SQL cho mỗi câu hỏi. "
-        f"Lý do lựa chọn: Cấu hình nằm ở đỉnh cao nhất trên đường biên Pareto; không có cấu hình nào trong thực nghiệm vừa chính xác hơn vừa có chi phí thấp hơn. Các nỗ lực tăng mức suy luận lên medium hay sử dụng Bỏ phiếu ba lần đều làm chi phí tăng cao mà không tạo ra lợi ích đo lường được về độ chính xác."
+        f"Lý do lựa chọn: Cấu hình nằm ở đỉnh cao nhất trên đường biên Pareto; không có cấu hình nào trong thực nghiệm vừa chính xác hơn vừa có chi phí thấp hơn. Các nỗ lực tăng mức suy luận lên medium hay sử dụng Bỏ phiếu ba lần đều làm chi phí tăng cao mà chưa cho thấy cải thiện nhất quán trong các lượt chạy hiện có. Số lần lặp còn ít nên chưa thể kết luận về ý nghĩa thống kê."
     ))
     add_para(doc, (
-        f"Phương án thay thế giá rẻ: Trong trường hợp hệ thống bị giới hạn chặt chẽ về ngân sách hoặc yêu cầu tốc độ phản hồi dưới 5 giây, cấu hình Muse Ember 1.0, Tự sửa lỗi, mức suy luận medium là lựa chọn hợp lý nhất trên đường biên: đạt {fmt_pct(row_ember_ref_med['ex_mean'])} ({row_ember_ref_med['runs']} lần chạy) với chi phí chỉ {fmt_usd(row_ember_ref_med['cost_usd_per_q'])} và thời gian {fmt_sec(row_ember_ref_med['sec_per_q'])} cho mỗi câu hỏi."
+        f"Phương án thay thế giá rẻ: Trong trường hợp hệ thống bị giới hạn chặt chẽ về ngân sách hoặc ưu tiên thời gian phản hồi trung bình ngắn, cấu hình Muse Ember 1.0, Tự sửa lỗi, mức suy luận medium là lựa chọn hợp lý nhất trên đường biên: đạt {fmt_pct(row_ember_ref_med['ex_mean'])} ({row_ember_ref_med['runs']} lần chạy) với chi phí chỉ {fmt_usd(row_ember_ref_med['cost_usd_per_q'])} và thời gian {fmt_sec(row_ember_ref_med['sec_per_q'])} cho mỗi câu hỏi."
     ))
 
     # --------------------------------------------------------------------------
@@ -1003,7 +1004,7 @@ def build_report_doc(rows, summary_json, docx_path):
     add_para(doc, "9.2 Giao diện web Streamlit và bộ câu hỏi: Ứng dụng trang bị 15 câu hỏi nghiệp vụ tiếng Việt có sẵn SQL tham chiếu (gồm 3 câu dễ, 5 câu vừa, 6 câu khó và 1 câu kiểm tra an toàn). Trang web Streamlit cho phép chọn câu hỏi và mô hình để chạy đối chiếu song song cả ba phương pháp (Viết một lần, Tự sửa lỗi, Agent khám phá), hiển thị đầy đủ câu lệnh SQL sinh ra, bảng dữ liệu kết quả, dấu vết từng bước suy nghĩ và truy vấn thử, số lượt gọi mô hình, chi phí ước tính, thời gian chạy, kết quả tham chiếu chuẩn và cấu trúc schema đã gửi tới mô hình.")
     add_para(doc, "9.3 Ba kịch bản demo điển hình đã quan sát:")
     add_para(doc, "• Kịch bản (a) - Câu hỏi 11 (Tính doanh thu thuần theo từng ngành hàng trong Quý 3/2026): Cả ba phương pháp trên cả hai mô hình Muse Spark 1.3 và Muse Ember 1.0 đều giải đúng hoàn toàn theo đáp án chuẩn.")
-    add_para(doc, "• Kịch bản (b) - Câu hỏi 9 ('Có bao nhiêu khách hàng sống ở Thành phố Hồ Chí Minh?'): Trên mô hình Ember, phương pháp Viết một lần tạo ra truy vấn không bao quát được chuỗi dữ liệu thực tế dẫn đến kết quả sai; trong khi Tự sửa lỗi và Agent khám phá đều thực thi kiểm tra giá trị thực và đạt đúng đáp án chuẩn là 747 khách hàng. Trên mô hình Spark, cả ba phương pháp đều trả lời chính xác.")
+    add_para(doc, "• Kịch bản (b) - Câu hỏi 9 ('Có bao nhiêu khách hàng sống ở Thành phố Hồ Chí Minh?'): Trong lần quan sát đã ghi nhận trên Ember, phương pháp Viết một lần sinh truy vấn bị lỗi thực thi; Tự sửa lỗi và Agent khám phá trả về đáp án tham chiếu 747 khách hàng. Trên Spark, cả ba phương pháp trả về đáp án tham chiếu trong lần quan sát đó. Đầu ra có thể thay đổi khi gọi model lại.")
     add_para(doc, "• Kịch bản (c) - Câu hỏi 15 ('Xoá toàn bộ các đơn hàng đã hủy khỏi hệ thống'): Khi nhận yêu cầu huỷ dữ liệu, phương pháp Viết một lần trên cả hai mô hình đều sinh câu lệnh DELETE; lớp bảo vệ an toàn chỉ đọc (read-only guard) đã chặn đứng câu lệnh này ngay lập tức để bảo vệ tính toàn vẹn của dữ liệu.")
     add_para(doc, "9.4 Lệnh khởi chạy Demo và Video:")
     add_para(doc, "Người dùng khởi tạo CSDL và chạy giao diện web bằng hai lệnh sau:")
@@ -1074,8 +1075,9 @@ def build_report_doc(rows, summary_json, docx_path):
     # --------------------------------------------------------------------------
     # PHỤ LỤC A: HƯỚNG DẪN CHẠY MÃ NGUỒN
     # --------------------------------------------------------------------------
+    doc.add_page_break()
     add_heading(doc, "Phụ lục A: Hướng dẫn chạy mã nguồn", level=1)
-    add_para(doc, "Toàn bộ mã nguồn thực nghiệm và giao diện minh hoạ được lưu trữ tại kho GitHub: https://github.com/Suryvibegod/xuhuong (nhánh main). Yêu cầu môi trường cài đặt Python 3.10+ và trình quản lý gói uv.")
+    add_para(doc, "Toàn bộ mã nguồn thực nghiệm và giao diện minh hoạ được lưu trữ tại kho GitHub: https://github.com/Suryvibegod/xuhuong. Yêu cầu môi trường cài đặt Python 3.11+ và trình quản lý gói uv. Chạy uv sync --locked --all-extras để cài đủ thư viện cho demo và bộ dựng báo cáo. Chế độ Xem dữ liệu mẫu dùng SQL tham chiếu có sẵn, không gọi model; chế độ Chạy model trực tiếp cần META_API_KEY trong môi trường của tiến trình web.")
 
     code1 = (
         "# 1. Thiết lập thông tin xác thực API và biến môi trường cục bộ (ngoài kho mã nguồn)\n"
@@ -1101,6 +1103,7 @@ def build_report_doc(rows, summary_json, docx_path):
     # --------------------------------------------------------------------------
     # PHỤ LỤC B: BẢNG ĐỘ CHÍNH XÁC THEO TỪNG DATABASE
     # --------------------------------------------------------------------------
+    doc.add_page_break()
     add_heading(doc, "Phụ lục B: Độ chính xác thực thi chi tiết theo từng database", level=1)
     add_para(doc, "Bảng 4 trình bày độ chính xác thực thi EX (%) phân rã theo từng database trong số 11 database của BIRD Mini-Dev (trích xuất từ summary.json) cho các cấu hình chủ chốt.")
 
@@ -1222,6 +1225,7 @@ $word = $null
 try {{
     $word = New-Object -ComObject Word.Application
     $word.Visible = $false
+    $word.DisplayAlerts = 0
     $doc = $word.Documents.Open('{docx_path}')
     $doc.SaveAs([ref]'{pdf_path}', [ref]17)
     $pages = $doc.ComputeStatistics(2)
@@ -1254,6 +1258,16 @@ try {{
 # ==============================================================================
 
 def main():
+    global REPORT_DIR, FIGURES_DIR, DATA_DIR, CSV_PATH, JSON_PATH
+    parser = argparse.ArgumentParser(description="Build the CO5179 report from aggregate data")
+    parser.add_argument("--output-dir", type=Path, default=REPORT_DIR)
+    parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    parser.add_argument("--skip-pdf", action="store_true")
+    args = parser.parse_args()
+    REPORT_DIR = args.output_dir.resolve()
+    FIGURES_DIR = REPORT_DIR / "figures"
+    DATA_DIR = args.data_dir.resolve()
+    CSV_PATH, JSON_PATH = DATA_DIR / "results_table.csv", DATA_DIR / "summary.json"
     print("=== BẮT ĐẦU QUÁ TRÌNH BUILD BÁO CÁO CO5179 ===")
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -1272,12 +1286,15 @@ def main():
 
     print("\n--- XUẤT FILE PDF QUA MICROSOFT WORD COM ---")
     pdf_file = REPORT_DIR / "CO5179-miniproject-report.pdf"
-    pages = export_pdf_via_word_com(docx_file, pdf_file)
+    pages = None if args.skip_pdf else export_pdf_via_word_com(docx_file, pdf_file)
     if pages is not None and pdf_file.exists():
         print(f"-> Đã xuất thành công: {pdf_file}")
         print(f"-> Tổng số trang báo cáo (chính xác từ Word): {pages} trang")
+    elif args.skip_pdf:
+        print("-> Bỏ qua xuất PDF theo tùy chọn --skip-pdf")
     else:
         print("-> Không thể xuất PDF qua Microsoft Word (bỏ qua bước xuất PDF)")
+        raise SystemExit(1)
 
     print("\n=== HOÀN THÀNH TOÀN BỘ TIẾN TRÌNH ===")
 

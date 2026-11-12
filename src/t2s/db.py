@@ -42,7 +42,10 @@ def execute(db_path: Path, sql: str, timeout_s: float, max_rows: int | None = No
     if not is_read_only(sql):
         return ExecResult(False, error="Only a single read-only SELECT statement is allowed.", error_type="blocked")
     deadline = start + timeout_s
-    con = sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True, check_same_thread=False)
+    try:
+        con = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True, check_same_thread=False)
+    except sqlite3.Error as e:
+        return ExecResult(False, error=str(e), error_type="error", seconds=time.monotonic() - start)
 
     def _guard() -> int:
         return 1 if time.monotonic() > deadline else 0

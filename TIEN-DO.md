@@ -4,6 +4,14 @@ Hạn nộp trên LMS: trước 00:00 ngày 12/12/2026 (tức phải xong trong 
 
 ## Tiếp nối ngày 12/11/2026
 
+- Bản hoàn thiện mới ở artifacts `co5179/report/`: DOCX và PDF 14 trang, đã xuất lại qua Word và xem bản render. Đã sửa nhận định về mức suy luận, chênh lệch giữa model, lỗi đếm/độ chính xác ngữ nghĩa, diễn giải thời gian trung bình, mô tả demo và bố cục bảng/phụ lục. Đây là bản tiếp nối các bảng tổng hợp trong repo; chưa kiểm toán lại log thực nghiệm gốc.
+- Demo đã sửa lỗi `KeyError: vote` khi mở trang, lỗi thiếu key gây văng trang, đáp án chuẩn còn giữ khi sửa evidence, và kết quả cũ còn hiện sau khi đổi đầu vào. Bảng kết quả dùng HTML đã escape để tương thích máy Windows đang chặn DLL Arrow. Thêm chế độ xem SQL tham chiếu không cần API; đây không phải kết quả model giả lập.
+- Bộ kiểm tra `tests/test_demo.py`: 8 bài qua, gồm giao diện với client kiểm thử, 14 SQL tham chiếu, chặn ghi/multi-statement, timeout và database không tồn tại. HTTP health của demo đạt. Hướng dẫn ở `DEMO.md`, Windows có `run_demo.cmd`.
+- Người dùng xác nhận đã lưu `META_API_KEY` trong Environment, nhưng biến chưa hiện diện trong tiến trình terminal/web của phiên này. Chưa kiểm tra gọi Meta thật. Không có Gemini; không thêm kết quả API mới vào báo cáo.
+- Dependency báo cáo/demo được khai báo và khóa trong `pyproject.toml` + `uv.lock`. Kịch bản video đã sửa cách diễn giải và nhắc đầu ra live có thể thay đổi.
+
+### Kiểm tra ban đầu trước bản hoàn thiện
+
 - Đã đồng bộ `Suryvibegod/xuhuong`, nhánh `main`, commit `f53e8314d58818a14296a3ffebc6958ecf005a28` vào worktree phiên này; giữ nguyên thư mục tài liệu học phần `CO5179_HK261/`.
 - Đã sửa `deliverables/report/build_report.py` đọc dữ liệu từ `experiments/` thay vì đường dẫn cũ `text2sql/results/`. Kiểm tra hàm `load_data()` đọc được 19 cấu hình ở cả CSV và JSON; kiểm tra cú pháp Python đạt.
 - Đã sửa hai đường dẫn slide trong kịch bản video theo bố cục repo hiện tại và xác nhận file đích tồn tại.
