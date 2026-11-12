@@ -4,6 +4,8 @@ Hạn nộp trên LMS: trước 00:00 ngày 12/12/2026 (tức phải xong trong 
 
 ## Tiếp nối ngày 12/11/2026
 
+- Cập nhật sau khi Environment được truyền vào phiên: đã nhận `META_API_KEY` và kiểm tra Meta thật với Ember medium, ba phương pháp trên câu 9/11/15. Chín lượt kiểm tra đều gọi API thành công; sáu trường hợp đọc dữ liệu trùng đáp án tham chiếu. DELETE của fixed/agent bị chặn; refine trả SELECT chỉ đọc. Bằng chứng ở artifacts `co5179/verification/live-meta.json`. Đây là kiểm tra tích hợp trên dữ liệu demo tổng hợp, không bổ sung vào số liệu benchmark BIRD. Demo đã mở lại ở localhost:8503 và HTTP health đạt 200.
+
 - Bản hoàn thiện mới ở artifacts `co5179/report/`: DOCX và PDF 14 trang, đã xuất lại qua Word và xem bản render. Đã sửa nhận định về mức suy luận, chênh lệch giữa model, lỗi đếm/độ chính xác ngữ nghĩa, diễn giải thời gian trung bình, mô tả demo và bố cục bảng/phụ lục. Đây là bản tiếp nối các bảng tổng hợp trong repo; chưa kiểm toán lại log thực nghiệm gốc.
 - Demo đã sửa lỗi `KeyError: vote` khi mở trang, lỗi thiếu key gây văng trang, đáp án chuẩn còn giữ khi sửa evidence, và kết quả cũ còn hiện sau khi đổi đầu vào. Bảng kết quả dùng HTML đã escape để tương thích máy Windows đang chặn DLL Arrow. Thêm chế độ xem SQL tham chiếu không cần API; đây không phải kết quả model giả lập.
 - Bộ kiểm tra `tests/test_demo.py`: 8 bài qua, gồm giao diện với client kiểm thử, 14 SQL tham chiếu, chặn ghi/multi-statement, timeout và database không tồn tại. HTTP health của demo đạt. Hướng dẫn ở `DEMO.md`, Windows có `run_demo.cmd`.

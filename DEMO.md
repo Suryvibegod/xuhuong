@@ -32,6 +32,15 @@ Tám bài kiểm tra dùng database thật và giao diện Streamlit. Các cuộ
 được thay bằng client kiểm thử trong test, không dùng key và không tính phí API.
 Bộ kiểm tra không chứng nhận kết nối Meta thật hoặc EX trên benchmark BIRD.
 
+Để kiểm tra kết nối Meta thật với ba phương pháp trên câu 9, 11 và 15:
+
+```sh
+uv run --locked python scripts/check_demo_live.py --output results/demo-live-check.json
+```
+
+Lệnh này cần `META_API_KEY`, gọi API có tính phí và lưu SQL cùng kết quả kiểm tra.
+Kết quả kiểm tra tích hợp không được cộng vào số liệu benchmark trong báo cáo.
+
 ## Dựng báo cáo
 
 ```sh
