@@ -1,0 +1,16 @@
+{
+  "offline_tests_passed": 8,
+  "reference_queries_passed": 14,
+  "report_table_numeric_consistency": "passed",
+  "report_pdf_pages": 14,
+  "report_layout_review": "rendered and inspected",
+  "slides_per_deck": 18,
+  "slide_notes": "all 36 generated from the common narration",
+  "pptx_structure_validation": "both passed",
+  "recommended": {"model":"muse-ember-1.0","method":"agent","reasoning_effort":"low","checklist":true},
+  "meta_live_verified": true,
+  "live_api_checks_passed": 9,
+  "live_evidence": "live-meta-low-checklist.json",
+  "scope": "Integration checks on synthetic retail data; imported BIRD results are separate",
+  "original_experiment_logs_audited": false
+}

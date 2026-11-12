@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import sys
 import time
+import json
 from html import escape
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -13,6 +14,8 @@ from pathlib import Path
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
+PROJECT = json.loads((ROOT / "project.json").read_text(encoding="utf-8"))
+RECOMMENDED = PROJECT["recommended"]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "demo"))
 
@@ -30,7 +33,7 @@ METHOD_NOTES = {
     "refine": "Câu SQL được chạy thử; nếu lỗi hoặc không ra dòng nào, model xem kết quả và sửa lại.",
     "agent": "Model tự chạy các câu SQL chỉ-đọc để xem dữ liệu thật trước khi chốt câu trả lời.",
 }
-MODELS = {"Muse Spark 1.3 (mạnh)": "muse-spark-1.3-contributor", "Muse Ember 1.0 (rẻ, nhanh)": "muse-ember-1.0"}
+MODELS = {"Muse Ember 1.0": "muse-ember-1.0", "Muse Spark 1.3 Contributor": "muse-spark-1.3-contributor"}
 OUTCOME_TEXT = {
     "correct": ("✅ Đúng", "Kết quả trùng với đáp án."),
     "wrong_result": ("❌ Sai", "Câu SQL chạy được nhưng kết quả khác đáp án."),
@@ -65,16 +68,17 @@ def preset_questions() -> list[dict]:
     return load_questions(ROOT / "demo" / "questions_vi.jsonl")
 
 
-def run_method(method: str, example, model: str, effort: str) -> dict:
+def run_method(method: str, example, model: str, effort: str, checklist: bool = True) -> dict:
     cfg = RunConfig(method=method, model=model, reasoning_effort=effort)
+    cfg.agent["checklist"] = checklist
     start = time.monotonic()
     try:
         key, base_url = api_settings(cfg)
-        llm = LLM(key, base_url, model, effort, cfg.max_completion_tokens, cfg.seed, per_minute=600)
+        llm = LLM(key, base_url, model, effort, cfg.max_completion_tokens, cfg.seed, per_minute=120, max_retries=2, request_timeout_s=90)
         result = METHODS[method](example, llm, cfg)
     except Exception as e:  # shown in the page instead of crashing it
         return {"method": method, "error": f"{type(e).__name__}: {e}"}
-    out = {"method": method, "result": result, "seconds": time.monotonic() - start, "cost": result.usage.cost_usd(model)}
+    out = {"method": method, "checklist": checklist if method == "agent" else False, "result": result, "seconds": time.monotonic() - start, "cost": result.usage.cost_usd(model)}
     try:
         if result.sql:
             out["run"] = execute(example.db_path, result.sql, cfg.sql_timeout_s, max_rows=200)
@@ -105,7 +109,7 @@ def show_trace(result) -> None:
 
 def show_outcome(out: dict, has_gold: bool) -> None:
     method = out["method"]
-    st.subheader(METHOD_LABELS[method])
+    st.subheader("Agent + bảng tự kiểm" if method == "agent" and out.get("checklist") else METHOD_LABELS[method])
     st.caption(METHOD_NOTES[method])
     if "error" in out:
         st.error(f"Gọi model thất bại: {out['error']}")
@@ -146,9 +150,10 @@ def main() -> None:
 
     with st.sidebar:
         st.header("Thiết lập")
-        model = MODELS[st.selectbox("Model", list(MODELS))]
-        effort = st.select_slider("Mức suy luận", ["minimal", "low", "medium", "high"], value="medium")
+        model = MODELS[st.selectbox("Model", list(MODELS), index=list(MODELS.values()).index(RECOMMENDED["model"]))]
+        effort = st.select_slider("Mức suy luận", ["minimal", "low", "medium", "high"], value=RECOMMENDED["reasoning_effort"])
         methods = [m for m in METHOD_LABELS if st.checkbox(METHOD_LABELS[m], value=True, help=METHOD_NOTES[m])]
+        checklist = st.checkbox("Bảng tự kiểm cho Agent", value=RECOMMENDED["checklist"])
         st.divider()
         st.caption("Mọi câu lệnh đều chạy trên kết nối chỉ-đọc, giới hạn thời gian và chỉ chấp nhận SELECT.")
 
@@ -161,7 +166,7 @@ def main() -> None:
     if preset and (question.strip() != preset["question"].strip() or evidence.strip() != preset["evidence"].strip()):
         gold_sql = ""  # the question was edited, the stored answer no longer applies
 
-    inputs = (mode, question, evidence, model, effort, tuple(methods))
+    inputs = (mode, question, evidence, model, effort, tuple(methods), checklist)
     if st.session_state.get("outcome_inputs") != inputs:
         st.session_state.pop("outcomes", None)
 
@@ -184,7 +189,7 @@ def main() -> None:
     if mode == "Chạy model trực tiếp" and st.button("Chạy", type="primary", disabled=not (question.strip() and methods)):
         example = make_example(db_path, schema, question, evidence, gold_sql)
         with st.spinner("Đang hỏi model…"), ThreadPoolExecutor(max_workers=len(methods)) as pool:
-            outcomes = list(pool.map(lambda m: run_method(m, example, model, effort), methods))
+            outcomes = list(pool.map(lambda m: run_method(m, example, model, effort, checklist), methods))
         st.session_state["outcomes"] = (outcomes, bool(gold_sql), gold_sql)
         st.session_state["outcome_inputs"] = inputs
 

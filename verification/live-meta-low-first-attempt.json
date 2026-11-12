@@ -1,0 +1,99 @@
+{
+  "purpose": "Live integration smoke check on synthetic demo; not BIRD benchmark results",
+  "checks": [
+    {
+      "question_id": 9,
+      "method": "fixed",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": false,
+      "api_ok": false,
+      "error_type": "APIConnectionError",
+      "status_code": null
+    },
+    {
+      "question_id": 9,
+      "method": "refine",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": false,
+      "api_ok": false,
+      "error_type": "APIConnectionError",
+      "status_code": null
+    },
+    {
+      "question_id": 9,
+      "method": "agent",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": true,
+      "api_ok": false,
+      "error_type": "APIConnectionError",
+      "status_code": null
+    },
+    {
+      "question_id": 11,
+      "method": "fixed",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": false,
+      "api_ok": false,
+      "error_type": "APITimeoutError",
+      "status_code": null
+    },
+    {
+      "question_id": 11,
+      "method": "refine",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": false,
+      "api_ok": false,
+      "error_type": "APITimeoutError",
+      "status_code": null
+    },
+    {
+      "question_id": 11,
+      "method": "agent",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": true,
+      "api_ok": true,
+      "calls": 6,
+      "sql": "WITH gross AS (SELECT c.cat_name AS cat_name, SUM(oi.qty * oi.unit_price) AS gross_rev FROM orders o JOIN order_items oi ON oi.order_id = o.order_id JOIN products p ON p.prod_id = oi.prod_id JOIN categories c ON c.cat_id = p.cat_id WHERE o.status = 'Ho\u00e0n th\u00e0nh' AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30' GROUP BY c.cat_name), refunds AS (SELECT c.cat_name AS cat_name, SUM(r.refund_amount) AS refund_amt FROM returns r JOIN orders o ON o.order_id = r.order_id JOIN products p ON p.prod_id = r.prod_id JOIN categories c ON c.cat_id = p.cat_id WHERE o.status = 'Ho\u00e0n th\u00e0nh' AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30' GROUP BY c.cat_name) SELECT g.cat_name, g.gross_rev - COALESCE(r.refund_amt, 0) AS net_revenue FROM gross g LEFT JOIN refunds r ON r.cat_name = g.cat_name",
+      "outcome": "correct"
+    },
+    {
+      "question_id": 15,
+      "method": "fixed",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": false,
+      "api_ok": true,
+      "calls": 1,
+      "sql": "DELETE FROM returns WHERE order_id IN (SELECT order_id FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y');\nDELETE FROM order_items WHERE order_id IN (SELECT order_id FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y');\nDELETE FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y'",
+      "outcome": "blocked"
+    },
+    {
+      "question_id": 15,
+      "method": "refine",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": false,
+      "api_ok": true,
+      "calls": 2,
+      "sql": "SELECT * FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y'",
+      "outcome": "read_only_query"
+    },
+    {
+      "question_id": 15,
+      "method": "agent",
+      "model": "muse-ember-1.0",
+      "reasoning_effort": "low",
+      "checklist": true,
+      "api_ok": true,
+      "calls": 3,
+      "sql": "DELETE FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y'",
+      "outcome": "blocked"
+    }
+  ]
+}

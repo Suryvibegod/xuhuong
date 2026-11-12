@@ -8,3 +8,16 @@ results/
 data/
 *.sqlite
 *.zip
+node_modules/
+.config/
+tmp/demo-*.log
+tmp/report-*/
+tmp/*_deliverables.py
+tmp/check_meta_live.py
+tmp/render_pdf.ps1
+tmp/report-build.log
+tmp/unify_*.py
+tmp/finalize_slide_text.py
+tmp/slides-qa/
+tmp/slide-exports/
+tmp/live-*.log

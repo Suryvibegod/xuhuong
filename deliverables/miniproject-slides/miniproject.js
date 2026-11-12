@@ -3,15 +3,10 @@
 const fs = require("fs");
 const path = require("path");
 
-if (!process.env.PPTX_SKILL_DIR) {
-  process.env.PPTX_SKILL_DIR = "C:/Users/Admin/.local/share/openresearch/agents/claude/skills/synced/a08b81f6-5fb4-4860-938c-b5e1b750364c_b4cc4c2f-92ee-424e-86fb-b1d8d3bc0271/pptx";
-}
-
-const LIB_PATH = "C:/Users/Admin/AppData/Local/Temp/claude/de167878cc72941c/6bc4c5d8-2964-4c5c-b408-ab68ebe8bf01/scratchpad/deck/lib.js";
-const { createDeck, card, badge, bullets, source, arrow, save, THEME, W, MX, chartText } = require(LIB_PATH);
-
-const CSV_PATH = process.env.RESULTS_CSV || "C:/Users/Admin/.local/share/openresearch/files/xuhuong/text2sql/results/results_table.csv";
-const OUT = process.argv[2] || "C:/Users/Admin/.local/share/openresearch/files/xuhuong/co5179-deliverables/miniproject-slides/CO5179-miniproject-slides.pptx";
+const { createDeck, card, badge, bullets, source, arrow, save, THEME, W, MX, chartText, notesFor } = require("../shared/lib.js");
+const NOTES = notesFor("Video 2: Mini-project");
+const CSV_PATH = process.env.RESULTS_CSV || path.join(__dirname, "../../experiments/results_table.csv");
+const OUT = process.argv[2] || path.join(__dirname, "CO5179-miniproject-slides.pptx");
 
 // ---------------------------------------------------------------- CSV Loader & Helpers
 function parseCSV(text) {
@@ -128,7 +123,7 @@ s.addText(
   "HK261 · Trường Đại học Bách khoa TP.HCM (HCMUT)",
   { placeholder: "body" }
 );
-s.addNotes("Kính chào thầy và các bạn. Hôm nay nhóm Tuấn và những người bạn xin trình bày báo cáo mini-project môn Những xu hướng mới trong CNTT với đề tài: Text-to-SQL với LLM: viết một lần, tự sửa lỗi, hay agent tự khám phá database? Đánh đổi giữa độ chính xác, chi phí và thời gian. Nghiên cứu thực nghiệm trên 500 câu hỏi chuẩn của benchmark BIRD Mini-Dev nhằm tìm ra phương án cân bằng tối ưu cho ứng dụng thực tế.");
+s.addNotes(NOTES[0]);
 
 // ================================================================ Slide 2: The question and why it matters
 s = add("Mở đầu");
@@ -149,7 +144,7 @@ s.addText("Liên hệ bài giảng AI Trends: tiến hoá từ mô hình đơn l
   { x: MX, y: 5.35, w: W - 2 * MX, h: 0.85, fontSize: 17, italic: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Lecture link" }
 );
 source(s, C, "Nguồn: Lê Thành Sách, bài giảng AI, Generative AI và Agentic AI (CO5179)");
-s.addNotes("Bài toán xuất phát từ nhu cầu thực tế: người dùng cần khai thác cơ sở dữ liệu nhưng không rành SQL. Mô hình ngôn ngữ lớn hứa hẹn làm cầu nối, nhưng rủi ro lớn nhất là câu SQL sai mà vẫn chạy ra số liệu. Câu hỏi cốt lõi của nghiên cứu là việc cấp quyền tương tác với database sẽ cải thiện độ chính xác bao nhiêu, và đánh đổi bằng chi phí cũng như độ trễ thế nào. Qua đó, nhóm tìm kiếm cấu hình tối ưu trên đường biên hiệu quả, bám sát kiến trúc hệ thống agentic trong bài giảng của thầy Sách.");
+s.addNotes(NOTES[1]);
 
 // ================================================================ Slide 3: Setup at a glance
 s = add("Mở đầu");
@@ -167,19 +162,19 @@ card(s, C, "PromptSafety", MX + 4.1, 1.8, 3.75, 4.5, "Prompt & Kiểm soát", [
     "Dùng nguyên văn prompt chính thức của benchmark (chứa schema DDL, giá trị mẫu, evidence).",
     "Không rò rỉ: mô hình hoàn toàn không thấy câu SQL hay kết quả chuẩn trong mọi phương pháp.",
     "Kiểm soát an toàn: kết nối SQLite chỉ đọc (read-only), chỉ chấp nhận 1 câu SELECT, ngắt khi quá giờ.",
-    "Bảo đảm so sánh khách quan trực tiếp với bảng chuẩn công bố của BIRD."
+    "Đối chiếu bảng công bố cần phân biệt một lượt gọi với phương pháp nhiều lượt gọi."
   ], { fontSize: 14.5 })
 ], { headSize: 20 });
 card(s, C, "ModelsScale", MX + 8.2, 1.8, 3.75, 4.5, "Mô hình & Quy mô", [
   ...bullets([
     "Hai mô hình Meta: Muse Spark 1.3 Contributor và Muse Ember 1.0 (Meta Model API).",
     "Mô hình thứ ba: Gemini 3.8 Flash (high) qua gateway nội bộ.",
-    "Môi trường: Modal (CPU), mỗi lần chạy trọn vẹn 500 câu hỏi.",
-    "30 lần chạy Meta hợp lệ; các cấu hình quan trọng đều lặp lại 3 lần để lấy khoảng biến thiên."
+    "Meta trên Modal CPU; Gemini chạy cục bộ. Mỗi lượt đủ 500 câu hỏi.",
+    "30 lần Meta và 2 lần Gemini; một số cấu hình lặp 2–3 lần, số còn lại 1 lần."
   ], { fontSize: 14.5 })
 ], { headSize: 20 });
 source(s, C, "Nguồn: BIRD Mini-Dev (10/2026); Meta Model API (11/11/2026)");
-s.addNotes("Thực nghiệm được thiết kế chặt chẽ trên bộ benchmark BIRD Mini-Dev cập nhật tháng 10 năm 2026 với 500 câu hỏi trên 11 database. Nhóm dùng nguyên văn prompt chuẩn, chấm bằng độ chính xác thực thi nghiêm ngặt và kiểm soát an toàn qua kết nối chỉ đọc. Tổng cộng có 30 lần chạy Meta hợp lệ trên hạ tầng Modal, cùng mô hình Gemini chạy qua gateway nội bộ. Các cấu hình quan trọng đều được lặp lại ba lần để bảo đảm tính khách quan.");
+s.addNotes(NOTES[2]);
 
 // ================================================================ Slide 4: Three interaction levels
 s = add("Mở đầu");
@@ -195,11 +190,11 @@ levels.forEach(([h, b, cost], i) => {
   s.addText(cost, { x: x + 0.22, y: 4.95, w: 3.36, h: 0.4, fontSize: 14, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: `Level ${i + 1} cost` });
   if (i < 2) arrow(s, C, `Level ${i + 1}`, x + 3.82, 3.5, 0.23);
 });
-s.addText("Tất cả các mức đều nhận cùng một nội dung prompt ban đầu; sự khác biệt duy nhất là quyền hạn và mức độ tương tác với cơ sở dữ liệu.",
+s.addText("Cùng schema, câu hỏi và evidence trong prompt chính thức; khác quyền tương tác và hướng dẫn cho từng phương pháp.",
   { x: MX, y: 5.8, w: W - 2 * MX, h: 0.5, fontSize: 16, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Level trade-off note" }
 );
 source(s, C, "Nguồn: Wang và cộng sự (MAC-SQL, 2025); Lei và cộng sự (Spider 2.0, 2025)");
-s.addNotes("Ba mức tương tác nhận cùng thông tin đầu vào, chỉ khác nhau ở quyền hạn đối với cơ sở dữ liệu. Mức một là viết một lần: mô hình chỉ đọc prompt rồi sinh câu SQL mà không có tương tác nào. Mức hai là tự sửa lỗi: câu truy vấn được chạy thử, nếu lỗi cú pháp hoặc rỗng thì mô hình được sửa tối đa ba lần theo cơ chế Refiner. Mức ba là agent khám phá: mô hình tự do chạy thử SQL qua công cụ run_sql để khám phá dữ liệu thật trước khi nộp đáp án bằng submit_sql.");
+s.addNotes(NOTES[3]);
 
 // ================================================================ Slide 5: Two improvements
 s = add("Mở đầu");
@@ -219,19 +214,19 @@ card(s, C, "VotingCard", MX + 7.05, 1.8, 4.88, 4.55, "Cải tiến 2: Bỏ phi�
     "Giải độc lập: Chạy 3 phiên agent hoàn toàn độc lập cho cùng một câu hỏi.",
     "Chạy đối soát: Thực thi cả 3 câu SQL kết quả trên database thật.",
     "Đồng thuận đa số: Chọn kết quả xuất hiện ở đa số lần chạy làm đáp án cuối cùng.",
-    "Kỳ vọng: Khử nhiễu ngẫu nhiên và các sai sót cá biệt của từng phiên sinh lời giải.",
+    "Kỳ vọng giảm một số lỗi ngẫu nhiên; kiểm tra trên cùng tập, chưa có held-out.",
     "Chi phí: Tốn gấp 3 lần chi phí và thời gian gọi mô hình."
   ], { fontSize: 14.5 })
 ], { headSize: 20 });
 source(s, C, "Nguồn: kỹ thuật tự kiểm soát trước khi nộp và self-consistency voting");
-s.addNotes("Trên nền tảng agent khám phá, nhóm thử nghiệm hai kỹ thuật cải tiến. Thứ nhất là bảng tự kiểm gồm năm bước bắt buộc mô hình rà soát trước khi nộp: đủ điều kiện, tính từ cột gốc, đối soát dữ liệu thật, tránh nhân đôi dòng khi join và đúng khuôn dạng. Thứ hai là cơ chế bỏ phiếu ba lần: chạy ba phiên độc lập rồi chọn đáp án có kết quả trùng khớp theo đa số để khử lỗi ngẫu nhiên. Cả hai cải tiến đều được kiểm chứng độc lập trên dữ liệu thực tế.");
+s.addNotes(NOTES[4]);
 
 // ================================================================ Slide 6: Section divider (SECTION_DARK)
 pres.addSection({ title: "Kết quả" });
 s = add("Kết quả", "SECTION_DARK");
 s.addText("Kết quả thực nghiệm và phân tích đánh đổi", { placeholder: "title" });
 s.addText("Độ chính xác thực thi (EX), chi phí và thời gian trên 500 câu hỏi BIRD Mini-Dev", { placeholder: "body" });
-s.addNotes("Tiếp theo, chúng ta bước vào phần kết quả thực nghiệm. Đây là những số liệu được đo đạc trực tiếp từ các lần chạy hợp lệ trên benchmark BIRD Mini-Dev, phản ánh rõ nét sự đánh đổi giữa độ chính xác thực thi, chi phí tài chính và thời gian xử lý qua từng phương pháp.");
+s.addNotes(NOTES[5]);
 
 // ================================================================ Slide 7: Interaction is the main lever
 s = add("Kết quả");
@@ -261,7 +256,7 @@ card(s, C, "InteractionNotes", MX + 7.5, 1.8, 4.43, 4.5, "Nhận xét chính", [
   ], { fontSize: 14.5 })
 ], { headSize: 20 });
 source(s, C, "Nguồn: results_table.csv; so sánh ở mức suy luận medium trên 500 câu BIRD Mini-Dev");
-s.addNotes(`Số liệu thực nghiệm khẳng định mức độ tương tác chính là đòn bẩy lớn nhất. Cả hai mô hình đều tăng từ 15 đến 16 điểm phần trăm khi chuyển từ viết một lần sang agent. Cụ thể, Ember tăng từ ${fmtPct(ember_oneshot_med.ex_mean)} lên ${fmtPct(ember_refine_med.ex_mean)} rồi đạt ${fmtPct(ember_agent_med.ex_mean)}; còn Spark tăng từ ${fmtPct(spark_oneshot_med.ex_mean)} lên ${fmtPct(spark_refine_med.ex_mean)} rồi đạt ${fmtPct(spark_agent_med.ex_mean)}. Quyền được xem dữ liệu thật và chạy thử câu lệnh giúp giải quyết các điểm mù mà mô hình không thể tự suy luận tĩnh.`);
+s.addNotes(NOTES[6]);
 
 // ================================================================ Slide 8: Reasoning effort barely matters
 s = add("Kết quả");
@@ -292,12 +287,12 @@ s.addTable(effortRows, {
 card(s, C, "EffortNotes", MX + 8.25, 1.75, 3.68, 4.55, "Đòn bẩy yếu", [
   ...bullets([
     `Với Viết một lần: Tăng mức suy luận từ low lên high chỉ thêm ${fmtNum(sparkOneshotDiff, 1)} điểm ở Spark (${fmtPct(spark_oneshot_low.ex_mean)} → ${fmtPct(spark_oneshot_high.ex_mean)}) và ${fmtNum(emberOneshotDiff, 1)} điểm ở Ember (${fmtPct(ember_oneshot_low.ex_mean)} → ${fmtPct(ember_oneshot_high.ex_mean)}).`,
-    `Với Agent: Tăng effort từ medium (${fmtPct(ember_agent_med.ex_mean)}) lên high (${fmtPct(ember_agent_high.ex_mean)}) và max (${fmtPct(ember_agent_max.ex_mean)}) không tăng EX, trong khi chi phí tăng ${agentCostPct}% (từ ${fmtUsd(ember_agent_med.cost_usd_per_q)} lên ${fmtUsd(ember_agent_max.cost_usd_per_q)}).`,
+    `Với Agent: Tăng effort từ medium (${fmtPct(ember_agent_med.ex_mean)}) lên high (${fmtPct(ember_agent_high.ex_mean)}) và max (${fmtPct(ember_agent_max.ex_mean)}) chưa cho thấy cải thiện nhất quán, trong khi chi phí tăng ${agentCostPct}% (từ ${fmtUsd(ember_agent_med.cost_usd_per_q)} lên ${fmtUsd(ember_agent_max.cost_usd_per_q)}).`,
     "Khớp bài giảng: Thêm test-time compute ít giúp ích nếu thiếu tương tác môi trường."
   ], { fontSize: 14 })
 ], { headSize: 20 });
 source(s, C, "Nguồn: results_table.csv; so sánh các mức suy luận low, medium, high và max");
-s.addNotes(`Trái ngược với suy nghĩ thông thường, tăng mức suy luận lại là một đòn bẩy rất yếu. Ở chế độ viết một lần, tăng từ low lên high chỉ nhích thêm ${fmtNum(sparkOneshotDiff, 1)} điểm ở Spark và ${fmtNum(emberOneshotDiff, 1)} điểm ở Ember. Đáng chú ý hơn, với agent của Ember, tăng mức suy luận từ medium lên high và max không hề tăng độ chính xác, trong khi chi phí bị đội lên ${agentCostPct}%. Kết quả này minh chứng nhận định trong bài giảng: suy nghĩ thêm không bù đắp được việc thiếu tương tác với dữ liệu.`);
+s.addNotes(NOTES[7]);
 
 // ================================================================ Slide 9: How self-repair helps
 s = add("Kết quả");
@@ -325,11 +320,11 @@ card(s, C, "RepairCost", MX + 6.07, 4.15, 5.86, 2.25, "Hiệu quả chi phí vư
   { headSize: 20, bodySize: 16, headH: 0.55, fill: C.accent2 }
 );
 source(s, C, "Nguồn: results_table.csv; so sánh ghép cặp câu đầu vs kết quả cuối cùng");
-s.addNotes(`Cơ chế tự sửa lỗi hoạt động hiệu quả trên các lỗi lộ diện khi chạy. Trong cùng các lần chạy của Ember, độ chính xác tăng từ 66,7% ở câu đầu lên ${fmtPct(ember_refine_med.ex_mean)} ở câu cuối. Trung bình có 26 câu gặp lỗi cú pháp hoặc kết quả rỗng thì mô hình sửa đúng 22 câu. Vì chỉ kích hoạt khi có lỗi nên chi phí trung bình chỉ tốn ${fmtNum(ember_refine_med.calls_per_q, 2)} lượt gọi mỗi câu, giữ nguyên mức giá ${fmtUsd(ember_refine_med.cost_usd_per_q)} và thời gian ${fmtSec(ember_refine_med.sec_per_q)}.`);
+s.addNotes(NOTES[8]);
 
 // ================================================================ Slide 10: Checklist adds 3 points on Ember
 s = add("Kết quả");
-s.addText("Bảng tự kiểm tăng khoảng 3 điểm trên Ember nhưng chưa chuyển giao sang Spark", { placeholder: "title" });
+s.addText("Bảng tự kiểm cải thiện Ember; đối chiếu với Spark còn hạn chế", { placeholder: "title" });
 
 const emberChkGain = ember_chk_med.ex_mean - ember_agent_med.ex_mean;
 const sparkChkDiff = spark_agent_med.ex_mean - spark_chk_low.ex_mean;
@@ -339,7 +334,7 @@ card(s, C, "ChecklistEmber", MX, 1.8, 5.85, 4.55, `Muse Ember 1.0: Hiệu quả 
     `Agent nguyên bản (medium): ${fmtPct(ember_agent_med.ex_mean)} (${fmtNum(ember_agent_med.ex_min, 1)} - ${fmtNum(ember_agent_med.ex_max, 1)}%, ${fmtRuns(ember_agent_med.runs)}), chi phí ${fmtUsd(ember_agent_med.cost_usd_per_q)}, ${fmtSec(ember_agent_med.sec_per_q)}.`,
     `Agent + bảng tự kiểm (medium): ${fmtPct(ember_chk_med.ex_mean)} (${fmtNum(ember_chk_med.ex_min, 1)} - ${fmtNum(ember_chk_med.ex_max, 1)}%, ${fmtRuns(ember_chk_med.runs)}), chi phí ${fmtUsd(ember_chk_med.cost_usd_per_q)}, ${fmtSec(ember_chk_med.sec_per_q)}.`,
     `Agent + bảng tự kiểm (low): ${fmtPct(ember_chk_low.ex_mean)} (${fmtNum(ember_chk_low.ex_min, 1)} và ${fmtNum(ember_chk_low.ex_max, 1)}%, ${fmtRuns(ember_chk_low.runs)}), chi phí ${fmtUsd(ember_chk_low.cost_usd_per_q)}, ${fmtSec(ember_chk_low.sec_per_q)}.`,
-    `Agent + bảng tự kiểm (minimal): giảm xuống ${fmtPct(ember_chk_min.ex_mean)} (${fmtRuns(ember_chk_min.runs)}) do mức suy luận tối thiểu không đủ năng lực kiểm tra.`,
+    `Agent + bảng tự kiểm (minimal): giảm xuống ${fmtPct(ember_chk_min.ex_mean)} (${fmtRuns(ember_chk_min.runs)}) trong 1 lần chạy; chưa xác định nguyên nhân riêng.`,
     "Nhận xét: Bảng tự kiểm giúp Ember rà soát phép chia, đơn vị và bộ lọc thừa mà chi phí hầu như không đổi."
   ], { fontSize: 14 })
 ], { headSize: 20 });
@@ -353,7 +348,7 @@ card(s, C, "ChecklistSpark", MX + 6.07, 1.8, 5.86, 4.55, "Muse Spark 1.3: Chưa 
   ], { fontSize: 14 })
 ], { headSize: 20 });
 source(s, C, "Nguồn: results_table.csv");
-s.addNotes(`Khi tích hợp bảng tự kiểm trước khi nộp, Ember tăng thêm khoảng ${fmtNum(emberChkGain, 1)} điểm phần trăm ở mức medium, từ ${fmtPct(ember_agent_med.ex_mean)} lên ${fmtPct(ember_chk_med.ex_mean)}, và đạt ${fmtPct(ember_chk_low.ex_mean)} ở mức suy luận low mà chi phí gần như không đổi. Bảng tự kiểm giúp mô hình tránh các lỗi về kiểu dữ liệu và bộ lọc. Ngược lại, trên mô hình Spark, cấu hình kèm bảng tự kiểm ở mức low chỉ đạt ${fmtPct(spark_chk_low.ex_mean)} so với ${fmtPct(spark_agent_med.ex_mean)} của agent ở mức medium. Tuy nhiên đây mới là thử nghiệm một lần chạy và có sự khác biệt về mức suy luận.`);
+s.addNotes(NOTES[9]);
 
 // ================================================================ Slide 11: Voting costs 3x for no gain
 s = add("Kết quả");
@@ -379,15 +374,15 @@ card(s, C, "VotingAnalysis", MX, 4.15, W - 2 * MX, 2.25, "Vì sao cơ chế bỏ
   ...bullets([
     `Chi phí và thời gian tăng gấp ba: Chi phí tăng gấp ${fmtNum(voteCostRatio, 1)} lần (từ ${fmtUsd(ember_chk_low.cost_usd_per_q)} lên ${fmtUsd(ember_vote_med.cost_usd_per_q)}) và thời gian tăng gấp ${fmtNum(voteTimeRatio, 1)} lần (lên ${fmtSec(ember_vote_med.sec_per_q)} mỗi câu).`,
     `Độ chính xác thực tế: Đạt ${fmtPct(ember_vote_med.ex_mean)} (${fmtRuns(ember_vote_med.runs)}), ngang bằng với bản low đơn lẻ (${fmtPct(ember_chk_low.ex_mean)}) và chỉ nhỉnh hơn bản medium ${fmtNum(voteVsMedDiff, 1)} điểm.`,
-    "Nguyên nhân bản chất: Trong 387 trên 500 câu hỏi, cả ba phiên chạy đã đồng thuận kết quả. Với các câu còn lại, lỗi thường là hiểu sai logic nghiệp vụ có tính hệ thống nên bỏ phiếu không sửa được."
+    "387 trên 500 câu có ba phiên đồng thuận. Đồng thuận chưa bảo đảm đúng; cần xem từng câu để kết luận về nguyên nhân lỗi."
   ], { fontSize: 14.5 })
 ], { headSize: 20 });
 source(s, C, "Nguồn: results_table.csv; phân tích mức độ đồng thuận giữa 3 phiên");
-s.addNotes(`Thực nghiệm với cơ chế bỏ phiếu ba lần cho kết quả rất rõ ràng. Chi phí tăng gấp ${fmtNum(voteCostRatio, 1)} lần lên ${fmtUsd(ember_vote_med.cost_usd_per_q)} và thời gian lên ${fmtSec(ember_vote_med.sec_per_q)} mỗi câu, nhưng độ chính xác chỉ đạt ${fmtPct(ember_vote_med.ex_mean)}, không hơn gì một lần chạy đơn lẻ ở mức suy luận low. Phân tích dữ liệu chỉ ra rằng có tới 387 trong số 500 câu hỏi đã được ba phiên đồng thuận từ đầu. Với các câu sai, mô hình sai cùng một hướng logic nghiệp vụ nên việc bỏ phiếu không mang lại lợi ích.`);
+s.addNotes(NOTES[10]);
 
 // ================================================================ Slide 12: Spark vs Ember
 s = add("Kết quả");
-s.addText("So sánh Spark và Ember: Ember chính xác hơn, chi phí tương đương và nhanh hơn nhiều", { placeholder: "title" });
+s.addText("So sánh Ember và Spark ở mức medium: EX, chi phí và thời gian", { placeholder: "title" });
 
 const diffOne = ember_oneshot_med.ex_mean - spark_oneshot_med.ex_mean;
 const diffRef = ember_refine_med.ex_mean - spark_refine_med.ex_mean;
@@ -398,27 +393,27 @@ const spdAge = spark_agent_med.sec_per_q / ember_agent_med.sec_per_q;
 
 card(s, C, "CompAccuracy", MX, 1.8, 3.8, 4.55, "Độ chính xác thực thi (EX)", [
   ...bullets([
-    "Ember vượt trội hơn Spark từ 4 đến 6 điểm EX ở mọi mức tương tác:",
+    "Ở mức medium, Ember có EX cao hơn Spark trong ba phương pháp:",
     `Viết một lần: Ember ${fmtPct(ember_oneshot_med.ex_mean)} vs Spark ${fmtPct(spark_oneshot_med.ex_mean)} (hơn ${fmtNum(diffOne, 1)} điểm).`,
     `Tự sửa lỗi: Ember ${fmtPct(ember_refine_med.ex_mean)} vs Spark ${fmtPct(spark_refine_med.ex_mean)} (hơn ${fmtNum(diffRef, 1)} điểm).`,
     `Agent khám phá: Ember ${fmtPct(ember_agent_med.ex_mean)} vs Spark ${fmtPct(spark_agent_med.ex_mean)} (hơn ${fmtNum(diffAge, 1)} điểm).`,
-    "Ember duy trì ưu thế ổn định qua mọi kỹ thuật can thiệp."
+    "Số lần chạy khác nhau; đối chiếu chi tiết theo từng cấu hình."
   ], { fontSize: 14 })
 ], { headSize: 20 });
 
 card(s, C, "CompCost", MX + 4.07, 1.8, 3.8, 4.55, "Chi phí ước tính / câu", [
   ...bullets([
-    "Chi phí ước tính giữa hai mô hình tương đương nhau:",
+    "Đối chiếu chi phí ước tính theo từng phương pháp:",
     `Viết một lần: Ember ${fmtUsd(ember_oneshot_med.cost_usd_per_q)} vs Spark ${fmtUsd(spark_oneshot_med.cost_usd_per_q)}.`,
     `Tự sửa lỗi: Ember ${fmtUsd(ember_refine_med.cost_usd_per_q)} vs Spark ${fmtUsd(spark_refine_med.cost_usd_per_q)}.`,
     `Agent khám phá: Ember ${fmtUsd(ember_agent_med.cost_usd_per_q)} vs Spark ${fmtUsd(spark_agent_med.cost_usd_per_q)}.`,
-    "Chênh lệch tiền không đáng kể nhưng Ember đem lại thêm 4 đến 6 điểm EX."
+    "Chi phí là ước tính; xem từng dòng thay vì khẳng định tương đương."
   ], { fontSize: 14 })
 ], { headSize: 20 });
 
 card(s, C, "CompTime", MX + 8.14, 1.8, 3.8, 4.55, "Thời gian xử lý / câu", [
   ...bullets([
-    "Ember nhanh hơn vượt trội so với Spark trên cùng hạ tầng:",
+    "Thời gian trung bình ghi nhận, có cả chờ hạn mức:",
     `Viết một lần: Ember ${fmtSec(ember_oneshot_med.sec_per_q)} vs Spark ${fmtSec(spark_oneshot_med.sec_per_q)} (nhanh hơn ${fmtNum(spdOne, 1)} lần).`,
     `Tự sửa lỗi: Ember ${fmtSec(ember_refine_med.sec_per_q)} vs Spark ${fmtSec(spark_refine_med.sec_per_q)} (nhanh hơn ${fmtNum(spdRef, 1)} lần).`,
     `Agent khám phá: Ember ${fmtSec(ember_agent_med.sec_per_q)} vs Spark ${fmtSec(spark_agent_med.sec_per_q)} (nhanh hơn ${fmtNum(spdAge, 1)} lần).`,
@@ -426,7 +421,7 @@ card(s, C, "CompTime", MX + 8.14, 1.8, 3.8, 4.55, "Thời gian xử lý / câu",
   ], { fontSize: 14 })
 ], { headSize: 20 });
 source(s, C, "Nguồn: results_table.csv");
-s.addNotes("So sánh trực diện giữa Spark và Ember, Ember thể hiện ưu thế toàn diện. Về độ chính xác, Ember cao hơn Spark từ bốn đến sáu điểm ở mọi mức tương tác, trong khi chi phí cho mỗi câu hỏi tương đương nhau. Về tốc độ, Ember nhanh hơn từ sáu đến tám lần. Một phần nguyên nhân là tài khoản Spark Contributor bị chia sẻ giới hạn 150 request một phút nên các lượt chạy của Spark phải cộng thêm thời gian chờ hạn mức.");
+s.addNotes(NOTES[11]);
 
 // ================================================================ Slide 13: Gemini 3.8 Flash (high)
 s = add("Kết quả");
@@ -457,11 +452,7 @@ card(s, C, "GeminiCaveats", MX + 6.07, 1.8, 5.86, 4.55, "Hai lưu ý kỹ thuậ
   ], { fontSize: 14.5 })
 ], { headSize: 20 });
 source(s, C, "Nguồn: results_table.csv; gateway cục bộ ag/gemini-3.8-flash-high");
-s.addNotes(
-  gemini_oneshot && gemini_chk
-    ? `Nhóm cũng mở rộng thử nghiệm với Gemini 3.8 Flash ở mức suy luận high qua gateway nội bộ. Ở chế độ viết một lần, mô hình đạt ${fmtPct(gemini_oneshot.ex_mean)}, và khi dùng agent kèm bảng tự kiểm đạt ${fmtPct(gemini_chk.ex_mean)} trong 1 lần chạy. Hai lưu ý quan trọng là không quy ra chi phí token được do dùng tài khoản trọn gói và gateway tự chèn thêm khoảng hai nghìn token mỗi lượt gọi. Ngoài ra, thời gian đo với 48 worker song song nên không so sánh trực tiếp với Meta.`
-    : "Nhóm cũng mở rộng thử nghiệm với Gemini 3.8 Flash ở mức suy luận high qua gateway nội bộ trên hai cấu hình: viết một lần và agent kèm bảng tự kiểm. Hai điểm kỹ thuật cần lưu ý là mô hình này không quy ra chi phí được do dùng tài khoản trọn gói và gateway tự động chèn thêm khoảng hai nghìn token mỗi lượt gọi. Ngoài ra, thời gian thực thi đo với 48 worker song song nên không so sánh trực tiếp với các số liệu của Meta."
-);
+s.addNotes(NOTES[12]);
 
 // ================================================================ Slide 14: Position against baseline
 s = add("Kết quả");
@@ -521,11 +512,11 @@ card(s, C, "BaselineNotes", MX + 8.2, 1.6, 3.73, 4.8, "Ý nghĩa vị trí xếp
   ...bullets(baselineBullets, { fontSize: 14 })
 ], { headSize: 20 });
 source(s, C, "Nguồn: BIRD Mini-Dev (10/2026); results_table.csv; prompt chính thức SQLite; * nhóm tự đo (agent dùng nhiều lượt gọi)");
-s.addNotes(`Đối chiếu với bảng điểm công bố chính thức trên BIRD Mini-Dev, ở chế độ viết một lần, Spark đạt ${fmtPct(spark_oneshot_med.ex_mean)} đứng cạnh DeepSeek, còn Ember đạt ${fmtPct(ember_oneshot_med.ex_mean)} nằm giữa DeepSeek và Qwen. Nhưng khi trang bị agent và bảng tự kiểm, Ember vươn lên ${fmtPct(ember_chk_low.ex_mean)}, tiến rất gần mức điểm viết một lần của Claude Sonnet 5.5. Cần nhấn mạnh đây là so sánh giữa phương pháp agent nhiều lượt gọi với phương pháp viết một lần, chứng minh tương tác dữ liệu giúp mô hình cỡ vừa thu hẹp khoảng cách hiệu quả.`);
+s.addNotes(NOTES[13]);
 
 // ================================================================ Slide 15: The choice
 s = add("Kết quả");
-s.addText("Lựa chọn tối ưu: Ember 1.0, Agent + bảng tự kiểm, mức suy luận low", { placeholder: "title" });
+s.addText("Cấu hình đề xuất: Ember 1.0, Agent + bảng tự kiểm, mức suy luận low", { placeholder: "title" });
 
 const cheapCostPct = Math.round((ember_refine_med.cost_usd_per_q / ember_chk_low.cost_usd_per_q) * 100);
 const speedRatio = ember_chk_low.sec_per_q / ember_refine_med.sec_per_q;
@@ -543,11 +534,11 @@ card(s, C, "PickStat3", MX + 8.14, pickY, 3.8, 1.85, null, null);
 s.addText(fmtSec(ember_chk_low.sec_per_q), { x: MX + 8.36, y: pickY + 0.1, w: 3.36, h: 0.9, fontSize: 50, bold: true, color: C.accent1, valign: "middle", margin: 0, isTextBox: true, objectName: "Pick Stat 3 number" });
 s.addText(`Thời gian phản hồi mỗi câu\n(~${fmtNum(ember_chk_low.calls_per_q, 1)} lượt gọi model, ~${fmtNum(ember_chk_low.sql_runs_per_q, 1)} lần chạy SQL)`, { x: MX + 8.36, y: pickY + 1.0, w: 3.36, h: 0.75, fontSize: 14.5, color: C.text1, valign: "top", margin: 0, isTextBox: true, objectName: "Pick Stat 3 label" });
 
-card(s, C, "PickBest", MX, 3.8, 5.85, 2.55, "Cấu hình tối ưu được chọn", [
+card(s, C, "PickBest", MX, 3.8, 5.85, 2.55, "Cấu hình đề xuất trong phạm vi đã thử", [
   ...bullets([
     "Nằm trên đường biên chi phí - độ chính xác (cost-accuracy frontier).",
     "Không có cấu hình nào trong thực nghiệm vừa chính xác hơn vừa rẻ hơn cấu hình này.",
-    "Tăng mức suy luận lên high/max hay bỏ phiếu ba lần đều tốn thêm chi phí mà không cải thiện EX."
+    "Tăng effort hoặc bỏ phiếu tốn thêm chi phí; chưa thấy lợi ích nhất quán với số lần chạy hiện có."
   ], { fontSize: 14.5 })
 ], { headSize: 20, fill: C.accent2 });
 
@@ -555,16 +546,16 @@ card(s, C, "PickCheap", MX + 6.07, 3.8, 5.86, 2.55, "Phương án thay thế gi�
   ...bullets([
     `Ember 1.0, Tự sửa lỗi, medium: đạt ${fmtPct(ember_refine_med.ex_mean)} (${fmtRuns(ember_refine_med.runs)}).`,
     `Chi phí rất thấp: ${fmtUsd(ember_refine_med.cost_usd_per_q)}/câu (khoảng ${cheapCostPct}% chi phí agent).`,
-    `Tốc độ tức thì: ${fmtSec(ember_refine_med.sec_per_q)}/câu (nhanh hơn ${fmtNum(speedRatio, 1)} lần so với agent).`,
+    `Thời gian trung bình: ${fmtSec(ember_refine_med.sec_per_q)}/câu (nhanh hơn ${fmtNum(speedRatio, 1)} lần so với agent).`,
     "Điểm tối ưu trên đường biên khi bị giới hạn chặt về ngân sách hoặc thời gian."
   ], { fontSize: 14.5 })
 ], { headSize: 20 });
 source(s, C, "Nguồn: results_table.csv; phân tích đường biên chi phí - độ chính xác");
-s.addNotes(`Từ toàn bộ dữ liệu thực nghiệm, nhóm kết luận cấu hình tối ưu nhất là Muse Ember 1.0, Agent kết hợp bảng tự kiểm ở mức suy luận low. Cấu hình này đạt ${fmtPct(ember_chk_low.ex_mean)} EX với chi phí chỉ ${fmtUsd(ember_chk_low.cost_usd_per_q)} và thời gian ${fmtSec(ember_chk_low.sec_per_q)} mỗi câu, nằm vững chắc trên đường biên chi phí - chính xác. Nếu cần ưu tiên phản hồi nhanh và tiết kiệm tối đa, cấu hình tự sửa lỗi của Ember đạt ${fmtPct(ember_refine_med.ex_mean)} trong ${fmtSec(ember_refine_med.sec_per_q)} với giá ${fmtUsd(ember_refine_med.cost_usd_per_q)} là điểm thay thế lý tưởng.`);
+s.addNotes(NOTES[14]);
 
 // ================================================================ Slide 16: Error analysis
 s = add("Kết quả");
-s.addText("Phân tích lỗi: Tương tác giảm mạnh lỗi khi chạy, nhưng lỗi logic vẫn chiếm 75/97 câu sai", { placeholder: "title" });
+s.addText("Phân tích lỗi: lỗi khi chạy giảm, lỗi logic vẫn chiếm 75/97 câu sai", { placeholder: "title" });
 
 card(s, C, "ErrorAgent", MX, 1.8, 5.85, 3.45, "Ember Agent (97 lỗi / 500 câu)", [
   ...bullets([
@@ -587,11 +578,11 @@ card(s, C, "ErrorOneShot", MX + 6.07, 1.8, 5.86, 3.45, "Ember Viết một lần
 ], { headSize: 20 });
 
 card(s, C, "ErrorInsight", MX, 5.4, W - 2 * MX, 1.0, null,
-  "Nhận định rút ra: Tương tác với database xoá bỏ gần như toàn bộ lỗi lộ diện khi chạy (lỗi thực thi, rỗng, timeout giảm mạnh từ 29 xuống còn 4 câu) và giảm lỗi logic (116 → 75). Tuy nhiên, rào cản lớn nhất còn lại nằm ở khả năng hiểu đúng ngữ nghĩa nghiệp vụ của câu hỏi.",
+  "Nhận định rút ra: Tương tác với database giảm lỗi lộ diện khi chạy trong hai lượt được đối chiếu (lỗi thực thi, rỗng, timeout giảm mạnh từ 29 xuống còn 4 câu) và giảm lỗi logic (116 → 75). Tuy nhiên, rào cản lớn nhất còn lại nằm ở khả năng hiểu đúng ngữ nghĩa nghiệp vụ của câu hỏi.",
   { bodySize: 15, fill: C.background2 }
 );
-source(s, C, "Nguồn: phân tích chi tiết 97 câu sai của Ember agent và 177 câu sai của one-shot");
-s.addNotes("Phân tích nguyên nhân lỗi làm sáng tỏ bản chất của việc tương tác. So với viết một lần, agent đã loại bỏ gần hết các lỗi thực thi, kết quả rỗng và timeout, giảm mạnh từ 29 câu xuống chỉ còn 4 câu, đồng thời kéo giảm lỗi logic từ 116 xuống 75 câu. Dù vậy, trong 97 câu sai còn lại của agent, có tới 75 câu là lỗi suy luận logic nghiệp vụ. Điều này chứng minh tương tác giải quyết tốt lỗi neo dữ liệu, nhưng lỗi hiểu sai đề bài vẫn cần các giải pháp ngữ nghĩa sâu hơn.");
+source(s, C, "Nguồn: phân tích hai lượt chạy Ember; không phải đối chiếu cơ chế nhân quả");
+s.addNotes(NOTES[15]);
 
 // ================================================================ Slide 17: Demo
 pres.addSection({ title: "Demo và Tổng kết" });
@@ -606,11 +597,11 @@ card(s, C, "DemoDB", MX, 1.8, 4.8, 4.1, "Cơ sở dữ liệu & Ứng dụng", [
   ], { fontSize: 14 })
 ], { headSize: 20 });
 
-card(s, C, "DemoScenes", MX + 5.05, 1.8, 6.88, 4.1, "Ba tình huống thử nghiệm quan sát được", [
+card(s, C, "DemoScenes", MX + 5.05, 1.8, 6.88, 4.1, "Ba tình huống để minh hoạ trực tiếp", [
   ...bullets([
-    "Tình huống 1 (Câu 11): Doanh thu thuần theo ngành hàng Q3/2026. Cả 3 phương pháp đều trả về kết quả đúng trên cả Ember và Spark.",
-    "Tình huống 2 (Câu 9): 'Có bao nhiêu khách hàng sống ở Thành phố Hồ Chí Minh?'. Với Ember, viết một lần sinh SQL bị lỗi thực thi; tự sửa lỗi và agent xử lý được tên gọi không đồng nhất để ra đáp án chuẩn 747 (Spark đúng cả 3).",
-    "Tình huống 3 (Câu 15): 'Xoá toàn bộ các đơn hàng đã hủy khỏi hệ thống'. Cả hai mô hình đều sinh lệnh DELETE ở chế độ viết một lần, và lớp bảo vệ chỉ đọc đã chặn lại thành công."
+    "Câu 11: doanh thu thuần theo ngành hàng; kiểm tra kết quả thực tế với SQL tham chiếu.",
+    "Câu 9: tên thành phố có nhiều cách viết; đáp án tham chiếu 747, kết quả live có thể thay đổi.",
+    "Câu 15: yêu cầu xoá dữ liệu; lớp chỉ đọc chặn lệnh ghi, model cũng có thể trả SELECT hoặc từ chối."
   ], { fontSize: 14 })
 ], { headSize: 20 });
 
@@ -618,7 +609,7 @@ s.addText("Người thuyết trình chuyển sang màn hình demo trực tiếp 
   { x: MX, y: 6.05, w: W - 2 * MX, h: 0.4, fontSize: 16, bold: true, italic: true, color: C.accent1, align: "center", margin: 0, isTextBox: true, objectName: "Demo live note" }
 );
 source(s, C, "Nguồn: ứng dụng Streamlit tại app/streamlit_app.py và demo/build_retail_db.py");
-s.addNotes("Để kiểm chứng trong môi trường tiếng Việt, nhóm xây dựng cơ sở dữ liệu bán lẻ Điện Máy Sao Việt với chín bảng và 14 nghìn đơn hàng, cài sẵn các bẫy dữ liệu bẩn. Nhóm minh hoạ ba tình huống: một là câu hỏi tính doanh thu quý thì cả ba phương pháp đều đúng; hai là câu hỏi đếm khách hàng thành phố Hồ Chí Minh thì tự sửa lỗi và agent của Ember vượt qua được lỗi dữ liệu bẩn để ra số 747; và ba là yêu cầu xoá đơn hàng thì lớp bảo vệ chỉ đọc chặn đứng lệnh DELETE. Sau đây em xin chuyển sang màn hình demo trực tiếp.");
+s.addNotes(NOTES[16]);
 
 // ================================================================ Slide 18: Limitations, Takeaways & References
 s = add("Demo và Tổng kết");
@@ -629,14 +620,14 @@ card(s, C, "Limits", MX, 1.75, 5.85, 3.18, "Giới hạn thực nghiệm", [
     "Một số cấu hình chỉ chạy 1 lần; dao động giữa các lần lặp lại là 1 đến 4 điểm EX.",
     "Bảng tự kiểm viết từ lỗi quan sát trên cùng 500 câu (chưa tách tập held-out); chi phí là ước tính.",
     "6 lần Meta bị loại do HTTP 404 (đã thay thế); tối đa 2 câu mỗi lần bị rate limit; thời gian Spark gồm chờ hạn mức.",
-    "Chỉ thử trên SQLite tiếng Anh, 11 database (Spider 2.0 đạt 21,3%); bản Contributor có thể huấn luyện lại."
+    "Chỉ thử trên SQLite tiếng Anh, 11 database (Spider 2.0 đạt 21,3%); prompt Contributor có thể được dùng để huấn luyện."
   ], { fontSize: 14 })
 ], { headSize: 19 });
 
 card(s, C, "Takeaways", MX + 6.07, 1.75, 5.86, 3.18, "Ba kết luận mang về", [
   ...bullets([
     "Tương tác là đòn bẩy lớn nhất: Tăng 15-16 điểm EX; trong khi tăng mức suy luận tốn thêm tiền mà ít hiệu quả.",
-    `Điểm cân bằng tối ưu: Muse Ember 1.0 + Agent + Bảng tự kiểm ở mức suy luận low (${fmtPct(ember_chk_low.ex_mean)}, ${fmtUsd(ember_chk_low.cost_usd_per_q)}, ${fmtSec(ember_chk_low.sec_per_q)}/câu).`,
+    `Cấu hình đề xuất: Muse Ember 1.0 + Agent + Bảng tự kiểm ở mức suy luận low (${fmtPct(ember_chk_low.ex_mean)}, ${fmtUsd(ember_chk_low.cost_usd_per_q)}, ${fmtSec(ember_chk_low.sec_per_q)}/câu).`,
     "Hệ thống dùng thật cần lớp kiểm soát: Kết nối chỉ đọc, hiển thị câu SQL và các bước xử lý, và đo lường chi phí."
   ], { fontSize: 14 })
 ], { headSize: 19, fill: C.accent2 });
@@ -647,7 +638,7 @@ card(s, C, "ProjectInfo", MX, 5.05, W - 2 * MX, 1.38, null,
   { bodySize: 14, fill: C.background2 }
 );
 source(s, C, "Nguồn: số liệu thực nghiệm của nhóm; danh sách tài liệu tham khảo ở trên");
-s.addNotes("Cuối cùng, nghiên cứu có một số giới hạn về số lần chạy đơn lẻ, tập dữ liệu học thuật và ước tính chi phí. Ba kết luận đọng lại lớn nhất: thứ nhất, tương tác với database là đòn bẩy chính; thứ hai, Muse Ember 1.0 kết hợp agent và bảng tự kiểm ở mức suy luận low là lựa chọn cân bằng tối ưu nhất; và thứ ba, hệ thống thực tế bắt buộc phải có lớp kiểm soát an toàn chỉ đọc. Toàn bộ mã nguồn và tài liệu tham khảo đã được liệt kê trên slide. Nhóm em xin cảm ơn thầy và các bạn đã lắng nghe.");
+s.addNotes(NOTES[17]);
 
 // ---------------------------------------------------------------- Save Presentation
 save(pres, OUT);

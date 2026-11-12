@@ -12,8 +12,9 @@ gains on Text-to-SQL when it is allowed to act on the database, and what that co
 | `agent` | Same prompt plus two tools: `run_sql` (read-only exploration) and `submit_sql` (final answer), up to 12 turns. Optional pre-submit checklist (`agent.checklist`). |
 | `vote` | Runs the agent k times and keeps the answer whose execution result most attempts share. |
 
-All three receive exactly the same schema, question and evidence text, so differences come from interaction
-with the database only. The model never sees the gold SQL or the gold result.
+All three receive the same official task prompt containing schema, question and evidence.
+Their interaction policies and method instructions differ; the checklist adds explicit rules.
+The model never sees the gold SQL or the gold result.
 
 ## Data and scoring
 
@@ -55,13 +56,46 @@ BIRD Mini-Dev (2026-10 release, SQLite), 500 questions, strict execution accurac
 Valid runs: 32. Runs excluded because the API failed for more than 1% of questions: 6.
 Questions solved by at least one configuration in at least one run: 499 of 500.
 
-**Chosen configuration:** Muse Ember 1.0, agent with the pre-submit checklist, reasoning effort `low`: 84.2% EX
+**Recommended among the tested configurations:** Muse Ember 1.0, agent with the pre-submit checklist, reasoning effort `low`: 84.2% EX
 at about 0.0022 USD and 16 s per question. Nothing measured is both more accurate and cheaper; higher effort
-and voting cost more without a measurable gain. Gemini 3.8 Flash was run through a subscription gateway, so it
+and voting cost more without a consistent gain in the available runs. The small run counts do not establish statistical significance. Gemini 3.8 Flash was run through a subscription gateway, so it
 has no price and is not ranked on cost.
 
 Per-run data: `experiments/runs.csv`; aggregates: `experiments/summary.json`. Rebuild both from run logs with
 `analysis/collect.py` and `analysis/tables.py`.
+
+## Shared project direction
+
+`project.json` defines the title, recommended configuration and evidence policy.
+Benchmark numbers come from `experiments/results_table.csv` and `summary.json`.
+`deliverables/FACTS.md` records the interpretation rules. Both decks read speaker notes
+from `deliverables/video-scripts/kich-ban-video.md`; no separate narration is maintained.
+`configs/run.yaml` and the demo defaults follow the recommendation: Ember, agent, low,
+with the checklist enabled. The cheap alternative is Ember self-repair at medium effort.
+
+Live integration checks use synthetic demo data and remain separate from the imported
+BIRD results. A model's output can change between calls; a demo scenario does not promise
+a particular method will fail or recover. Original experiment logs have not been re-audited
+in this checkout.
+
+## Build and verify deliverables
+
+```sh
+uv sync --locked --all-extras
+npm ci
+python scripts/check_consistency.py
+npm run slides
+uv run --locked --extra report python deliverables/report/build_report.py
+uv run --locked --all-extras python -m unittest discover -s tests -v
+python scripts/check_consistency.py --built
+```
+
+Decks and report are under `deliverables/`; see `DEMO.md` for launch instructions.
+On Windows, `scripts/build_deliverables.ps1` runs the full build, including PDF export
+with Office, followed by the consistency and offline checks.
+Report PDF export requires Word on Windows; `--skip-pdf` builds DOCX and figures only.
+Decks can be exported to PDF with PowerPoint. Member names and video links remain
+placeholders until the group supplies them.
 
 ## Setup
 
@@ -83,7 +117,8 @@ breakdown, model calls, tokens, estimated cost, latency). Per-question logs with
 ## Layout
 
 ```
-configs/run.yaml        the only file that differs between experiments
+project.json            shared recommendation, identity and evidence policy
+configs/run.yaml        configuration for the recommended method
 src/t2s/run.py          runner and summary
 src/t2s/methods/        fixed.py, refine.py, agent.py
 src/t2s/evaluate.py     strict execution accuracy
@@ -101,14 +136,16 @@ scripts/prepare_data.py download and verify the benchmark
 
 ## Demo
 
-A small web page that asks a synthetic Vietnamese retail database in Vietnamese and shows the three methods
-side by side, with every step the model took.
+A web page for a synthetic Vietnamese retail database. Reference-preview mode opens without an API key;
+live mode calls Meta and shows the three selected methods with SQL and steps. Defaults are Ember low,
+with the agent checklist enabled. Changing inputs hides stale outputs; edited question/evidence disables
+the stored reference verdict.
 
 ```bash
 uv run --locked python demo/build_retail_db.py                      # builds demo/retail_vn.sqlite (synthetic, fixed seed)
 uv run --locked --extra app streamlit run app/streamlit_app.py
 ```
 
-`demo/questions_vi.jsonl` holds 15 preset questions with reference SQL: easy lookups, business definitions
+`demo/questions_vi.jsonl` holds 15 preset questions (14 with reference SQL and one safety request): easy lookups, business definitions
 (net revenue, return rate), one data-quality trap (a city spelled three ways) and one request to delete data,
 which the read-only guard blocks.

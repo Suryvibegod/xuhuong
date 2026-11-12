@@ -69,11 +69,12 @@ class LLM:
     seed: int | None = None
     per_minute: int = 120
     max_retries: int = 14  # with 60 s back-off this waits out about ten minutes of rate limiting
+    request_timeout_s: float = 600
     client: OpenAI = field(init=False)
     limiter: RateLimiter = field(init=False)
 
     def __post_init__(self) -> None:
-        self.client = OpenAI(api_key=self.api_key, base_url=self.base_url, timeout=600, max_retries=0)
+        self.client = OpenAI(api_key=self.api_key, base_url=self.base_url, timeout=self.request_timeout_s, max_retries=0)
         self.limiter = RateLimiter(self.per_minute)
 
     def chat(self, messages: list[dict], tools: list[dict] | None = None, usage: Usage | None = None):

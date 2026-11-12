@@ -16,9 +16,14 @@ from t2s.methods import METHODS
 
 parser = argparse.ArgumentParser(description='Check the three demo methods against the real Meta API')
 parser.add_argument('--output', type=Path, default=Path('results/demo-live-check.json'))
+project = json.loads(Path('project.json').read_text(encoding='utf-8'))
+recommended = project['recommended']
+parser.add_argument('--effort', default=recommended['reasoning_effort'])
+parser.add_argument('--no-checklist', action='store_true')
+parser.add_argument('--workers', type=int, default=3, choices=(1,2,3))
 args = parser.parse_args()
 load_env()
-cfg = RunConfig(model='muse-ember-1.0', reasoning_effort='medium')
+cfg = RunConfig(model=recommended['model'], reasoning_effort=args.effort)
 key, url = api_settings(cfg)
 db = build_retail_db.DB_PATH
 if not db.exists():
@@ -28,11 +33,11 @@ questions = [q for q in load_questions(Path('demo/questions_vi.jsonl')) if q['qu
 
 def check(item):
     q, method = item
-    config = RunConfig(method=method, model=cfg.model, reasoning_effort='medium')
-    client = LLM(key,url,config.model,config.reasoning_effort,config.max_completion_tokens,config.seed,max_retries=0)
-    client.client = client.client.with_options(timeout=45)
+    config = RunConfig(method=method, model=cfg.model, reasoning_effort=args.effort)
+    config.agent['checklist'] = recommended['checklist'] and not args.no_checklist
+    client = LLM(key,url,config.model,config.reasoning_effort,config.max_completion_tokens,config.seed,max_retries=2,request_timeout_s=90)
     example = make_example(db,schema,q['question'],q['evidence'],q['SQL'] or '')
-    record = {'question_id': q['question_id'], 'method':method,'model':config.model}
+    record = {'question_id': q['question_id'], 'method':method,'model':config.model,'reasoning_effort':args.effort,'checklist':config.agent['checklist'] if method=='agent' else False}
     try:
         answer = METHODS[method](example, client, config)
         record.update(api_ok=True, calls=answer.usage.calls, sql=answer.sql)
@@ -47,7 +52,7 @@ def check(item):
     print(json.dumps(record,ensure_ascii=True),flush=True)
     return record
 
-with ThreadPoolExecutor(max_workers=3) as pool:
+with ThreadPoolExecutor(max_workers=args.workers) as pool:
     records=list(pool.map(check,[(q,m) for q in questions for m in ('fixed','refine','agent')]))
 out=args.output
 out.parent.mkdir(parents=True,exist_ok=True)

@@ -12,7 +12,7 @@ mở mặc định, chạy SQL tham chiếu có sẵn và không cần key. Đâ
 không mô phỏng câu trả lời hay kết quả thực nghiệm của model. Câu 15 minh hoạ
 việc lớp chỉ đọc chặn DELETE. Có 14 câu với SQL tham chiếu và 1 câu an toàn.
 
-Chọn **Chạy model trực tiếp** để chạy ba phương pháp. Tiến trình web cần nhận
+Chọn **Chạy model trực tiếp** để chạy ba phương pháp. Mặc định theo `project.json`: Ember, mức low; Agent bật bảng tự kiểm. Có thể thay đổi để so sánh. Tiến trình web cần nhận
 `META_API_KEY` từ environment; có thể đặt `META_BASE_URL` nếu dùng endpoint khác.
 Ứng dụng cũng đọc file riêng `~/.config/co5179-text2sql/.env`. Không đưa key vào
 repo hoặc nội dung báo cáo. Key lưu trong một ứng dụng khác cần được ứng dụng đó
@@ -38,7 +38,7 @@ Bộ kiểm tra không chứng nhận kết nối Meta thật hoặc EX trên be
 uv run --locked python scripts/check_demo_live.py --output results/demo-live-check.json
 ```
 
-Lệnh này cần `META_API_KEY`, gọi API có tính phí và lưu SQL cùng kết quả kiểm tra.
+Lệnh dùng mặc định cùng cấu hình đề xuất; `--effort medium --no-checklist` cho phép kiểm tra cấu hình khác. Lệnh cần `META_API_KEY`, gọi API có tính phí và lưu SQL cùng kết quả kiểm tra.
 Kết quả kiểm tra tích hợp không được cộng vào số liệu benchmark trong báo cáo.
 
 ## Dựng báo cáo

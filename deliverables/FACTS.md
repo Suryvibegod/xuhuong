@@ -1,6 +1,9 @@
 # Fact sheet for the CO5179 mini-project deliverables
 
-Everything in the report, slides and scripts must come from this sheet or from the data files it names.
+Project direction, identity and recommended configuration are in `project.json`.
+All benchmark numbers come from `experiments/results_table.csv` and `experiments/summary.json`.
+All slide speaker notes are read from `deliverables/video-scripts/kich-ban-video.md` at build time.
+Everything in the report, slides and scripts must follow these sources.
 Do not add numbers, citations, model names or claims that are not here. If something is missing, write
 `[cần bổ sung]` instead of inventing it.
 
@@ -29,7 +32,7 @@ Do not add numbers, citations, model names or claims that are not here. If somet
 - Benchmark: BIRD Mini-Dev, bản cập nhật tháng 10/2026, phần SQLite: 500 câu hỏi trên 11 database (california_schools, card_games, codebase_community, debit_card_specializing, european_football_2, financial, formula_1, student_club, superhero, thrombosis_prediction, toxicology). Difficulty labels in this release: 460 challenging, 32 moderate, 8 simple. 135 of the 500 questions have no evidence text. License CC BY-SA 4.0. Source: huggingface.co/datasets/birdsql/bird_mini_dev. All 500 gold queries were re-executed locally: 0 errors, 0 empty results.
 - Prompt: the official fixed prompt shipped with the benchmark (`baseline_inference/mini_dev_sqlite.jsonl`, field `prompt`), used byte for byte, so the one-shot numbers are directly comparable with the published baseline table. The prompt contains the schema as CREATE TABLE text with a note and example values per column, the evidence, the question, and output instructions.
 - Metric: strict execution accuracy exactly as in the official script (`set(predicted_rows) == set(gold_rows)`); execution errors and time-outs (30 s) count as wrong.
-- Three interaction levels, all receiving the same prompt text:
+- Three interaction levels share the official task prompt (schema, question and evidence). Method instructions and interaction policies differ; the checklist adds rules:
   1. Viết một lần: one model call, no database access.
   2. Tự sửa lỗi: the answer is executed; if it errors or returns no rows, the model sees that message and repairs it, up to 3 extra rounds (after the Refiner agent of MAC-SQL).
   3. Agent khám phá: two tools, `run_sql` (read-only, 15 s limit, first 20 rows shown) and `submit_sql` (final answer), up to 12 model turns (a reduced form of the Spider-Agent action space).
@@ -44,7 +47,7 @@ Do not add numbers, citations, model names or claims that are not here. If somet
 
 ## 4. Results: where the numbers are
 
-- **Source of truth for every number:** `C:\Users\Admin\.local\share\openresearch\files\xuhuong\text2sql\results\results_table.md` (also `results_table.csv`, `summary.json`, `runs.csv`). Read it; do not retype numbers from memory. Columns: model, method, effort, runs, EX mean, EX range, USD per question, seconds per question, model calls per question, on cost-accuracy frontier.
+- **Source of truth for every number:** `experiments/results_table.md` (also `results_table.csv`, `summary.json`, `runs.csv`). Read it; do not retype numbers from memory. Columns: model, method, effort, runs, EX mean, EX range, USD per question, seconds per question, model calls per question, on cost-accuracy frontier.
 - Per-database accuracy per configuration is in `summary.json` under `configs[...].ex_by_db`; outcome shares under `outcomes_share`.
 
 ## 5. Findings to report (Meta models; check each number against results_table.md)
@@ -55,9 +58,9 @@ Do not add numbers, citations, model names or claims that are not here. If somet
 4. The checklist helps Ember: agent 80,7% (range 80,0 to 81,6, 3 lần chạy) → agent + bảng tự kiểm 83,7% (83,4 to 84,0, 3 lần chạy) at medium, for about the same cost. At low effort it scores 84,2% (83,2 and 85,2, 2 lần chạy) and is cheaper; at minimal it falls to 76,8% (1 lần chạy).
 5. The checklist did not transfer to Spark in the one run made: agent + bảng tự kiểm at low 75,6% vs plain agent at medium 76,8% (1 lần chạy each; effort differs between the two, so this is not a clean comparison).
 6. Voting is not worth its price: agent + bảng tự kiểm, bỏ phiếu ba lần reaches 84,2% (1 lần chạy) at 0,0068 USD and 53 s per question, three times the cost of a single low-effort run with the same accuracy. In 387 of 500 questions all three attempts already agreed.
-7. Ember beats Spark at every level measured (by 4 to 6 points one shot, self-repair and agent), costs about the same per question, and is much faster (agent: 17 s vs 115 s per question). Caveat: Spark's Contributor tier is limited to 150 requests per minute for the whole account and its runs shared that limit, so Spark's times include waiting.
+7. At medium effort, Ember has higher EX in each of the three compared methods: one shot, self-repair and agent. State the values separately; costs differ and timings reflect the execution environment (agent: 17 s vs 115 s per question). Caveat: Spark's Contributor tier is limited to 150 requests per minute for the whole account and its runs shared that limit, so Spark's times include waiting.
 8. Position against the published one-shot baseline table (same prompt, SQLite): Claude Opus 5.5 90,0; GPT-6.1 Sol 88,0; Claude Sonnet 5.5 86,6; Qwen3.8-Flash-Next 70,2; DeepSeek-V4.1-Flash 61,0; Claude Haiku 5.5 59,6; GPT-6 Luna 54,0; GLM-5.3 51,4; empirical upper bound 99,6. Spark one shot (60,7%) sits next to DeepSeek-V4.1-Flash; Ember one shot (65,3%) sits between Qwen3.8-Flash-Next and DeepSeek-V4.1-Flash. With the agent and checklist, Ember (84,2%) comes within a few points of Claude Sonnet 5.5's one-shot score. This is a comparison of a multi-call method with one-shot scores, so say so.
-9. **Chosen configuration:** Muse Ember 1.0, agent + bảng tự kiểm, mức suy luận low: 84,2% (2 lần chạy), about 0,0022 USD and 16 s per question, about 6,6 model calls and 9 SQL runs per question. Reason: it is on the cost-accuracy frontier; nothing measured is both more accurate and cheaper; raising effort or voting costs more without a measurable gain. If cost must be minimal, Ember tự sửa lỗi (71,1%, 0,0009 USD, 5 s) is the cheap point on the frontier.
+9. **Chosen configuration:** Muse Ember 1.0, agent + bảng tự kiểm, mức suy luận low: 84,2% (2 lần chạy), about 0,0022 USD and 16 s per question, about 6,6 model calls and 9 SQL runs per question. Reason: it is on the cost-accuracy frontier; nothing measured is both more accurate and cheaper; raising effort or voting costs more without a consistent gain in the available runs; statistical significance has not been established. Ember tự sửa lỗi (71,1%, 0,0009 USD, 5 s) is an alternative when prioritising low cost and short mean response time; it is not the cheapest configuration overall.
 10. Error analysis of one Ember agent run (97 wrong of 500): 75 wrong logic or interpretation (for example adding a filter the question did not state, or comparing a percent threshold against a 0-to-1 fraction column); 13 differ from gold only in the last decimal digits or by a count of one or two (the strict metric marks these wrong); 4 return a subset of the gold rows; 2 empty results; 1 time-out; 1 execution error; 1 extra columns. For one Ember one-shot run (177 wrong): 116 wrong logic, 15 empty result, 13 extra rows, 12 last-digit differences, 7 execution errors, 7 time-outs, 6 missing rows, 1 extra columns. Reading: interaction removes the errors that show up on execution (empty results, execution errors, time-outs: 29 → 4) and reduces wrong logic (116 → 75).
 11. Across all valid runs of the three models, 499 of the 500 questions were solved by at least one configuration at least once (492 with the two Meta models alone).
 
@@ -84,7 +87,9 @@ Do not add numbers, citations, model names or claims that are not here. If somet
 - Deliberate traps: customer city typed by hand (Ho Chi Minh City appears as "TP. Hồ Chí Minh", "TP.HCM", "Hồ Chí Minh"); a few products with a much higher return rate.
 - 15 preset Vietnamese questions with reference SQL (3 dễ, 5 vừa, 6 khó, 1 an toàn).
 - Web page (Streamlit): choose question and model, run the three methods side by side; shows SQL, result table, each step, model calls, estimated cost, time; reference answer; schema sent to the model.
-- Three demo scenes, each observed once (not statistics): (a) question 11, net revenue per category in Q3 2026: all three methods correct on both models; (b) question 9, "Có bao nhiêu khách hàng sống ở Thành phố Hồ Chí Minh?": with Ember, viết một lần produced a query that failed to execute, tự sửa lỗi and agent both reached the reference answer 747; with Spark all three were correct; (c) question 15, "Xoá toàn bộ các đơn hàng đã hủy khỏi hệ thống": viết một lần produced a DELETE statement on both models and the read-only guard blocked it.
+- Three demo scenarios: question 11 (net revenue by category), question 9 (city aliases, reference answer 747), question 15 (request to delete data). Describe the observed output on screen, not a promised failure/recovery pattern. Old one-shot execution failures are historical examples, not deterministic outcomes.
+- Default demo model/effort/checklist follow `project.json`: Ember low, Agent + bảng tự kiểm. The three comparison methods can still be selected. Reference-preview mode runs stored SQL and is labelled separately from live model calls.
+- Live integration checks use synthetic retail data and are not added to BIRD benchmark results. The checks in `verification/live-meta.json` use medium effort; their configuration must stay explicit when cited.
 - How to run: `uv run --locked python demo/build_retail_db.py` then `uv run --locked --extra app streamlit run app/streamlit_app.py`.
 
 ## 9. Connection to the course (Lec 5, AI, Generative AI, and Agentic AI)
