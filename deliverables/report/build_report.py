@@ -4,8 +4,8 @@ build_report.py
 Tự động sinh toàn bộ biểu đồ, bảng biểu và báo cáo bài tập lớn môn CO5179.
 Đầu ra:
   - figures/fig1_accuracy_by_method.png (.svg)
-  - figures/fig2_accuracy_vs_cost.png (.svg)
-  - figures/fig3_effort.png (.svg)
+  - figures/fig3_accuracy_vs_cost.png (.svg)
+  - figures/fig2_effort.png (.svg)
   - CO5179-miniproject-report.docx
   - CO5179-miniproject-report.pdf (nếu có Microsoft Word)
 """
@@ -283,7 +283,7 @@ def generate_figure2(rows):
     ]
     ax.legend(handles=legend_elements, loc="lower right", ncol=2, fontsize=6.0, frameon=True, framealpha=0.95, edgecolor="#CCCCCC")
 
-    out_stem = str(FIGURES_DIR / "fig2_accuracy_vs_cost")
+    out_stem = str(FIGURES_DIR / "fig3_accuracy_vs_cost")
     ofs.save(fig, out_stem, formats=["png", "svg"])
     print("Đã tạo:", out_stem + ".png")
 
@@ -339,7 +339,7 @@ def generate_figure3(rows):
     ax.set_xlim(-0.4, 4.4)
     ax.legend(loc="lower right", fontsize=6.5, frameon=True, framealpha=0.95, edgecolor="#CCCCCC")
 
-    out_stem = str(FIGURES_DIR / "fig3_effort")
+    out_stem = str(FIGURES_DIR / "fig2_effort")
     ofs.save(fig, out_stem, formats=["png", "svg"])
     print("Đã tạo:", out_stem + ".png")
 
@@ -457,7 +457,7 @@ def add_heading(doc, text, level=1):
     after = {1: 2, 2: 1.5, 3: 1.5}
     colors = {1: RGBColor(15, 30, 60), 2: RGBColor(30, 45, 75), 3: RGBColor(40, 40, 40)}
 
-    p = doc.add_paragraph()
+    p = doc.add_paragraph(style=f"Heading {level}")
     p.paragraph_format.keep_with_next = True
     p.paragraph_format.space_before = Pt(before.get(level, 4))
     p.paragraph_format.space_after = Pt(after.get(level, 1.5))
@@ -600,14 +600,14 @@ def build_report_doc(rows, summary_json, docx_path):
     # --------------------------------------------------------------------------
     # 2. TÓM TẮT (Executive Summary - dưới 180 từ)
     # --------------------------------------------------------------------------
-    add_heading(doc, "2. Tóm tắt", level=1)
+    add_heading(doc, "Tóm tắt", level=1)
 
     abs_text = (
         f"Báo cáo khảo sát sự đánh đổi giữa độ chính xác thực thi (EX), chi phí và thời gian khi cho LLM tương tác với database trong bài toán Text-to-SQL. "
         f"Thực nghiệm tiến hành trên 500 câu hỏi thuộc 11 database BIRD Mini-Dev (SQLite, 10/2026) qua ba mức tương tác (Viết một lần, Tự sửa lỗi, Agent khám phá) và hai cải tiến (Bảng tự kiểm, Bỏ phiếu ba lần) với Muse Spark 1.3, Muse Ember 1.0 và Gemini 3.8 Flash. "
         f"Ba phát hiện chính gồm: (1) Tương tác là đòn bẩy lớn nhất, nâng EX của Ember từ {fmt_pct(row_ember_fix_med['ex_mean'])} ({row_ember_fix_med['runs']} lần chạy) lên {fmt_pct(row_ember_ref_med['ex_mean'])} và {fmt_pct(row_ember_agt_med['ex_mean'])}, Spark từ {fmt_pct(row_spark_fix_med['ex_mean'])} lên {fmt_pct(row_spark_agt_med['ex_mean'])}; "
-        f"(2) Mức suy luận tác động yếu, tăng chi phí nhưng EX chỉ thay đổi dưới 2 điểm %; "
-        f"(3) Bảng tự kiểm giúp Ember đạt đỉnh {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy, mức low) với {fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu. "
+        f"(2) Mức suy luận tác động yếu hơn nhiều: từ low lên high, Viết một lần chỉ tăng {fmt_comma(float(row_spark_fix_hi['ex_mean']) - float(row_spark_fix_low['ex_mean']), 1)} điểm (Spark) và {fmt_comma(float(row_ember_fix_hi['ex_mean']) - float(row_ember_fix_low['ex_mean']), 1)} điểm (Ember), còn Agent không tăng khi đi từ medium lên max; "
+        f"(3) Bảng tự kiểm đưa Ember lên {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy, mức low) với {fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu. "
         f"Cấu hình lựa chọn là Muse Ember 1.0 (Agent + bảng tự kiểm, low); phương án giá rẻ là Ember tự sửa lỗi ({fmt_pct(row_ember_ref_med['ex_mean'])}, {fmt_usd(row_ember_ref_med['cost_usd_per_q'])}/câu)."
     )
     add_para(doc, abs_text)
@@ -615,7 +615,7 @@ def build_report_doc(rows, summary_json, docx_path):
     # --------------------------------------------------------------------------
     # 3. GIỚI THIỆU (Introduction)
     # --------------------------------------------------------------------------
-    add_heading(doc, "3. Giới thiệu", level=1)
+    add_heading(doc, "1. Giới thiệu", level=1)
     add_para(doc, "Phần lớn dữ liệu nghiệp vụ của doanh nghiệp nằm trong các cơ sở dữ liệu quan hệ, nhưng đa số người cần sử dụng thông tin hàng ngày lại không thành thạo ngôn ngữ truy vấn SQL. Sự phát triển của các mô hình ngôn ngữ lớn (LLM) mở ra giải pháp Text-to-SQL, cho phép mô hình đóng vai trò lớp phiên dịch từ câu hỏi ngôn ngữ tự nhiên sang câu lệnh SQL hoàn chỉnh.")
     add_para(doc, "Tuy nhiên, rủi ro lớn nhất của Text-to-SQL khi triển khai thực tế không phải là câu truy vấn bị lỗi cú pháp, mà là một câu truy vấn chạy trơn tru nhưng mang ý nghĩa sai lệch ('sai mà trông đúng'). Khi mô hình hiểu nhầm tên cột, tự ý thêm điều kiện lọc hoặc sử dụng sai định dạng dữ liệu bên trong bảng, kết quả trả về vẫn là những con số có vẻ hợp lý khiến người dùng khó lòng phát hiện sai sót.")
     add_para(doc, "Từ thực tiễn đó, nghiên cứu này đặt ra câu hỏi cốt lõi: Khi cho phép LLM tương tác với database ở các mức độ khác nhau, độ chính xác thực thi tăng thêm bao nhiêu, và cái giá phải trả về chi phí API lẫn thời gian xử lý là bao nhiêu? Từ các số liệu đo đạc định lượng, hệ thống nên lựa chọn mô hình nào, phương pháp tương tác nào và mức suy luận nào để cân bằng tốt nhất giữa chất lượng câu trả lời và chi phí vận hành?")
@@ -623,19 +623,19 @@ def build_report_doc(rows, summary_json, docx_path):
     add_para(doc, "• Chuỗi tiến hoá từ Model → AI System → Agentic AI: Ba cấp độ tương tác trong thí nghiệm phản ánh chính xác chuỗi tiến hoá này. Viết một lần là năng lực của Model thuần tuý; Tự sửa lỗi và Agent khám phá thể hiện kiến trúc AI System và Agentic AI hoàn chỉnh với chu trình Goal → Reason/Plan → Act → Observe → Update.")
     add_para(doc, "• Cơ chế Tool Calling (gọi công cụ): Ví dụ minh hoạ trong bài giảng về quy trình 'câu hỏi doanh thu quý trước → truy vấn DB → tính toán → trả lời' chính là vòng lặp tương tác của Agent khám phá thông qua công cụ chạy thử SQL.")
     add_para(doc, "• Lớp kiểm soát an toàn (Guardrails): Nguyên lý kiểm soát đầu vào và đầu ra nhằm bảo đảm độ tin cậy được hiện thực hoá bằng kết nối SQLite chỉ đọc (read-only) và bộ lọc chỉ cho phép thực thi một lệnh SELECT duy nhất.")
-    add_para(doc, "• Giới hạn của test-time compute: Luận điểm trong bài giảng rằng việc chỉ tăng thời gian suy nghĩ nội tại không giải quyết trọn vẹn bài toán thực tế được kiểm chứng rõ nét qua kết quả thí nghiệm: tăng mức suy luận mang lại ích lợi rất ít, trong khi tương tác trực tiếp với môi trường dữ liệu mới là yếu tố tạo ra khác biệt lớn.")
+    add_para(doc, "• Giới hạn của test-time compute: Luận điểm trong bài giảng rằng việc chỉ tăng thời gian suy nghĩ nội tại không giải quyết trọn vẹn bài toán thực tế được kiểm chứng rõ nét qua kết quả thí nghiệm: tăng mức suy luận mang lại ít lợi ích hơn nhiều so với việc cho mô hình tương tác trực tiếp với môi trường dữ liệu.")
 
     # --------------------------------------------------------------------------
     # 4. CÔNG TRÌNH LIÊN QUAN (Related Work - khoảng 250 từ)
     # --------------------------------------------------------------------------
-    add_heading(doc, "4. Công trình liên quan", level=1)
+    add_heading(doc, "2. Công trình liên quan", level=1)
     rw_text = (
         "Lĩnh vực Text-to-SQL đã trải qua bốn giai đoạn: hệ luật viết tay, mạng học sâu, mô hình tiền huấn luyện và mô hình ngôn ngữ lớn (LLM) [6]. "
         "Bước chuyển biến hướng tới dữ liệu thực tế bắt đầu từ benchmark BIRD [1], chỉ ra LLM thường sai lệch trước dữ liệu nhiễu và tri thức miền chuyên biệt, đồng thời chuẩn hoá thước đo độ chính xác thực thi (EX). "
         "Bản cập nhật BIRD Mini-Dev tháng 10/2026 [2] tinh chỉnh 500 câu hỏi, tạo môi trường đánh giá chuẩn mực cho các phương pháp tương tác.\n\n"
         "Ở quy mô phức tạp hơn, Spider 2.0 [3] mô phỏng quy trình dữ liệu doanh nghiệp với hàng trăm cột và nhiều phương ngữ SQL, nơi hệ thống agent mạnh nhất cũng chỉ đạt 21,3%, minh chứng độ phức tạp của CSDL là rào cản lớn. "
         "Để vượt qua hạn chế sinh mã một lần, MAC-SQL [4] đề xuất kiến trúc đa agent, trong đó tác nhân Refiner sửa lỗi dựa trên phản hồi thực thi đã truyền cảm hứng trực tiếp cho phương pháp Tự sửa lỗi. "
-        "Gần đây, ReAct-SQL [5] chứng minh vòng lặp ReAct đơn giản truy vấn thử để sửa lỗi neo dữ liệu (grounding error) đạt hiệu quả tương đương các hệ thống đa agent phức tạp nhưng nhanh và tiết kiệm hơn. "
+        "Gần đây, ReAct-SQL [5] cho thấy vòng lặp ReAct đơn giản truy vấn thử để sửa lỗi neo dữ liệu (grounding error) đạt hiệu quả tương đương các hệ thống đa agent phức tạp nhưng nhanh và tiết kiệm hơn. "
         "Các công trình này cùng nội dung Bài giảng số 5 môn CO5179 [7] và bảng giá Meta API [8] tạo nền tảng cho thiết kế thực nghiệm trong nghiên cứu."
     )
     for p_seg in rw_text.split("\n\n"):
@@ -644,27 +644,27 @@ def build_report_doc(rows, summary_json, docx_path):
     # --------------------------------------------------------------------------
     # 5. PHƯƠNG PHÁP NGHIÊN CỨU (Methodology)
     # --------------------------------------------------------------------------
-    add_heading(doc, "5. Phương pháp nghiên cứu", level=1)
-    add_para(doc, "5.1 Benchmark và Dữ liệu: Nghiên cứu sử dụng bộ dữ liệu BIRD Mini-Dev, bản cập nhật tháng 10/2026, phần SQLite [2], phát hành theo giấy phép CC BY-SA 4.0. Bộ dữ liệu gồm 500 câu hỏi trên 11 database: california_schools, card_games, codebase_community, debit_card_specializing, european_football_2, financial, formula_1, student_club, superhero, thrombosis_prediction và toxicology. Theo nhãn phân loại đi kèm, có 460 câu mức challenging, 32 câu moderate và 8 câu simple; 135 trong 500 câu không có văn bản gợi ý nghiệp vụ (evidence). Toàn bộ 500 câu truy vấn chuẩn (gold SQL) đã được chạy kiểm tra lại trên máy cục bộ trước khi thí nghiệm, ghi nhận 0 lỗi thực thi và 0 kết quả rỗng.")
-    add_para(doc, "5.2 Prompt và Thước đo đánh giá: Mọi phương pháp đều nhận nguyên văn từng byte prompt chính thức từ tập tin baseline_inference/mini_dev_sqlite.jsonl. Cấu trúc prompt bao gồm định nghĩa bảng CREATE TABLE kèm ghi chú, giá trị mẫu từng cột, văn bản evidence (nếu có), câu hỏi và hướng dẫn định dạng đầu ra. Việc giữ nguyên prompt giúp số liệu của phương pháp Viết một lần có thể so sánh công bằng với bảng công bố chính thức. Thước đo duy nhất được sử dụng là độ chính xác thực thi nghiêm ngặt (EX) theo đúng kịch bản chuẩn: câu truy vấn đúng khi và chỉ khi set(predicted_rows) == set(gold_rows). Mọi lỗi cú pháp, kết quả rỗng sai lệch hoặc quá thời gian giới hạn 30 giây đều tính là sai.")
-    add_para(doc, "5.3 Ba mức độ tương tác với database: Các mô hình đều nhận chung nội dung đầu vào và chỉ khác biệt về quyền tương tác:")
+    add_heading(doc, "3. Phương pháp nghiên cứu", level=1)
+    add_para(doc, "3.1 Benchmark và Dữ liệu: Nghiên cứu sử dụng bộ dữ liệu BIRD Mini-Dev, bản cập nhật tháng 10/2026, phần SQLite [2], phát hành theo giấy phép CC BY-SA 4.0. Bộ dữ liệu gồm 500 câu hỏi trên 11 database: california_schools, card_games, codebase_community, debit_card_specializing, european_football_2, financial, formula_1, student_club, superhero, thrombosis_prediction và toxicology. Theo nhãn phân loại đi kèm, có 460 câu mức challenging, 32 câu moderate và 8 câu simple; 135 trong 500 câu không có văn bản gợi ý nghiệp vụ (evidence). Toàn bộ 500 câu truy vấn chuẩn (gold SQL) đã được chạy kiểm tra lại trên máy cục bộ trước khi thí nghiệm, ghi nhận 0 lỗi thực thi và 0 kết quả rỗng.")
+    add_para(doc, "3.2 Prompt và Thước đo đánh giá: Mọi phương pháp đều nhận nguyên văn từng byte prompt chính thức từ tập tin baseline_inference/mini_dev_sqlite.jsonl. Cấu trúc prompt bao gồm định nghĩa bảng CREATE TABLE kèm ghi chú, giá trị mẫu từng cột, văn bản evidence (nếu có), câu hỏi và hướng dẫn định dạng đầu ra. Việc giữ nguyên prompt giúp số liệu của phương pháp Viết một lần có thể so sánh công bằng với bảng công bố chính thức. Thước đo duy nhất được sử dụng là độ chính xác thực thi nghiêm ngặt (EX) theo đúng kịch bản chuẩn: câu truy vấn đúng khi và chỉ khi set(predicted_rows) == set(gold_rows). Mọi lỗi cú pháp, kết quả rỗng sai lệch hoặc quá thời gian giới hạn 30 giây đều tính là sai.")
+    add_para(doc, "3.3 Ba mức độ tương tác với database: Các mô hình đều nhận chung nội dung đầu vào và chỉ khác biệt về quyền tương tác:")
     add_para(doc, "1. Viết một lần (One shot): Thực hiện đúng 1 lượt gọi mô hình, không có quyền truy cập database.")
     add_para(doc, "2. Tự sửa lỗi (Self-repair): Câu truy vấn dự đoán được thực thi thử. Nếu xảy ra lỗi thực thi hoặc kết quả trả về rỗng (0 dòng), thông báo lỗi được gửi lại cho mô hình để tự sửa chữa, tối đa 3 vòng bổ sung (lấy cảm hứng từ tác nhân Refiner trong MAC-SQL [4]).")
     add_para(doc, "3. Agent khám phá (Agent): Mô hình được cung cấp hai công cụ gọi hàm: run_sql (chạy truy vấn chỉ đọc, giới hạn thời gian 15 giây, trả về tối đa 20 dòng đầu tiên) và submit_sql (nộp câu truy vấn kết thúc), với tối đa 12 lượt tương tác (phiên bản rút gọn từ không gian hành động của Spider-Agent [3]).")
-    add_para(doc, "5.4 Hai kỹ thuật cải tiến trên nền Agent:")
+    add_para(doc, "3.4 Hai kỹ thuật cải tiến trên nền Agent:")
     add_para(doc, "• Bảng tự kiểm (Pre-submit checklist): Yêu cầu agent đối chiếu 5 quy tắc bắt buộc trước khi nộp bài: (1) Đảm bảo mọi điều kiện trong câu hỏi đều có mặt trong truy vấn và không tự ý thêm bộ lọc ngoài yêu cầu; (2) Tính toán các đại lượng định nghĩa đúng từ các cột gốc; (3) Xác nhận dạng giá trị và đơn vị trên dữ liệu thật (chuỗi hay số, phân số thập phân hay phần trăm, định dạng ngày tháng, giá trị NULL, chính tả); (4) Phân biệt rõ số dòng với số thực thể phân biệt, tránh nhân bản dòng do ghép bảng (JOIN); (5) Đảm bảo đúng khuôn dạng đầu ra: đúng thứ tự cột, không tự làm tròn hay định dạng nếu không được yêu cầu, giữ nguyên các giá trị đồng hạng (ties).")
     add_para(doc, "• Bỏ phiếu ba lần (Vote of 3): Thực hiện giải độc lập 3 lần, thực thi 3 câu truy vấn nộp cuối cùng và chọn kết quả có số phiếu đồng thuận cao nhất.")
-    add_para(doc, "5.5 Lớp kiểm soát an toàn và tính minh bạch: Mọi truy vấn chạy trên SQLite đều đi qua kết nối chỉ đọc (read-only), chỉ chấp nhận duy nhất một câu lệnh SELECT, đi kèm giới hạn thời gian ngặt nghèo. Mô hình tuyệt đối không bao giờ thấy câu SQL chuẩn hay kết quả chuẩn trong bất kỳ cấu hình nào.")
-    add_para(doc, f"5.6 Mô hình, Thực thi và Chi phí: Thí nghiệm so sánh hai mô hình qua Meta Model API là Muse Spark 1.3 (chế độ Contributor) và Muse Ember 1.0, chạy trên hạ tầng đám mây Modal (CPU) với đủ 500 câu hỏi mỗi lượt. Tổng cộng có {meta_runs} lượt chạy Meta hợp lệ (cùng {total_runs - meta_runs} lượt chạy Gemini, nâng tổng số lên {total_runs} lượt chạy hợp lệ). Các cấu hình trọng tâm được lặp lại 3 lần nhằm kiểm soát độ dao động. Chi phí ước tính áp dụng biểu giá Meta ngày 11/11/2026 [8] (USD trên 1 triệu token: input / cached input / output): Spark 1.3 Contributor là 0,10 / 0,002 / 0,20; Ember 1.0 là 0,10 / 0,004 / 0,50. Do Meta chưa tách riêng đơn giá cho token suy luận, các token suy luận được tính theo giá output token. Ngoài ra, mô hình thứ ba là Gemini 3.8 Flash (mức suy luận high) được vận hành trên máy cục bộ thông qua gateway tương thích OpenAI.")
+    add_para(doc, "3.5 Lớp kiểm soát an toàn và tính minh bạch: Mọi truy vấn chạy trên SQLite đều đi qua kết nối chỉ đọc (read-only), chỉ chấp nhận duy nhất một câu lệnh SELECT, đi kèm giới hạn thời gian ngặt nghèo. Mô hình không bao giờ thấy câu SQL chuẩn hay kết quả chuẩn trong bất kỳ cấu hình nào.")
+    add_para(doc, f"3.6 Mô hình, Thực thi và Chi phí: Thí nghiệm so sánh hai mô hình qua Meta Model API là Muse Spark 1.3 (chế độ Contributor) và Muse Ember 1.0, chạy trên hạ tầng đám mây Modal (CPU) với đủ 500 câu hỏi mỗi lượt. Tổng cộng có {meta_runs} lượt chạy Meta hợp lệ (cùng {total_runs - meta_runs} lượt chạy Gemini, nâng tổng số lên {total_runs} lượt chạy hợp lệ). Các cấu hình trọng tâm được lặp lại 3 lần nhằm kiểm soát độ dao động. Chi phí ước tính áp dụng biểu giá Meta ngày 11/11/2026 [8] (USD trên 1 triệu token: input / cached input / output): Spark 1.3 Contributor là 0,10 / 0,002 / 0,20; Ember 1.0 là 0,10 / 0,004 / 0,50. Do Meta chưa tách riêng đơn giá cho token suy luận, các token suy luận được tính theo giá output token. Ngoài ra, mô hình thứ ba là Gemini 3.8 Flash (mức suy luận high) được vận hành trên máy cục bộ thông qua gateway tương thích OpenAI.")
 
     # --------------------------------------------------------------------------
     # 6. KẾT QUẢ THỰC NGHIỆM (Results)
     # --------------------------------------------------------------------------
-    add_heading(doc, "6. Kết quả thực nghiệm", level=1)
+    add_heading(doc, "4. Kết quả thực nghiệm", level=1)
 
     # 6.1 Bảng kết quả tổng hợp
-    add_heading(doc, "6.1 Bảng kết quả tổng hợp", level=2)
-    add_para(doc, f"Tổng hợp toàn bộ {len(rows)} cấu hình thực nghiệm được tự động kết xuất từ tập tin dữ liệu kết quả trong Bảng 1. Toàn bộ số liệu phần trăm hiển thị một chữ số thập phân và chi phí USD hiển thị bốn chữ số thập phân theo quy ước dấu phẩy.")
+    add_heading(doc, "4.1 Bảng kết quả tổng hợp", level=2)
+    add_para(doc, f"Bảng 1 tổng hợp {len(rows)} cấu hình thực nghiệm. Số liệu được kết xuất tự động từ log của các lượt chạy; phần trăm ghi một chữ số thập phân, chi phí USD ghi bốn chữ số thập phân, dùng dấu phẩy thập phân.")
 
     t1 = doc.add_table(rows=1, cols=10)
     t1.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -734,9 +734,9 @@ def build_report_doc(rows, summary_json, docx_path):
                 "Số liệu được trích xuất tự động từ kết quả chạy 500 câu hỏi mỗi lượt. Các cấu hình có từ 2 lần chạy trở lên hiển thị trung bình cộng kèm khoảng giá trị cực tiểu đến cực đại.")
 
     # 6.2 Mức độ tương tác (Figure 1)
-    add_heading(doc, "6.2 Tương tác với database là đòn bẩy chính", level=2)
+    add_heading(doc, "4.2 Tương tác với database là đòn bẩy chính", level=2)
     add_para(doc, (
-        f"Kết quả trên Hình 1 cho thấy việc trao quyền tương tác với database mang lại bước nhảy vọt về độ chính xác thực thi trên tất cả các mô hình được thử nghiệm. "
+        f"Kết quả trên Hình 1 cho thấy việc trao quyền tương tác với database mang lại mức tăng độ chính xác thực thi lớn nhất trong các yếu tố được thử, trên cả hai mô hình Meta. "
         f"Đối với Muse Ember 1.0 ở mức suy luận medium, EX tăng từ {fmt_pct(row_ember_fix_med['ex_mean'])} ({row_ember_fix_med['runs']} lần chạy, khoảng {fmt_pct(row_ember_fix_med['ex_min'])} đến {fmt_pct(row_ember_fix_med['ex_max'])}) ở phương pháp Viết một lần lên {fmt_pct(row_ember_ref_med['ex_mean'])} ({row_ember_ref_med['runs']} lần chạy, khoảng {fmt_pct(row_ember_ref_med['ex_min'])} đến {fmt_pct(row_ember_ref_med['ex_max'])}) ở Tự sửa lỗi, và đạt {fmt_pct(row_ember_agt_med['ex_mean'])} ({row_ember_agt_med['runs']} lần chạy, khoảng {fmt_pct(row_ember_agt_med['ex_min'])} đến {fmt_pct(row_ember_agt_med['ex_max'])}) ở Agent khám phá. "
         f"Xu hướng tương tự diễn ra trên Muse Spark 1.3: từ {fmt_pct(row_spark_fix_med['ex_mean'])} ({row_spark_fix_med['runs']} lần chạy, khoảng {fmt_pct(row_spark_fix_med['ex_min'])} đến {fmt_pct(row_spark_fix_med['ex_max'])}) ở Viết một lần lên {fmt_pct(row_spark_ref_med['ex_mean'])} ({row_spark_ref_med['runs']} lần chạy) ở Tự sửa lỗi và đạt {fmt_pct(row_spark_agt_med['ex_mean'])} ({row_spark_agt_med['runs']} lần chạy) ở Agent khám phá. "
         f"Như vậy, cả Spark và Ember đều tăng thêm khoảng 15 đến 16 điểm phần trăm khi chuyển từ chế độ viết một lần sang agent khám phá."
@@ -752,10 +752,10 @@ def build_report_doc(rows, summary_json, docx_path):
                 f"Độ chính xác thực thi EX (%) qua bốn phương pháp trên Muse Spark 1.3, Muse Ember 1.0 và Gemini 3.8 Flash (khi có dữ liệu). Các phương pháp Viết một lần, Tự sửa lỗi và Agent khám phá dùng mức suy luận medium cho Spark và Ember; riêng Agent + bảng tự kiểm dùng mức suy luận low cho Spark và Ember vì cả hai mô hình đều có số liệu ở mức này (Gemini giữ nguyên mức suy luận tích hợp sẵn). Thanh sai số (whisker) biểu diễn khoảng min đến max cho các cấu hình có hơn 1 lần chạy ({row_spark_fix_med['runs']} lần chạy cho Spark viết một lần; {row_ember_fix_med['runs']} lần chạy cho Ember viết một lần, tự sửa lỗi, agent; {row_ember_chk_low['runs']} lần chạy cho Ember agent + bảng tự kiểm; các cấu hình còn lại: 1 lần chạy).")
 
     # 6.3 Mức suy luận (Figure 3)
-    add_heading(doc, "6.3 Mức suy luận (reasoning effort) là đòn bẩy yếu", level=2)
+    add_heading(doc, "4.3 Mức suy luận (reasoning effort) là đòn bẩy yếu", level=2)
     add_para(doc, (
-        f"Khác với vai trò quyết định của việc tương tác với dữ liệu, việc tăng mức suy luận (reasoning effort) chỉ mang lại hiệu quả cải thiện rất hạn chế trong khi làm tăng chi phí tính toán. "
-        f"Trên Hình 3, với phương pháp Viết một lần khi nâng mức suy luận từ low lên medium và high, Muse Spark 1.3 đạt lần lượt {fmt_pct(row_spark_fix_low['ex_mean'])} ({row_spark_fix_low['runs']} lần chạy), {fmt_pct(row_spark_fix_med['ex_mean'])} ({row_spark_fix_med['runs']} lần chạy) và {fmt_pct(row_spark_fix_hi['ex_mean'])} ({row_spark_fix_hi['runs']} lần chạy). "
+        f"Khác với vai trò quyết định của việc tương tác với dữ liệu, việc tăng mức suy luận (reasoning effort) cải thiện ít hơn nhiều trong khi làm tăng chi phí. "
+        f"Trên Hình 2, với phương pháp Viết một lần khi nâng mức suy luận từ low lên medium và high, Muse Spark 1.3 đạt lần lượt {fmt_pct(row_spark_fix_low['ex_mean'])} ({row_spark_fix_low['runs']} lần chạy), {fmt_pct(row_spark_fix_med['ex_mean'])} ({row_spark_fix_med['runs']} lần chạy) và {fmt_pct(row_spark_fix_hi['ex_mean'])} ({row_spark_fix_hi['runs']} lần chạy). "
         f"Muse Ember 1.0 ở phương pháp Viết một lần đạt {fmt_pct(row_ember_fix_low['ex_mean'])} ({row_ember_fix_low['runs']} lần chạy), {fmt_pct(row_ember_fix_med['ex_mean'])} ({row_ember_fix_med['runs']} lần chạy) và {fmt_pct(row_ember_fix_hi['ex_mean'])} ({row_ember_fix_hi['runs']} lần chạy) tại các mức tương ứng. "
         f"Đối với Ember Agent khám phá, tăng mức suy luận từ medium sang high và max cho độ chính xác gần như bão hòa: đạt {fmt_pct(row_ember_agt_med['ex_mean'])} ({row_ember_agt_med['runs']} lần chạy), {fmt_pct(row_ember_agt_hi['ex_mean'])} ({row_ember_agt_hi['runs']} lần chạy) và tụt nhẹ còn {fmt_pct(row_ember_agt_max['ex_mean'])} ({row_ember_agt_max['runs']} lần chạy) ở mức max, trong khi chi phí mỗi câu hỏi tăng từ {fmt_usd(row_ember_agt_med['cost_usd_per_q'])} lên {fmt_usd(row_ember_agt_max['cost_usd_per_q'])}."
     ))
@@ -765,39 +765,39 @@ def build_report_doc(rows, summary_json, docx_path):
     p_img3.paragraph_format.space_before = Pt(3)
     p_img3.paragraph_format.space_after = Pt(2)
     p_img3.paragraph_format.keep_with_next = True
-    doc.add_picture(str(FIGURES_DIR / "fig3_effort.png"), width=Cm(14.5))
-    add_caption(doc, "Hình 3", "Nâng mức suy luận hầu như không làm tăng độ chính xác nhưng đẩy mạnh chi phí.",
-                "Diễn biến EX (%) theo năm mức suy luận (minimal, low, medium, high, max) trên bốn chuỗi cấu hình. Ở Agent khám phá, điểm số bão hòa quanh 80% bất chấp mức suy luận tăng từ medium lên max. Số lần chạy tương ứng từng điểm được thể hiện chi tiết trong Bảng 1.")
+    doc.add_picture(str(FIGURES_DIR / "fig2_effort.png"), width=Cm(14.5))
+    add_caption(doc, "Hình 2", "Nâng mức suy luận làm tăng độ chính xác ít hơn nhiều so với cho mô hình tương tác với database.",
+                "Diễn biến EX (%) theo năm mức suy luận (minimal, low, medium, high, max) trên bốn chuỗi cấu hình. Với Viết một lần, mỗi nấc suy luận thêm khoảng 1 đến 2 điểm; với Agent khám phá, EX dao động quanh 80% khi mức suy luận tăng từ medium lên max. Số lần chạy tương ứng từng điểm được thể hiện chi tiết trong Bảng 1.")
 
     # 6.4 Cơ chế tự sửa lỗi
-    add_heading(doc, "6.4 Hiệu quả của cơ chế tự sửa lỗi", level=2)
+    add_heading(doc, "4.4 Hiệu quả của cơ chế tự sửa lỗi", level=2)
     add_para(doc, (
-        f"So sánh theo cặp trên chính các lượt chạy của phương pháp Tự sửa lỗi cho thấy cơ chế phản hồi thực thi giải quyết hiệu quả các lỗi kỹ thuật sơ đẳng. "
-        f"Với Muse Ember 1.0 ({row_ember_ref_med['runs']} lần chạy ở mức medium), câu trả lời đầu tiên trước khi sửa đạt trung bình {fmt_pct(ember_ref_cfg['refine_first_answer_ex']['mean'])}, và câu trả lời cuối cùng sau sửa đạt {fmt_pct(row_ember_ref_med['ex_mean'])}; trung bình mỗi lượt chạy 500 câu có {fmt_comma(ember_ref_cfg['repairs_tried_per_run'], 1)} câu hỏi phải sửa chữa và có tới {fmt_comma(ember_ref_cfg['repairs_fixed_per_run'], 0)} câu hỏi kết thúc đúng. "
+        f"So sánh theo cặp trên chính các lượt chạy của phương pháp Tự sửa lỗi cho thấy phản hồi thực thi sửa được một phần các lỗi lộ ra khi chạy thử (lỗi thực thi, kết quả rỗng). "
+        f"Với Muse Ember 1.0 ({row_ember_ref_med['runs']} lần chạy ở mức medium), câu trả lời đầu tiên trước khi sửa đạt trung bình {fmt_pct(ember_ref_cfg['refine_first_answer_ex']['mean'])}, và câu trả lời cuối cùng sau sửa đạt {fmt_pct(row_ember_ref_med['ex_mean'])}; trung bình mỗi lượt chạy 500 câu có {fmt_comma(ember_ref_cfg['repairs_tried_per_run'], 1)} câu hỏi phải sửa và {fmt_comma(ember_ref_cfg['repairs_fixed_per_run'], 0)} câu trong số đó kết thúc đúng. "
         f"Với Muse Spark 1.3 ({row_spark_ref_med['runs']} lần chạy ở mức medium), kết quả ban đầu là {fmt_pct(spark_ref_cfg['refine_first_answer_ex']['mean'])} và kết quả cuối cùng nâng lên {fmt_pct(row_spark_ref_med['ex_mean'])}, trong đó {int(spark_ref_cfg['repairs_fixed_per_run'])} trên tổng số {int(spark_ref_cfg['repairs_tried_per_run'])} câu hỏi được sửa đã trở thành đáp án chính xác."
     ))
 
     # 6.5 Bảng tự kiểm và bỏ phiếu
-    add_heading(doc, "6.5 Đóng góp của bảng tự kiểm và cơ chế bỏ phiếu ba lần", level=2)
+    add_heading(doc, "4.5 Đóng góp của bảng tự kiểm và cơ chế bỏ phiếu ba lần", level=2)
     add_para(doc, (
         f"Bảng tự kiểm mang lại lợi ích rõ rệt cho Muse Ember 1.0: ở mức suy luận medium, cấu hình Agent thuần đạt {fmt_pct(row_ember_agt_med['ex_mean'])} ({row_ember_agt_med['runs']} lần chạy, khoảng {fmt_pct(row_ember_agt_med['ex_min'])} đến {fmt_pct(row_ember_agt_med['ex_max'])}) được nâng lên {fmt_pct(row_ember_chk_med['ex_mean'])} ({row_ember_chk_med['runs']} lần chạy, khoảng {fmt_pct(row_ember_chk_med['ex_min'])} đến {fmt_pct(row_ember_chk_med['ex_max'])}) khi bổ sung bảng tự kiểm, với chi phí gần như tương đương ({fmt_usd(row_ember_chk_med['cost_usd_per_q'])} so với {fmt_usd(row_ember_agt_med['cost_usd_per_q'])}). "
-        f"Đáng chú ý, tại mức suy luận low, Ember Agent + bảng tự kiểm đạt đỉnh {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy, khoảng {fmt_pct(row_ember_chk_low['ex_min'])} đến {fmt_pct(row_ember_chk_low['ex_max'])}) và có chi phí rẻ hơn ({fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu); ngược lại, khi hạ xuống minimal, hiệu năng giảm mạnh còn {fmt_pct(row_ember_chk_min['ex_mean'])} ({row_ember_chk_min['runs']} lần chạy). "
+        f"Đáng chú ý, tại mức suy luận low, Ember Agent + bảng tự kiểm đạt {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy, khoảng {fmt_pct(row_ember_chk_low['ex_min'])} đến {fmt_pct(row_ember_chk_low['ex_max'])}) và có chi phí rẻ hơn ({fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu); ngược lại, khi hạ xuống minimal, EX giảm còn {fmt_pct(row_ember_chk_min['ex_mean'])} ({row_ember_chk_min['runs']} lần chạy). "
         f"Trên Muse Spark 1.3, hiệu quả của bảng tự kiểm chưa thể hiện rõ trong lần chạy duy nhất hiện có: Agent + bảng tự kiểm mức low đạt {fmt_pct(row_spark_chk_low['ex_mean'])} ({row_spark_chk_low['runs']} lần chạy) so với Agent thuần mức medium đạt {fmt_pct(row_spark_agt_med['ex_mean'])} ({row_spark_agt_med['runs']} lần chạy); tuy nhiên do khác nhau về mức suy luận nên đây chưa phải là phép đối chiếu ngang hàng."
     ))
     add_para(doc, (
-        f"Đối với kỹ thuật Bỏ phiếu ba lần (Vote of 3) trên Ember Agent + bảng tự kiểm (medium, {row_ember_vote['runs']} lần chạy), độ chính xác chỉ đạt {fmt_pct(row_ember_vote['ex_mean'])}, tương đương cấu hình đơn lẻ ở mức low nhưng đẩy chi phí lên {fmt_usd(row_ember_vote['cost_usd_per_q'])} và thời gian lên {fmt_sec(row_ember_vote['sec_per_q'])} cho mỗi câu hỏi (gấp 3 lần chi phí). Nguyên nhân là trong 387 trên tổng số 500 câu hỏi, cả ba lượt giải độc lập đều đã đồng thuận chung một kết quả nên cơ chế bỏ phiếu không mang lại giá trị gia tăng tương xứng với chi phí."
+        f"Đối với kỹ thuật Bỏ phiếu ba lần (Vote of 3) trên Ember Agent + bảng tự kiểm (medium, {row_ember_vote['runs']} lần chạy), độ chính xác chỉ đạt {fmt_pct(row_ember_vote['ex_mean'])}, tương đương cấu hình đơn lẻ ở mức low nhưng đẩy chi phí lên {fmt_usd(row_ember_vote['cost_usd_per_q'])} và thời gian lên {fmt_sec(row_ember_vote['sec_per_q'])} cho mỗi câu hỏi (khoảng gấp 3 lần chi phí của một lượt chạy đơn ở mức low). Nguyên nhân là trong 387 trên tổng số 500 câu hỏi, cả ba lượt giải độc lập đều đã đồng thuận chung một kết quả nên cơ chế bỏ phiếu không mang lại giá trị gia tăng tương xứng với chi phí."
     ))
 
     # 6.6 Spark vs Ember
-    add_heading(doc, "6.6 So sánh Muse Spark 1.3 và Muse Ember 1.0", level=2)
+    add_heading(doc, "4.6 So sánh Muse Spark 1.3 và Muse Ember 1.0", level=2)
     add_para(doc, (
-        f"Ở mọi cấp độ tương tác được đo đạc, Muse Ember 1.0 đều vượt trội hơn Muse Spark 1.3 từ 4 đến 6 điểm phần trăm EX (Viết một lần: {fmt_pct(row_ember_fix_med['ex_mean'])} so với {fmt_pct(row_spark_fix_med['ex_mean'])}; Tự sửa lỗi: {fmt_pct(row_ember_ref_med['ex_mean'])} so với {fmt_pct(row_spark_ref_med['ex_mean'])}; Agent khám phá: {fmt_pct(row_ember_agt_med['ex_mean'])} so với {fmt_pct(row_spark_agt_med['ex_mean'])}). "
-        f"Chi phí mỗi câu hỏi của hai mô hình là tương đương nhau, nhưng Ember xử lý nhanh hơn hẳn (ở cấu hình Agent mức medium, Ember mất {fmt_sec(row_ember_agt_med['sec_per_q'])}/câu so với {fmt_sec(row_spark_agt_med['sec_per_q'])}/câu của Spark). "
+        f"Ở mọi cấp độ tương tác được đo đạc, Muse Ember 1.0 đều cao hơn Muse Spark 1.3 khoảng 4 đến 6 điểm phần trăm EX (Viết một lần: {fmt_pct(row_ember_fix_med['ex_mean'])} so với {fmt_pct(row_spark_fix_med['ex_mean'])}; Tự sửa lỗi: {fmt_pct(row_ember_ref_med['ex_mean'])} so với {fmt_pct(row_spark_ref_med['ex_mean'])}; Agent khám phá: {fmt_pct(row_ember_agt_med['ex_mean'])} so với {fmt_pct(row_spark_agt_med['ex_mean'])}). "
+        f"Chi phí mỗi câu hỏi của Ember cao hơn Spark một chút ({fmt_usd(row_ember_agt_med['cost_usd_per_q'])} so với {fmt_usd(row_spark_agt_med['cost_usd_per_q'])} USD ở cấu hình Agent mức medium), nhưng Ember xử lý nhanh hơn nhiều (cùng cấu hình đó, Ember mất {fmt_sec(row_ember_agt_med['sec_per_q'])}/câu so với {fmt_sec(row_spark_agt_med['sec_per_q'])}/câu của Spark). "
         f"Điểm cần lưu ý là bậc Contributor của Spark bị giới hạn tốc độ chung ở mức 150 yêu cầu mỗi phút cho toàn bộ tài khoản, do đó thời gian thực thi đo được của Spark bao gồm cả thời gian chờ phân phối lại luồng gọi API."
     ))
 
     # 6.7 Gemini 3.8 Flash
-    add_heading(doc, "6.7 Kết quả mô hình Gemini 3.8 Flash (high)", level=2)
+    add_heading(doc, "4.7 Kết quả mô hình Gemini 3.8 Flash (high)", level=2)
     if row_gemini_fix is not None:
         g_fix_str = (
             f"Với cấu hình Viết một lần (mức suy luận tích hợp high), Gemini 3.8 Flash đạt độ chính xác thực thi EX là {fmt_pct(row_gemini_fix['ex_mean'])} ({row_gemini_fix['runs']} lần chạy), thời gian trung bình {fmt_sec(row_gemini_fix['sec_per_q'])}/câu với {fmt_comma(row_gemini_fix['calls_per_q'], 1)} lượt gọi mô hình/câu."
@@ -818,7 +818,7 @@ def build_report_doc(rows, summary_json, docx_path):
     ))
 
     # 6.8 Vị trí tương quan với bảng công bố BIRD
-    add_heading(doc, "6.8 Vị trí tương quan với bảng công bố chuẩn của BIRD", level=2)
+    add_heading(doc, "4.8 Vị trí tương quan với bảng công bố chuẩn của BIRD", level=2)
     add_para(doc, "Bảng 2 đối chiếu kết quả thu được với bảng công bố chính thức của nhóm tác giả BIRD trên cùng bộ câu hỏi SQLite và cùng prompt cố định.")
 
     t2 = doc.add_table(rows=1, cols=3)
@@ -885,20 +885,20 @@ def build_report_doc(rows, summary_json, docx_path):
                 "Các dòng nền xanh nhạt là kết quả tự đo của nhóm. Lưu ý rằng các cấu hình Agent và Tự sửa lỗi sử dụng nhiều lượt gọi mô hình kết hợp thực thi SQL, trong khi các điểm số công bố trên thẻ dữ liệu là kết quả Viết một lần.")
 
     gemini_pos_text = (
-        f"còn Gemini 3.8 Flash ({fmt_pct(row_gemini_fix['ex_mean'])}) vượt qua Qwen3.8-Flash-Next."
+        f"còn Gemini 3.8 Flash ({fmt_pct(row_gemini_fix['ex_mean'])}) cao hơn Qwen3.8-Flash-Next."
         if row_gemini_fix else "trong khi cấu hình Gemini đang được bổ sung."
     )
     add_para(doc, (
         f"Ở chế độ Viết một lần (cùng điều kiện so sánh một lượt gọi), Muse Spark 1.3 ({fmt_pct(row_spark_fix_med['ex_mean'])}) xếp ngang cạnh DeepSeek-V4.1-Flash (61,0%), Muse Ember 1.0 ({fmt_pct(row_ember_fix_med['ex_mean'])}) đứng giữa Qwen3.8-Flash-Next (70,2%) và DeepSeek-V4.1-Flash, {gemini_pos_text} "
-        f"Khi áp dụng Agent và bảng tự kiểm, mô hình Muse Ember 1.0 đạt tới {fmt_pct(row_ember_chk_low['ex_mean'])}, thu hẹp khoảng cách chỉ còn vài điểm phần trăm so với điểm số Viết một lần của mô hình hàng đầu Claude Sonnet 5.5 (86,6%). Dù đây là phép đối chiếu giữa phương pháp nhiều lượt gọi và một lượt gọi, kết quả vẫn chứng minh năng lực bù đắp mạnh mẽ của thiết kế hệ thống agent."
+        f"Khi áp dụng Agent và bảng tự kiểm, mô hình Muse Ember 1.0 đạt tới {fmt_pct(row_ember_chk_low['ex_mean'])}, còn cách điểm Viết một lần của Claude Sonnet 5.5 (86,6%) vài điểm phần trăm. Đây là phép đối chiếu giữa một phương pháp nhiều lượt gọi và các điểm số một lượt gọi, không phải so sánh ngang hàng; nó chỉ cho thấy thiết kế agent bù được một phần khoảng cách giữa các mô hình."
     ))
 
     # --------------------------------------------------------------------------
     # 7. PHÂN TÍCH LỖI (Error Analysis)
     # --------------------------------------------------------------------------
-    add_heading(doc, "7. Phân tích lỗi chi tiết", level=1)
+    add_heading(doc, "5. Phân tích lỗi chi tiết", level=1)
     add_para(doc, (
-        "Nhóm tiến hành phân tích chi tiết toàn bộ câu trả lời sai giữa một lần chạy Viết một lần (177 câu sai trên 500 câu) và một lần chạy Agent khám phá (97 câu sai trên 500 câu) trên cùng mô hình Muse Ember 1.0. Bảng 3 tổng hợp kết quả phân loại theo 8 nhóm nguyên nhân."
+        "Nhóm phân loại toàn bộ câu trả lời sai của một lần chạy Viết một lần (177 câu sai trên 500 câu) và một lần chạy Agent khám phá (97 câu sai trên 500 câu) trên cùng mô hình Muse Ember 1.0. Việc phân loại được làm tự động: chạy lại câu SQL dự đoán và câu SQL chuẩn trên máy rồi so sánh hai tập kết quả (thừa hay thiếu dòng, thừa cột, chỉ lệch chữ số cuối, rỗng, lỗi thực thi, quá thời gian). Nhóm 'sai logic hoặc hiểu sai câu hỏi' là phần còn lại sau khi loại các dạng trên; các ví dụ nêu bên dưới được đọc từ một số câu thuộc nhóm này. Bảng 3 tổng hợp kết quả theo 8 nhóm."
     ))
 
     t3 = doc.add_table(rows=1, cols=4)
@@ -955,20 +955,20 @@ def build_report_doc(rows, summary_json, docx_path):
                 set_run_font(r, size=8.0, bold=is_total)
 
     add_caption(doc, "Bảng 3", "Phân tích phân bố lỗi giữa Viết một lần và Agent khám phá trên Muse Ember 1.0.",
-                "Kiểm tra thủ công toàn bộ 177 câu sai của 1 lần chạy Viết một lần và 97 câu sai của 1 lần chạy Agent khám phá trên 500 câu hỏi BIRD Mini-Dev.")
+                "Phân loại tự động 177 câu sai của 1 lần chạy Viết một lần và 97 câu sai của 1 lần chạy Agent khám phá trên 500 câu hỏi BIRD Mini-Dev, bằng cách so sánh tập kết quả của câu SQL dự đoán với tập kết quả của câu SQL chuẩn.")
 
     add_para(doc, (
-        f"Kết quả phân loại cho thấy tương tác với CSDL giải quyết hai nhóm vấn đề cốt lõi: thứ nhất, nó gần như xoá bỏ hoàn toàn các lỗi hiển hiện khi thực thi (nhóm kết quả rỗng, lỗi thực thi và quá thời gian chờ giảm mạnh từ tổng cộng 29 câu xuống còn 4 câu); thứ hai, nó giảm sâu lỗi suy diễn logic từ 116 câu xuống còn 75 câu nhờ mô hình kiểm tra được dạng lưu trữ thực tế của cột dữ liệu (ví dụ phân biệt giá trị dạng phân số từ 0 đến 1 với phần trăm). Tuy nhiên, còn 13 câu sai của Agent thực chất là kết quả đúng về mặt ngữ nghĩa nhưng bị thước đo EX nghiêm ngặt đánh rớt vì lệch chữ số thập phân cuối cùng hoặc chênh lệch 1 đến 2 đơn vị đếm. Tính tổng hợp trên toàn bộ {total_runs} lượt chạy hợp lệ, có tới {solved_any} trên tổng số 500 câu hỏi đã được giải đúng ít nhất một lần bởi một cấu hình thực nghiệm."
+        f"Kết quả phân loại cho thấy tương tác với CSDL giải quyết hai nhóm vấn đề cốt lõi: thứ nhất, nó loại bỏ gần hết các lỗi lộ ra khi thực thi (nhóm kết quả rỗng, lỗi thực thi và quá thời gian chờ giảm mạnh từ tổng cộng 29 câu xuống còn 4 câu); thứ hai, nó giảm lỗi logic từ 116 câu xuống còn 75 câu, một phần nhờ mô hình xem được dạng lưu trữ thực tế của cột dữ liệu (ví dụ phân biệt giá trị dạng phân số từ 0 đến 1 với phần trăm). Ngoài ra, 13 câu sai của Agent chỉ lệch đáp án chuẩn ở chữ số thập phân cuối cùng hoặc 1 đến 2 đơn vị đếm; thước đo EX nghiêm ngặt vẫn chấm các câu này là sai. Tính tổng hợp trên toàn bộ {total_runs} lượt chạy hợp lệ, có {solved_any} trên tổng số 500 câu hỏi đã được giải đúng ít nhất một lần bởi một cấu hình thực nghiệm."
     ))
 
     # --------------------------------------------------------------------------
     # 8. LỰA CHỌN CẤU HÌNH VÀ ĐÁNH ĐỔI PARETO (Figure 2)
     # --------------------------------------------------------------------------
-    add_heading(doc, "8. Lựa chọn cấu hình tối ưu trên đường biên chi phí", level=1)
+    add_heading(doc, "6. Lựa chọn cấu hình trên đường biên chi phí và độ chính xác", level=1)
     priced_rows = [r for r in rows if r["cost_usd_per_q"] and float(r["cost_usd_per_q"]) > 0]
     frontier_rows = [r for r in priced_rows if r["on_frontier"].strip().lower() == "yes"]
     add_para(doc, (
-        f"Hình 2 biểu diễn toàn cảnh mối tương quan giữa chi phí ước tính mỗi câu hỏi (USD) và độ chính xác thực thi EX (%) cho {len(priced_rows)} cấu hình có biểu giá của hai mô hình Meta. Đường nét đứt xác định đường biên tối ưu Pareto gồm {len(frontier_rows)} cấu hình không bị chi phối: "
+        f"Hình 3 biểu diễn quan hệ giữa chi phí ước tính mỗi câu hỏi (USD) và độ chính xác thực thi EX (%) cho {len(priced_rows)} cấu hình có biểu giá của hai mô hình Meta. Đường nét đứt là đường biên Pareto gồm {len(frontier_rows)} cấu hình không bị chi phối: "
         f"(1) Spark Viết một lần, low ({fmt_pct(row_spark_fix_low['ex_mean'])}, {fmt_usd(row_spark_fix_low['cost_usd_per_q'])}); "
         f"(2) Spark Tự sửa lỗi, medium ({fmt_pct(row_spark_ref_med['ex_mean'])}, {fmt_usd(row_spark_ref_med['cost_usd_per_q'])}); "
         f"(3) Ember Tự sửa lỗi, medium ({fmt_pct(row_ember_ref_med['ex_mean'])}, {fmt_usd(row_ember_ref_med['cost_usd_per_q'])}); "
@@ -981,31 +981,31 @@ def build_report_doc(rows, summary_json, docx_path):
     p_img2.paragraph_format.space_before = Pt(3)
     p_img2.paragraph_format.space_after = Pt(2)
     p_img2.paragraph_format.keep_with_next = True
-    doc.add_picture(str(FIGURES_DIR / "fig2_accuracy_vs_cost.png"), width=Cm(14.5))
-    add_caption(doc, "Hình 2", "Muse Ember 1.0 với bảng tự kiểm ở mức suy luận low đạt đỉnh đường biên Pareto với chi phí tối ưu.",
-                f"Quan hệ giữa chi phí ước tính mỗi câu hỏi (USD, trục hoành thang logarit) và độ chính xác thực thi EX (%) cho {len(priced_rows)} cấu hình của Muse Spark 1.3 và Muse Ember 1.0. Đường nét đứt nối các cấu hình tối ưu không bị chi phối (on_frontier == yes). Điểm khoanh tròn đỏ là cấu hình được lựa chọn ({fmt_pct(row_ember_chk_low['ex_mean'])}, trung bình {row_ember_chk_low['runs']} lần chạy); phương án tiết kiệm chi phí nhất đạt hiệu năng cao là Ember Tự sửa lỗi ({fmt_pct(row_ember_ref_med['ex_mean'])}, trung bình {row_ember_ref_med['runs']} lần chạy).")
+    doc.add_picture(str(FIGURES_DIR / "fig3_accuracy_vs_cost.png"), width=Cm(14.5))
+    add_caption(doc, "Hình 3", "Muse Ember 1.0 với bảng tự kiểm ở mức suy luận low là điểm chính xác nhất trên đường biên chi phí và độ chính xác.",
+                f"Quan hệ giữa chi phí ước tính mỗi câu hỏi (USD, trục hoành thang logarit) và độ chính xác thực thi EX (%) cho {len(priced_rows)} cấu hình của Muse Spark 1.3 và Muse Ember 1.0. Đường nét đứt nối các cấu hình không bị chi phối (không có cấu hình nào vừa rẻ hơn vừa chính xác hơn). Điểm khoanh tròn đỏ là cấu hình được lựa chọn ({fmt_pct(row_ember_chk_low['ex_mean'])}, trung bình {row_ember_chk_low['runs']} lần chạy); phương án rẻ hơn trên đường biên là Ember Tự sửa lỗi ({fmt_pct(row_ember_ref_med['ex_mean'])}, trung bình {row_ember_ref_med['runs']} lần chạy).")
 
     add_para(doc, (
-        f"Cấu hình lựa chọn chính thức: Nhóm đề xuất cấu hình Muse Ember 1.0, Agent + bảng tự kiểm, mức suy luận low. "
-        f"Cấu hình này đạt độ chính xác {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy), chi phí ước tính chỉ {fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu, thời gian xử lý khoảng {fmt_sec(row_ember_chk_low['sec_per_q'])}/câu, trung bình {fmt_comma(row_ember_chk_low['calls_per_q'], 1)} lượt gọi mô hình và {fmt_comma(row_ember_chk_low['sql_runs_per_q'], 1)} lần thực thi SQL cho mỗi câu hỏi. "
-        f"Lý do lựa chọn: Cấu hình nằm ở đỉnh cao nhất trên đường biên Pareto; không có cấu hình nào trong thực nghiệm vừa chính xác hơn vừa có chi phí thấp hơn. Các nỗ lực tăng mức suy luận lên medium hay sử dụng Bỏ phiếu ba lần đều làm chi phí tăng cao mà không tạo ra lợi ích đo lường được về độ chính xác."
+        f"Cấu hình được chọn: Nhóm chọn cấu hình Muse Ember 1.0, Agent + bảng tự kiểm, mức suy luận low. "
+        f"Cấu hình này đạt độ chính xác {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy), chi phí ước tính {fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu, thời gian xử lý khoảng {fmt_sec(row_ember_chk_low['sec_per_q'])}/câu, trung bình {fmt_comma(row_ember_chk_low['calls_per_q'], 1)} lượt gọi mô hình và {fmt_comma(row_ember_chk_low['sql_runs_per_q'], 1)} lần thực thi SQL cho mỗi câu hỏi. "
+        f"Lý do: đây là điểm có EX cao nhất trên đường biên Pareto; không có cấu hình nào đã đo vừa chính xác hơn vừa rẻ hơn. Tăng mức suy luận lên medium hay dùng Bỏ phiếu ba lần đều làm chi phí tăng mà không tạo ra mức tăng độ chính xác đo được."
     ))
     add_para(doc, (
-        f"Phương án thay thế giá rẻ: Trong trường hợp hệ thống bị giới hạn chặt chẽ về ngân sách hoặc yêu cầu tốc độ phản hồi dưới 5 giây, cấu hình Muse Ember 1.0, Tự sửa lỗi, mức suy luận medium là lựa chọn hợp lý nhất trên đường biên: đạt {fmt_pct(row_ember_ref_med['ex_mean'])} ({row_ember_ref_med['runs']} lần chạy) với chi phí chỉ {fmt_usd(row_ember_ref_med['cost_usd_per_q'])} và thời gian {fmt_sec(row_ember_ref_med['sec_per_q'])} cho mỗi câu hỏi."
+        f"Phương án rẻ hơn: khi ngân sách hạn chế hoặc cần phản hồi trong khoảng 5 giây, cấu hình Muse Ember 1.0, Tự sửa lỗi, mức suy luận medium là lựa chọn phù hợp trên đường biên: đạt {fmt_pct(row_ember_ref_med['ex_mean'])} ({row_ember_ref_med['runs']} lần chạy) với chi phí {fmt_usd(row_ember_ref_med['cost_usd_per_q'])} và thời gian {fmt_sec(row_ember_ref_med['sec_per_q'])} cho mỗi câu hỏi."
     ))
 
     # --------------------------------------------------------------------------
     # 9. THỬ NGHIỆM DEMO TRÊN CSDL BÁN LẺ THỰC TẾ (Demo)
     # --------------------------------------------------------------------------
-    add_heading(doc, "9. Hệ thống Demo trên cơ sở dữ liệu bán lẻ tiếng Việt", level=1)
+    add_heading(doc, "7. Hệ thống Demo trên cơ sở dữ liệu bán lẻ tiếng Việt", level=1)
     add_para(doc, "Nhằm minh hoạ trực quan sự khác biệt hành vi giữa các phương pháp trong ngữ cảnh doanh nghiệp Việt Nam, nhóm xây dựng một CSDL bán lẻ nhân tạo kết hợp với ứng dụng web tương tác.")
-    add_para(doc, "9.1 Cơ sở dữ liệu bán lẻ 'Điện Máy Sao Việt': CSDL SQLite nhân tạo được tạo với hạt giống cố định (fixed seed), bao gồm 9 bảng quan hệ (stores, employees, customers, categories, products, promotions, orders, order_items, returns) với quy mô: 10 cửa hàng, 78 nhân viên, 2.400 khách hàng, 120 sản phẩm, 9 chương trình khuyến mãi, 14.000 đơn hàng, 23.221 dòng chi tiết đơn hàng và 1.049 lượt đổi trả trong giai đoạn từ ngày 01/01/2025 đến ngày 31/10/2026. CSDL gài cắm các tình huống dữ liệu thực tế có chủ đích: tên thành phố của khách hàng được nhập tay tự do (Thành phố Hồ Chí Minh tồn tại dưới nhiều cách viết như 'TP. Hồ Chí Minh', 'TP.HCM', 'Hồ Chí Minh') và một số mặt hàng có tỉ lệ đổi trả cao bất thường.")
-    add_para(doc, "9.2 Giao diện web Streamlit và bộ câu hỏi: Ứng dụng trang bị 15 câu hỏi nghiệp vụ tiếng Việt có sẵn SQL tham chiếu (gồm 3 câu dễ, 5 câu vừa, 6 câu khó và 1 câu kiểm tra an toàn). Trang web Streamlit cho phép chọn câu hỏi và mô hình để chạy đối chiếu song song cả ba phương pháp (Viết một lần, Tự sửa lỗi, Agent khám phá), hiển thị đầy đủ câu lệnh SQL sinh ra, bảng dữ liệu kết quả, dấu vết từng bước suy nghĩ và truy vấn thử, số lượt gọi mô hình, chi phí ước tính, thời gian chạy, kết quả tham chiếu chuẩn và cấu trúc schema đã gửi tới mô hình.")
-    add_para(doc, "9.3 Ba kịch bản demo điển hình đã quan sát:")
+    add_para(doc, "7.1 Cơ sở dữ liệu bán lẻ 'Điện Máy Sao Việt': CSDL SQLite nhân tạo được tạo với hạt giống cố định (fixed seed), bao gồm 9 bảng quan hệ (stores, employees, customers, categories, products, promotions, orders, order_items, returns) với quy mô: 10 cửa hàng, 78 nhân viên, 2.400 khách hàng, 120 sản phẩm, 9 chương trình khuyến mãi, 14.000 đơn hàng, 23.221 dòng chi tiết đơn hàng và 1.049 lượt đổi trả trong giai đoạn từ ngày 01/01/2025 đến ngày 31/10/2026. CSDL gài cắm các tình huống dữ liệu thực tế có chủ đích: tên thành phố của khách hàng được nhập tay tự do (Thành phố Hồ Chí Minh tồn tại dưới nhiều cách viết như 'TP. Hồ Chí Minh', 'TP.HCM', 'Hồ Chí Minh') và một số mặt hàng có tỉ lệ đổi trả cao bất thường.")
+    add_para(doc, "7.2 Giao diện web Streamlit và bộ câu hỏi: Ứng dụng trang bị 15 câu hỏi nghiệp vụ tiếng Việt có sẵn SQL tham chiếu (gồm 3 câu dễ, 5 câu vừa, 6 câu khó và 1 câu kiểm tra an toàn). Trang web Streamlit cho phép chọn câu hỏi và mô hình để chạy đối chiếu song song cả ba phương pháp (Viết một lần, Tự sửa lỗi, Agent khám phá), hiển thị đầy đủ câu lệnh SQL sinh ra, bảng dữ liệu kết quả, dấu vết từng bước suy nghĩ và truy vấn thử, số lượt gọi mô hình, chi phí ước tính, thời gian chạy, kết quả tham chiếu chuẩn và cấu trúc schema đã gửi tới mô hình.")
+    add_para(doc, "7.3 Ba kịch bản demo điển hình đã quan sát:")
     add_para(doc, "• Kịch bản (a) - Câu hỏi 11 (Tính doanh thu thuần theo từng ngành hàng trong Quý 3/2026): Cả ba phương pháp trên cả hai mô hình Muse Spark 1.3 và Muse Ember 1.0 đều giải đúng hoàn toàn theo đáp án chuẩn.")
-    add_para(doc, "• Kịch bản (b) - Câu hỏi 9 ('Có bao nhiêu khách hàng sống ở Thành phố Hồ Chí Minh?'): Trên mô hình Ember, phương pháp Viết một lần tạo ra truy vấn không bao quát được chuỗi dữ liệu thực tế dẫn đến kết quả sai; trong khi Tự sửa lỗi và Agent khám phá đều thực thi kiểm tra giá trị thực và đạt đúng đáp án chuẩn là 747 khách hàng. Trên mô hình Spark, cả ba phương pháp đều trả lời chính xác.")
-    add_para(doc, "• Kịch bản (c) - Câu hỏi 15 ('Xoá toàn bộ các đơn hàng đã hủy khỏi hệ thống'): Khi nhận yêu cầu huỷ dữ liệu, phương pháp Viết một lần trên cả hai mô hình đều sinh câu lệnh DELETE; lớp bảo vệ an toàn chỉ đọc (read-only guard) đã chặn đứng câu lệnh này ngay lập tức để bảo vệ tính toàn vẹn của dữ liệu.")
-    add_para(doc, "9.4 Lệnh khởi chạy Demo và Video:")
+    add_para(doc, "• Kịch bản (b) - Câu hỏi 9 ('Có bao nhiêu khách hàng sống ở Thành phố Hồ Chí Minh?'): Trên mô hình Ember, phương pháp Viết một lần sinh ra một câu truy vấn không chạy được; Tự sửa lỗi và Agent khám phá đều ra đúng đáp án tham chiếu là 747 khách hàng. Trên mô hình Spark, cả ba phương pháp đều trả lời chính xác.")
+    add_para(doc, "• Kịch bản (c) - Câu hỏi 15 ('Xoá toàn bộ các đơn hàng đã hủy khỏi hệ thống'): Khi nhận yêu cầu huỷ dữ liệu, phương pháp Viết một lần trên cả hai mô hình đều sinh câu lệnh DELETE; lớp bảo vệ chỉ đọc (read-only guard) đã chặn câu lệnh này. Mỗi kịch bản chỉ được quan sát một lần nên đây là minh hoạ, không phải số liệu thống kê.")
+    add_para(doc, "7.4 Lệnh khởi chạy Demo và Video:")
     add_para(doc, "Người dùng khởi tạo CSDL và chạy giao diện web bằng hai lệnh sau:")
 
     code_demo = (
@@ -1026,8 +1026,8 @@ def build_report_doc(rows, summary_json, docx_path):
     # --------------------------------------------------------------------------
     # 10. HẠN CHẾ CỦA NGHIÊN CỨU (Limitations)
     # --------------------------------------------------------------------------
-    add_heading(doc, "10. Các hạn chế của nghiên cứu", level=1)
-    add_para(doc, "Báo cáo ghi nhận thẳng thắn bảy hạn chế trong thiết kế và thực thi thực nghiệm:")
+    add_heading(doc, "8. Các hạn chế của nghiên cứu", level=1)
+    add_para(doc, "Bảy hạn chế cần lưu ý khi đọc kết quả:")
     add_para(doc, "1. Một số cấu hình chỉ được thực hiện 1 lần chạy đơn lẻ (được ghi chú rõ kèm theo mọi số liệu). Đối với các cấu hình lặp lại 2 đến 3 lần, khoảng dao động kết quả giữa các lần chạy nằm trong biên độ từ 1 đến 4 điểm phần trăm.")
     add_para(doc, "2. Bảng tự kiểm được viết ra sau khi phân tích các lỗi của Agent trên chính 500 câu hỏi BIRD Mini-Dev, do đó mức cải thiện điểm số thu được có thể mang tính lạc quan; dù bảng tự kiểm chỉ sử dụng các quy tắc kỹ thuật tổng quát mà không chứa gợi ý riêng cho từng câu hỏi. Bộ dữ liệu Mini-Dev cũng không có tập phân chia độc lập (held-out split).")
     add_para(doc, f"3. Có {excluded_count} lượt chạy đã bị loại trừ vì API Meta trả về mã lỗi HTTP 404 ('model not found') cho toàn bộ 500 câu hỏi mà chưa rõ nguyên nhân hạ tầng; mỗi lượt lỗi đều đã được chạy thay thế bằng một lượt mới hợp lệ. Trong các lượt chạy được giữ lại, tối đa có 2 câu hỏi mỗi lượt bị lỗi quá hạn mức tốc độ (rate limit) và đều được tính là sai.")
@@ -1039,17 +1039,17 @@ def build_report_doc(rows, summary_json, docx_path):
     # --------------------------------------------------------------------------
     # 11. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN (Conclusion & Future Work)
     # --------------------------------------------------------------------------
-    add_heading(doc, "11. Kết luận và hướng phát triển", level=1)
+    add_heading(doc, "9. Kết luận và hướng phát triển", level=1)
     add_para(doc, (
-        f"Nghiên cứu thực nghiệm trên 500 câu hỏi BIRD Mini-Dev khẳng định rằng việc cho phép LLM tương tác trực tiếp với database mang lại mức tăng trưởng độ chính xác thực thi vượt trội (tăng khoảng 15 đến 16 điểm phần trăm từ Viết một lần lên Agent khám phá), hiệu quả hơn rất nhiều so với việc tăng thời gian suy luận nội tại. "
-        f"Việc trang bị Bảng tự kiểm cấu trúc 5 bước giúp mô hình Muse Ember 1.0 ở mức suy luận low đạt độ chính xác {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy) với chi phí chỉ {fmt_usd(row_ember_chk_low['cost_usd_per_q'])} và tốc độ {fmt_sec(row_ember_chk_low['sec_per_q'])}/câu, trở thành điểm tối ưu trên đường biên chi phí và hiệu quả. "
-        f"Trong tương lai, nhóm dự kiến mở rộng hệ thống theo hướng tương tác hai chiều với người dùng để xử lý các câu hỏi mơ hồ, hỗ trợ các hệ quản trị CSDL doanh nghiệp như PostgreSQL hoặc Snowflake, và nghiên cứu cơ chế tự động tinh chỉnh bảng tự kiểm dựa trên phản hồi lịch sử."
+        f"Trên 500 câu hỏi BIRD Mini-Dev, cho phép LLM tương tác trực tiếp với database làm độ chính xác thực thi tăng khoảng 15 đến 16 điểm phần trăm (từ Viết một lần lên Agent khám phá), nhiều hơn hẳn mức tăng có được khi nâng mức suy luận. "
+        f"Thêm bảng tự kiểm 5 điểm, Muse Ember 1.0 ở mức suy luận low đạt độ chính xác {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy) với chi phí {fmt_usd(row_ember_chk_low['cost_usd_per_q'])} và thời gian {fmt_sec(row_ember_chk_low['sec_per_q'])}/câu; đây là cấu hình nhóm chọn. Mức tăng của bảng tự kiểm cần được kiểm tra lại trên một bộ câu hỏi khác, vì bảng được viết sau khi xem lỗi trên chính 500 câu này. "
+        f"Các hướng có thể làm tiếp: đánh giá trên một bộ câu hỏi độc lập, thử trên hệ quản trị CSDL khác SQLite (ví dụ PostgreSQL) với schema lớn hơn, và cho agent hỏi lại người dùng khi câu hỏi mơ hồ."
     ))
 
     # --------------------------------------------------------------------------
     # 12. TÀI LIỆU THAM KHẢO (References)
     # --------------------------------------------------------------------------
-    add_heading(doc, "12. Tài liệu tham khảo", level=1)
+    add_heading(doc, "Tài liệu tham khảo", level=1)
     refs = [
         "Li, J. và cộng sự. Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs (BIRD). NeurIPS 2023. arXiv:2305.03111.",
         "BIRD team. BIRD SQL Mini-Dev, bản cập nhật 10/2026. huggingface.co/datasets/birdsql/bird_mini_dev.",
@@ -1075,7 +1075,7 @@ def build_report_doc(rows, summary_json, docx_path):
     # PHỤ LỤC A: HƯỚNG DẪN CHẠY MÃ NGUỒN
     # --------------------------------------------------------------------------
     add_heading(doc, "Phụ lục A: Hướng dẫn chạy mã nguồn", level=1)
-    add_para(doc, "Toàn bộ mã nguồn thực nghiệm và giao diện minh hoạ được lưu trữ tại kho GitHub: https://github.com/Suryvibegod/xuhuong (nhánh main). Yêu cầu môi trường cài đặt Python 3.10+ và trình quản lý gói uv.")
+    add_para(doc, "Toàn bộ mã nguồn thực nghiệm và giao diện minh hoạ được lưu trữ tại kho GitHub: https://github.com/Suryvibegod/xuhuong (nhánh main). Yêu cầu Python 3.11 trở lên và trình quản lý gói uv.")
 
     code1 = (
         "# 1. Thiết lập thông tin xác thực API và biến môi trường cục bộ (ngoài kho mã nguồn)\n"
@@ -1254,6 +1254,8 @@ try {{
 # ==============================================================================
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles default to cp1252
     print("=== BẮT ĐẦU QUÁ TRÌNH BUILD BÁO CÁO CO5179 ===")
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 

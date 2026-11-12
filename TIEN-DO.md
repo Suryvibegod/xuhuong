@@ -1,4 +1,4 @@
-# Tiến độ mini-project CO5179 (ghi lúc dừng, rạng sáng 12/11/2026)
+# Tiến độ mini-project CO5179 (cập nhật tối 12/11/2026)
 
 Hạn nộp trên LMS: trước 00:00 ngày 12/12/2026 (tức phải xong trong ngày 11/12).
 
@@ -7,19 +7,19 @@ Hạn nộp trên LMS: trước 00:00 ngày 12/12/2026 (tức phải xong trong 
 - **Thực nghiệm:** 32 lần chạy hợp lệ trên 500 câu BIRD Mini-Dev (bản 10/2026, SQLite), 19 cấu hình, ba model: Muse Spark 1.3 Contributor, Muse Ember 1.0, Gemini 3.8 Flash high (qua cổng 9router trên máy). Bảng tổng hợp: `experiments/results_table.md`.
 - **Lựa chọn:** Muse Ember 1.0, agent + bảng tự kiểm, mức suy luận low: 84,2% EX (2 lần chạy), khoảng 0,0022 USD và 16 giây mỗi câu. Phương án rẻ: Ember tự sửa lỗi, 71,1%, 0,0009 USD, 5 giây.
 - **Source code:** harness (`src/t2s`), phân tích (`analysis/`), demo (`demo/`, `app/`). Nhánh `main` và `demo-app` trên GitHub là bản đầy đủ.
-- **Slide seminar:** `deliverables/seminar/CO5179-seminar-text-to-sql.pptx` (18 trang, có ghi chú người nói). Đã soát.
-- **Slide mini-project:** `deliverables/miniproject-slides/CO5179-miniproject-slides.pptx` (18 trang, có ghi chú người nói; Gemini dựng, đã soát và sửa trục biểu đồ, câu chữ).
-- **Kịch bản hai video:** `deliverables/video-scripts/kich-ban-video.md` (chưa đọc lại từng câu).
+- **Báo cáo:** `deliverables/report/CO5179-miniproject-report.docx` và `.pdf` (14 trang, 4 bảng, 3 hình, 2 phụ lục). Đã soát ngày 12/11: số khớp `experiments/results_table.csv`; đã sửa thứ tự đánh số hình, đánh số mục, câu mô tả cách phân loại lỗi (tự động, không phải thủ công) và các câu nói quá. Dựng lại bằng `deliverables/report/build_report.py`.
+- **Slide seminar:** `deliverables/seminar/CO5179-seminar-text-to-sql.pptx` và `.pdf` (18 trang, có ghi chú người nói). Đã soát.
+- **Slide mini-project:** `deliverables/miniproject-slides/CO5179-miniproject-slides.pptx` và `.pdf` (18 trang, có ghi chú người nói). Đã soát hai lần.
+- **Kịch bản hai video:** `deliverables/video-scripts/kich-ban-video.md`. Đã đọc lại; lời nói khớp với tiêu đề và ghi chú trên slide.
 - **Tờ dữ kiện:** `deliverables/FACTS.md` là nguồn sự thật cho mọi câu chữ trong báo cáo và slide.
 
-## Chưa xong, làm tiếp
+## Còn lại (việc của nhóm)
 
-1. **Báo cáo (`deliverables/report/`) CHƯA ĐƯỢC SOÁT.** Gemini đã sinh `CO5179-miniproject-report.docx`, `.pdf`, ba hình và `build_report.py`, nhưng phiên làm việc của nó kết thúc bằng lỗi timeout nên chưa có xác nhận hoàn tất. Cần: mở file, kiểm tra đủ 12 mục và 2 phụ lục, đối chiếu số với `experiments/results_table.csv`, xem ba hình có đè chữ không, xoá mọi nhắc tới "FACTS.md" trong văn bản, chạy lại `build_report.py` một lần.
-2. Đọc lại kịch bản video; quay hai video; điền hai link vào chỗ `[điền link video ...]`.
-3. Điền tên ba thành viên thay cho "Thành viên 1, 2, 3" trong slide, báo cáo, kịch bản.
-4. Xuất PDF cho hai bộ slide nếu cần.
-5. Hỏi thầy về tỷ trọng mini-project (trang nộp ghi 40%, đề cương ghi 70%).
-6. Tạo lại API key của Meta và key của cổng 9router: cả hai đã lộ trong lịch sử chat.
+1. Điền tên ba thành viên thay cho "Thành viên 1, 2, 3": trang bìa báo cáo (sửa trong `build_report.py` rồi dựng lại, hoặc sửa thẳng file Word), trang đầu hai bộ slide, kịch bản video.
+2. Quay hai video theo kịch bản; điền hai link vào chỗ `[điền link video ...]` (báo cáo mục 7.4 và kịch bản).
+3. Hỏi thầy về tỷ trọng mini-project (trang nộp ghi 40%, đề cương ghi 70%).
+4. Tạo lại API key của Meta và key của cổng 9router: cả hai đã lộ trong lịch sử chat.
+5. Nộp lên LMS: báo cáo, source code, slide mini-project, link video mini-project; slide seminar và link video seminar.
 
 ## Chạy lại
 
