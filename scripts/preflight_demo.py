@@ -102,8 +102,11 @@ def main() -> int:
         key, url = api_settings(cfg)
         check(True, "Đã có META_API_KEY trong environment (không in giá trị)")
     except RuntimeError:
-        check(False, "Chưa có META_API_KEY: chế độ gọi trực tiếp sẽ báo lỗi; vẫn dùng được chế độ phát lại")
         key = None
+        if args.no_api:  # offline check: replay and reference modes still work
+            print("[CHÚ Ý] Chưa có META_API_KEY: chỉ dùng được chế độ xem mẫu và phát lại", flush=True)
+        else:
+            check(False, "Chưa có META_API_KEY: chế độ gọi trực tiếp sẽ báo lỗi; vẫn dùng được chế độ phát lại")
     if key and not args.no_api:
         start = time.monotonic()
         try:
