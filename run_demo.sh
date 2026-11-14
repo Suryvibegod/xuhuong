@@ -34,4 +34,4 @@ fi
 if [ "$1" = "--check" ]; then
     exec "$PY" scripts/preflight_demo.py --no-api --serve
 fi
-exec "$PY" -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.headless false --browser.gatherUsageStats false
+exec "$PY" -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.headless false --browser.gatherUsageStats false --global.developmentMode false

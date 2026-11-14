@@ -36,14 +36,28 @@ exit /b 1
 :havepy
 "%PY%" -c "import sys; print('py%%d%%d' %% sys.version_info[:2])" > "%TEMP%\co5179_pyver.txt"
 set /p PYVER=<"%TEMP%\co5179_pyver.txt"
+rem Preferred: an isolated venv. If App Control blocks its python.exe, install into a folder instead.
+set "ENVDIR=%CD%\.venv-demo\%PYVER%"
+if not exist "%ENVDIR%\Scripts\python.exe" "%PY%" -m venv "%ENVDIR%" >nul 2>&1
+"%ENVDIR%\Scripts\python.exe" -c "pass" >nul 2>&1
+if errorlevel 1 goto :target
+set "PY=%ENVDIR%\Scripts\python.exe"
+fc /b requirements-demo.txt "%ENVDIR%\installed.txt" >nul 2>&1
+if not errorlevel 1 exit /b 0
+echo Dang cai thu vien demo vao .venv-demo\%PYVER% (lan dau mat vai phut)...
+"%PY%" -m pip install --disable-pip-version-check -q -r requirements-demo.txt
+if errorlevel 1 (echo pip khong cai duoc thu vien. Kiem tra mang hoac cai uv. & exit /b 1)
+copy /y requirements-demo.txt "%ENVDIR%\installed.txt" >nul
+exit /b 0
+
+:target
 set "PKG=%CD%\.demo-packages\%PYVER%"
+set "PYTHONPATH=%PKG%"
 fc /b requirements-demo.txt "%PKG%\installed.txt" >nul 2>&1
-if not errorlevel 1 goto :ready
-echo Dang cai thu vien demo vao .demo-packages\%PYVER% (lan dau mat vai phut)...
-"%PY%" -m pip install --disable-pip-version-check -q --upgrade --target "%PKG%" -r requirements-demo.txt
+if not errorlevel 1 exit /b 0
+echo Windows chan venv; cai thu vien demo vao .demo-packages\%PYVER% (lan dau mat vai phut)...
+"%PY%" -m pip install --disable-pip-version-check -q --upgrade --target "%PKG%" -r requirements-demo.txt 2>nul
+"%PY%" -c "import streamlit, openai, pandas" >nul 2>&1
 if errorlevel 1 (echo pip khong cai duoc thu vien. Kiem tra mang hoac cai uv. & exit /b 1)
 copy /y requirements-demo.txt "%PKG%\installed.txt" >nul
-
-:ready
-set "PYTHONPATH=%PKG%"
 exit /b 0
