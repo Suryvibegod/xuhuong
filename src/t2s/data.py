@@ -63,3 +63,53 @@ def load_examples(root: Path, limit: int | None = None, question_ids: list[int] 
     if limit:
         examples = examples[:limit]
     return examples
+
+
+HELDOUT_FILE = Path(__file__).resolve().parents[2] / "heldout" / "bird_dev_heldout.jsonl"
+
+
+def prompt_templates(root: Path) -> dict[tuple[str, bool], str]:
+    """One official prompt template per (database, has evidence), taken from the Mini-Dev baseline prompts.
+
+    Every Mini-Dev prompt on the same database is identical apart from the question and evidence text,
+    so a held-out question gets exactly the prompt format the benchmark authors use.
+    """
+    questions = {r["question_id"]: r for r in _read_jsonl(root / QUESTIONS_FILE)}
+    templates: dict[tuple[str, bool], set[str]] = {}
+    for p in _read_jsonl(root / PROMPTS_FILE):
+        q = questions[p["question_id"]]
+        evidence = q.get("evidence") or ""
+        text = p["prompt"]
+        if text.count(q["question"]) != 1 or (evidence and text.count(evidence) != 1):
+            continue
+        text = text.replace(q["question"], "<<QUESTION>>", 1)
+        if evidence:
+            text = text.replace(evidence, "<<EVIDENCE>>", 1)
+        templates.setdefault((q["db_id"], bool(evidence)), set()).add(text)
+    ambiguous = [k for k, v in templates.items() if len(v) != 1]
+    if ambiguous:
+        raise RuntimeError(f"Prompt template is not unique for {ambiguous}")
+    return {k: next(iter(v)) for k, v in templates.items()}
+
+
+def load_heldout(root: Path, path: Path = HELDOUT_FILE, limit: int | None = None,
+                 question_ids: list[int] | None = None) -> list[Example]:
+    """BIRD dev questions not in Mini-Dev (see heldout/build_heldout.py), on the Mini-Dev SQLite databases."""
+    templates = prompt_templates(root)
+    examples = []
+    for q in _read_jsonl(path):
+        evidence = q.get("evidence") or ""
+        prompt = templates[(q["db_id"], bool(evidence))].replace("<<QUESTION>>", q["question"], 1)
+        if evidence:
+            prompt = prompt.replace("<<EVIDENCE>>", evidence, 1)
+        db_path = root / DB_SUBDIR / q["db_id"] / f"{q['db_id']}.sqlite"
+        if not db_path.exists():
+            raise FileNotFoundError(db_path)
+        examples.append(Example(q["question_id"], q["db_id"], q["question"], evidence, q["SQL"],
+                                q["difficulty"], prompt, db_path))
+    if question_ids:
+        wanted = set(question_ids)
+        examples = [e for e in examples if e.question_id in wanted]
+    if limit:
+        examples = examples[:limit]
+    return examples

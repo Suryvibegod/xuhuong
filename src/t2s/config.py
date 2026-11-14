@@ -26,6 +26,7 @@ class RunConfig:
     seed: int | None = 7
     api_key_env: str = "META_API_KEY"      # environment variable that holds the API key
     base_url_env: str = "META_BASE_URL"    # environment variable that holds the OpenAI-compatible base URL
+    split: str = "minidev"                 # minidev (500 BIRD Mini-Dev questions) | heldout (heldout/bird_dev_heldout.jsonl)
     limit: int | None = None
     question_ids: list[int] | None = None
     workers: int = 8

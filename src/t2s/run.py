@@ -17,7 +17,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .config import RunConfig, api_settings, data_dir, load_env, out_dir
-from .data import Example, load_examples
+from .data import Example, load_examples, load_heldout
 from .evaluate import gold_rows, judge
 from .llm import LLM, Usage
 from .methods import METHODS
@@ -109,18 +109,39 @@ def main() -> int:
         raise SystemExit(f"Unknown method {cfg.method!r}; choose from {sorted(METHODS)}")
     key, base_url = api_settings(cfg)
     run_id = os.environ.get("ORX_RUN_ID") or time.strftime("local-%Y%m%d-%H%M%S")
+    if cfg.split not in ("minidev", "heldout"):
+        raise SystemExit(f"Unknown split {cfg.split!r}; choose minidev or heldout")
+    dataset = ("BIRD Mini-Dev 2026-10 (SQLite)" if cfg.split == "minidev"
+               else "BIRD dev questions not in Mini-Dev, moderate+challenging (heldout/bird_dev_heldout.jsonl)")
     print("CONFIG:", json.dumps({**asdict(cfg), "base_url": base_url, "run_id": run_id,
-                                 "commit": os.environ.get("ORX_COMMIT"), "dataset": "BIRD Mini-Dev 2026-10 (SQLite)"}))
+                                 "commit": os.environ.get("ORX_COMMIT"), "dataset": dataset}))
 
     ensure_data(data_dir())
-    examples = load_examples(data_dir(), cfg.limit, cfg.question_ids)
+    if cfg.split == "minidev":
+        examples = load_examples(data_dir(), cfg.limit, cfg.question_ids)
+    else:
+        examples = load_heldout(data_dir(), limit=cfg.limit, question_ids=cfg.question_ids)
     print(f"Loaded {len(examples)} questions from {data_dir()}")
+
+    def safe_gold(e: Example):
+        try:
+            return gold_rows(e.db_path, e.gold_sql)
+        except RuntimeError as err:
+            if cfg.split == "minidev":
+                raise
+            return err
 
     started = time.monotonic()
     with ThreadPoolExecutor(max_workers=cfg.workers) as pool:
-        gold = dict(zip((e.question_id for e in examples),
-                        pool.map(lambda e: gold_rows(e.db_path, e.gold_sql), examples)))
+        gold = dict(zip((e.question_id for e in examples), pool.map(safe_gold, examples)))
     print(f"Gold results computed in {time.monotonic() - started:.0f}s")
+    if cfg.split == "heldout":  # the dev gold SQL is not re-checked by the benchmark authors on these databases
+        dropped = [qid for qid, g in gold.items() if not isinstance(g, set) or not g]
+        for qid in dropped:
+            print(f"held-out question {qid} dropped: gold "
+                  f"{'failed: ' + str(gold[qid])[:200] if not isinstance(gold[qid], set) else 'returned no rows'}")
+        examples = [e for e in examples if e.question_id not in set(dropped)]
+        print(f"HELDOUT_KEPT: {len(examples)} questions with a non-empty gold result, {len(dropped)} dropped")
 
     llm = LLM(key, base_url, cfg.model, cfg.reasoning_effort, cfg.max_completion_tokens, cfg.seed,
               cfg.max_requests_per_minute)
