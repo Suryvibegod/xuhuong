@@ -531,7 +531,7 @@ const speedRatio = ember_chk_low.sec_per_q / ember_refine_med.sec_per_q;
 const pickY = 1.75;
 card(s, C, "PickStat1", MX, pickY, 3.8, 1.85, null, null);
 s.addText(fmtPct(ember_chk_low.ex_mean), { x: MX + 0.22, y: pickY + 0.1, w: 3.36, h: 0.9, fontSize: 50, bold: true, color: C.accent1, valign: "middle", margin: 0, isTextBox: true, objectName: "Pick Stat 1 number" });
-s.addText(`Độ chính xác EX chuẩn ngặt\n(${fmtRuns(ember_chk_low.runs)}: ${fmtNum(ember_chk_low.ex_min, 1)}% và ${fmtNum(ember_chk_low.ex_max, 1)}%)`, { x: MX + 0.22, y: pickY + 1.0, w: 3.36, h: 0.75, fontSize: 14.5, color: C.text1, valign: "top", margin: 0, isTextBox: true, objectName: "Pick Stat 1 label" });
+s.addText(`EX (${fmtRuns(ember_chk_low.runs)}: ${fmtNum(ember_chk_low.ex_min, 1)}% và ${fmtNum(ember_chk_low.ex_max, 1)}%)\nChạy lại 14/11: ${fmtPct(HELDOUT.runs.minidev_agent_checklist_low_run3.ex)}`, { x: MX + 0.22, y: pickY + 1.0, w: 3.36, h: 0.75, fontSize: 14.5, color: C.text1, valign: "top", margin: 0, isTextBox: true, objectName: "Pick Stat 1 label" });
 
 card(s, C, "PickStat2", MX + 4.07, pickY, 3.8, 1.85, null, null);
 s.addText(fmtUsd(ember_chk_low.cost_usd_per_q), { x: MX + 4.29, y: pickY + 0.1, w: 3.36, h: 0.9, fontSize: 42, bold: true, color: C.accent1, valign: "middle", margin: 0, isTextBox: true, objectName: "Pick Stat 2 number" });

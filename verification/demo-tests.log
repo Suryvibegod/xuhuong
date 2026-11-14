@@ -1,17 +1,10 @@
-test_live_ui_and_stale_results (test_demo.AppTests.test_live_ui_and_stale_results) ... 2026-11-14 21:24:22.181 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
-ok
-test_missing_key_is_inline_error (test_demo.AppTests.test_missing_key_is_inline_error) ... 2026-11-14 21:24:22.565 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
-ok
-test_reference_mode_and_edited_evidence (test_demo.AppTests.test_reference_mode_and_edited_evidence) ... 2026-11-14 21:24:22.711 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
-ok
-test_safety_preview (test_demo.AppTests.test_safety_preview) ... 2026-11-14 21:24:22.895 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
-ok
-test_all_reference_queries (test_demo.DatabaseTests.test_all_reference_queries) ... ok
-test_bad_database_returns_error (test_demo.DatabaseTests.test_bad_database_returns_error) ... ok
-test_timeout (test_demo.DatabaseTests.test_timeout) ... ok
-test_write_and_multi_statement_blocked (test_demo.DatabaseTests.test_write_and_multi_statement_blocked) ... ok
-
+2026-11-14 23:06:24.780 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-11-14 23:06:25.159 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-11-14 23:06:25.316 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-11-14 23:06:25.508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-11-14 23:06:25.689 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.....
 ----------------------------------------------------------------------
-Ran 8 tests in 2.072s
+Ran 9 tests in 2.294s
 
 OK

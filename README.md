@@ -64,6 +64,24 @@ has no price and is not ranked on cost.
 Per-run data: `experiments/runs.csv`; aggregates: `experiments/summary.json`. Rebuild both from run logs with
 `analysis/collect.py` and `analysis/tables.py`.
 
+## Held-out check (2026-11-14)
+
+The checklist was written after reading agent errors on Mini-Dev, so it was re-tested on questions never
+read: 579 moderate and challenging BIRD dev questions not in Mini-Dev (`heldout/`, `split: heldout` in
+`configs/run.yaml`). Ember, low effort, 1 run each:
+
+| Method | EX % |
+|---|---|
+| One shot | 57.2 |
+| Agent | 58.9 |
+| Agent + checklist | 57.5 |
+
+Paired per question, agent vs one shot is +1.7 points (95% CI −0.9 to +4.3, McNemar p = 0.24) and the
+checklist vs agent is −1.4 points (−3.8 to +1.0, p = 0.31): the Mini-Dev gains did not reproduce. In 20
+random agent errors, 14 gold queries were questionable or wrong (`heldout/error_audit_agent_no_checklist.md`),
+so BIRD dev labels may hide part of a real gain; the checklist's benefit is not shown to generalize.
+Numbers: `heldout/results.json` (built by `analysis/heldout_summary.py` from the run logs).
+
 ## Shared project direction
 
 `project.json` defines the title, recommended configuration and evidence policy.

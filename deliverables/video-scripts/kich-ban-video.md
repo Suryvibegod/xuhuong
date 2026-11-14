@@ -160,7 +160,7 @@ Nhóm cũng mở rộng thử nghiệm với Gemini 3.8 Flash ở mức suy lu�
 
 ### Slide 15: Cấu hình đề xuất: Ember 1.0, Agent + bảng tự kiểm, mức suy luận low
 
-Từ toàn bộ dữ liệu thực nghiệm, nhóm đề xuất cấu hình Muse Ember 1.0, Agent kết hợp bảng tự kiểm ở mức suy luận low. Cấu hình này đạt 84,2% EX với chi phí 0,0022 USD và thời gian 16 s mỗi câu, và là điểm chính xác nhất trên đường biên chi phí - chính xác. Nếu cần ưu tiên phản hồi nhanh và tiết kiệm tối đa, cấu hình tự sửa lỗi của Ember đạt 71,1% trong 4,7 s với giá 0,0009 USD là phương án thay thế. Nhóm giữ bảng tự kiểm vì đây là điểm tốt nhất đo được trên Mini-Dev và không kém hơn có ý nghĩa trên câu hỏi độc lập, nhưng phần lợi thế chắc chắn hơn đến từ agent.
+Từ toàn bộ dữ liệu thực nghiệm, nhóm đề xuất cấu hình Muse Ember 1.0, Agent kết hợp bảng tự kiểm ở mức suy luận low. Cấu hình này đạt 84,2% EX với chi phí 0,0022 USD và thời gian 16 s mỗi câu, và là điểm chính xác nhất trên đường biên chi phí - chính xác. Nếu cần ưu tiên phản hồi nhanh và tiết kiệm tối đa, cấu hình tự sửa lỗi của Ember đạt 71,1% trong 4,7 s với giá 0,0009 USD là phương án thay thế. Lần chạy lại thứ ba ngày 14/11 đạt 82,0%, nên trung bình ba lần là khoảng 83,5%. Nhóm giữ bảng tự kiểm vì đây là điểm tốt nhất đo được trên Mini-Dev và không kém hơn có ý nghĩa trên câu hỏi độc lập, nhưng phần lợi thế chắc chắn hơn đến từ agent.
 
 ### Slide 16: Phân tích lỗi: lỗi khi chạy giảm, lỗi logic vẫn chiếm 75/97 câu sai
 

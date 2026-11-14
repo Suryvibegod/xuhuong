@@ -49,7 +49,9 @@ một lần và Agent lớn hơn nhiều so với dao động đó, còn khác b
 có kiểm định McNemar theo từng câu (câu 4 và 5).
 
 **7. Vì sao chọn mức suy luận low?**
-Agent + bảng tự kiểm ở low đạt 84,2% (2 lần chạy) với 0,0022 USD/câu, không kém medium (83,7%, 3 lần chạy) mà rẻ hơn.
+Agent + bảng tự kiểm ở low đạt 84,2% (2 lần chạy: 83,2% và 85,2%) với 0,0022 USD/câu. Lần chạy lại ngày 14/11 đạt 82,0%,
+nên trung bình ba lần khoảng 83,5%, ngang medium (83,7%, 3 lần chạy) mà rẻ hơn. Chênh lệch giữa low và medium nằm trong
+dao động giữa các lần chạy, nên lý do chọn low là chi phí, không phải độ chính xác.
 Với Agent không có bảng, medium/high/max cho 80,7/80,8/79,8% trong khi chi phí tăng từ 0,0024 lên 0,0039 USD/câu.
 
 **8. Bỏ phiếu ba lần có đáng không?**

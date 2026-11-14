@@ -562,7 +562,9 @@ def add_heldout_section(doc, row_ember_chk_low):
         where = "nằm trong" if lo <= run3["ex"] <= hi else ("cao hơn" if run3["ex"] > hi else "thấp hơn")
         add_para(doc, (
             f"Cùng ngày, nhóm chạy lại cấu hình đề xuất trên 500 câu Mini-Dev lần thứ ba: {fmt_pct(run3['ex'])}, chi phí {fmt_usd(run3['cost_usd_per_q'])}/câu, "
-            f"{where} khoảng của hai lần chạy trước ({fmt_comma(lo, 1)}% và {fmt_comma(hi, 1)}%). Bảng 1 giữ nguyên số liệu của các lần chạy trước; lần chạy này được báo cáo riêng."
+            f"{where} hai lần chạy trước ({fmt_comma(lo, 1)}% và {fmt_comma(hi, 1)}%); trung bình ba lần là {fmt_pct((lo + hi + run3['ex']) / 3)}. "
+            f"Số lượt gọi model ({fmt_comma(run3['calls_per_q'], 1)}) và số lần chạy SQL ({fmt_comma(run3['sql_runs_per_q'], 1)}) mỗi câu khớp với Bảng 1. "
+            "Bảng 1 giữ nguyên số liệu của các lần chạy trước vì log từng câu của chúng không nằm trong kho mã này; lần chạy này được báo cáo riêng."
         ))
 
 

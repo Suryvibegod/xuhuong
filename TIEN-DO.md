@@ -16,6 +16,9 @@ Hướng chung: đo lợi ích và chi phí của tương tác với database; �
 - Đã kiểm tra thêm mặc định mới: Ember low, Agent bật bảng tự kiểm; cả 9 lượt kiểm tra API thành công, sáu câu đọc trùng tham chiếu, lệnh ghi bị chặn hoặc chuyển thành SELECT. Một lượt trước đó có lỗi mạng/timeout, được giữ riêng trong nhật ký. Demo giới hạn timeout và số lần thử lại để hiển thị lỗi thay vì chờ vô hạn.
 
 - 14/11: chạy lại toàn luồng. Kiểm tra nhất quán (cả bản đã dựng) và 8 bài test offline qua; demo khởi động và trả trang; Meta thật với mặc định: lần đầu 8/9 (1 `ImportError` thoáng qua), lần lại 9/9, câu 9 viết một lần sai. Chi tiết trong `verification/`.
+- 14/11: kiểm tra trên 579 câu BIRD dev không trùng Mini-Dev (`heldout/`): viết một lần 57,2%, Agent 58,9%, Agent + bảng tự kiểm 57,5% (Ember low, 1 lần chạy mỗi cấu hình); các chênh lệch không có ý nghĩa thống kê. 14/20 câu Agent sai có SQL chuẩn đáng ngờ. Báo cáo mục 4.9, slide mini-project 10/15/17/18, kịch bản và README đã cập nhật.
+- 14/11: demo chạy trên mọi máy: `run_demo.cmd` / `sh run_demo.sh` (có hoặc không có uv), `check_demo.cmd` kiểm tra trước giờ demo, chế độ phát lại khi mất mạng. CI GitHub khởi động demo trên Windows, macOS, Ubuntu; 6/6 tổ hợp đạt. 9 bài test offline.
+- Tài liệu chuẩn bị gặp giảng viên: `deliverables/hoi-dap-chuan-bi.md`.
 
 ## Còn cần trước khi nộp
 

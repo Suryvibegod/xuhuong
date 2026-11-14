@@ -82,6 +82,37 @@
       "sec_per_q": 48.94,
       "calls_per_q": 4.6,
       "sql_runs_per_q": 5.57
+    },
+    "minidev_agent_checklist_low_run3": {
+      "run_id": "77175134-a6d9-4e18-978c-2535e891b151",
+      "label": "Ember, Agent + bảng tự kiểm, low (Mini-Dev, lần 3)",
+      "n": 500,
+      "ex": 82.0,
+      "ex_by_difficulty": {
+        "challenging": {
+          "n": 460,
+          "ex": 82.83
+        },
+        "moderate": {
+          "n": 32,
+          "ex": 65.62
+        },
+        "simple": {
+          "n": 8,
+          "ex": 100.0
+        }
+      },
+      "outcomes": {
+        "correct": 410,
+        "wrong_result": 88,
+        "timeout": 1,
+        "exec_error": 1
+      },
+      "api_errors": 0,
+      "cost_usd_per_q": 0.002138,
+      "sec_per_q": 70.14,
+      "calls_per_q": 6.6,
+      "sql_runs_per_q": 9.16
     }
   },
   "pairs": {
