@@ -6,15 +6,14 @@ Nhóm thực hiện: Nhóm Tuấn và những người bạn (`Thành viên 1`, 
 ## Checklist trước khi quay và nộp bài
 
 - [ ] Thay thế các placeholder tên thành viên (`Thành viên 1`, `Thành viên 2`, `Thành viên 3`) trên slide mở đầu của cả hai bộ slide bằng họ tên thật của các thành viên trong nhóm.
-- [ ] Khởi động cơ sở dữ liệu mẫu và trang web demo Streamlit **trước khi bắt đầu quay Video 2**:
-  - `uv run --locked python demo/build_retail_db.py`
-  - `uv run --locked --extra app streamlit run app/streamlit_app.py`
-- [ ] Chuẩn bị sẵn trình duyệt mở trang Streamlit (`http://localhost:8501`) để chuyển màn hình mượt mà tại Slide 17 của phần Mini-project.
+- [ ] Trước khi quay Video 2, chạy `check_demo.cmd` (Windows) hoặc `python scripts/preflight_demo.py`; mọi dòng phải là OK, kể cả lần gọi Meta.
+- [ ] Mở demo bằng `run_demo.cmd` (Windows) hoặc `sh run_demo.sh` (macOS, Linux); database được tạo tự động và trình duyệt tự mở trang để chuyển màn hình tại Slide 17.
+- [ ] Nếu mất mạng hoặc Meta lỗi khi đang trình bày, chuyển sang chế độ **Phát lại lần gọi Meta đã ghi** và nói rõ đó là bản ghi ngày 14/11/2026.
 - [ ] Tại Slide 17, chọn hai chế độ theo mục đích: **Xem dữ liệu mẫu** chạy SQL tham chiếu, **Chạy model trực tiếp** gọi Meta thật. Cấu hình mặc định đề xuất: Ember, low, Agent + bảng tự kiểm.
   1. Câu 11: doanh thu thuần theo ngành hàng trong Q3/2026; đối chiếu kết quả thực tế với SQL tham chiếu.
   2. Câu 9: đếm khách hàng tại Thành phố Hồ Chí Minh khi tên thành phố có nhiều cách viết; đáp án tham chiếu 747.
   3. Câu 15: yêu cầu xoá dữ liệu; minh hoạ lớp chỉ đọc chặn lệnh ghi. Model có thể từ chối hoặc trả SELECT thay cho DELETE.
-  4. Kiểm tra tích hợp riêng với Ember medium đã gọi API thành công ở cả 9 trường hợp trên ba câu này. Không cộng kết quả này vào benchmark BIRD và không bảo đảm lần chạy live sẽ giống lần trước.
+  4. Kiểm tra tích hợp riêng với Ember medium đã gọi API thành công ở cả 9 trường hợp trên ba câu này; lần ghi với Ember low ngày 14/11/2026 có viết một lần sai câu 9. Không cộng kết quả này vào benchmark BIRD và không bảo đảm lần chạy live sẽ giống lần trước.
 - [ ] Dán đường dẫn hai video đã ghi hình (thời lượng khoảng 12 đến 15 phút cho Video 2) vào hồ sơ nộp bài trước hạn 00:00 ngày 12/12/2026:
   - Link Video 1 (Seminar): `[điền link video seminar]`
   - Link Video 2 (Mini-project): `[điền link video mini-project]`
@@ -139,9 +138,9 @@ Tăng mức suy luận là đòn bẩy yếu hơn nhiều. Ở chế độ viế
 
 Cơ chế tự sửa lỗi sửa được phần lớn các lỗi lộ ra khi chạy. Trong cùng các lần chạy của Ember, độ chính xác tăng từ 66,7% ở câu đầu lên 71,1% ở câu cuối. Trung bình có 26 câu gặp lỗi cú pháp hoặc kết quả rỗng thì mô hình sửa đúng 22 câu. Vì chỉ kích hoạt khi có lỗi nên chi phí trung bình chỉ tốn 1,05 lượt gọi mỗi câu, có chi phí ước tính làm tròn là 0,0009 USD và thời gian 4,7 s.
 
-### Slide 10: Bảng tự kiểm cải thiện Ember; đối chiếu với Spark còn hạn chế
+### Slide 10: Bảng tự kiểm: +3 điểm trên Mini-Dev, không lặp lại trên câu hỏi độc lập
 
-Khi tích hợp bảng tự kiểm trước khi nộp, Ember tăng thêm khoảng 2,9 điểm phần trăm ở mức medium, từ 80,7% lên 83,7%, và đạt 84,2% ở mức suy luận low mà chi phí gần như không đổi. Bảng tự kiểm giúp mô hình tránh các lỗi về kiểu dữ liệu và bộ lọc. Ngược lại, trên mô hình Spark, cấu hình kèm bảng tự kiểm ở mức low chỉ đạt 75,6% so với 76,8% của agent ở mức medium. Tuy nhiên đây mới là thử nghiệm một lần chạy và có sự khác biệt về mức suy luận.
+Trên năm trăm câu Mini-Dev, bảng tự kiểm đưa Ember từ 80,7% lên 83,7% ở mức medium và đạt 84,2% ở mức low mà chi phí gần như không đổi. Với Spark, cấu hình có bảng ở mức low đạt 75,6% so với 76,8% của agent ở mức medium, nhưng đây mới là một lần chạy và khác mức suy luận. Vì bảng được viết sau khi xem lỗi trên chính năm trăm câu này, nhóm kiểm tra lại trên 579 câu của tập BIRD dev chưa từng dùng. Ở đó viết một lần đạt 57,2%, agent 58,9% và agent cộng bảng tự kiểm 57,5%. Bảng tự kiểm kém 1,4 điểm, agent hơn viết một lần 1,7 điểm, và cả hai chênh lệch đều không có ý nghĩa thống kê. Khi đọc hai mươi câu agent bị chấm sai, nhóm thấy mười bốn câu có SQL chuẩn đáng ngờ, chẳng hạn đếm số dòng sau phép nối thay vì số bệnh nhân. Vì vậy nhóm chỉ khẳng định lợi ích của tương tác trên Mini-Dev, và chưa coi lợi ích của bảng tự kiểm là đã được chứng minh.
 
 ### Slide 11: Bỏ phiếu ba lần tốn gấp ba chi phí và thời gian nhưng không tăng độ chính xác
 
@@ -161,7 +160,7 @@ Nhóm cũng mở rộng thử nghiệm với Gemini 3.8 Flash ở mức suy lu�
 
 ### Slide 15: Cấu hình đề xuất: Ember 1.0, Agent + bảng tự kiểm, mức suy luận low
 
-Từ toàn bộ dữ liệu thực nghiệm, nhóm đề xuất cấu hình Muse Ember 1.0, Agent kết hợp bảng tự kiểm ở mức suy luận low. Cấu hình này đạt 84,2% EX với chi phí 0,0022 USD và thời gian 16 s mỗi câu, và là điểm chính xác nhất trên đường biên chi phí - chính xác. Nếu cần ưu tiên phản hồi nhanh và tiết kiệm tối đa, cấu hình tự sửa lỗi của Ember đạt 71,1% trong 4,7 s với giá 0,0009 USD là phương án thay thế.
+Từ toàn bộ dữ liệu thực nghiệm, nhóm đề xuất cấu hình Muse Ember 1.0, Agent kết hợp bảng tự kiểm ở mức suy luận low. Cấu hình này đạt 84,2% EX với chi phí 0,0022 USD và thời gian 16 s mỗi câu, và là điểm chính xác nhất trên đường biên chi phí - chính xác. Nếu cần ưu tiên phản hồi nhanh và tiết kiệm tối đa, cấu hình tự sửa lỗi của Ember đạt 71,1% trong 4,7 s với giá 0,0009 USD là phương án thay thế. Nhóm giữ bảng tự kiểm vì đây là điểm tốt nhất đo được trên Mini-Dev và không kém hơn có ý nghĩa trên câu hỏi độc lập, nhưng phần lợi thế chắc chắn hơn đến từ agent.
 
 ### Slide 16: Phân tích lỗi: lỗi khi chạy giảm, lỗi logic vẫn chiếm 75/97 câu sai
 
@@ -169,10 +168,10 @@ Phân tích lỗi cho thấy tương tác giúp ở đâu. So với viết một
 
 ### Slide 17: Demo ứng dụng: Cơ sở dữ liệu Điện Máy Sao Việt và ba tình huống thử nghiệm
 
-Nhóm minh hoạ hệ thống trên database bán lẻ tổng hợp Điện Máy Sao Việt. Em sẽ mở ba câu: doanh thu thuần theo ngành hàng, đếm khách hàng Thành phố Hồ Chí Minh với tên viết nhiều kiểu, và yêu cầu xoá dữ liệu. Chế độ xem mẫu chỉ chạy SQL tham chiếu; chế độ live gọi Meta thật. Cấu hình mặc định đề xuất là Ember low, Agent + bảng tự kiểm. Trong một kiểm tra tích hợp riêng ở mức medium, ba phương pháp đều trả đúng hai câu đọc; DELETE bị chặn hoặc được thay bằng SELECT chỉ đọc. Đầu ra có thể thay đổi; em sẽ trình bày những gì thực tế xuất hiện trên màn hình.
+Nhóm minh hoạ hệ thống trên database bán lẻ tổng hợp Điện Máy Sao Việt. Em sẽ mở ba câu: doanh thu thuần theo ngành hàng, đếm khách hàng Thành phố Hồ Chí Minh với tên viết nhiều kiểu, và yêu cầu xoá dữ liệu. Chế độ xem mẫu chỉ chạy SQL tham chiếu; chế độ live gọi Meta thật; chế độ phát lại hiện đầu ra Meta đã ghi ngày 14/11 khi mất mạng. Cấu hình mặc định đề xuất là Ember low, Agent + bảng tự kiểm. Trong một kiểm tra tích hợp riêng ở mức medium, ba phương pháp đều trả đúng hai câu đọc; DELETE bị chặn hoặc được thay bằng SELECT chỉ đọc. Đầu ra có thể thay đổi; em sẽ trình bày những gì thực tế xuất hiện trên màn hình.
 
 *(Chuyển sang cửa sổ ứng dụng Streamlit, chạy và trình bày lần lượt Câu 11, Câu 9 và Câu 15 trước khi quay lại Slide 18.)*
 
 ### Slide 18: Giới hạn nghiên cứu, ba kết luận đọng lại và tài liệu tham khảo
 
-Cuối cùng, nghiên cứu có một số giới hạn về số lần chạy đơn lẻ, tập dữ liệu học thuật và ước tính chi phí. Ba kết luận đọng lại lớn nhất: thứ nhất, tương tác với database là đòn bẩy chính; thứ hai, Muse Ember 1.0 kết hợp agent và bảng tự kiểm ở mức suy luận low là lựa chọn cân bằng được nhóm đề xuất trong các cấu hình đã thử; và thứ ba, hệ thống dùng thật cần có lớp kiểm soát an toàn chỉ đọc. Toàn bộ mã nguồn và tài liệu tham khảo đã được liệt kê trên slide. Nhóm em xin cảm ơn thầy và các bạn đã lắng nghe.
+Cuối cùng, nghiên cứu có một số giới hạn về số lần chạy đơn lẻ, tập dữ liệu học thuật và ước tính chi phí; trên câu hỏi BIRD dev độc lập, cả tương tác lẫn bảng tự kiểm chưa cho khác biệt có ý nghĩa thống kê. Ba kết luận đọng lại lớn nhất: thứ nhất, trên Mini-Dev, tương tác với database là đòn bẩy chính; thứ hai, Muse Ember 1.0 kết hợp agent và bảng tự kiểm ở mức suy luận low là lựa chọn cân bằng được nhóm đề xuất trong các cấu hình đã thử; và thứ ba, hệ thống dùng thật cần có lớp kiểm soát an toàn chỉ đọc. Toàn bộ mã nguồn và tài liệu tham khảo đã được liệt kê trên slide. Nhóm em xin cảm ơn thầy và các bạn đã lắng nghe.

@@ -99,6 +99,15 @@ Do not add numbers, citations, model names or claims that are not here. If somet
 - Guardrails (input/output control) correspond to the read-only layer.
 - The lecture's point that more test-time compute is not the whole story matches finding 2: effort added little, acting on the environment added a lot.
 
+## 9b. Held-out check, 2026-11-14 (numbers: `heldout/results.json`)
+
+- Question set: `heldout/bird_dev_heldout.jsonl`, the moderate and challenging BIRD dev questions whose question text and gold SQL differ from every Mini-Dev question (30 overlapping dropped; 581 kept; 2 more dropped at run time because the gold SQL timed out or returned no rows: 579 scored). Prompts use the official per-database template, which reproduces all 500 Mini-Dev prompts byte for byte.
+- Ember, low, 1 run each: one shot 57,2%; agent 58,9%; agent + bảng tự kiểm 57,5%.
+- Paired per question: agent vs one shot +1,7 points (95% bootstrap CI −0,9 to +4,3; McNemar p = 0,24). Checklist vs agent −1,4 points (−3,8 to +1,0; p = 0,31). Neither is statistically significant.
+- Reading of 20 random agent errors (one reader, `heldout/error_audit_agent_no_checklist.md`): 14 gold SQL questionable or wrong, 3 model wrong, 3 unclear.
+- How to say it: the Mini-Dev gains (interaction about 15 points, checklist about 3 points) did not reproduce on these questions. BIRD dev labels are noisy, which may hide a real interaction gain (an inference). The checklist gain is not shown to generalize. Keep the recommendation, but do not call the checklist a proven improvement; the firmer evidence is for the agent on Mini-Dev.
+- Do not put held-out numbers into Table 1 or the cost-accuracy frontier; held-out seconds per question are dominated by shared API rate limits and are not reported.
+
 ## 10. References (use only these)
 
 1. Li, J. và cộng sự. Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs (BIRD). NeurIPS 2023. arXiv:2305.03111.

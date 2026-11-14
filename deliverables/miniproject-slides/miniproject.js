@@ -92,6 +92,14 @@ const ember_chk_med = getRow("Muse Ember 1.0", "Agent + checklist", "medium");
 const ember_vote_med = getRow("Muse Ember 1.0", "Agent + checklist, vote of 3", "medium");
 
 const gemini_oneshot = getRow("Gemini 3.8 Flash (high)", "One shot");
+const HELDOUT = JSON.parse(fs.readFileSync(process.env.HELDOUT_JSON || path.join(__dirname, "../../heldout/results.json"), "utf8"));
+const ho_fixed = HELDOUT.runs.heldout_fixed_low;
+const ho_agent = HELDOUT.runs.heldout_agent_low;
+const ho_chk = HELDOUT.runs.heldout_agent_checklist_low;
+const ho_fa = HELDOUT.pairs["heldout_fixed_low -> heldout_agent_low"];
+const ho_ac = HELDOUT.pairs["heldout_agent_low -> heldout_agent_checklist_low"];
+const fmtSigned = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + fmtNum(Math.abs(n), 1);
+const fmtP = (n) => n.toFixed(2).replace(".", ",");
 const gemini_chk = getRow("Gemini 3.8 Flash (high)", "Agent + checklist");
 
 // ---------------------------------------------------------------- Deck Setup
@@ -324,30 +332,29 @@ s.addNotes(NOTES[8]);
 
 // ================================================================ Slide 10: Checklist adds 3 points on Ember
 s = add("Kết quả");
-s.addText("Bảng tự kiểm cải thiện Ember; đối chiếu với Spark còn hạn chế", { placeholder: "title" });
+s.addText("Bảng tự kiểm: +3 điểm trên Mini-Dev, không lặp lại trên câu hỏi độc lập", { placeholder: "title" });
 
 const emberChkGain = ember_chk_med.ex_mean - ember_agent_med.ex_mean;
 const sparkChkDiff = spark_agent_med.ex_mean - spark_chk_low.ex_mean;
 
-card(s, C, "ChecklistEmber", MX, 1.8, 5.85, 4.55, `Muse Ember 1.0: Hiệu quả rõ rệt (+${fmtNum(emberChkGain, 1)} điểm)`, [
+card(s, C, "ChecklistEmber", MX, 1.8, 5.85, 4.55, `Trên 500 câu Mini-Dev: +${fmtNum(emberChkGain, 1)} điểm cho Ember`, [
   ...bullets([
-    `Agent nguyên bản (medium): ${fmtPct(ember_agent_med.ex_mean)} (${fmtNum(ember_agent_med.ex_min, 1)} - ${fmtNum(ember_agent_med.ex_max, 1)}%, ${fmtRuns(ember_agent_med.runs)}), chi phí ${fmtUsd(ember_agent_med.cost_usd_per_q)}, ${fmtSec(ember_agent_med.sec_per_q)}.`,
-    `Agent + bảng tự kiểm (medium): ${fmtPct(ember_chk_med.ex_mean)} (${fmtNum(ember_chk_med.ex_min, 1)} - ${fmtNum(ember_chk_med.ex_max, 1)}%, ${fmtRuns(ember_chk_med.runs)}), chi phí ${fmtUsd(ember_chk_med.cost_usd_per_q)}, ${fmtSec(ember_chk_med.sec_per_q)}.`,
-    `Agent + bảng tự kiểm (low): ${fmtPct(ember_chk_low.ex_mean)} (${fmtNum(ember_chk_low.ex_min, 1)} và ${fmtNum(ember_chk_low.ex_max, 1)}%, ${fmtRuns(ember_chk_low.runs)}), chi phí ${fmtUsd(ember_chk_low.cost_usd_per_q)}, ${fmtSec(ember_chk_low.sec_per_q)}.`,
-    `Agent + bảng tự kiểm (minimal): giảm xuống ${fmtPct(ember_chk_min.ex_mean)} (${fmtRuns(ember_chk_min.runs)}) trong 1 lần chạy; chưa xác định nguyên nhân riêng.`,
-    "Nhận xét: Bảng tự kiểm giúp Ember rà soát phép chia, đơn vị và bộ lọc thừa mà chi phí hầu như không đổi."
+    `Agent (medium): ${fmtPct(ember_agent_med.ex_mean)} (${fmtRuns(ember_agent_med.runs)}); thêm bảng tự kiểm: ${fmtPct(ember_chk_med.ex_mean)} (${fmtRuns(ember_chk_med.runs)}), chi phí gần như không đổi.`,
+    `Agent + bảng tự kiểm (low): ${fmtPct(ember_chk_low.ex_mean)} (${fmtNum(ember_chk_low.ex_min, 1)} và ${fmtNum(ember_chk_low.ex_max, 1)}%, ${fmtRuns(ember_chk_low.runs)}), ${fmtUsd(ember_chk_low.cost_usd_per_q)}/câu.`,
+    `Spark: ${fmtPct(spark_chk_low.ex_mean)} có bảng (low) so với ${fmtPct(spark_agent_med.ex_mean)} không bảng (medium), mỗi cấu hình 1 lần chạy; chưa phải so sánh ngang hàng.`,
+    "Bảng được viết sau khi xem lỗi trên chính 500 câu này, nên mức tăng có thể lạc quan."
   ], { fontSize: 14 })
-], { headSize: 20 });
+], { headSize: 19 });
 
-card(s, C, "ChecklistSpark", MX + 6.07, 1.8, 5.86, 4.55, "Muse Spark 1.3: Chưa thấy cải thiện", [
+card(s, C, "ChecklistHeldout", MX + 6.07, 1.8, 5.86, 4.55, `Trên ${ho_fixed.n} câu BIRD dev độc lập (Ember, low)`, [
   ...bullets([
-    `Agent nguyên bản (medium): ${fmtPct(spark_agent_med.ex_mean)} (${fmtRuns(spark_agent_med.runs)}), chi phí ${fmtUsd(spark_agent_med.cost_usd_per_q)}, ${fmtSec(spark_agent_med.sec_per_q)}.`,
-    `Agent + bảng tự kiểm (low): ${fmtPct(spark_chk_low.ex_mean)} (${fmtRuns(spark_chk_low.runs)}), chi phí ${fmtUsd(spark_chk_low.cost_usd_per_q)}, ${fmtSec(spark_chk_low.sec_per_q)}.`,
-    `Độ chính xác ghi nhận thấp hơn ${fmtNum(sparkChkDiff, 1)} điểm phần trăm trong thử nghiệm đơn lẻ.`,
-    "Lưu ý quan trọng: Hai lần chạy này khác nhau cả về phương pháp lẫn mức suy luận (low so với medium) và mỗi cấu hình mới chạy 1 lần, nên đây chưa phải so sánh ngang hàng."
+    `Viết một lần ${fmtPct(ho_fixed.ex)} · Agent ${fmtPct(ho_agent.ex)} · Agent + bảng tự kiểm ${fmtPct(ho_chk.ex)} (mỗi cấu hình 1 lần chạy).`,
+    `Bảng tự kiểm: ${fmtSigned(ho_ac.diff_pp)} điểm (KTC 95%: ${fmtSigned(ho_ac.ci95_pp[0])} đến ${fmtSigned(ho_ac.ci95_pp[1])}; McNemar p = ${fmtP(ho_ac.mcnemar_p)}).`,
+    `Agent so với viết một lần: ${fmtSigned(ho_fa.diff_pp)} điểm (p = ${fmtP(ho_fa.mcnemar_p)}); cả hai không có ý nghĩa thống kê.`,
+    "Đọc 20 câu Agent sai: 14 câu SQL chuẩn đáng ngờ (đếm dòng trùng sau JOIN, trái evidence), 3 câu model sai, 3 câu chưa rõ."
   ], { fontSize: 14 })
-], { headSize: 20 });
-source(s, C, "Nguồn: results_table.csv");
+], { headSize: 19, fill: C.accent2 });
+source(s, C, "Nguồn: results_table.csv; heldout/results.json; heldout/error_audit_agent_no_checklist.md");
 s.addNotes(NOTES[9]);
 
 // ================================================================ Slide 11: Voting costs 3x for no gain
@@ -536,9 +543,9 @@ s.addText(`Thời gian phản hồi mỗi câu\n(~${fmtNum(ember_chk_low.calls_p
 
 card(s, C, "PickBest", MX, 3.8, 5.85, 2.55, "Cấu hình đề xuất trong phạm vi đã thử", [
   ...bullets([
-    "Nằm trên đường biên chi phí - độ chính xác (cost-accuracy frontier).",
-    "Không có cấu hình nào trong thực nghiệm vừa chính xác hơn vừa rẻ hơn cấu hình này.",
-    "Tăng effort hoặc bỏ phiếu tốn thêm chi phí; chưa thấy lợi ích nhất quán với số lần chạy hiện có."
+    "Trên đường biên chi phí - độ chính xác: không cấu hình nào đã thử vừa chính xác hơn vừa rẻ hơn.",
+    "Tăng effort hoặc bỏ phiếu tốn thêm chi phí; chưa thấy lợi ích nhất quán.",
+    "Trên câu hỏi độc lập, bảng tự kiểm không tạo khác biệt có ý nghĩa: lợi ích của nó chưa được chứng minh."
   ], { fontSize: 14.5 })
 ], { headSize: 20, fill: C.accent2 });
 
@@ -593,7 +600,7 @@ card(s, C, "DemoDB", MX, 1.8, 4.8, 4.1, "Cơ sở dữ liệu & Ứng dụng", [
   ...bullets([
     "Điện Máy Sao Việt (SQLite tổng hợp): 9 bảng, 10 cửa hàng, 78 nhân viên, 2.400 khách hàng, 120 sản phẩm, 9 khuyến mãi, 14.000 đơn hàng, 23.221 dòng đơn, 1.049 hoàn trả.",
     "Bẫy thực tế cài sẵn: Tên thành phố gõ tay nhiều kiểu (TP. Hồ Chí Minh, TP.HCM, Hồ Chí Minh); một số sản phẩm có tỷ lệ hoàn trả cao bất thường.",
-    "Giao diện Streamlit: Chạy song song 3 phương pháp, hiện SQL, bảng kết quả, thời gian, chi phí và câu SQL chuẩn."
+    "Giao diện Streamlit: 3 phương pháp song song, hiện SQL, kết quả, thời gian, chi phí; có chế độ phát lại lần gọi Meta đã ghi khi mất mạng."
   ], { fontSize: 14 })
 ], { headSize: 20 });
 
@@ -618,7 +625,7 @@ s.addText("Giới hạn nghiên cứu, ba kết luận đọng lại và tài li
 card(s, C, "Limits", MX, 1.75, 5.85, 3.18, "Giới hạn thực nghiệm", [
   ...bullets([
     "Một số cấu hình chỉ chạy 1 lần; dao động giữa các lần lặp lại là 1 đến 4 điểm EX.",
-    "Bảng tự kiểm viết từ lỗi quan sát trên cùng 500 câu (chưa tách tập held-out); chi phí là ước tính.",
+    `Bảng tự kiểm viết từ lỗi trên cùng 500 câu; không thấy lợi ích trên ${ho_fixed.n} câu BIRD dev độc lập; chi phí là ước tính.`,
     "6 lần Meta bị loại do HTTP 404 (đã thay thế); tối đa 2 câu mỗi lần bị rate limit; thời gian Spark gồm chờ hạn mức.",
     "Chỉ thử trên SQLite tiếng Anh, 11 database (Spider 2.0 đạt 21,3%); prompt Contributor có thể được dùng để huấn luyện."
   ], { fontSize: 14 })
@@ -626,7 +633,7 @@ card(s, C, "Limits", MX, 1.75, 5.85, 3.18, "Giới hạn thực nghiệm", [
 
 card(s, C, "Takeaways", MX + 6.07, 1.75, 5.86, 3.18, "Ba kết luận mang về", [
   ...bullets([
-    "Tương tác là đòn bẩy lớn nhất: Tăng 15-16 điểm EX; trong khi tăng mức suy luận tốn thêm tiền mà ít hiệu quả.",
+    `Trên Mini-Dev, tương tác là đòn bẩy lớn nhất (+15-16 điểm EX); trên câu hỏi độc lập chỉ ${fmtSigned(ho_fa.diff_pp)} điểm, chưa có ý nghĩa thống kê.`,
     `Cấu hình đề xuất: Muse Ember 1.0 + Agent + Bảng tự kiểm ở mức suy luận low (${fmtPct(ember_chk_low.ex_mean)}, ${fmtUsd(ember_chk_low.cost_usd_per_q)}, ${fmtSec(ember_chk_low.sec_per_q)}/câu).`,
     "Hệ thống dùng thật cần lớp kiểm soát: Kết nối chỉ đọc, hiển thị câu SQL và các bước xử lý, và đo lường chi phí."
   ], { fontSize: 14 })
