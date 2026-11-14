@@ -4,7 +4,7 @@ rem 1. uv installed: locked environment in .venv. Some Windows machines (Smart A
 rem    block the python.exe copied into .venv; then the venv's base interpreter is used with the
 rem    venv's packages on PYTHONPATH.
 rem 2. No uv (or DEMO_NO_UV=1): Python 3.11+ from the py launcher or PATH, packages from
-rem    requirements-demo.txt (exported from uv.lock, with hashes) installed into .demo-packages.
+rem    requirements-demo.txt (exported from uv.lock, with hashes) in %LOCALAPPDATA%\co5179-demo.
 if defined DEMO_NO_UV goto :nouv
 where uv >nul 2>&1 || goto :nouv
 uv sync --locked --extra app --inexact >nul 2>&1
@@ -37,25 +37,26 @@ exit /b 1
 "%PY%" -c "import sys; print('py%%d%%d' %% sys.version_info[:2])" > "%TEMP%\co5179_pyver.txt"
 set /p PYVER=<"%TEMP%\co5179_pyver.txt"
 rem Preferred: an isolated venv. If App Control blocks its python.exe, install into a folder instead.
-set "ENVDIR=%CD%\.venv-demo\%PYVER%"
+rem Outside the repo: a short path avoids the 260-character limit that pip hits on Windows.
+set "ENVDIR=%LOCALAPPDATA%\co5179-demo\%PYVER%"
 if not exist "%ENVDIR%\Scripts\python.exe" "%PY%" -m venv "%ENVDIR%" >nul 2>&1
 "%ENVDIR%\Scripts\python.exe" -c "pass" >nul 2>&1
 if errorlevel 1 goto :target
 set "PY=%ENVDIR%\Scripts\python.exe"
 fc /b requirements-demo.txt "%ENVDIR%\installed.txt" >nul 2>&1
 if not errorlevel 1 exit /b 0
-echo Dang cai thu vien demo vao .venv-demo\%PYVER% (lan dau mat vai phut)...
+echo Dang cai thu vien demo vao %ENVDIR% (lan dau mat vai phut)...
 "%PY%" -m pip install --disable-pip-version-check -q -r requirements-demo.txt
 if errorlevel 1 (echo pip khong cai duoc thu vien. Kiem tra mang hoac cai uv. & exit /b 1)
 copy /y requirements-demo.txt "%ENVDIR%\installed.txt" >nul
 exit /b 0
 
 :target
-set "PKG=%CD%\.demo-packages\%PYVER%"
+set "PKG=%LOCALAPPDATA%\co5179-demo\packages-%PYVER%"
 set "PYTHONPATH=%PKG%"
 fc /b requirements-demo.txt "%PKG%\installed.txt" >nul 2>&1
 if not errorlevel 1 exit /b 0
-echo Windows chan venv; cai thu vien demo vao .demo-packages\%PYVER% (lan dau mat vai phut)...
+echo Windows chan venv; cai thu vien demo vao %PKG% (lan dau mat vai phut)...
 "%PY%" -m pip install --disable-pip-version-check -q --upgrade --target "%PKG%" -r requirements-demo.txt 2>nul
 "%PY%" -c "import streamlit, openai, pandas" >nul 2>&1
 if errorlevel 1 (echo pip khong cai duoc thu vien. Kiem tra mang hoac cai uv. & exit /b 1)
