@@ -7,10 +7,21 @@
   "slides_per_deck": 18,
   "slide_notes": "all 36 generated from the common narration",
   "pptx_structure_validation": "both passed",
-  "recommended": {"model":"muse-ember-1.0","method":"agent","reasoning_effort":"low","checklist":true},
+  "recommended": {
+    "model": "muse-ember-1.0",
+    "method": "agent",
+    "reasoning_effort": "low",
+    "checklist": true
+  },
   "meta_live_verified": true,
   "live_api_checks_passed": 9,
-  "live_evidence": "live-meta-low-checklist.json",
+  "live_evidence": "live-meta-low-20261114.json",
   "scope": "Integration checks on synthetic retail data; imported BIRD results are separate",
-  "original_experiment_logs_audited": false
+  "original_experiment_logs_audited": false,
+  "live_rechecked_2026_11_14": {
+    "first_attempt": "8 of 9 API ok, 1 transient ImportError",
+    "rerun": "9 of 9 API ok",
+    "correct_reads_rerun": "5 of 6"
+  },
+  "demo_server_smoke": "streamlit headless start, health ok, page 200 (2026-11-14)"
 }

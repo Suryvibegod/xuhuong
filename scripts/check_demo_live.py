@@ -48,7 +48,7 @@ def check(item):
             result = execute(db,answer.sql,5) if answer.sql else None
             record['outcome'] = (result.error_type or 'read_only_query') if result else 'no_sql'
     except Exception as exc:
-        record.update(api_ok=False,error_type=type(exc).__name__,status_code=getattr(exc,'status_code',None))
+        record.update(api_ok=False,error_type=type(exc).__name__,status_code=getattr(exc,'status_code',None),error=str(exc)[:300])
     print(json.dumps(record,ensure_ascii=True),flush=True)
     return record
 

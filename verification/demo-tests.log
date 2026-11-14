@@ -1,28 +1,17 @@
-python.exe : test_live_ui_and_stale_results (test_demo.AppTests.test_live_ui_and_stale_results) ... 2026-11-12 
-14:26:51.387 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing 
-ScriptRunContext! This warning can be ignored when running in bare mode.
-At line:16 char:1
-+ & '.\.venv\Scripts\python.exe' -m unittest discover -s tests -v *> tm ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (test_live_ui_an...g in bare mode.:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-ok
-test_missing_key_is_inline_error (test_demo.AppTests.test_missing_key_is_inline_error) ... 2026-11-12 14:26:51.746 
-Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
-ok
-test_reference_mode_and_edited_evidence (test_demo.AppTests.test_reference_mode_and_edited_evidence) ... 2026-11-12 
-14:26:51.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
-ok
-test_safety_preview (test_demo.AppTests.test_safety_preview) ... 2026-11-12 14:26:52.087 Thread 'MainThread': missing 
-ScriptRunContext! This warning can be ignored when running in bare mode.
-ok
-test_all_reference_queries (test_demo.DatabaseTests.test_all_reference_queries) ... ok
-test_bad_database_returns_error (test_demo.DatabaseTests.test_bad_database_returns_error) ... ok
-test_timeout (test_demo.DatabaseTests.test_timeout) ... ok
-test_write_and_multi_statement_blocked (test_demo.DatabaseTests.test_write_and_multi_statement_blocked) ... ok
-
-----------------------------------------------------------------------
-Ran 8 tests in 2.071s
-
-OK
+test_live_ui_and_stale_results (test_demo.AppTests.test_live_ui_and_stale_results) ... 2026-11-14 21:24:22.181 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_missing_key_is_inline_error (test_demo.AppTests.test_missing_key_is_inline_error) ... 2026-11-14 21:24:22.565 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_reference_mode_and_edited_evidence (test_demo.AppTests.test_reference_mode_and_edited_evidence) ... 2026-11-14 21:24:22.711 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_safety_preview (test_demo.AppTests.test_safety_preview) ... 2026-11-14 21:24:22.895 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_all_reference_queries (test_demo.DatabaseTests.test_all_reference_queries) ... ok
+test_bad_database_returns_error (test_demo.DatabaseTests.test_bad_database_returns_error) ... ok
+test_timeout (test_demo.DatabaseTests.test_timeout) ... ok
+test_write_and_multi_statement_blocked (test_demo.DatabaseTests.test_write_and_multi_statement_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.072s
+
+OK

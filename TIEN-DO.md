@@ -15,6 +15,8 @@ Hướng chung: đo lợi ích và chi phí của tương tác với database; �
 - Đã kiểm tra Meta thật với Ember medium: 9 lượt kiểm tra gọi API thành công trên câu 9/11/15 và ba phương pháp; sáu câu đọc đúng tham chiếu. DELETE bị chặn, hoặc model trả SELECT chỉ đọc. Các quan sát này là kiểm tra tích hợp riêng trên database tổng hợp, không bảo đảm đầu ra lần sau.
 - Đã kiểm tra thêm mặc định mới: Ember low, Agent bật bảng tự kiểm; cả 9 lượt kiểm tra API thành công, sáu câu đọc trùng tham chiếu, lệnh ghi bị chặn hoặc chuyển thành SELECT. Một lượt trước đó có lỗi mạng/timeout, được giữ riêng trong nhật ký. Demo giới hạn timeout và số lần thử lại để hiển thị lỗi thay vì chờ vô hạn.
 
+- 14/11: chạy lại toàn luồng. Kiểm tra nhất quán (cả bản đã dựng) và 8 bài test offline qua; demo khởi động và trả trang; Meta thật với mặc định: lần đầu 8/9 (1 `ImportError` thoáng qua), lần lại 9/9, câu 9 viết một lần sai. Chi tiết trong `verification/`.
+
 ## Còn cần trước khi nộp
 
 1. Điền tên thật ba thành viên và link hai video. Chưa có đầu vào nên giữ placeholder.
