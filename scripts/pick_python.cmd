@@ -23,17 +23,20 @@ set "PYTHONPATH=%CD%\.venv\Lib\site-packages"
 exit /b 0
 
 :nouv
+rem Only versions that every locked package ships wheels for (3.11 to 3.14); newest stable first.
 set "PY="
-py -3 -c "import sys; raise SystemExit(sys.version_info < (3, 11))" >nul 2>&1
-if not errorlevel 1 for /f "delims=" %%P in ('py -3 -c "import sys; print(sys.executable)"') do set "PY=%%P"
+for %%V in (3.13 3.12 3.14 3.11) do if not defined PY (
+    py -%%V -c "pass" >nul 2>&1 && for /f "delims=" %%P in ('py -%%V -c "import sys; print(sys.executable)"') do set "PY=%%P"
+)
 if defined PY goto :havepy
-python -c "import sys; raise SystemExit(sys.version_info < (3, 11))" >nul 2>&1
+python -c "import sys; raise SystemExit(not (3, 11) <= sys.version_info[:2] <= (3, 14))" >nul 2>&1
 if not errorlevel 1 for /f "delims=" %%P in ('python -c "import sys; print(sys.executable)"') do set "PY=%%P"
 if defined PY goto :havepy
-echo Can Python 3.11 tro len hoac uv. Cai uv: https://docs.astral.sh/uv/getting-started/installation/
+echo Can Python 3.11 den 3.14, hoac uv. Cai uv: https://docs.astral.sh/uv/getting-started/installation/
 exit /b 1
 
 :havepy
+echo Dung Python: %PY%
 "%PY%" -c "import sys; print('py%%d%%d' %% sys.version_info[:2])" > "%TEMP%\co5179_pyver.txt"
 set /p PYVER=<"%TEMP%\co5179_pyver.txt"
 rem Preferred: an isolated venv. If App Control blocks its python.exe, install into a folder instead.
@@ -46,7 +49,7 @@ set "PY=%ENVDIR%\Scripts\python.exe"
 fc /b requirements-demo.txt "%ENVDIR%\installed.txt" >nul 2>&1
 if not errorlevel 1 exit /b 0
 echo Dang cai thu vien demo vao %ENVDIR% (lan dau mat vai phut)...
-"%PY%" -m pip install --disable-pip-version-check -q -r requirements-demo.txt
+"%PY%" -m pip install --disable-pip-version-check -q --only-binary=:all: -r requirements-demo.txt
 if errorlevel 1 (echo pip khong cai duoc thu vien. Kiem tra mang hoac cai uv. & exit /b 1)
 copy /y requirements-demo.txt "%ENVDIR%\installed.txt" >nul
 exit /b 0
@@ -57,7 +60,7 @@ set "PYTHONPATH=%PKG%"
 fc /b requirements-demo.txt "%PKG%\installed.txt" >nul 2>&1
 if not errorlevel 1 exit /b 0
 echo Windows chan venv; cai thu vien demo vao %PKG% (lan dau mat vai phut)...
-"%PY%" -m pip install --disable-pip-version-check -q --upgrade --target "%PKG%" -r requirements-demo.txt 2>nul
+"%PY%" -m pip install --disable-pip-version-check -q --only-binary=:all: --upgrade --target "%PKG%" -r requirements-demo.txt 2>nul
 "%PY%" -c "import streamlit, openai, pandas" >nul 2>&1
 if errorlevel 1 (echo pip khong cai duoc thu vien. Kiem tra mang hoac cai uv. & exit /b 1)
 copy /y requirements-demo.txt "%PKG%\installed.txt" >nul

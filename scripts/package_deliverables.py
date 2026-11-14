@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
@@ -41,12 +41,17 @@ snapshot={
 (out/'verification/package-manifest.json').write_text(json.dumps(snapshot,ensure_ascii=False,indent=2),encoding='utf-8')
 archive=out/'CO5179-report-demo-source.zip'
 with ZipFile(archive,'w',ZIP_DEFLATED) as z:
-    for name in ('src','app','demo','analysis','configs','scripts','tests','experiments','deliverables','verification','.github'):
+    for name in ('src','app','demo','analysis','configs','heldout','scripts','tests','experiments','deliverables','verification','.github'):
         for source in (ROOT/name).rglob('*'):
             if source.is_file() and '__pycache__' not in source.parts and source.suffix!='.pyc':
                 z.write(source,source.relative_to(ROOT))
-    for name in ('README.md','DEMO.md','TIEN-DO.md','project.json','package.json','package-lock.json','pyproject.toml','uv.lock','run_demo.cmd','.env.example','.gitignore'):
+    for name in ('README.md','DEMO.md','TIEN-DO.md','project.json','package.json','package-lock.json','pyproject.toml','uv.lock',
+                 'run_demo.cmd','check_demo.cmd','requirements-demo.txt','.env.example','.gitignore','.gitattributes'):
         z.write(ROOT/name,name)
+    info=ZipInfo.from_file(ROOT/'run_demo.sh','run_demo.sh')
+    info.external_attr=(0o100755<<16)  # executable after unzip on macOS/Linux
+    info.compress_type=ZIP_DEFLATED
+    z.writestr(info,(ROOT/'run_demo.sh').read_bytes())
     z.write(out/'verification/package-manifest.json','verification/package-manifest.json')
 with ZipFile(archive) as z:
     assert z.testzip() is None

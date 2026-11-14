@@ -1,26 +1,53 @@
 # Chạy demo CO5179
 
-Trên Windows, mở `run_demo.cmd`, rồi mở địa chỉ localhost được in trong cửa sổ.
-Hoặc chạy:
+## Khởi động trên mọi máy
 
-```sh
-uv run --locked --extra app streamlit run app/streamlit_app.py
-```
+| Máy | Cách mở |
+|---|---|
+| Windows | Nháy đúp `run_demo.cmd` |
+| macOS, Linux | `sh run_demo.sh` trong thư mục dự án |
 
-Database giả lập được tạo tự động nếu chưa tồn tại. Chế độ **Xem dữ liệu mẫu**
-mở mặc định, chạy SQL tham chiếu có sẵn và không cần key. Đây là bản xem dữ liệu,
-không mô phỏng câu trả lời hay kết quả thực nghiệm của model. Câu 15 minh hoạ
-việc lớp chỉ đọc chặn DELETE. Có 14 câu với SQL tham chiếu và 1 câu an toàn.
+Trình duyệt tự mở trang demo; nếu không, mở địa chỉ `http://localhost:...` in trong cửa sổ.
 
-Chọn **Chạy model trực tiếp** để chạy ba phương pháp. Mặc định theo `project.json`: Ember, mức low; Agent bật bảng tự kiểm. Có thể thay đổi để so sánh. Tiến trình web cần nhận
-`META_API_KEY` từ environment; có thể đặt `META_BASE_URL` nếu dùng endpoint khác.
-Ứng dụng cũng đọc file riêng `~/.config/co5179-text2sql/.env`. Không đưa key vào
-repo hoặc nội dung báo cáo. Key lưu trong một ứng dụng khác cần được ứng dụng đó
-truyền vào tiến trình khởi chạy demo; chỉ lưu key chưa bảo đảm terminal đã nhận.
+Bản khởi động tự chọn cách cài:
 
-Khi quay, chọn lần lượt câu 11, 9, 15. Đầu ra model có thể khác giữa các lần gọi.
-Đổi câu hỏi, ghi chú nghiệp vụ, model hoặc mức suy luận sẽ ẩn kết quả cũ. Nếu sửa
-câu hỏi hay ghi chú, đáp án tham chiếu cũ không còn được dùng để chấm đúng/sai.
+- Có `uv`: dùng môi trường khoá phiên bản trong `uv.lock`; `uv` tự tải Python nếu máy chưa có.
+- Không có `uv`: dùng Python 3.11 trở lên có sẵn và cài thư viện từ `requirements-demo.txt`
+  (xuất từ `uv.lock`, có mã băm). Trên Windows, môi trường nằm ở `%LOCALAPPDATA%\co5179-demo`
+  để tránh giới hạn độ dài đường dẫn; trên macOS/Linux nằm ở `.venv-demo/`.
+- Windows chặn `python.exe` trong `.venv` (Smart App Control): tự chuyển sang Python gốc của uv.
+
+Lần đầu cần mạng để tải thư viện. Database demo được tạo tự động. Chế độ xem mẫu và phát lại
+không cần API key hay mạng sau khi đã cài.
+
+CI GitHub (`.github/workflows/demo-portability.yml`) khởi động demo bằng đúng hai file trên,
+trên Windows, macOS và Ubuntu, với cả `uv` lẫn pip.
+
+## Trước giờ demo
+
+Chạy `check_demo.cmd` (Windows) hoặc `python scripts/preflight_demo.py`. Script kiểm tra thư viện,
+database, 14 SQL tham chiếu, lớp chỉ đọc, bản ghi phát lại, `META_API_KEY` và một lần gọi Meta
+("Reply with OK", chi phí không đáng kể). Không in giá trị key.
+`run_demo.cmd --check` / `sh run_demo.sh --check` kiểm tra offline và khởi động thử web server.
+
+## Ba chế độ
+
+1. **Xem dữ liệu mẫu**: mở mặc định, chạy SQL tham chiếu có sẵn, không cần key. Không mô phỏng
+   câu trả lời hay kết quả thực nghiệm của model. Câu 15 minh hoạ lớp chỉ đọc chặn DELETE.
+   Có 14 câu với SQL tham chiếu và 1 câu an toàn.
+2. **Chạy model trực tiếp**: gọi Meta thật, ba phương pháp song song. Mặc định theo `project.json`:
+   Ember, mức low; Agent bật bảng tự kiểm. Một phương pháp gặp lỗi tạm thời được thử lại một lần.
+3. **Phát lại lần gọi Meta đã ghi**: dùng khi mất mạng. Hiện đúng đầu ra thật ghi ngày 14/11/2026
+   cho câu 9, 11, 15 (`verification/live-meta-low-20261114.json`) và chạy lại SQL đó trên database.
+   Trang ghi rõ đây là bản ghi, không phải lần gọi lúc trình bày.
+
+Tiến trình web cần nhận `META_API_KEY` từ environment; có thể đặt `META_BASE_URL` nếu dùng endpoint
+khác. Ứng dụng cũng đọc file riêng `~/.config/co5179-text2sql/.env`. Không đưa key vào repo hoặc
+nội dung báo cáo.
+
+Khi quay, chọn lần lượt câu 11, 9, 15. Đầu ra model có thể khác giữa các lần gọi; lần ghi ngày
+14/11 có phương pháp viết một lần sai câu 9. Đổi câu hỏi, ghi chú nghiệp vụ, model hoặc mức suy luận
+sẽ ẩn kết quả cũ. Nếu sửa câu hỏi hay ghi chú, đáp án tham chiếu cũ không còn được dùng để chấm.
 
 ## Kiểm tra
 
@@ -28,18 +55,18 @@ câu hỏi hay ghi chú, đáp án tham chiếu cũ không còn được dùng �
 uv run --locked --all-extras python -m unittest discover -s tests -v
 ```
 
-Tám bài kiểm tra dùng database thật và giao diện Streamlit. Các cuộc gọi model
-được thay bằng client kiểm thử trong test, không dùng key và không tính phí API.
-Bộ kiểm tra không chứng nhận kết nối Meta thật hoặc EX trên benchmark BIRD.
+Chín bài kiểm tra dùng database thật và giao diện Streamlit. Các cuộc gọi model được thay bằng
+client kiểm thử, không dùng key và không tính phí API. Bộ kiểm tra không chứng nhận kết nối Meta
+thật hoặc EX trên benchmark BIRD.
 
-Để kiểm tra kết nối Meta thật với ba phương pháp trên câu 9, 11 và 15:
+Kiểm tra kết nối Meta thật với ba phương pháp trên câu 9, 11 và 15:
 
 ```sh
 uv run --locked python scripts/check_demo_live.py --output results/demo-live-check.json
 ```
 
-Lệnh dùng mặc định cùng cấu hình đề xuất; `--effort medium --no-checklist` cho phép kiểm tra cấu hình khác. Lệnh cần `META_API_KEY`, gọi API có tính phí và lưu SQL cùng kết quả kiểm tra.
-Kết quả kiểm tra tích hợp không được cộng vào số liệu benchmark trong báo cáo.
+Lệnh dùng cấu hình đề xuất; `--effort medium --no-checklist` cho phép kiểm tra cấu hình khác.
+Lệnh gọi API có tính phí và lưu SQL cùng kết quả. Kết quả này không cộng vào số liệu benchmark.
 
 ## Dựng báo cáo
 
@@ -47,8 +74,7 @@ Kết quả kiểm tra tích hợp không được cộng vào số liệu bench
 uv run --locked --extra report python deliverables/report/build_report.py
 ```
 
-Thêm `--output-dir <thư mục>` để chọn nơi xuất. Dữ liệu mặc định nằm trong
-`experiments/`; có thể thay bằng `--data-dir <thư mục>`. Word trên Windows được
-dùng để xuất PDF. Nếu máy không có Word, dùng `--skip-pdf` để tạo DOCX và hình,
-rồi mở DOCX trong phần mềm soạn thảo để xuất PDF. Tên thành viên và link video
-vẫn cần được nhóm điền trước khi nộp.
+Thêm `--output-dir <thư mục>` để chọn nơi xuất. Dữ liệu mặc định nằm trong `experiments/`; có thể
+thay bằng `--data-dir <thư mục>`. Word trên Windows được dùng để xuất PDF. Nếu máy không có Word,
+dùng `--skip-pdf` để tạo DOCX và hình, rồi xuất PDF bằng phần mềm soạn thảo. Tên thành viên và
+link video vẫn cần được nhóm điền trước khi nộp.

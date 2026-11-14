@@ -9,16 +9,18 @@ if [ -z "$DEMO_NO_UV" ] && command -v uv >/dev/null 2>&1; then
     PY=.venv/bin/python
 else
     BASE=""
-    for candidate in python3 python; do
-        if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c 'import sys; sys.exit(sys.version_info < (3, 11))'; then
+    # Only versions that every locked package ships wheels for (3.11 to 3.14); newest stable first.
+    for candidate in python3.13 python3.12 python3.14 python3.11 python3 python; do
+        if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c 'import sys; sys.exit(not (3, 11) <= sys.version_info[:2] <= (3, 14))'; then
             BASE=$candidate
             break
         fi
     done
     if [ -z "$BASE" ]; then
-        echo "Cần Python 3.11 trở lên hoặc uv. Cài uv: https://docs.astral.sh/uv/getting-started/installation/"
+        echo "Cần Python 3.11 đến 3.14, hoặc uv. Cài uv: https://docs.astral.sh/uv/getting-started/installation/"
         exit 1
     fi
+    echo "Dùng Python: $(command -v "$BASE") ($("$BASE" --version 2>&1))"
     VER=$("$BASE" -c 'import sys; print("py%d%d" % sys.version_info[:2])')
     ENV=.venv-demo/$VER
     if [ ! -x "$ENV/bin/python" ]; then
@@ -27,7 +29,7 @@ else
     PY=$ENV/bin/python
     if ! cmp -s requirements-demo.txt "$ENV/installed.txt"; then
         echo "Đang cài thư viện demo (lần đầu mất vài phút)..."
-        "$PY" -m pip install --disable-pip-version-check -q -r requirements-demo.txt
+        "$PY" -m pip install --disable-pip-version-check -q --only-binary=:all: -r requirements-demo.txt
         cp requirements-demo.txt "$ENV/installed.txt"
     fi
 fi
