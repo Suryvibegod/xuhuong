@@ -21,3 +21,5 @@ tmp/finalize_slide_text.py
 tmp/slides-qa/
 tmp/slide-exports/
 tmp/live-*.log
+.venv-demo/
+.demo-packages/

@@ -80,6 +80,16 @@ class AppTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertEqual(len(app.error), 3)
 
+    def test_replay_mode_without_api(self):
+        app = self.app()
+        questions = next(box for box in app.selectbox if len(box.options) == 16)
+        questions.select(next(o for o in questions.options if o.startswith("11."))).run()
+        with patch("t2s.config.api_settings", side_effect=AssertionError("replay must not call the API")):
+            app.radio[0].set_value(app.radio[0].options[2]).run()
+        self.assertFalse(app.exception)
+        self.assertEqual(len(app.success), 3)
+        self.assertTrue(app.get("html"))
+
     def test_live_ui_and_stale_results(self):
         app = self.app()
         def answer(example, llm, cfg):

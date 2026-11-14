@@ -6,6 +6,8 @@ import time
 from dataclasses import dataclass, field
 
 from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI, RateLimitError
+import openai.resources.chat.completions  # noqa: F401  load lazily-imported modules once, before worker threads
+import openai.types.chat  # noqa: F401
 
 # USD per 1M tokens: (input, cached input, output). Source: dev.meta.ai/docs/pricing-rate-limits, read 2026-11-11.
 # The page does not say how reasoning tokens are billed; they are counted inside completion_tokens here,

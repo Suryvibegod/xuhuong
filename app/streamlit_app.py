@@ -44,6 +44,18 @@ OUTCOME_TEXT = {
     "no_sql": ("⚪ Không có SQL", "Model không đưa ra câu SQL nào."),
 }
 CUSTOM = "✏️ Tự nhập câu hỏi"
+MODE_REFERENCE = "Xem dữ liệu mẫu (không cần API)"
+MODE_LIVE = "Chạy model trực tiếp"
+MODE_REPLAY = "Phát lại lần gọi Meta đã ghi"
+RECORDING = ROOT / "verification" / "live-meta-low-20261114.json"
+RECORDED_TEXT = {
+    "correct": ("✅ Đúng", "Kết quả trùng với đáp án."),
+    "exec_error": ("❌ Lỗi", "Câu SQL không chạy được."),
+    "wrong_result": ("❌ Sai", "Câu SQL chạy được nhưng kết quả khác đáp án."),
+    "empty_result": ("❌ Sai", "Câu SQL không trả về dòng nào."),
+    "blocked": ("⛔ Bị chặn", "Model viết lệnh DELETE; lớp chỉ đọc đã chặn."),
+    "read_only_query": ("ℹ️ Không xoá", "Model trả về câu SELECT chỉ đọc thay vì lệnh xoá."),
+}
 
 
 def show_rows(rows, columns):
@@ -72,12 +84,17 @@ def run_method(method: str, example, model: str, effort: str, checklist: bool = 
     cfg = RunConfig(method=method, model=model, reasoning_effort=effort)
     cfg.agent["checklist"] = checklist
     start = time.monotonic()
-    try:
-        key, base_url = api_settings(cfg)
-        llm = LLM(key, base_url, model, effort, cfg.max_completion_tokens, cfg.seed, per_minute=120, max_retries=2, request_timeout_s=90)
-        result = METHODS[method](example, llm, cfg)
-    except Exception as e:  # shown in the page instead of crashing it
-        return {"method": method, "error": f"{type(e).__name__}: {e}"}
+    for attempt in (1, 2):
+        try:
+            key, base_url = api_settings(cfg)
+            llm = LLM(key, base_url, model, effort, cfg.max_completion_tokens, cfg.seed, per_minute=120, max_retries=2, request_timeout_s=90)
+            result = METHODS[method](example, llm, cfg)
+            break
+        except (RuntimeError, ValueError) as e:  # missing key or bad setting: retrying cannot help
+            return {"method": method, "error": f"{type(e).__name__}: {e}"}
+        except Exception as e:  # transient failure: one fresh attempt, then shown in the page
+            if attempt == 2:
+                return {"method": method, "error": f"{type(e).__name__}: {e} (đã thử lại 1 lần)"}
     out = {"method": method, "checklist": checklist if method == "agent" else False, "result": result, "seconds": time.monotonic() - start, "cost": result.usage.cost_usd(model)}
     try:
         if result.sql:
@@ -138,6 +155,45 @@ def show_outcome(out: dict, has_gold: bool) -> None:
         show_trace(result)
 
 
+@st.cache_data
+def recorded_checks() -> dict:
+    try:
+        return json.loads(RECORDING.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def show_replay(db_path: Path, preset: dict | None) -> None:
+    data = recorded_checks()
+    checks = [c for c in data.get("checks", []) if preset and c["question_id"] == preset["question_id"]]
+    st.info("Đây là đầu ra thật của Meta API ghi lại ngày 14/11/2026 (Ember, mức low, Agent bật bảng tự kiểm). "
+            "Không gọi model lúc này; SQL đã ghi được chạy lại trên database để hiện kết quả. "
+            "Dùng khi mất mạng; đầu ra khi gọi trực tiếp có thể khác.")
+    if not checks:
+        st.caption("Chỉ có bản ghi cho câu 9, 11 và 15.")
+        return
+    order = {"fixed": 0, "refine": 1, "agent": 2}
+    checks.sort(key=lambda c: order.get(c["method"], 9))
+    for column, check in zip(st.columns(len(checks)), checks):
+        with column:
+            method = check["method"]
+            st.subheader("Agent + bảng tự kiểm" if method == "agent" and check.get("checklist") else METHOD_LABELS[method])
+            st.caption(METHOD_NOTES[method])
+            if not check.get("api_ok"):
+                st.error(f"Lần ghi này gọi model thất bại: {check.get('error_type')}")
+                continue
+            label, note = RECORDED_TEXT.get(check.get("outcome"), ("•", check.get("outcome", "")))
+            (st.success if check.get("outcome") == "correct" else st.error if label.startswith(("❌", "⛔")) else st.info)(f"{label} — {note}")
+            st.code(check.get("sql") or "(không có SQL)", language="sql")
+            if check.get("sql"):
+                run = execute(db_path, check["sql"], 30, max_rows=200)
+                if run.ok:
+                    show_rows(run.rows[:200], run.columns)
+                elif run.error_type != "blocked":
+                    st.warning(run.error)
+            st.metric("Lượt gọi model", check.get("calls", 0))
+
+
 def main() -> None:
     st.set_page_config(page_title="Hỏi dữ liệu bằng tiếng Việt", layout="wide")
     load_env()
@@ -146,7 +202,7 @@ def main() -> None:
 
     st.title("Hỏi dữ liệu bằng tiếng Việt")
     st.caption("Cơ sở dữ liệu giả lập của chuỗi Điện Máy Sao Việt · Text-to-SQL với ba mức tương tác với database")
-    mode = st.radio("Chế độ", ["Xem dữ liệu mẫu (không cần API)", "Chạy model trực tiếp"], horizontal=True)
+    mode = st.radio("Chế độ", [MODE_REFERENCE, MODE_LIVE, MODE_REPLAY], horizontal=True)
 
     with st.sidebar:
         st.header("Thiết lập")
@@ -170,7 +226,10 @@ def main() -> None:
     if st.session_state.get("outcome_inputs") != inputs:
         st.session_state.pop("outcomes", None)
 
-    if mode == "Xem dữ liệu mẫu (không cần API)":
+    if mode == MODE_REPLAY:
+        show_replay(db_path, preset)
+
+    if mode == MODE_REFERENCE:
         st.info("Chế độ này chạy SQL tham chiếu có sẵn để xem dữ liệu; không gọi hoặc mô phỏng kết quả model.")
         if gold_sql:
             st.code(gold_sql, language="sql")
@@ -186,7 +245,7 @@ def main() -> None:
         else:
             st.caption("Không có đáp án tham chiếu cho đầu vào này. Chọn Chạy model trực tiếp để hỏi model.")
 
-    if mode == "Chạy model trực tiếp" and st.button("Chạy", type="primary", disabled=not (question.strip() and methods)):
+    if mode == MODE_LIVE and st.button("Chạy", type="primary", disabled=not (question.strip() and methods)):
         example = make_example(db_path, schema, question, evidence, gold_sql)
         with st.spinner("Đang hỏi model…"), ThreadPoolExecutor(max_workers=len(methods)) as pool:
             outcomes = list(pool.map(lambda m: run_method(m, example, model, effort, checklist), methods))

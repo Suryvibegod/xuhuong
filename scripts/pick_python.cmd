@@ -1,0 +1,49 @@
+@echo off
+rem Sets PY to a Python that can run the demo. Called by run_demo.cmd and check_demo.cmd.
+rem 1. uv installed: locked environment in .venv. Some Windows machines (Smart App Control / WDAC)
+rem    block the python.exe copied into .venv; then the venv's base interpreter is used with the
+rem    venv's packages on PYTHONPATH.
+rem 2. No uv (or DEMO_NO_UV=1): Python 3.11+ from the py launcher or PATH, packages from
+rem    requirements-demo.txt (exported from uv.lock, with hashes) installed into .demo-packages.
+if defined DEMO_NO_UV goto :nouv
+where uv >nul 2>&1 || goto :nouv
+uv sync --locked --extra app --inexact >nul 2>&1
+if errorlevel 1 (echo Khong cai duoc thu vien bang uv. Kiem tra mang. & exit /b 1)
+".venv\Scripts\python.exe" -c "pass" >nul 2>&1
+if not errorlevel 1 (set "PY=.venv\Scripts\python.exe" & exit /b 0)
+set "VENV_HOME="
+for /f "tokens=1,* delims==" %%A in ('findstr /b /c:"home" ".venv\pyvenv.cfg"') do set "VENV_HOME=%%B"
+if not defined VENV_HOME (echo Khong doc duoc .venv\pyvenv.cfg & exit /b 1)
+for /f "tokens=* delims= " %%H in ("%VENV_HOME%") do set "VENV_HOME=%%H"
+"%VENV_HOME%\python.exe" -c "pass" >nul 2>&1
+if errorlevel 1 (echo Windows chan ca Python goc: %VENV_HOME% & exit /b 1)
+echo Windows chan Python trong .venv; dung Python goc cua uv: %VENV_HOME%
+set "PY=%VENV_HOME%\python.exe"
+set "PYTHONPATH=%CD%\.venv\Lib\site-packages"
+exit /b 0
+
+:nouv
+set "PY="
+py -3 -c "import sys; raise SystemExit(sys.version_info < (3, 11))" >nul 2>&1
+if not errorlevel 1 for /f "delims=" %%P in ('py -3 -c "import sys; print(sys.executable)"') do set "PY=%%P"
+if defined PY goto :havepy
+python -c "import sys; raise SystemExit(sys.version_info < (3, 11))" >nul 2>&1
+if not errorlevel 1 for /f "delims=" %%P in ('python -c "import sys; print(sys.executable)"') do set "PY=%%P"
+if defined PY goto :havepy
+echo Can Python 3.11 tro len hoac uv. Cai uv: https://docs.astral.sh/uv/getting-started/installation/
+exit /b 1
+
+:havepy
+"%PY%" -c "import sys; print('py%%d%%d' %% sys.version_info[:2])" > "%TEMP%\co5179_pyver.txt"
+set /p PYVER=<"%TEMP%\co5179_pyver.txt"
+set "PKG=%CD%\.demo-packages\%PYVER%"
+fc /b requirements-demo.txt "%PKG%\installed.txt" >nul 2>&1
+if not errorlevel 1 goto :ready
+echo Dang cai thu vien demo vao .demo-packages\%PYVER% (lan dau mat vai phut)...
+"%PY%" -m pip install --disable-pip-version-check -q --upgrade --target "%PKG%" -r requirements-demo.txt
+if errorlevel 1 (echo pip khong cai duoc thu vien. Kiem tra mang hoac cai uv. & exit /b 1)
+copy /y requirements-demo.txt "%PKG%\installed.txt" >nul
+
+:ready
+set "PYTHONPATH=%PKG%"
+exit /b 0

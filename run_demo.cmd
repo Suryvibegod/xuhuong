@@ -1,4 +1,11 @@
 @echo off
+rem Windows: double-click to start the demo. "run_demo.cmd --check" runs the offline readiness check.
 cd /d "%~dp0"
-uv run --locked --extra app streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false
+call scripts\pick_python.cmd || (pause & exit /b 1)
+set PYTHONUTF8=1
+if /i not "%~1"=="--check" goto :serve
+"%PY%" scripts/preflight_demo.py --no-api --serve
+exit /b %errorlevel%
+:serve
+"%PY%" -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.headless false --browser.gatherUsageStats false
 if errorlevel 1 pause
