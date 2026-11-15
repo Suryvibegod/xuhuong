@@ -1,11 +1,10 @@
 # Kịch bản ghi hình video báo cáo CO5179
 
 Môn học: Những xu hướng mới trong lĩnh vực công nghệ thông tin (CO5179), HK261, lớp CH01, Trường Đại học Bách khoa TP.HCM (HCMUT).
-Nhóm thực hiện: Nhóm Tuấn và những người bạn (`Thành viên 1`, `Thành viên 2`, `Thành viên 3`).
+Nhóm thực hiện: Nhóm Tuấn và những người bạn (Thành viên 1, Thành viên 2, Thành viên 3).
 
 ## Checklist trước khi quay và nộp bài
 
-- [ ] Thay thế các placeholder tên thành viên (`Thành viên 1`, `Thành viên 2`, `Thành viên 3`) trên slide mở đầu của cả hai bộ slide bằng họ tên thật của các thành viên trong nhóm.
 - [ ] Trước khi quay Video 2, chạy `check_demo.cmd` (Windows) hoặc `python scripts/preflight_demo.py`; mọi dòng phải là OK, kể cả lần gọi Meta.
 - [ ] Mở demo bằng `run_demo.cmd` (Windows) hoặc `sh run_demo.sh` (macOS, Linux); database được tạo tự động và trình duyệt tự mở trang để chuyển màn hình tại Slide 17.
 - [ ] Nếu mất mạng hoặc Meta lỗi khi đang trình bày, chuyển sang chế độ **Phát lại lần gọi Meta đã ghi** và nói rõ đó là bản ghi ngày 14/11/2026.

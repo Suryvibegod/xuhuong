@@ -22,7 +22,7 @@ Hướng chung: đo lợi ích và chi phí của tương tác với database; �
 
 ## Còn cần trước khi nộp
 
-1. Điền tên thật ba thành viên và link hai video. Chưa có đầu vào nên giữ placeholder.
+1. Điền link hai video sau khi quay. Tên thành viên giữ là Thành viên 1, 2, 3 theo quyết định của nhóm ngày 15/11.
 2. Quay hai video, trình bày đầu ra thực tế; không hứa một phương pháp nhất định sẽ thất bại.
 3. Xác nhận với giảng viên tỷ trọng mini-project (đề cương 70%, trang nộp 40%).
 4. Log thực nghiệm gốc chưa được kiểm toán lại trong checkout này. Báo cáo đang dùng bảng tổng hợp lịch sử có sẵn.
