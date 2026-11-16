@@ -1,0 +1,42 @@
+{
+  "model": "muse-ember-1.0",
+  "effort": "low",
+  "purpose": "Live check of the demo clarification step; not a benchmark",
+  "cases": [
+    {
+      "name": "ambiguous: best store",
+      "expect_ambiguous": true,
+      "question": "Cửa hàng nào bán tốt nhất trong tháng 9/2026?",
+      "evidence": "",
+      "ambiguous": true,
+      "asked": "“Bán tốt nhất” trong tháng 9/2026 được đo bằng tiêu chí nào?",
+      "options": [
+        "Doanh thu thực bán: SUM(order_items.unit_price * qty) cho đơn Hoàn thành có order_date trong tháng 9/2026",
+        "Số lượng sản phẩm bán ra: SUM(order_items.qty) cho đơn Hoàn thành có order_date trong tháng 9/2026",
+        "Số đơn hàng: COUNT đơn Hoàn thành có order_date trong tháng 9/2026",
+        "Doanh thu ròng: doanh thu thực bán trừ SUM(returns.refund_amount) của các lần trả hàng"
+      ],
+      "as_expected": true
+    },
+    {
+      "name": "clear: preset 1",
+      "expect_ambiguous": false,
+      "question": "Chuỗi có bao nhiêu cửa hàng ở Miền Nam?",
+      "evidence": "",
+      "ambiguous": false,
+      "asked": "",
+      "options": [],
+      "as_expected": true
+    },
+    {
+      "name": "clear: preset 11 with its note",
+      "expect_ambiguous": false,
+      "question": "Doanh thu thuần của từng danh mục sản phẩm trong quý 3 năm 2026 là bao nhiêu? Trả về tên danh mục và doanh thu thuần.",
+      "evidence": "Doanh thu thuần = tổng qty × unit_price của các đơn 'Hoàn thành' đặt trong kỳ, trừ đi tổng refund_amount của các lần trả hàng thuộc chính các đơn đó. Quý 3 là từ 2026-07-01 đến 2026-09-30, tính theo ngày đặt hàng.",
+      "ambiguous": false,
+      "asked": "",
+      "options": [],
+      "as_expected": true
+    }
+  ]
+}

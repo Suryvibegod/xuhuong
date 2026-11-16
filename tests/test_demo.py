@@ -90,6 +90,38 @@ class AppTests(unittest.TestCase):
         self.assertEqual(len(app.success), 3)
         self.assertTrue(app.get("html"))
 
+    def test_clarification_adds_the_choice_to_the_note(self):
+        from t2s.clarify import Clarification
+        app = self.app()
+        seen = []
+        def answer(example, llm, cfg):
+            seen.append(example.evidence)
+            return MethodResult(sql="SELECT 1")
+        fake = Clarification(True, "Doanh thu gộp hay thuần?", ["Doanh thu gộp", "Doanh thu thuần sau đổi trả"])
+        with patch.dict(METHODS, {k: answer for k in ("fixed", "refine", "agent")}), \
+                patch("t2s.config.api_settings", return_value=("test", "http://unused")), \
+                patch("t2s.llm.LLM", return_value=None), patch("t2s.clarify.clarify", return_value=fake):
+            app.radio[0].set_value(app.radio[0].options[1]).run()
+            next(c for c in app.checkbox if c.label.startswith("Cho model hỏi lại")).check().run()
+            app.button[0].click().run()
+            self.assertFalse(app.exception)
+            self.assertFalse(seen)  # nothing runs before the user answers
+            self.assertTrue(any("hỏi lại" in w.value for w in app.warning))
+            choice = app.radio[1]
+            choice.set_value("Doanh thu thuần sau đổi trả").run()
+            next(b for b in app.button if b.label.startswith("Tiếp tục")).click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual(len(seen), 3)
+        self.assertTrue(all("Người dùng làm rõ: Doanh thu thuần sau đổi trả" in e for e in seen))
+        self.assertFalse(app.success)  # the reference answer no longer applies after clarification
+
+    def test_clarify_parser(self):
+        from t2s.clarify import parse
+        self.assertEqual(parse('{"ambiguous": false}'), (False, "", []))
+        self.assertEqual(parse('x {"ambiguous": true, "question": "Q?", "options": ["a", "b"]} y'), (True, "Q?", ["a", "b"]))
+        self.assertEqual(parse('{"ambiguous": true, "question": "Q?", "options": ["only one"]}'), (False, "", []))
+        self.assertEqual(parse("not json"), (False, "", []))
+
     def test_live_ui_and_stale_results(self):
         app = self.app()
         def answer(example, llm, cfg):

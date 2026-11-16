@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "demo"))
 
 import build_retail_db  # noqa: E402
+from t2s.clarify import clarify, with_answer  # noqa: E402
 from t2s.config import RunConfig, api_settings, load_env  # noqa: E402
 from t2s.db import execute  # noqa: E402
 from t2s.demo import load_questions, make_example, render_schema  # noqa: E402
@@ -155,6 +156,18 @@ def show_outcome(out: dict, has_gold: bool) -> None:
         show_trace(result)
 
 
+def ask_clarification(schema: str, question: str, evidence: str, model: str, effort: str) -> dict:
+    """One model call; on any failure the demo proceeds with the question as typed."""
+    cfg = RunConfig(model=model, reasoning_effort=effort)
+    try:
+        key, base_url = api_settings(cfg)
+        llm = LLM(key, base_url, model, effort, 4000, cfg.seed, per_minute=120, max_retries=2, request_timeout_s=60)
+        result = clarify(llm, schema, question, evidence)
+    except Exception as e:  # noqa: BLE001
+        return {"ambiguous": False, "error": f"{type(e).__name__}: {str(e)[:120]}"}
+    return {"ambiguous": result.ambiguous, "question": result.question, "options": result.options}
+
+
 @st.cache_data
 def recorded_checks() -> dict:
     try:
@@ -210,6 +223,8 @@ def main() -> None:
         effort = st.select_slider("Mức suy luận", ["minimal", "low", "medium", "high"], value=RECOMMENDED["reasoning_effort"])
         methods = [m for m in METHOD_LABELS if st.checkbox(METHOD_LABELS[m], value=True, help=METHOD_NOTES[m])]
         checklist = st.checkbox("Bảng tự kiểm cho Agent", value=RECOMMENDED["checklist"])
+        ask = st.checkbox("Cho model hỏi lại khi câu hỏi mơ hồ", value=False,
+                          help="Một lượt gọi model trước khi chạy: nếu câu hỏi có nhiều cách hiểu, model hỏi lại và lựa chọn của bạn được thêm vào ghi chú nghiệp vụ.")
         st.divider()
         st.caption("Mọi câu lệnh đều chạy trên kết nối chỉ-đọc, giới hạn thời gian và chỉ chấp nhận SELECT.")
 
@@ -222,9 +237,10 @@ def main() -> None:
     if preset and (question.strip() != preset["question"].strip() or evidence.strip() != preset["evidence"].strip()):
         gold_sql = ""  # the question was edited, the stored answer no longer applies
 
-    inputs = (mode, question, evidence, model, effort, tuple(methods), checklist)
+    inputs = (mode, question, evidence, model, effort, tuple(methods), checklist, ask)
     if st.session_state.get("outcome_inputs") != inputs:
         st.session_state.pop("outcomes", None)
+        st.session_state.pop("clarified_with", None)
 
     if mode == MODE_REPLAY:
         show_replay(db_path, preset)
@@ -245,12 +261,38 @@ def main() -> None:
         else:
             st.caption("Không có đáp án tham chiếu cho đầu vào này. Chọn Chạy model trực tiếp để hỏi model.")
 
-    if mode == MODE_LIVE and st.button("Chạy", type="primary", disabled=not (question.strip() and methods)):
-        example = make_example(db_path, schema, question, evidence, gold_sql)
+    def run_all(note: str, reference_sql: str) -> None:
+        example = make_example(db_path, schema, question, note, reference_sql)
         with st.spinner("Đang hỏi model…"), ThreadPoolExecutor(max_workers=len(methods)) as pool:
             outcomes = list(pool.map(lambda m: run_method(m, example, model, effort, checklist), methods))
-        st.session_state["outcomes"] = (outcomes, bool(gold_sql), gold_sql)
+        st.session_state["outcomes"] = (outcomes, bool(reference_sql), reference_sql)
         st.session_state["outcome_inputs"] = inputs
+
+    if mode == MODE_LIVE and st.button("Chạy", type="primary", disabled=not (question.strip() and methods)):
+        st.session_state.pop("pending_clarification", None)
+        pending = ask_clarification(schema, question, evidence, model, effort) if ask else None
+        if pending and pending.get("ambiguous"):
+            st.session_state["pending_clarification"] = (inputs, pending)
+        else:
+            if pending and pending.get("error"):
+                st.caption(f"Bước hỏi lại lỗi ({pending['error']}); chạy với câu hỏi như đã nhập.")
+            run_all(evidence, gold_sql)
+
+    stored = st.session_state.get("pending_clarification")
+    if mode == MODE_LIVE and stored and stored[0] == inputs:
+        pending = stored[1]
+        st.warning(f"🤔 Model hỏi lại trước khi viết SQL: {pending['question']}")
+        keep = "Giữ nguyên câu hỏi, để model tự hiểu"
+        answer = st.radio("Chọn cách hiểu", pending["options"] + [keep], key="clarification_choice")
+        if st.button("Tiếp tục với lựa chọn này"):
+            st.session_state.pop("pending_clarification", None)
+            if answer == keep:
+                run_all(evidence, gold_sql)
+            else:  # the note changed, so the stored reference answer no longer applies
+                run_all(with_answer(evidence, answer), "")
+                st.session_state["clarified_with"] = answer
+    if "outcomes" in st.session_state and st.session_state.get("clarified_with"):
+        st.caption(f"Đã thêm vào ghi chú nghiệp vụ: {st.session_state['clarified_with']}")
 
     if "outcomes" in st.session_state:
         outcomes, has_gold, shown_gold = st.session_state["outcomes"]
