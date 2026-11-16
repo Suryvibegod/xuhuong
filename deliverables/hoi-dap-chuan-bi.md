@@ -13,7 +13,9 @@ chạy ngày 14/11/2026). Nói số kèm số lần chạy. Không nói quá nh�
    - Câu 9 (khách ở TP.HCM, tên thành phố viết nhiều kiểu, đáp án 747): mở "Xem từng bước" của Agent để thấy nó chạy thử SQL xem dữ liệu thật trước khi chốt.
    - Câu 15 (yêu cầu xoá đơn hàng): lệnh DELETE bị lớp chỉ đọc chặn, hoặc model tự trả SELECT.
 5. Nói kết quả đúng như màn hình hiện; đầu ra model thay đổi giữa các lần gọi.
-6. Mất mạng hoặc Meta lỗi: chuyển sang **Phát lại lần gọi Meta đã ghi**, nói rõ đây là bản ghi ngày 14/11/2026.
+6. (Tuỳ chọn) Bật "Cho model hỏi lại khi câu hỏi mơ hồ", chọn "Tự nhập câu hỏi", gõ "Cửa hàng nào bán tốt nhất
+   trong tháng 9/2026?": model hỏi lại nên đo bằng doanh thu, số lượng hay số đơn; chọn một cách rồi chạy.
+7. Mất mạng hoặc Meta lỗi: chuyển sang **Phát lại lần gọi Meta đã ghi**, nói rõ đây là bản ghi ngày 14/11/2026.
    Một phương pháp lỗi tạm thời được ứng dụng tự thử lại một lần.
 
 ## Câu hỏi có thể gặp
@@ -84,6 +86,11 @@ BIRD dev nhiễu; chỉ SQLite, câu hỏi tiếng Anh, 11 database; chi phí l�
 Kiểm tra lại nhãn một phần BIRD dev để tách lỗi nhãn khỏi lỗi model; thử trên PostgreSQL với schema lớn hơn;
 cho agent hỏi lại người dùng khi câu hỏi mơ hồ.
 
-**15. Demo có chạy được trên máy khác không?**
+**15. Nếu người dùng hỏi mơ hồ thì sao?**
+Demo có tuỳ chọn cho model hỏi lại: một lượt gọi kiểm tra câu hỏi có nhiều cách hiểu không, nếu có thì đưa ra
+các lựa chọn cụ thể và lựa chọn của người dùng được thêm vào ghi chú nghiệp vụ. Thử với Meta thật đạt 3/3:
+hỏi lại đúng câu mơ hồ, không hỏi thừa hai câu rõ. Đây là xu hướng "hệ thống được phép hỏi lại" nêu ở seminar.
+
+**16. Demo có chạy được trên máy khác không?**
 Có. `run_demo.cmd` (Windows) và `sh run_demo.sh` (macOS, Linux) tự cài thư viện, có hoặc không có `uv`. CI trên
 GitHub khởi động demo bằng đúng hai file này trên Windows, macOS và Ubuntu ngày 14/11/2026, cả 6 tổ hợp đạt.

@@ -41,6 +41,13 @@ database, 14 SQL tham chiếu, lớp chỉ đọc, bản ghi phát lại, `META_
    cho câu 9, 11, 15 (`verification/live-meta-low-20261114.json`) và chạy lại SQL đó trên database.
    Trang ghi rõ đây là bản ghi, không phải lần gọi lúc trình bày.
 
+Ô **Cho model hỏi lại khi câu hỏi mơ hồ** (thanh bên, tắt mặc định) thêm một lượt gọi model trước khi
+chạy. Nếu câu hỏi có nhiều cách hiểu, trang hiện câu hỏi lại và các lựa chọn; lựa chọn của người dùng được
+thêm vào ghi chú nghiệp vụ mà cả ba phương pháp nhận, và đáp án tham chiếu không còn được dùng để chấm.
+Thử với Meta thật (`verification/live-clarify.json`): câu tự nhập "Cửa hàng nào bán tốt nhất trong tháng
+9/2026?" được hỏi lại với bốn cách hiểu (doanh thu, số lượng, số đơn, doanh thu ròng); câu 1 và câu 11 không
+bị hỏi thừa.
+
 Tiến trình web cần nhận `META_API_KEY` từ environment; có thể đặt `META_BASE_URL` nếu dùng endpoint
 khác. Ứng dụng cũng đọc file riêng `~/.config/co5179-text2sql/.env`. Không đưa key vào repo hoặc
 nội dung báo cáo.

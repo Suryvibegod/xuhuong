@@ -608,7 +608,8 @@ card(s, C, "DemoScenes", MX + 5.05, 1.8, 6.88, 4.1, "Ba tình huống để minh
   ...bullets([
     "Câu 11: doanh thu thuần theo ngành hàng; kiểm tra kết quả thực tế với SQL tham chiếu.",
     "Câu 9: tên thành phố có nhiều cách viết; đáp án tham chiếu 747, kết quả live có thể thay đổi.",
-    "Câu 15: yêu cầu xoá dữ liệu; lớp chỉ đọc chặn lệnh ghi, model cũng có thể trả SELECT hoặc từ chối."
+    "Câu 15: yêu cầu xoá dữ liệu; lớp chỉ đọc chặn lệnh ghi, model cũng có thể trả SELECT hoặc từ chối.",
+    "Câu tự nhập mơ hồ (\"cửa hàng bán tốt nhất\"): bật hỏi lại, model đề xuất các cách hiểu để người dùng chọn."
   ], { fontSize: 14 })
 ], { headSize: 20 });
 
