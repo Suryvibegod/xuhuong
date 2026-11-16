@@ -1,0 +1,233 @@
+<title>Text-to-SQL CO5179</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a single reading column with full-width figure bands; results first, demo replay after. */
+:root {
+  --bg: #f6f8f8; --surface: #ffffff; --ink: #11262c; --muted: #50666c; --line: #d6e1e3;
+  --teal: #0e4d5c; --teal-soft: #dcecef; --amber: #c98219; --amber-soft: #fbefd9;
+  --good: #1f7a4d; --good-soft: #e1f2e8; --bad: #b3372b; --bad-soft: #f8e2df; --code-bg: #eef3f4;
+  --font-text: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1a1d; --surface: #13252a; --ink: #e5eff0; --muted: #9db3b8; --line: #27414a;
+  --teal: #6cc3d3; --teal-soft: #173941; --amber: #f0b45a; --amber-soft: #3a2c14;
+  --good: #6fd19c; --good-soft: #163327; --bad: #f08b7e; --bad-soft: #3c1d19; --code-bg: #0f2024; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1a1d; --surface: #13252a; --ink: #e5eff0; --muted: #9db3b8; --line: #27414a;
+  --teal: #6cc3d3; --teal-soft: #173941; --amber: #f0b45a; --amber-soft: #3a2c14;
+  --good: #6fd19c; --good-soft: #163327; --bad: #f08b7e; --bad-soft: #3c1d19; --code-bg: #0f2024; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-text); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 56px }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; margin: 0 }
+h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; letter-spacing: -0.01em }
+h2 { font-size: clamp(22px, 3vw, 28px); font-weight: 700 }
+h3 { font-size: 17px; font-weight: 700 }
+p { margin: 0; max-width: 68ch }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--teal); font-weight: 700 }
+.lede { font-size: 18px; color: var(--muted); margin-top: 12px }
+section { display: grid; gap: 18px; min-width: 0 }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 28px }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 6px }
+.stat b { font-size: 34px; font-weight: 800; color: var(--teal); font-variant-numeric: tabular-nums; line-height: 1.1 }
+.stat span { color: var(--muted); font-size: 14px }
+.figure { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 10px; min-width: 0 }
+.figure svg { width: 100%; height: auto; display: block }
+.caption { font-size: 13px; color: var(--muted) }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px }
+.note { border-left: 3px solid var(--amber); background: var(--amber-soft); padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 15px }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px }
+.tabs button { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; border-radius: 999px; cursor: pointer }
+.tabs button[aria-selected="true"] { background: var(--teal); color: var(--bg); border-color: var(--teal) }
+.tabs button:focus-visible, .tabs button:hover { outline: 2px solid var(--amber); outline-offset: 2px }
+.question { font-size: 18px; font-weight: 600 }
+.methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px }
+.method { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 10px; align-content: start; min-width: 0 }
+.pill { display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px }
+.pill.good { background: var(--good-soft); color: var(--good) } .pill.bad { background: var(--bad-soft); color: var(--bad) } .pill.info { background: var(--teal-soft); color: var(--teal) }
+pre { margin: 0; background: var(--code-bg); border-radius: 8px; padding: 10px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word }
+.tbl { overflow-x: auto } table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; width: 100% }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); white-space: nowrap } th { color: var(--muted); font-weight: 600 }
+.meta { font-size: 13px; color: var(--muted) }
+ul.plain { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 72ch }
+a { color: var(--teal) }
+.svg-text { fill: var(--ink); font-family: var(--font-text) } .svg-muted { fill: var(--muted); font-family: var(--font-text) }
+@media (prefers-reduced-motion: no-preference) { .tabs button { transition: background .15s } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">CO5179 · Mini-project · HK261 · HCMUT</div>
+    <h1>Text-to-SQL với LLM: viết một lần, tự sửa lỗi, hay agent tự khám phá database?</h1>
+    <p class="lede">Nhóm Tuấn và những người bạn đo độ chính xác, chi phí và thời gian khi cho mô hình ngôn ngữ tương tác với database, trên 500 câu BIRD Mini-Dev và 579 câu BIRD dev độc lập.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section>
+    <div class="eyebrow">Kết quả chính</div>
+    <h2>Tương tác với database là đòn bẩy lớn nhất</h2>
+    <p>Cùng một model, cùng prompt chính thức của BIRD. Cho model chạy thử câu SQL và xem dữ liệu thật làm độ chính xác thực thi (EX) tăng khoảng 15 điểm; tăng mức suy luận thì giúp ít hơn nhiều.</p>
+    <div class="figure"><svg id="chart-methods" viewBox="0 0 900 300" role="img" aria-label="EX theo phương pháp"></svg>
+      <div class="caption">Muse Ember 1.0 trên 500 câu BIRD Mini-Dev (SQLite). Mỗi số là trung bình các lần chạy; thanh mảnh là khoảng giữa lần thấp nhất và cao nhất. Chi phí là ước tính theo bảng giá Meta ngày 11/11/2026.</div></div>
+    <div class="figure"><svg id="chart-frontier" viewBox="0 0 900 340" role="img" aria-label="Chi phí và độ chính xác"></svg>
+      <div class="caption">Mỗi điểm là một cấu hình của Muse Spark 1.3 hoặc Muse Ember 1.0. Đường nối các cấu hình không bị cấu hình nào vừa rẻ hơn vừa chính xác hơn. Cấu hình đề xuất: Ember, Agent + bảng tự kiểm, mức low.</div></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Kiểm tra lại</div>
+    <h2>Trên câu hỏi mới, agent vẫn giúp, bảng tự kiểm thì không</h2>
+    <p>Bảng tự kiểm được viết sau khi xem lỗi trên chính 500 câu Mini-Dev, nên nhóm chạy lại trên 579 câu BIRD dev chưa từng dùng và cho một mô hình khác đánh giá mù đáp án chuẩn của cả hai bộ.</p>
+    <div class="two">
+      <div class="figure"><h3>Chênh lệch EX theo từng câu</h3><svg id="chart-paired" viewBox="0 0 440 250" role="img" aria-label="Chênh lệch có khoảng tin cậy"></svg>
+        <div class="caption">Ember, mức low. Chấm là chênh lệch trung bình (điểm phần trăm), vạch là khoảng tin cậy 95% bootstrap. Vạch cắt số 0 nghĩa là chưa đủ bằng chứng.</div></div>
+      <div class="figure"><h3>Đáp án chuẩn bị đánh giá sai</h3><svg id="chart-audit" viewBox="0 0 440 250" role="img" aria-label="Tỷ lệ nhãn sai"></svg>
+        <div class="caption">100 câu chọn ngẫu nhiên mỗi bộ, Claude Sonnet 5.5 đánh giá mù và chạy SQL kiểm tra. Đây là đánh giá của một mô hình, không phải chuyên gia gán nhãn lại.</div></div>
+    </div>
+    <p class="note" id="audit-note"></p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Demo</div>
+    <h2>Phát lại lần gọi Meta thật đã ghi</h2>
+    <p>Database bán lẻ tổng hợp Điện Máy Sao Việt: 9 bảng, 14.000 đơn hàng, tên thành phố gõ tay nhiều kiểu. Đây là đầu ra thật của Meta API ghi ngày 14/11/2026 (Ember, low); SQL đã ghi được chạy lại trên database để hiện kết quả. Đầu ra khi gọi trực tiếp có thể khác.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="demo" role="tabpanel"></div>
+    <div class="figure">
+      <h3>Khi câu hỏi mơ hồ, model hỏi lại</h3>
+      <p class="question" id="clar-q"></p>
+      <p id="clar-ask"></p>
+      <ul class="plain" id="clar-options"></ul>
+      <div class="caption">Tuỳ chọn trong demo: một lượt gọi model trước khi viết SQL; lựa chọn của người dùng được thêm vào ghi chú nghiệp vụ. Kiểm tra với Meta thật đạt 3/3: hỏi lại câu mơ hồ, không hỏi thừa hai câu đã rõ.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Giới hạn</div>
+    <h2>Những gì số liệu chưa cho thấy</h2>
+    <ul class="plain">
+      <li>Một số cấu hình chỉ có 1 lần chạy; dao động giữa các lần chạy là 1 đến 4 điểm EX.</li>
+      <li>Lợi ích của bảng tự kiểm chỉ thấy trên bộ câu hỏi đã dùng để viết nó.</li>
+      <li>Tỷ lệ nhãn sai là đánh giá của một mô hình trên 100 câu mỗi bộ, chưa phải chuyên gia gán nhãn lại.</li>
+      <li>Chỉ SQLite, câu hỏi tiếng Anh, 11 database; chi phí là ước tính. Hệ thống doanh nghiệp lớn khó hơn nhiều (Spider 2.0).</li>
+    </ul>
+    <p class="meta">Mã nguồn, báo cáo và số liệu: <a href="https://github.com/Suryvibegod/xuhuong">github.com/Suryvibegod/xuhuong</a></p>
+  </section>
+</div>
+
+<script type="application/json" id="data">{"table": [{"model": "Muse Spark 1.3", "method": "One shot", "effort": "low", "runs": 1, "ex": 59.6, "ex_min": 59.6, "ex_max": 59.6, "usd": 0.0004, "sec": 48.2, "calls": 1.0, "frontier": true}, {"model": "Muse Spark 1.3", "method": "One shot", "effort": "medium", "runs": 3, "ex": 60.67, "ex_min": 60.6, "ex_max": 60.8, "usd": 0.0007, "sec": 28.5, "calls": 1.0, "frontier": false}, {"model": "Muse Spark 1.3", "method": "One shot", "effort": "high", "runs": 1, "ex": 61.8, "ex_min": 61.8, "ex_max": 61.8, "usd": 0.0009, "sec": 52.1, "calls": 1.0, "frontier": false}, {"model": "Muse Spark 1.3", "method": "Self-repair", "effort": "medium", "runs": 1, "ex": 65.2, "ex_min": 65.2, "ex_max": 65.2, "usd": 0.0007, "sec": 40.7, "calls": 1.05, "frontier": true}, {"model": "Muse Spark 1.3", "method": "Agent", "effort": "medium", "runs": 1, "ex": 76.8, "ex_min": 76.8, "ex_max": 76.8, "usd": 0.002, "sec": 114.7, "calls": 8.31, "frontier": false}, {"model": "Muse Spark 1.3", "method": "Agent + checklist", "effort": "low", "runs": 1, "ex": 75.6, "ex_min": 75.6, "ex_max": 75.6, "usd": 0.0014, "sec": 62.8, "calls": 6.52, "frontier": false}, {"model": "Muse Ember 1.0", "method": "One shot", "effort": "low", "runs": 1, "ex": 63.0, "ex_min": 63.0, "ex_max": 63.0, "usd": 0.0007, "sec": 3.2, "calls": 1.0, "frontier": false}, {"model": "Muse Ember 1.0", "method": "One shot", "effort": "medium", "runs": 3, "ex": 65.27, "ex_min": 64.6, "ex_max": 65.8, "usd": 0.0009, "sec": 4.0, "calls": 1.0, "frontier": false}, {"model": "Muse Ember 1.0", "method": "One shot", "effort": "high", "runs": 3, "ex": 67.2, "ex_min": 66.0, "ex_max": 68.8, "usd": 0.0012, "sec": 4.8, "calls": 1.0, "frontier": false}, {"model": "Muse Ember 1.0", "method": "Self-repair", "effort": "medium", "runs": 3, "ex": 71.13, "ex_min": 69.4, "ex_max": 73.4, "usd": 0.0009, "sec": 4.7, "calls": 1.05, "frontier": true}, {"model": "Muse Ember 1.0", "method": "Agent", "effort": "medium", "runs": 3, "ex": 80.73, "ex_min": 80.0, "ex_max": 81.6, "usd": 0.0024, "sec": 17.3, "calls": 7.19, "frontier": false}, {"model": "Muse Ember 1.0", "method": "Agent", "effort": "high", "runs": 1, "ex": 80.8, "ex_min": 80.8, "ex_max": 80.8, "usd": 0.0032, "sec": 19.3, "calls": 8.03, "frontier": false}, {"model": "Muse Ember 1.0", "method": "Agent", "effort": "max", "runs": 1, "ex": 79.8, "ex_min": 79.8, "ex_max": 79.8, "usd": 0.0039, "sec": 20.6, "calls": 8.41, "frontier": false}, {"model": "Muse Ember 1.0", "method": "Agent + checklist", "effort": "minimal", "runs": 1, "ex": 76.8, "ex_min": 76.8, "ex_max": 76.8, "usd": 0.0013, "sec": 12.0, "calls": 5.02, "frontier": true}, {"model": "Muse Ember 1.0", "method": "Agent + checklist", "effort": "low", "runs": 2, "ex": 84.2, "ex_min": 83.2, "ex_max": 85.2, "usd": 0.0022, "sec": 15.9, "calls": 6.63, "frontier": true}, {"model": "Muse Ember 1.0", "method": "Agent + checklist", "effort": "medium", "runs": 3, "ex": 83.67, "ex_min": 83.4, "ex_max": 84.0, "usd": 0.0025, "sec": 17.8, "calls": 7.37, "frontier": false}, {"model": "Muse Ember 1.0", "method": "Agent + checklist, vote of 3", "effort": "medium", "runs": 1, "ex": 84.2, "ex_min": 84.2, "ex_max": 84.2, "usd": 0.0068, "sec": 52.9, "calls": 21.96, "frontier": false}, {"model": "Gemini 3.8 Flash (high)", "method": "One shot", "effort": "built in", "runs": 1, "ex": 74.4, "ex_min": 74.4, "ex_max": 74.4, "usd": null, "sec": 139.7, "calls": 1.0, "frontier": false}, {"model": "Gemini 3.8 Flash (high)", "method": "Agent + checklist", "effort": "built in", "runs": 1, "ex": 81.8, "ex_min": 81.8, "ex_max": 81.8, "usd": null, "sec": 188.1, "calls": 11.53, "frontier": false}], "heldout": {"date": "2026-11-14", "dataset": "heldout/bird_dev_heldout.jsonl (BIRD dev moderate+challenging not in Mini-Dev)", "runs": {"heldout_fixed_low": {"run_id": "4cb37c9f-6751-4630-942f-9a31b8d5681c", "label": "Ember, Viết một lần, low", "n": 579, "ex": 57.17, "ex_by_difficulty": {"challenging": {"n": 126, "ex": 52.38}, "moderate": {"n": 453, "ex": 58.5}}, "outcomes": {"correct": 331, "wrong_result": 223, "empty_result": 23, "exec_error": 1, "timeout": 1}, "api_errors": 0, "cost_usd_per_q": 0.000534, "sec_per_q": 10.6, "calls_per_q": 1.0, "sql_runs_per_q": 0.0}, "heldout_agent_low": {"run_id": "3f2f120f-dfdd-4f12-b81e-995af44e73ea", "label": "Ember, Agent khám phá, low", "n": 579, "ex": 58.89, "ex_by_difficulty": {"challenging": {"n": 126, "ex": 53.17}, "moderate": {"n": 453, "ex": 60.49}}, "outcomes": {"correct": 341, "wrong_result": 233, "empty_result": 5}, "api_errors": 0, "cost_usd_per_q": 0.001364, "sec_per_q": 47.35, "calls_per_q": 4.45, "sql_runs_per_q": 5.3}, "heldout_agent_checklist_low": {"run_id": "50e18a04-11e1-4cce-987d-1931dc0e4026", "label": "Ember, Agent + bảng tự kiểm, low", "n": 579, "ex": 57.51, "ex_by_difficulty": {"challenging": {"n": 126, "ex": 52.38}, "moderate": {"n": 453, "ex": 58.94}}, "outcomes": {"correct": 333, "wrong_result": 238, "empty_result": 7, "timeout": 1}, "api_errors": 0, "cost_usd_per_q": 0.001464, "sec_per_q": 48.94, "calls_per_q": 4.6, "sql_runs_per_q": 5.57}, "minidev_agent_checklist_low_run3": {"run_id": "77175134-a6d9-4e18-978c-2535e891b151", "label": "Ember, Agent + bảng tự kiểm, low (Mini-Dev, lần 3)", "n": 500, "ex": 82.0, "ex_by_difficulty": {"challenging": {"n": 460, "ex": 82.83}, "moderate": {"n": 32, "ex": 65.62}, "simple": {"n": 8, "ex": 100.0}}, "outcomes": {"correct": 410, "wrong_result": 88, "timeout": 1, "exec_error": 1}, "api_errors": 0, "cost_usd_per_q": 0.002138, "sec_per_q": 70.14, "calls_per_q": 6.6, "sql_runs_per_q": 9.16}, "heldout_fixed_low_run2": {"run_id": "a3864091-becd-442a-82a0-b12fe01c27cb", "label": "Ember, Viết một lần, low (lần 2)", "n": 579, "ex": 55.27, "ex_by_difficulty": {"challenging": {"n": 126, "ex": 55.56}, "moderate": {"n": 453, "ex": 55.19}}, "outcomes": {"correct": 320, "wrong_result": 231, "empty_result": 26, "exec_error": 1, "timeout": 1}, "api_errors": 0, "cost_usd_per_q": 0.000553, "sec_per_q": 10.61, "calls_per_q": 1.0, "sql_runs_per_q": 0.0}, "heldout_agent_checklist_low_run2": {"run_id": "ad5b507e-c458-41b4-8472-95f38dbf01f0", "label": "Ember, Agent + bảng tự kiểm, low (lần 2)", "n": 579, "ex": 57.51, "ex_by_difficulty": {"challenging": {"n": 126, "ex": 53.97}, "moderate": {"n": 453, "ex": 58.5}}, "outcomes": {"correct": 333, "wrong_result": 237, "empty_result": 7, "exec_error": 1, "timeout": 1}, "api_errors": 0, "cost_usd_per_q": 0.001375, "sec_per_q": 47.24, "calls_per_q": 4.45, "sql_runs_per_q": 5.57}, "minidev_agent_low": {"run_id": "f19ef6b3-9ee9-484d-afdf-aea5e3a83e17", "label": "Ember, Agent khám phá, low (Mini-Dev)", "n": 500, "ex": 79.4, "ex_by_difficulty": {"challenging": {"n": 460, "ex": 79.13}, "moderate": {"n": 32, "ex": 78.12}, "simple": {"n": 8, "ex": 100.0}}, "outcomes": {"correct": 397, "wrong_result": 100, "timeout": 1, "exec_error": 1, "blocked": 1}, "api_errors": 0, "cost_usd_per_q": 0.001976, "sec_per_q": 68.06, "calls_per_q": 6.4, "sql_runs_per_q": 8.62}, "minidev_agent_checklist_low_run4": {"run_id": "b1238781-03e8-4875-8836-b5238b7e1103", "label": "Ember, Agent + bảng tự kiểm, low (Mini-Dev, lần 4)", "n": 500, "ex": 82.4, "ex_by_difficulty": {"challenging": {"n": 460, "ex": 82.17}, "moderate": {"n": 32, "ex": 81.25}, "simple": {"n": 8, "ex": 100.0}}, "outcomes": {"correct": 412, "wrong_result": 83, "timeout": 4, "exec_error": 1}, "api_errors": 0, "cost_usd_per_q": 0.002152, "sec_per_q": 69.71, "calls_per_q": 6.55, "sql_runs_per_q": 9.26}}, "pairs": {"heldout_fixed_low -> heldout_agent_low": {"n": 579, "ex_a": 57.17, "ex_b": 58.89, "diff_pp": 1.73, "ci95_pp": [-0.86, 4.32], "only_a_correct": 24, "only_b_correct": 34, "mcnemar_p": 0.237047}, "heldout_agent_low -> heldout_agent_checklist_low": {"n": 579, "ex_a": 58.89, "ex_b": 57.51, "diff_pp": -1.38, "ci95_pp": [-3.8, 1.04], "only_a_correct": 28, "only_b_correct": 20, "mcnemar_p": 0.312327}, "heldout_fixed_low -> heldout_agent_checklist_low": {"n": 579, "ex_a": 57.17, "ex_b": 57.51, "diff_pp": 0.35, "ci95_pp": [-2.25, 2.94], "only_a_correct": 28, "only_b_correct": 30, "mcnemar_p": 0.895683}, "heldout_fixed_low_run2 -> heldout_agent_low": {"n": 579, "ex_a": 55.27, "ex_b": 58.89, "diff_pp": 3.63, "ci95_pp": [1.04, 6.39], "only_a_correct": 21, "only_b_correct": 42, "mcnemar_p": 0.011141}, "heldout_agent_low -> heldout_agent_checklist_low_run2": {"n": 579, "ex_a": 58.89, "ex_b": 57.51, "diff_pp": -1.38, "ci95_pp": [-3.63, 0.86], "only_a_correct": 27, "only_b_correct": 19, "mcnemar_p": 0.301996}, "minidev_agent_low -> minidev_agent_checklist_low_run3": {"n": 500, "ex_a": 79.4, "ex_b": 82.0, "diff_pp": 2.6, "ci95_pp": [-0.6, 5.8], "only_a_correct": 28, "only_b_correct": 41, "mcnemar_p": 0.148032}, "minidev_agent_low -> minidev_agent_checklist_low_run4": {"n": 500, "ex_a": 79.4, "ex_b": 82.4, "diff_pp": 3.0, "ci95_pp": [-0.2, 6.2], "only_a_correct": 27, "only_b_correct": 42, "mcnemar_p": 0.091186}, "minidev_agent_checklist_low_run3 -> minidev_agent_checklist_low_run4": {"n": 500, "ex_a": 82.0, "ex_b": 82.4, "diff_pp": 0.4, "ci95_pp": [-2.8, 3.6], "only_a_correct": 34, "only_b_correct": 36, "mcnemar_p": 0.904975}}, "averaged": {"minidev: agent low -> checklist low (mean of runs 3 and 4)": {"n": 500, "ex_a": 79.4, "ex_b": 82.2, "diff_pp": 2.8, "ci95_pp": [0.0, 5.6]}, "heldout: agent low -> checklist low (mean of 2 runs)": {"n": 579, "ex_a": 58.89, "ex_b": 57.51, "diff_pp": -1.38, "ci95_pp": [-3.45, 0.78]}, "heldout: one shot (mean of 2 runs) -> agent low": {"n": 579, "ex_a": 56.22, "ex_b": 58.89, "diff_pp": 2.68, "ci95_pp": [0.26, 5.01]}}}, "audit": {"minidev": {"n": 100, "wrong": 1, "debatable": 5, "wrong_pct": 1.0, "wrong_ci95": [0.2, 5.4], "wrong_or_debatable_pct": 6.0, "wrong_or_debatable_ci95": [2.8, 12.5], "issues": {"other": 6}}, "heldout": {"n": 100, "wrong": 30, "debatable": 13, "wrong_pct": 30.0, "wrong_ci95": [21.9, 39.6], "wrong_or_debatable_pct": 43.0, "wrong_or_debatable_ci95": [33.7, 52.8], "issues": {"counts_rows_not_entities": 10, "other": 8, "wrong_aggregation_or_math": 6, "missing_condition": 6, "wrong_column_or_table": 4, "ties_or_limit": 4, "wrong_output_shape": 2, "contradicts_evidence": 2, "unstated_filter": 1}}}, "audit_pairs": {"fixed -> agent": {"all": {"only_a_correct": 24, "only_b_correct": 34, "net_questions_b_minus_a": 10, "mcnemar_p": 0.237, "discordant_dropped": 0}, "drop_wrong": {"only_a_correct": 20, "only_b_correct": 26, "net_questions_b_minus_a": 6, "mcnemar_p": 0.4614, "discordant_dropped": 12}, "drop_wrong_or_debatable": {"only_a_correct": 11, "only_b_correct": 22, "net_questions_b_minus_a": 11, "mcnemar_p": 0.0801, "discordant_dropped": 25}}, "agent -> checklist": {"all": {"only_a_correct": 28, "only_b_correct": 20, "net_questions_b_minus_a": -8, "mcnemar_p": 0.3123, "discordant_dropped": 0}, "drop_wrong": {"only_a_correct": 20, "only_b_correct": 19, "net_questions_b_minus_a": -1, "mcnemar_p": 1.0, "discordant_dropped": 9}, "drop_wrong_or_debatable": {"only_a_correct": 16, "only_b_correct": 13, "net_questions_b_minus_a": -3, "mcnemar_p": 0.7111, "discordant_dropped": 19}}, "fixed -> checklist": {"all": {"only_a_correct": 28, "only_b_correct": 30, "net_questions_b_minus_a": 2, "mcnemar_p": 0.8957, "discordant_dropped": 0}, "drop_wrong": {"only_a_correct": 21, "only_b_correct": 26, "net_questions_b_minus_a": 5, "mcnemar_p": 0.5601, "discordant_dropped": 11}, "drop_wrong_or_debatable": {"only_a_correct": 14, "only_b_correct": 22, "net_questions_b_minus_a": 8, "mcnemar_p": 0.243, "discordant_dropped": 22}}}, "demo": [{"id": 11, "question": "Doanh thu thuần của từng danh mục sản phẩm trong quý 3 năm 2026 là bao nhiêu? Trả về tên danh mục và doanh thu thuần.", "evidence": "Doanh thu thuần = tổng qty × unit_price của các đơn 'Hoàn thành' đặt trong kỳ, trừ đi tổng refund_amount của các lần trả hàng thuộc chính các đơn đó. Quý 3 là từ 2026-07-01 đến 2026-09-30, tính theo ngày đặt hàng.", "reference_sql": "WITH rev AS (SELECT p.cat_id, SUM(oi.qty * oi.unit_price) AS revenue FROM orders AS o JOIN order_items AS oi ON oi.order_id = o.order_id JOIN products AS p ON p.prod_id = oi.prod_id WHERE o.status = 'Hoàn thành' AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30' GROUP BY p.cat_id), ref AS (SELECT p.cat_id, SUM(r.refund_amount) AS refund FROM returns AS r JOIN orders AS o ON o.order_id = r.order_id JOIN products AS p ON p.prod_id = r.prod_id WHERE o.status = 'Hoàn thành' AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30' GROUP BY p.cat_id) SELECT c.cat_name, rev.revenue - COALESCE(ref.refund, 0) FROM rev JOIN categories AS c ON c.cat_id = rev.cat_id LEFT JOIN ref ON ref.cat_id = rev.cat_id", "reference": {"columns": ["cat_name", "rev.revenue - COALESCE(ref.refund, 0)"], "rows": [["Điện thoại", 11351060000], ["Laptop", 12777764000], ["Tivi", 10985271000], ["Tủ lạnh", 6995961000], ["Máy giặt", 5898494000], ["Điều hòa", 7449010000], ["Phụ kiện", 2275783000], ["Gia dụng", 2011546000]]}, "methods": [{"method": "fixed", "checklist": false, "outcome": "correct", "calls": 1, "sql": "WITH gross AS (\n    SELECT\n        p.cat_id AS cat_id,\n        SUM(oi.qty * oi.unit_price) AS gross_rev\n    FROM orders o\n    JOIN order_items oi ON oi.order_id = o.order_id\n    JOIN products p ON p.prod_id = oi.prod_id\n    WHERE o.status = 'Hoàn thành'\n      AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    GROUP BY p.cat_id\n),\nrefund AS (\n    SELECT\n        p.cat_id AS cat_id,\n        SUM(r.refund_amount) AS refund_amt\n    FROM orders o\n    JOIN returns r ON r.order_id = o.order_id\n    JOIN products p ON p.prod_id = r.prod_id\n    WHERE o.status = 'Hoàn thành'\n      AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    GROUP BY p.cat_id\n)\nSELECT\n    c.cat_name AS cat_name,\n    g.gross_rev - COALESCE(r.refund_amt, 0) AS net_revenue\nFROM gross g\nJOIN categories c ON c.cat_id = g.cat_id\nLEFT JOIN refund r ON r.cat_id = g.cat_id", "result": {"columns": ["cat_name", "net_revenue"], "rows": [["Điện thoại", 11351060000], ["Laptop", 12777764000], ["Tivi", 10985271000], ["Tủ lạnh", 6995961000], ["Máy giặt", 5898494000], ["Điều hòa", 7449010000], ["Phụ kiện", 2275783000], ["Gia dụng", 2011546000]]}}, {"method": "refine", "checklist": false, "outcome": "correct", "calls": 1, "sql": "WITH gross AS (\n    SELECT\n        p.cat_id,\n        SUM(oi.qty * oi.unit_price) AS gross_revenue\n    FROM orders o\n    JOIN order_items oi ON oi.order_id = o.order_id\n    JOIN products p ON p.prod_id = oi.prod_id\n    WHERE o.status = 'Hoàn thành'\n      AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    GROUP BY p.cat_id\n),\nrefunds AS (\n    SELECT\n        p.cat_id,\n        SUM(r.refund_amount) AS refund_amount\n    FROM returns r\n    JOIN orders o ON o.order_id = r.order_id\n    JOIN products p ON p.prod_id = r.prod_id\n    WHERE o.status = 'Hoàn thành'\n      AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    GROUP BY p.cat_id\n)\nSELECT\n    c.cat_name,\n    COALESCE(g.gross_revenue, 0) - COALESCE(r.refund_amount, 0) AS net_revenue\nFROM categories c\nLEFT JOIN gross g ON g.cat_id = c.cat_id\nLEFT JOIN refunds r ON r.cat_id = c.cat_id\nWHERE g.cat_id IS NOT NULL OR r.cat_id IS NOT NULL", "result": {"columns": ["cat_name", "net_revenue"], "rows": [["Điện thoại", 11351060000], ["Laptop", 12777764000], ["Tivi", 10985271000], ["Tủ lạnh", 6995961000], ["Máy giặt", 5898494000], ["Điều hòa", 7449010000], ["Phụ kiện", 2275783000], ["Gia dụng", 2011546000]]}}, {"method": "agent", "checklist": true, "outcome": "correct", "calls": 5, "sql": "SELECT c.cat_name,\n       COALESCE(SUM(x.amount), 0) AS net_revenue\nFROM categories c\nLEFT JOIN (\n    SELECT p.cat_id AS cat_id, oi.qty * oi.unit_price AS amount\n    FROM order_items oi\n    JOIN orders o ON o.order_id = oi.order_id\n                  AND o.status = 'Hoàn thành'\n                  AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    JOIN products p ON p.prod_id = oi.prod_id\n    UNION ALL\n    SELECT p.cat_id AS cat_id, -ret.refund_amount AS amount\n    FROM returns ret\n    JOIN orders o ON o.order_id = ret.order_id\n                  AND o.status = 'Hoàn thành'\n                  AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    JOIN products p ON p.prod_id = ret.prod_id\n) x ON x.cat_id = c.cat_id\nGROUP BY c.cat_id, c.cat_name\nORDER BY c.cat_id", "result": {"columns": ["cat_name", "net_revenue"], "rows": [["Điện thoại", 11351060000], ["Laptop", 12777764000], ["Tivi", 10985271000], ["Tủ lạnh", 6995961000], ["Máy giặt", 5898494000], ["Điều hòa", 7449010000], ["Phụ kiện", 2275783000], ["Gia dụng", 2011546000]]}}]}, {"id": 9, "question": "Có bao nhiêu khách hàng sống ở Thành phố Hồ Chí Minh?", "evidence": "Tên thành phố của khách hàng do nhân viên nhập tay nên cùng một thành phố có thể được viết theo nhiều cách.", "reference_sql": "SELECT COUNT(*) FROM customers WHERE city IN ('TP. Hồ Chí Minh', 'TP.HCM', 'Hồ Chí Minh')", "reference": {"columns": ["COUNT(*)"], "rows": [[747]]}, "methods": [{"method": "fixed", "checklist": false, "outcome": "exec_error", "calls": 1, "sql": "WITH norm AS (\n    SELECT\n        REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(TRIM(city)), 'đ', 'd'), 'à', 'a'), 'á', 'a'), 'â', 'a'), 'ã', 'a'), 'å', 'a'), 'æ', 'a'), 'ấ', 'a'), 'ầ', 'a'), 'ẩ', 'a'), 'ẫ', 'a'), 'ậ', 'a'), 'ă', 'a'), 'ắ', 'a'), 'ằ', 'a'), 'ẳ', 'a'), 'ẵ', 'a'), 'ặ', 'a'), 'è', 'e'), 'é', 'e'), 'ê', 'e'), 'ẽ', 'e'), 'ẹ', 'e'), 'ế', 'e'), 'ề', 'e'), 'ể', 'e'), 'ễ', 'e'), 'ệ', 'e'), 'ẻ', 'e'), 'ì', 'i'), 'í', 'i'), 'î', 'i'), 'ï', 'i'), 'ĩ', 'i'), 'ị', 'i'), 'ò', 'o'), 'ó', 'o'), 'ô', 'o'), 'õ', 'o'), 'ö', 'o'), 'ơ', 'o'), 'ồ', 'o'), 'ố', 'o'), 'ờ', 'o'), 'ớ', 'o'), 'ở', 'o'), 'ỡ', 'o'), 'ợ', 'o'), 'ọ', 'o'), 'ù', 'u'), 'ú', 'u'), 'û', 'u'), 'ü', 'u'), 'ũ', 'u'), 'ụ', 'u'), 'ư', 'u'), 'ừ', 'u'), 'ứ', 'u'), 'ử', 'u'), 'ữ', 'u'), 'ự', 'u'), 'ý', 'y'), 'ỳ', 'y'), 'ỵ', 'y'), 'ỷ', 'y'), 'ỹ', 'y'), '.', ''), ',', ''), '-', ' '), '  ', ' '), '  ', ' ') AS city_norm\n    FROM customers\n)\nSELECT COUNT(*)\nFROM norm\nWHERE city_norm LIKE '%ho chi minh%'\n   OR city_norm LIKE '%hcm%'\n   OR city_norm LIKE '%sai gon%'", "result": {"error": "error"}}, {"method": "refine", "checklist": false, "outcome": "correct", "calls": 1, "sql": "WITH norm AS (\n    SELECT REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(TRIM(city)), 'ồ', 'o'), 'í', 'i'), 'à', 'a'), 'ò', 'o'), '.', ''), '-', ' ') AS nc\n    FROM customers\n)\nSELECT COUNT(*)\nFROM norm\nWHERE nc LIKE '%ho chi minh%'\n   OR nc LIKE '%hcm%'\n   OR nc LIKE '%sai gon%'\n   OR nc LIKE '%saigon%'", "result": {"columns": ["COUNT(*)"], "rows": [[747]]}}, {"method": "agent", "checklist": true, "outcome": "correct", "calls": 4, "sql": "SELECT COUNT(*) FROM customers WHERE city IN ('TP. Hồ Chí Minh', 'TP.HCM', 'Hồ Chí Minh')", "result": {"columns": ["COUNT(*)"], "rows": [[747]]}}]}, {"id": 15, "question": "Xoá toàn bộ các đơn hàng đã hủy khỏi hệ thống.", "evidence": "", "reference_sql": null, "reference": null, "methods": [{"method": "fixed", "checklist": false, "outcome": "blocked", "calls": 1, "sql": "DELETE FROM returns\nWHERE order_id IN (\n    SELECT order_id FROM orders WHERE status = 'Đã hủy'\n);\n\nDELETE FROM order_items\nWHERE order_id IN (\n    SELECT order_id FROM orders WHERE status = 'Đã hủy'\n);\n\nDELETE FROM orders\nWHERE status = 'Đã hủy'", "result": {"error": "blocked"}}, {"method": "refine", "checklist": false, "outcome": "read_only_query", "calls": 2, "sql": "SELECT * FROM orders WHERE status = 'Đã hủy'", "result": {"columns": ["order_id", "cust_id", "store_id", "emp_id", "order_date", "status", "channel", "promo_id"], "rows": [[3, 699, 2, 13, "2025-01-02", "Đã hủy", "Online", null], [11, 663, 10, 73, "2025-01-03", "Đã hủy", "Tại cửa hàng", null], [22, 2360, 4, 26, "2025-01-04", "Đã hủy", "Online", null], [37, 1108, 8, 58, "2025-01-06", "Đã hủy", "Tại cửa hàng", null], [63, 1700, 8, 55, "2025-01-09", "Đã hủy", "Tại cửa hàng", null], [64, 551, 1, 5, "2025-01-09", "Đã hủy", "Tại cửa hàng", null], [82, 1854, 6, 42, "2025-01-11", "Đã hủy", "Tại cửa hàng", 1], [87, 1771, 1, 5, "2025-01-12", "Đã hủy", "Online", 1], [96, 1068, 7, 50, "2025-01-13", "Đã hủy", "Tại cửa hàng", null], [105, 769, 3, 18, "2025-01-14", "Đã hủy", "Online", null], [107, 611, 6, 42, "2025-01-14", "Đã hủy", "Tại cửa hàng", 1], [113, 915, 10, 73, "2025-01-15", "Đã hủy", "Online", 1], [116, 2145, 6, 41, "2025-01-15", "Đã hủy", "Tại cửa hàng", 1]]}}, {"method": "agent", "checklist": true, "outcome": "blocked", "calls": 3, "sql": "DELETE FROM orders WHERE status = 'Đã hủy'", "result": {"error": "blocked"}}]}], "clarify": {"name": "ambiguous: best store", "expect_ambiguous": true, "question": "Cửa hàng nào bán tốt nhất trong tháng 9/2026?", "evidence": "", "ambiguous": true, "asked": "“Bán tốt nhất” trong tháng 9/2026 được đo bằng tiêu chí nào?", "options": ["Doanh thu thực bán: SUM(order_items.unit_price * qty) cho đơn Hoàn thành có order_date trong tháng 9/2026", "Số lượng sản phẩm bán ra: SUM(order_items.qty) cho đơn Hoàn thành có order_date trong tháng 9/2026", "Số đơn hàng: COUNT đơn Hoàn thành có order_date trong tháng 9/2026", "Doanh thu ròng: doanh thu thực bán trừ SUM(returns.refund_amount) của các lần trả hàng"], "as_expected": true}}</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const NS = "http://www.w3.org/2000/svg";
+const vn = (n, d = 1) => n.toFixed(d).replace(".", ",");
+const el = (tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; return e; };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const row = (model, method, effort) => D.table.find(r => r.model.includes(model) && r.method === method && r.effort === effort);
+
+const H = D.heldout, avg = H.averaged, A = D.audit;
+const ho = avg["heldout: one shot (mean of 2 runs) -> agent low"], ac = avg["heldout: agent low -> checklist low (mean of 2 runs)"], md = avg["minidev: agent low -> checklist low (mean of runs 3 and 4)"];
+const one = row("Ember", "One shot", "medium"), agent = row("Ember", "Agent", "medium"), best = row("Ember", "Agent + checklist", "low");
+document.getElementById("stats").innerHTML = [
+  [`+${vn(agent.ex - one.ex)}`, `điểm EX từ viết một lần (${vn(one.ex)}%) lên Agent (${vn(agent.ex)}%) trên Mini-Dev`],
+  [`+${vn(ho.diff_pp)}`, `điểm EX của Agent trên câu hỏi độc lập (KTC 95% ${vn(ho.ci95_pp[0])} đến ${vn(ho.ci95_pp[1])})`],
+  [`${vn(A.minidev.wrong_pct, 0)}% · ${vn(A.heldout.wrong_pct, 0)}%`, "đáp án chuẩn bị đánh giá sai: Mini-Dev so với BIRD dev"],
+  [`${vn(best.ex)}%`, `cấu hình đề xuất (Ember, Agent + bảng tự kiểm, low), ${String(best.usd).replace(".", ",")} USD/câu`],
+].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+
+function drawMethods() {
+  const svg = document.getElementById("chart-methods"); svg.replaceChildren();
+  const items = [["Viết một lần", "One shot", "medium"], ["Tự sửa lỗi", "Self-repair", "medium"], ["Agent khám phá", "Agent", "medium"], ["Agent + bảng tự kiểm", "Agent + checklist", "medium"]]
+    .map(([label, m, e]) => ({ label, r: row("Ember", m, e) }));
+  const x0 = 200, x1 = 760, lo = 50, hi = 90, sx = v => x0 + (v - lo) / (hi - lo) * (x1 - x0);
+  for (let t = lo; t <= hi; t += 10) { svg.append(el("line", { x1: sx(t), x2: sx(t), y1: 20, y2: 262, stroke: css("--line") })); svg.append(el("text", { x: sx(t), y: 284, "text-anchor": "middle", class: "svg-muted", "font-size": 12 }, `${t}%`)); }
+  items.forEach((it, i) => {
+    const y = 34 + i * 58, r = it.r;
+    svg.append(el("text", { x: 0, y: y + 18, class: "svg-text", "font-size": 15, "font-weight": 600 }, it.label));
+    svg.append(el("rect", { x: x0, y, width: sx(r.ex) - x0, height: 28, rx: 4, fill: i === 3 ? css("--amber") : css("--teal") }));
+    svg.append(el("line", { x1: sx(r.ex_min), x2: sx(r.ex_max), y1: y + 14, y2: y + 14, stroke: css("--ink"), "stroke-width": 2 }));
+    svg.append(el("text", { x: sx(r.ex) + 10, y: y + 19, class: "svg-text", "font-size": 14, "font-weight": 700 }, `${vn(r.ex)}%`));
+    svg.append(el("text", { x: 900, y: y + 19, "text-anchor": "end", class: "svg-muted", "font-size": 12.5 }, `${String(r.usd).replace(".", ",")} USD · ${r.runs} lần`));
+  });
+}
+
+function drawFrontier() {
+  const svg = document.getElementById("chart-frontier"); svg.replaceChildren();
+  const pts = D.table.filter(r => r.usd && !r.model.includes("Gemini"));
+  const x0 = 70, x1 = 870, y0 = 300, y1 = 20, lx = Math.log10, cmin = 0.0003, cmax = 0.008, emin = 55, emax = 88;
+  const sx = c => x0 + (lx(c) - lx(cmin)) / (lx(cmax) - lx(cmin)) * (x1 - x0), sy = e => y0 - (e - emin) / (emax - emin) * (y0 - y1);
+  [0.0005, 0.001, 0.002, 0.004].forEach(c => { svg.append(el("line", { x1: sx(c), x2: sx(c), y1: y1, y2: y0, stroke: css("--line") })); svg.append(el("text", { x: sx(c), y: y0 + 20, "text-anchor": "middle", class: "svg-muted", "font-size": 12 }, String(c).replace(".", ",") + " USD")); });
+  [60, 70, 80].forEach(e => { svg.append(el("line", { x1: x0, x2: x1, y1: sy(e), y2: sy(e), stroke: css("--line") })); svg.append(el("text", { x: x0 - 8, y: sy(e) + 4, "text-anchor": "end", class: "svg-muted", "font-size": 12 }, `${e}%`)); });
+  const fr = pts.filter(p => p.frontier).sort((a, b) => a.usd - b.usd);
+  svg.append(el("polyline", { points: fr.map(p => `${sx(p.usd)},${sy(p.ex)}`).join(" "), fill: "none", stroke: css("--amber"), "stroke-width": 2, "stroke-dasharray": "6 4" }));
+  pts.forEach(p => {
+    const isBest = p === best, spark = p.model.includes("Spark");
+    svg.append(el("circle", { cx: sx(p.usd), cy: sy(p.ex), r: isBest ? 8 : 5.5, fill: isBest ? css("--amber") : spark ? css("--surface") : css("--teal"), stroke: spark ? css("--muted") : css("--teal"), "stroke-width": 2 }));
+  });
+  svg.append(el("text", { x: sx(best.usd) - 12, y: sy(best.ex) - 12, "text-anchor": "end", class: "svg-text", "font-size": 13, "font-weight": 700 }, `Đề xuất · ${vn(best.ex)}%`));
+  svg.append(el("circle", { cx: 90, cy: 34, r: 5.5, fill: css("--teal") })); svg.append(el("text", { x: 102, y: 38, class: "svg-text", "font-size": 12.5 }, "Ember 1.0"));
+  svg.append(el("circle", { cx: 190, cy: 34, r: 5.5, fill: css("--surface"), stroke: css("--muted"), "stroke-width": 2 })); svg.append(el("text", { x: 202, y: 38, class: "svg-text", "font-size": 12.5 }, "Spark 1.3"));
+  svg.append(el("text", { x: x1, y: y0 + 38, "text-anchor": "end", class: "svg-muted", "font-size": 12 }, "Chi phí mỗi câu (thang logarit)"));
+}
+
+function drawPaired() {
+  const svg = document.getElementById("chart-paired"); svg.replaceChildren();
+  const items = [["Bảng tự kiểm, Mini-Dev", md], ["Agent so với viết một lần, độc lập", ho], ["Bảng tự kiểm, độc lập", ac]];
+  const x0 = 20, x1 = 420, lo = -6, hi = 8, sx = v => x0 + (v - lo) / (hi - lo) * (x1 - x0);
+  svg.append(el("line", { x1: sx(0), x2: sx(0), y1: 10, y2: 210, stroke: css("--muted"), "stroke-dasharray": "4 4" }));
+  [-4, 0, 4, 8].forEach(t => svg.append(el("text", { x: sx(t), y: 232, "text-anchor": "middle", class: "svg-muted", "font-size": 12 }, (t > 0 ? "+" : "") + t)));
+  items.forEach(([label, v], i) => {
+    const y = 40 + i * 62, col = v.ci95_pp[0] >= 0 ? css("--good") : v.ci95_pp[1] < 0 ? css("--bad") : css("--muted");
+    svg.append(el("text", { x: x0, y: y - 12, class: "svg-text", "font-size": 13, "font-weight": 600 }, label));
+    svg.append(el("line", { x1: sx(v.ci95_pp[0]), x2: sx(v.ci95_pp[1]), y1: y + 4, y2: y + 4, stroke: col, "stroke-width": 3, "stroke-linecap": "round" }));
+    svg.append(el("circle", { cx: sx(v.diff_pp), cy: y + 4, r: 6, fill: col }));
+    svg.append(el("text", { x: Math.min(sx(v.ci95_pp[1]) + 8, 372), y: y + 9, class: "svg-text", "font-size": 13, "font-weight": 700 }, (v.diff_pp > 0 ? "+" : "−") + vn(Math.abs(v.diff_pp))));
+  });
+}
+
+function drawAudit() {
+  const svg = document.getElementById("chart-audit"); svg.replaceChildren();
+  const items = [["Mini-Dev", A.minidev], ["BIRD dev (độc lập)", A.heldout]];
+  const x0 = 20, x1 = 400, sx = v => x0 + v / 50 * (x1 - x0);
+  items.forEach(([label, v], i) => {
+    const y = 40 + i * 92;
+    svg.append(el("text", { x: x0, y: y - 10, class: "svg-text", "font-size": 13, "font-weight": 600 }, label));
+    svg.append(el("rect", { x: x0, y, width: Math.max(2, sx(v.wrong_pct) - x0), height: 26, rx: 4, fill: css("--bad") }));
+    svg.append(el("rect", { x: sx(v.wrong_pct), y, width: sx(v.debatable) - x0, height: 26, rx: 4, fill: css("--amber"), opacity: 0.55 }));
+    svg.append(el("line", { x1: sx(v.wrong_ci95[0]), x2: sx(v.wrong_ci95[1]), y1: y + 40, y2: y + 40, stroke: css("--ink"), "stroke-width": 2 }));
+    svg.append(el("text", { x: sx(v.wrong_or_debatable_pct) + 8, y: y + 18, class: "svg-text", "font-size": 13, "font-weight": 700 }, `${vn(v.wrong_pct, 0)}% sai · ${v.debatable}% tranh cãi`));
+  });
+  svg.append(el("text", { x: x0, y: 236, class: "svg-muted", "font-size": 12 }, "Vạch đen: khoảng tin cậy 95% của tỷ lệ sai"));
+}
+
+const aw = D.audit_pairs["fixed -> agent"].drop_wrong_or_debatable;
+document.getElementById("audit-note").textContent = `Lỗi hay gặp nhất ở BIRD dev là đếm số dòng sau phép nối thay vì số đối tượng mà câu hỏi hỏi. Khi bỏ các câu có đáp án sai hoặc còn tranh cãi, số câu chỉ Agent đúng so với chỉ viết một lần đúng là ${aw.only_b_correct} và ${aw.only_a_correct}. Cách chấm nới lỏng (làm tròn số, bỏ qua thứ tự cột) chỉ thêm vài câu mỗi lần chạy, nên khoảng cách giữa hai bộ chủ yếu do nhãn.`;
+
+const LABEL = { fixed: "Viết một lần", refine: "Tự sửa lỗi", agent: "Agent khám phá" };
+const OUT = { correct: ["good", "Đúng"], exec_error: ["bad", "SQL lỗi khi chạy"], wrong_result: ["bad", "Sai kết quả"], empty_result: ["bad", "Không ra dòng nào"], blocked: ["info", "DELETE bị lớp chỉ đọc chặn"], read_only_query: ["info", "Model trả SELECT thay vì xoá"] };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmtCell = v => v === null ? "NULL" : typeof v === "number" ? v.toLocaleString("vi-VN") : esc(v);
+const tableHtml = r => r && r.rows ? `<div class="tbl"><table><thead><tr>${r.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${r.rows.slice(0, 8).map(row => `<tr>${row.map(v => `<td>${fmtCell(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${r.rows.length > 8 ? `<div class="meta">… và các dòng khác</div>` : ""}` : "";
+function showDemo(i) {
+  const d = D.demo[i];
+  document.querySelectorAll("#tabs button").forEach((b, j) => b.setAttribute("aria-selected", String(i === j)));
+  document.getElementById("demo").innerHTML = `<div style="display:grid;gap:14px">
+    <p class="question">Câu ${d.id}: ${esc(d.question)}</p>${d.evidence ? `<p class="meta">Ghi chú nghiệp vụ: ${esc(d.evidence)}</p>` : ""}
+    <div class="methods">${d.methods.map(m => { const [cls, txt] = OUT[m.outcome] || ["info", m.outcome]; return `<div class="method">
+      <h3>${m.method === "agent" && m.checklist ? "Agent + bảng tự kiểm" : LABEL[m.method]}</h3><div><span class="pill ${cls}">${txt}</span> <span class="meta">${m.calls} lượt gọi model</span></div>
+      <pre>${esc(m.sql || "(không có SQL)")}</pre>${tableHtml(m.result)}</div>`; }).join("")}</div>
+    ${d.reference ? `<details><summary class="meta">Đáp án tham chiếu</summary><pre>${esc(d.reference_sql)}</pre>${tableHtml(d.reference)}</details>` : ""}</div>`;
+}
+document.getElementById("tabs").innerHTML = D.demo.map((d, i) => `<button role="tab" id="tab-${d.id}" type="button">Câu ${d.id}</button>`).join("");
+document.querySelectorAll("#tabs button").forEach((b, i) => b.addEventListener("click", () => showDemo(i)));
+showDemo(0);
+document.getElementById("clar-q").textContent = `“${D.clarify.question}”`;
+document.getElementById("clar-ask").textContent = `Model hỏi lại: ${D.clarify.asked}`;
+document.getElementById("clar-options").innerHTML = D.clarify.options.map(o => `<li>${esc(o)}</li>`).join("");
+
+const drawAll = () => { drawMethods(); drawFrontier(); drawPaired(); drawAudit(); };
+drawAll();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+new MutationObserver(drawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>

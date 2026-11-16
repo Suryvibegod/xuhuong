@@ -19,6 +19,7 @@ Hướng chung: đo lợi ích và chi phí của tương tác với database; �
 - 14/11: kiểm tra trên 579 câu BIRD dev không trùng Mini-Dev (`heldout/`): viết một lần 57,2%, Agent 58,9%, Agent + bảng tự kiểm 57,5% (Ember low, 1 lần chạy mỗi cấu hình); các chênh lệch không có ý nghĩa thống kê. 14/20 câu Agent sai có SQL chuẩn đáng ngờ. Báo cáo mục 4.9, slide mini-project 10/15/17/18, kịch bản và README đã cập nhật.
 - 14/11: demo chạy trên mọi máy: `run_demo.cmd` / `sh run_demo.sh` (có hoặc không có uv), `check_demo.cmd` kiểm tra trước giờ demo, chế độ phát lại khi mất mạng. CI GitHub khởi động demo trên Windows, macOS, Ubuntu; 6/6 tổ hợp đạt. 9 bài test offline.
 - Tài liệu chuẩn bị gặp giảng viên: `deliverables/hoi-dap-chuan-bi.md`.
+- 16-17/11: khai thác thêm. Mini-Dev ở mức low: Agent không bảng 79,4%, có bảng 82,0% và 82,4% (bảng tự kiểm +2,8 điểm). Bộ độc lập: viết một lần lần 2 55,3%, Agent + bảng lần 2 57,5%; Agent hơn viết một lần +2,7 điểm (KTC 95% +0,3 đến +5,0), bảng tự kiểm không giúp. Kiểm tra mù SQL chuẩn (Claude Sonnet 5.5, `heldout/audit/`): sai 30% ở bộ độc lập so với 1% ở Mini-Dev. Cách chấm nới lỏng chỉ thêm vài câu mỗi lần chạy (`heldout/lenient.json`). Demo có thêm tuỳ chọn hỏi lại khi câu hỏi mơ hồ (Meta thật 3/3). Hai lần chạy lặp bị Meta trả 404 khi khởi động (không tốn phí), chưa chạy lại.
 
 ## Còn cần trước khi nộp
 

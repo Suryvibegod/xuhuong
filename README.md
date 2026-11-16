@@ -64,23 +64,25 @@ has no price and is not ranked on cost.
 Per-run data: `experiments/runs.csv`; aggregates: `experiments/summary.json`. Rebuild both from run logs with
 `analysis/collect.py` and `analysis/tables.py`.
 
-## Held-out check (2026-11-14)
+## Held-out check and label audit (2026-11-14 to 17)
 
 The checklist was written after reading agent errors on Mini-Dev, so it was re-tested on questions never
 read: 579 moderate and challenging BIRD dev questions not in Mini-Dev (`heldout/`, `split: heldout` in
-`configs/run.yaml`). Ember, low effort, 1 run each:
+`configs/run.yaml`). Ember, low effort:
 
-| Method | EX % |
-|---|---|
-| One shot | 57.2 |
-| Agent | 58.9 |
-| Agent + checklist | 57.5 |
+| Method | Held-out EX % (runs) | Mini-Dev EX % (runs) |
+|---|---|---|
+| One shot | 57.2, 55.3 | |
+| Agent | 58.9 | 79.4 |
+| Agent + checklist | 57.5, 57.5 | 82.0, 82.4 (plus 83.2, 85.2 earlier) |
 
-Paired per question, agent vs one shot is +1.7 points (95% CI −0.9 to +4.3, McNemar p = 0.24) and the
-checklist vs agent is −1.4 points (−3.8 to +1.0, p = 0.31): the Mini-Dev gains did not reproduce. In 20
-random agent errors, 14 gold queries were questionable or wrong (`heldout/error_audit_agent_no_checklist.md`),
-so BIRD dev labels may hide part of a real gain; the checklist's benefit is not shown to generalize.
-Numbers: `heldout/results.json` (built by `analysis/heldout_summary.py` from the run logs).
+Paired per question (mean of runs, 95% bootstrap CI): held-out agent vs one shot +2.7 points (+0.3 to +5.0);
+held-out checklist −1.4 (−3.5 to +0.8); Mini-Dev checklist at low +2.8 (0.0 to +5.6). A blind audit of gold
+SQL by Claude Sonnet 5.5 (`heldout/audit/`) judged 30 of 100 random held-out gold queries wrong, against 1 of
+100 for Mini-Dev, most often for counting join-duplicated rows. Interaction gains reproduce on new questions
+but are smaller; the checklist's gain appears only on the set used to write it. Lenient scoring adds only 2 to
+4 questions per run (`heldout/lenient.json`). Numbers: `heldout/results.json`, built by
+`analysis/heldout_summary.py` from the run logs.
 
 ## Shared project direction
 

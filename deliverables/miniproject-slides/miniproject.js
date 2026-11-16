@@ -96,8 +96,15 @@ const HELDOUT = JSON.parse(fs.readFileSync(process.env.HELDOUT_JSON || path.join
 const ho_fixed = HELDOUT.runs.heldout_fixed_low;
 const ho_agent = HELDOUT.runs.heldout_agent_low;
 const ho_chk = HELDOUT.runs.heldout_agent_checklist_low;
-const ho_fa = HELDOUT.pairs["heldout_fixed_low -> heldout_agent_low"];
-const ho_ac = HELDOUT.pairs["heldout_agent_low -> heldout_agent_checklist_low"];
+const ho_fixed2 = HELDOUT.runs.heldout_fixed_low_run2;
+const ho_chk2 = HELDOUT.runs.heldout_agent_checklist_low_run2;
+const md_agent = HELDOUT.runs.minidev_agent_low;
+const md_chk3 = HELDOUT.runs.minidev_agent_checklist_low_run3;
+const md_chk4 = HELDOUT.runs.minidev_agent_checklist_low_run4;
+const ho_fa = HELDOUT.averaged["heldout: one shot (mean of 2 runs) -> agent low"];
+const ho_ac = HELDOUT.averaged["heldout: agent low -> checklist low (mean of 2 runs)"];
+const md_ac = HELDOUT.averaged["minidev: agent low -> checklist low (mean of runs 3 and 4)"];
+const AUDIT = JSON.parse(fs.readFileSync(path.join(__dirname, "../../heldout/audit/summary.json"), "utf8")).label_rates_random_samples;
 const fmtSigned = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + fmtNum(Math.abs(n), 1);
 const fmtP = (n) => n.toFixed(2).replace(".", ",");
 const gemini_chk = getRow("Gemini 3.8 Flash (high)", "Agent + checklist");
@@ -340,21 +347,20 @@ const sparkChkDiff = spark_agent_med.ex_mean - spark_chk_low.ex_mean;
 card(s, C, "ChecklistEmber", MX, 1.8, 5.85, 4.55, `Trên 500 câu Mini-Dev: +${fmtNum(emberChkGain, 1)} điểm cho Ember`, [
   ...bullets([
     `Agent (medium): ${fmtPct(ember_agent_med.ex_mean)} (${fmtRuns(ember_agent_med.runs)}); thêm bảng tự kiểm: ${fmtPct(ember_chk_med.ex_mean)} (${fmtRuns(ember_chk_med.runs)}), chi phí gần như không đổi.`,
-    `Agent + bảng tự kiểm (low): ${fmtPct(ember_chk_low.ex_mean)} (${fmtNum(ember_chk_low.ex_min, 1)} và ${fmtNum(ember_chk_low.ex_max, 1)}%, ${fmtRuns(ember_chk_low.runs)}), ${fmtUsd(ember_chk_low.cost_usd_per_q)}/câu.`,
-    `Spark: ${fmtPct(spark_chk_low.ex_mean)} có bảng (low) so với ${fmtPct(spark_agent_med.ex_mean)} không bảng (medium), mỗi cấu hình 1 lần chạy; chưa phải so sánh ngang hàng.`,
+    `Cùng mức low, chạy lại 16-17/11: không bảng ${fmtPct(md_agent.ex)}; có bảng ${fmtPct(md_chk3.ex)} và ${fmtPct(md_chk4.ex)}: ${fmtSigned(md_ac.diff_pp)} điểm (KTC 95%: ${fmtSigned(md_ac.ci95_pp[0])} đến ${fmtSigned(md_ac.ci95_pp[1])}).`,
     "Bảng được viết sau khi xem lỗi trên chính 500 câu này, nên mức tăng có thể lạc quan."
   ], { fontSize: 14 })
 ], { headSize: 19 });
 
 card(s, C, "ChecklistHeldout", MX + 6.07, 1.8, 5.86, 4.55, `Trên ${ho_fixed.n} câu BIRD dev độc lập (Ember, low)`, [
   ...bullets([
-    `Viết một lần ${fmtPct(ho_fixed.ex)} · Agent ${fmtPct(ho_agent.ex)} · Agent + bảng tự kiểm ${fmtPct(ho_chk.ex)} (mỗi cấu hình 1 lần chạy).`,
-    `Bảng tự kiểm: ${fmtSigned(ho_ac.diff_pp)} điểm (KTC 95%: ${fmtSigned(ho_ac.ci95_pp[0])} đến ${fmtSigned(ho_ac.ci95_pp[1])}; McNemar p = ${fmtP(ho_ac.mcnemar_p)}).`,
-    `Agent so với viết một lần: ${fmtSigned(ho_fa.diff_pp)} điểm (p = ${fmtP(ho_fa.mcnemar_p)}); cả hai không có ý nghĩa thống kê.`,
-    "Đọc 20 câu Agent sai: 14 câu SQL chuẩn đáng ngờ (đếm dòng trùng sau JOIN, trái evidence), 3 câu model sai, 3 câu chưa rõ."
+    `Viết một lần ${fmtNum(ho_fixed.ex, 1)} và ${fmtPct(ho_fixed2.ex)} · Agent ${fmtPct(ho_agent.ex)} · Agent + bảng tự kiểm ${fmtNum(ho_chk.ex, 1)} và ${fmtPct(ho_chk2.ex)}.`,
+    `Bảng tự kiểm: ${fmtSigned(ho_ac.diff_pp)} điểm (KTC 95%: ${fmtSigned(ho_ac.ci95_pp[0])} đến ${fmtSigned(ho_ac.ci95_pp[1])}): không giúp.`,
+    `Agent so với viết một lần: ${fmtSigned(ho_fa.diff_pp)} điểm (KTC 95%: ${fmtSigned(ho_fa.ci95_pp[0])} đến ${fmtSigned(ho_fa.ci95_pp[1])}): có giúp, nhưng ít.`,
+    `Kiểm tra mù SQL chuẩn: sai ${fmtNum(AUDIT.heldout.wrong_pct, 0)}% ở bộ này, ${fmtNum(AUDIT.minidev.wrong_pct, 0)}% ở Mini-Dev (100 câu ngẫu nhiên mỗi bộ).`
   ], { fontSize: 14 })
 ], { headSize: 19, fill: C.accent2 });
-source(s, C, "Nguồn: results_table.csv; heldout/results.json; heldout/error_audit_agent_no_checklist.md");
+source(s, C, "Nguồn: results_table.csv; heldout/results.json; heldout/audit/summary.json");
 s.addNotes(NOTES[9]);
 
 // ================================================================ Slide 11: Voting costs 3x for no gain
@@ -531,7 +537,7 @@ const speedRatio = ember_chk_low.sec_per_q / ember_refine_med.sec_per_q;
 const pickY = 1.75;
 card(s, C, "PickStat1", MX, pickY, 3.8, 1.85, null, null);
 s.addText(fmtPct(ember_chk_low.ex_mean), { x: MX + 0.22, y: pickY + 0.1, w: 3.36, h: 0.9, fontSize: 50, bold: true, color: C.accent1, valign: "middle", margin: 0, isTextBox: true, objectName: "Pick Stat 1 number" });
-s.addText(`EX (${fmtRuns(ember_chk_low.runs)}: ${fmtNum(ember_chk_low.ex_min, 1)}% và ${fmtNum(ember_chk_low.ex_max, 1)}%)\nChạy lại 14/11: ${fmtPct(HELDOUT.runs.minidev_agent_checklist_low_run3.ex)}`, { x: MX + 0.22, y: pickY + 1.0, w: 3.36, h: 0.75, fontSize: 14.5, color: C.text1, valign: "top", margin: 0, isTextBox: true, objectName: "Pick Stat 1 label" });
+s.addText(`EX (${fmtRuns(ember_chk_low.runs)}: ${fmtNum(ember_chk_low.ex_min, 1)}% và ${fmtNum(ember_chk_low.ex_max, 1)}%)\nChạy lại 14 và 16/11: ${fmtNum(md_chk3.ex, 1)}% và ${fmtPct(md_chk4.ex)}`, { x: MX + 0.22, y: pickY + 1.0, w: 3.36, h: 0.75, fontSize: 14.5, color: C.text1, valign: "top", margin: 0, isTextBox: true, objectName: "Pick Stat 1 label" });
 
 card(s, C, "PickStat2", MX + 4.07, pickY, 3.8, 1.85, null, null);
 s.addText(fmtUsd(ember_chk_low.cost_usd_per_q), { x: MX + 4.29, y: pickY + 0.1, w: 3.36, h: 0.9, fontSize: 42, bold: true, color: C.accent1, valign: "middle", margin: 0, isTextBox: true, objectName: "Pick Stat 2 number" });
@@ -545,7 +551,7 @@ card(s, C, "PickBest", MX, 3.8, 5.85, 2.55, "Cấu hình đề xuất trong ph�
   ...bullets([
     "Trên đường biên chi phí - độ chính xác: không cấu hình nào đã thử vừa chính xác hơn vừa rẻ hơn.",
     "Tăng effort hoặc bỏ phiếu tốn thêm chi phí; chưa thấy lợi ích nhất quán.",
-    "Trên câu hỏi độc lập, bảng tự kiểm không tạo khác biệt có ý nghĩa: lợi ích của nó chưa được chứng minh."
+    "Bảng tự kiểm tăng khoảng 3 điểm trên Mini-Dev nhưng không giúp trên câu hỏi độc lập: lợi ích chưa tổng quát."
   ], { fontSize: 14.5 })
 ], { headSize: 20, fill: C.accent2 });
 
@@ -634,7 +640,7 @@ card(s, C, "Limits", MX, 1.75, 5.85, 3.18, "Giới hạn thực nghiệm", [
 
 card(s, C, "Takeaways", MX + 6.07, 1.75, 5.86, 3.18, "Ba kết luận mang về", [
   ...bullets([
-    `Trên Mini-Dev, tương tác là đòn bẩy lớn nhất (+15-16 điểm EX); trên câu hỏi độc lập chỉ ${fmtSigned(ho_fa.diff_pp)} điểm, chưa có ý nghĩa thống kê.`,
+    `Tương tác là đòn bẩy lớn nhất: +15-16 điểm EX trên Mini-Dev, ${fmtSigned(ho_fa.diff_pp)} điểm trên câu hỏi độc lập (nơi ${fmtNum(AUDIT.heldout.wrong_pct, 0)}% nhãn sai).`,
     `Cấu hình đề xuất: Muse Ember 1.0 + Agent + Bảng tự kiểm ở mức suy luận low (${fmtPct(ember_chk_low.ex_mean)}, ${fmtUsd(ember_chk_low.cost_usd_per_q)}, ${fmtSec(ember_chk_low.sec_per_q)}/câu).`,
     "Hệ thống dùng thật cần lớp kiểm soát: Kết nối chỉ đọc, hiển thị câu SQL và các bước xử lý, và đo lường chi phí."
   ], { fontSize: 14 })

@@ -33,27 +33,32 @@ nghiêm ngặt giống script chính thức: tập dòng trả về phải trùn
 Không, ở mọi phương pháp. Agent chỉ được chạy SELECT chỉ đọc trên database và nộp câu trả lời.
 
 **4. Bảng tự kiểm có bị "học tủ" trên chính tập test không?**
-Có nguy cơ, vì bảng được viết sau khi xem lỗi trên 500 câu Mini-Dev. Nhóm đã kiểm tra lại trên 579 câu BIRD dev
-không trùng Mini-Dev: Agent 58,9%, Agent + bảng tự kiểm 57,5% (1 lần chạy mỗi cấu hình). Chênh −1,4 điểm,
-khoảng tin cậy 95% từ −3,8 đến +1,0, McNemar p = 0,31: không có ý nghĩa thống kê. Vì vậy nhóm không coi bảng tự
-kiểm là cải tiến đã được chứng minh.
+Có dấu hiệu như vậy. Bảng được viết sau khi xem lỗi trên 500 câu Mini-Dev. Ở cùng mức low trên Mini-Dev, Agent
+không bảng đạt 79,4%, hai lần có bảng đạt 82,0% và 82,4%: tăng khoảng 2,8 điểm (khoảng tin cậy 95% từ 0,0 đến
++5,6). Trên 579 câu BIRD dev không trùng Mini-Dev, Agent 58,9%, Agent + bảng 57,5% hai lần: −1,4 điểm (từ −3,5 đến
++0,8), và vẫn không giúp sau khi bỏ các câu có đáp án chuẩn sai. Vì vậy nhóm nói rõ: lợi ích của bảng tự kiểm chỉ
+thấy trên bộ câu hỏi đã dùng để viết nó.
 
-**5. Vì sao trên bộ độc lập Agent gần như không hơn viết một lần?**
-Viết một lần 57,2%, Agent 58,9%: +1,7 điểm, p = 0,24. Nhóm đọc 20 câu Agent bị chấm sai: 14 câu đáp án chuẩn
-đáng ngờ (đếm số dòng sau JOIN thay vì số bệnh nhân, trái với evidence, lấy nhầm cột). Ví dụ câu 1113 hỏi
-"defence aggression class" nhưng đáp án chuẩn lấy cột `chanceCreationShootingClass`. Nhận định của nhóm: trên BIRD dev,
-điểm số đo mức khớp nhãn nhiều không kém mức đúng, nên có thể che mất lợi ích của tương tác. Đây là suy luận từ
-20 câu, một người đọc; nên kết luận về tương tác được giới hạn trong Mini-Dev.
+**5. Trên câu hỏi mới, tương tác với database còn giúp không?**
+Có, nhưng ít hơn nhiều. Trên 579 câu độc lập, viết một lần đạt 57,2% và 55,3% (2 lần chạy), Agent 58,9%:
+Agent hơn khoảng 2,7 điểm, khoảng tin cậy 95% từ +0,3 đến +5,0 (không chứa 0). Trên Mini-Dev mức tăng khoảng 15 điểm.
+Một lý do: một mô hình khác (Claude Sonnet 5.5) đánh giá mù SQL chuẩn và thấy 30/100 câu ngẫu nhiên của bộ độc
+lập sai, so với 1/100 ở Mini-Dev. Lỗi hay gặp nhất là đếm số dòng sau JOIN thay vì số bệnh nhân. Ví dụ câu 1113 hỏi
+"defence aggression class" nhưng đáp án chuẩn lấy cột `chanceCreationShootingClass`. Khi đáp án sai thì cả câu
+trả lời đúng cũng bị chấm sai, nên lợi ích bị che bớt. Đây là đánh giá của một mô hình, không phải chuyên gia gán
+nhãn lại; nhóm đã đọc lại một số câu và thấy lý do kiểm chứng được trên dữ liệu. Cách chấm nới lỏng (làm tròn số,
+bỏ qua thứ tự cột) chỉ thêm 2 đến 4 câu mỗi lần chạy, nên nguyên nhân là nhãn, không phải độ khắt khe của EX.
 
 **6. Kết quả có ý nghĩa thống kê không?**
-Mini-Dev: các cấu hình quan trọng chạy 3 lần, dao động giữa các lần 1 đến 4 điểm; khoảng cách 15 điểm giữa viết
-một lần và Agent lớn hơn nhiều so với dao động đó, còn khác biệt 2 đến 3 điểm thì chưa kết luận được. Bộ độc lập:
-có kiểm định McNemar theo từng câu (câu 4 và 5).
+Mini-Dev: khoảng cách khoảng 15 điểm giữa viết một lần và Agent lớn hơn nhiều so với dao động 1 đến 4 điểm giữa
+các lần chạy. Các khác biệt 2 đến 3 điểm được kiểm định theo từng câu (McNemar, bootstrap): bảng tự kiểm trên
+Mini-Dev nằm sát ngưỡng (khoảng tin cậy từ 0,0), Agent so với viết một lần trên bộ độc lập có ý nghĩa
+(từ +0,3 đến +5,0), bảng tự kiểm trên bộ độc lập không.
 
 **7. Vì sao chọn mức suy luận low?**
-Agent + bảng tự kiểm ở low đạt 84,2% (2 lần chạy: 83,2% và 85,2%) với 0,0022 USD/câu. Lần chạy lại ngày 14/11 đạt 82,0%,
-nên trung bình ba lần khoảng 83,5%, ngang medium (83,7%, 3 lần chạy) mà rẻ hơn. Chênh lệch giữa low và medium nằm trong
-dao động giữa các lần chạy, nên lý do chọn low là chi phí, không phải độ chính xác.
+Agent + bảng tự kiểm ở low đạt 84,2% (2 lần chạy: 83,2% và 85,2%) với 0,0022 USD/câu. Hai lần chạy lại ngày 14 và
+16/11 đạt 82,0% và 82,4%, nên trung bình bốn lần khoảng 83,2%, ngang medium (83,7%, 3 lần chạy) mà rẻ hơn. Chênh lệch
+giữa low và medium nằm trong dao động giữa các lần chạy, nên lý do chọn low là chi phí, không phải độ chính xác.
 Với Agent không có bảng, medium/high/max cho 80,7/80,8/79,8% trong khi chi phí tăng từ 0,0024 lên 0,0039 USD/câu.
 
 **8. Bỏ phiếu ba lần có đáng không?**
@@ -79,12 +84,14 @@ Goal → Plan → Act → Observe. Lớp chỉ đọc là guardrail. Kết quả
 trường giúp nhiều" khớp ý bài giảng rằng test-time compute không phải tất cả.
 
 **13. Hạn chế lớn nhất?**
-Một số cấu hình mới chạy 1 lần; bảng tự kiểm viết trên chính tập test và không thấy lợi ích trên bộ độc lập; nhãn
-BIRD dev nhiễu; chỉ SQLite, câu hỏi tiếng Anh, 11 database; chi phí là ước tính.
+Một số cấu hình mới chạy 1 lần; bảng tự kiểm viết trên chính tập test và không giúp trên bộ độc lập; khoảng 30%
+nhãn của BIRD dev sai theo đánh giá mù của một mô hình (chưa phải chuyên gia); chỉ SQLite, câu hỏi tiếng Anh,
+11 database; chi phí là ước tính.
 
 **14. Nếu có thêm thời gian sẽ làm gì?**
-Kiểm tra lại nhãn một phần BIRD dev để tách lỗi nhãn khỏi lỗi model; thử trên PostgreSQL với schema lớn hơn;
-cho agent hỏi lại người dùng khi câu hỏi mơ hồ.
+Nhờ chuyên gia gán nhãn lại các câu bị đánh giá sai để đo lại trên nhãn sạch; viết bảng tự kiểm từ một bộ câu hỏi
+riêng rồi đánh giá trên bộ khác; thử trên PostgreSQL với schema lớn hơn; đưa bước hỏi lại người dùng (đã có trong
+demo) vào thực nghiệm.
 
 **15. Nếu người dùng hỏi mơ hồ thì sao?**
 Demo có tuỳ chọn cho model hỏi lại: một lượt gọi kiểm tra câu hỏi có nhiều cách hiểu không, nếu có thì đưa ra

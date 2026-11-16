@@ -113,6 +113,125 @@
       "sec_per_q": 70.14,
       "calls_per_q": 6.6,
       "sql_runs_per_q": 9.16
+    },
+    "heldout_fixed_low_run2": {
+      "run_id": "a3864091-becd-442a-82a0-b12fe01c27cb",
+      "label": "Ember, Viết một lần, low (lần 2)",
+      "n": 579,
+      "ex": 55.27,
+      "ex_by_difficulty": {
+        "challenging": {
+          "n": 126,
+          "ex": 55.56
+        },
+        "moderate": {
+          "n": 453,
+          "ex": 55.19
+        }
+      },
+      "outcomes": {
+        "correct": 320,
+        "wrong_result": 231,
+        "empty_result": 26,
+        "exec_error": 1,
+        "timeout": 1
+      },
+      "api_errors": 0,
+      "cost_usd_per_q": 0.000553,
+      "sec_per_q": 10.61,
+      "calls_per_q": 1.0,
+      "sql_runs_per_q": 0.0
+    },
+    "heldout_agent_checklist_low_run2": {
+      "run_id": "ad5b507e-c458-41b4-8472-95f38dbf01f0",
+      "label": "Ember, Agent + bảng tự kiểm, low (lần 2)",
+      "n": 579,
+      "ex": 57.51,
+      "ex_by_difficulty": {
+        "challenging": {
+          "n": 126,
+          "ex": 53.97
+        },
+        "moderate": {
+          "n": 453,
+          "ex": 58.5
+        }
+      },
+      "outcomes": {
+        "correct": 333,
+        "wrong_result": 237,
+        "empty_result": 7,
+        "exec_error": 1,
+        "timeout": 1
+      },
+      "api_errors": 0,
+      "cost_usd_per_q": 0.001375,
+      "sec_per_q": 47.24,
+      "calls_per_q": 4.45,
+      "sql_runs_per_q": 5.57
+    },
+    "minidev_agent_low": {
+      "run_id": "f19ef6b3-9ee9-484d-afdf-aea5e3a83e17",
+      "label": "Ember, Agent khám phá, low (Mini-Dev)",
+      "n": 500,
+      "ex": 79.4,
+      "ex_by_difficulty": {
+        "challenging": {
+          "n": 460,
+          "ex": 79.13
+        },
+        "moderate": {
+          "n": 32,
+          "ex": 78.12
+        },
+        "simple": {
+          "n": 8,
+          "ex": 100.0
+        }
+      },
+      "outcomes": {
+        "correct": 397,
+        "wrong_result": 100,
+        "timeout": 1,
+        "exec_error": 1,
+        "blocked": 1
+      },
+      "api_errors": 0,
+      "cost_usd_per_q": 0.001976,
+      "sec_per_q": 68.06,
+      "calls_per_q": 6.4,
+      "sql_runs_per_q": 8.62
+    },
+    "minidev_agent_checklist_low_run4": {
+      "run_id": "b1238781-03e8-4875-8836-b5238b7e1103",
+      "label": "Ember, Agent + bảng tự kiểm, low (Mini-Dev, lần 4)",
+      "n": 500,
+      "ex": 82.4,
+      "ex_by_difficulty": {
+        "challenging": {
+          "n": 460,
+          "ex": 82.17
+        },
+        "moderate": {
+          "n": 32,
+          "ex": 81.25
+        },
+        "simple": {
+          "n": 8,
+          "ex": 100.0
+        }
+      },
+      "outcomes": {
+        "correct": 412,
+        "wrong_result": 83,
+        "timeout": 4,
+        "exec_error": 1
+      },
+      "api_errors": 0,
+      "cost_usd_per_q": 0.002152,
+      "sec_per_q": 69.71,
+      "calls_per_q": 6.55,
+      "sql_runs_per_q": 9.26
     }
   },
   "pairs": {
@@ -154,6 +273,103 @@
       "only_a_correct": 28,
       "only_b_correct": 30,
       "mcnemar_p": 0.895683
+    },
+    "heldout_fixed_low_run2 -> heldout_agent_low": {
+      "n": 579,
+      "ex_a": 55.27,
+      "ex_b": 58.89,
+      "diff_pp": 3.63,
+      "ci95_pp": [
+        1.04,
+        6.39
+      ],
+      "only_a_correct": 21,
+      "only_b_correct": 42,
+      "mcnemar_p": 0.011141
+    },
+    "heldout_agent_low -> heldout_agent_checklist_low_run2": {
+      "n": 579,
+      "ex_a": 58.89,
+      "ex_b": 57.51,
+      "diff_pp": -1.38,
+      "ci95_pp": [
+        -3.63,
+        0.86
+      ],
+      "only_a_correct": 27,
+      "only_b_correct": 19,
+      "mcnemar_p": 0.301996
+    },
+    "minidev_agent_low -> minidev_agent_checklist_low_run3": {
+      "n": 500,
+      "ex_a": 79.4,
+      "ex_b": 82.0,
+      "diff_pp": 2.6,
+      "ci95_pp": [
+        -0.6,
+        5.8
+      ],
+      "only_a_correct": 28,
+      "only_b_correct": 41,
+      "mcnemar_p": 0.148032
+    },
+    "minidev_agent_low -> minidev_agent_checklist_low_run4": {
+      "n": 500,
+      "ex_a": 79.4,
+      "ex_b": 82.4,
+      "diff_pp": 3.0,
+      "ci95_pp": [
+        -0.2,
+        6.2
+      ],
+      "only_a_correct": 27,
+      "only_b_correct": 42,
+      "mcnemar_p": 0.091186
+    },
+    "minidev_agent_checklist_low_run3 -> minidev_agent_checklist_low_run4": {
+      "n": 500,
+      "ex_a": 82.0,
+      "ex_b": 82.4,
+      "diff_pp": 0.4,
+      "ci95_pp": [
+        -2.8,
+        3.6
+      ],
+      "only_a_correct": 34,
+      "only_b_correct": 36,
+      "mcnemar_p": 0.904975
+    }
+  },
+  "averaged": {
+    "minidev: agent low -> checklist low (mean of runs 3 and 4)": {
+      "n": 500,
+      "ex_a": 79.4,
+      "ex_b": 82.2,
+      "diff_pp": 2.8,
+      "ci95_pp": [
+        0.0,
+        5.6
+      ]
+    },
+    "heldout: agent low -> checklist low (mean of 2 runs)": {
+      "n": 579,
+      "ex_a": 58.89,
+      "ex_b": 57.51,
+      "diff_pp": -1.38,
+      "ci95_pp": [
+        -3.45,
+        0.78
+      ]
+    },
+    "heldout: one shot (mean of 2 runs) -> agent low": {
+      "n": 579,
+      "ex_a": 56.22,
+      "ex_b": 58.89,
+      "diff_pp": 2.68,
+      "ci95_pp": [
+        0.26,
+        5.01
+      ]
     }
   }
 }
