@@ -1,0 +1,92 @@
+{"case":"C176","label":"correct","issue":"none","reason":"Only one atom has element 'ca'; join returns that molecule's label '-', matching the carcinogenic flag asked."}
+{"case":"C177","label":"correct","issue":"none","reason":"COUNT(DISTINCT player id) over weight<130 and preferred_foot='left' avoids duplicate attribute rows; matches evidence."}
+{"case":"C178","label":"wrong","issue":"wrong_aggregation_or_math","reason":"Uses one global MIN(consumption) over all yearmonth rows (only one KAM row), not the lowest per segment, and divides by one shared count; SME and LAM terms are 0."}
+{"case":"C179","label":"correct","issue":"none","reason":"Sums Elijah Allen's Sept/Oct expenses per event via budget, averages over events, rounds to 2 decimals; all his expenses have events."}
+{"case":"C180","label":"debatable","issue":"counts_rows_not_entities","reason":"Joined atom rows are counted, giving 17.22 (atoms); question says percentage of molecules, which gives 41.98. Evidence formula is loosely compatible with the row-level reading."}
+{"case":"C181","label":"debatable","issue":"contradicts_evidence","reason":"Question says normal-range uric acid but gold takes UA>6.5, which is the abnormal range for females; it does follow the evidence's literal UA>6.50 hint."}
+{"case":"C182","label":"correct","issue":"none","reason":"Converts MM:SS.mmm to seconds and averages over Lewis Hamilton's results; NULL lap times are ignored; the name matches exactly one driver."}
+{"case":"C183","label":"correct","issue":"none","reason":"Takes the minimum non-empty Q3 time for the 2017 Italian GP (Hamilton, 1:35.554, no tie) and returns that driver's number."}
+{"case":"C184","label":"correct","issue":"none","reason":"NOT EXISTS keeps patients with no lab rows, treats 'negative' and NULL as not raised, uses strict >10; Birthday is text ISO so comparison works."}
+{"case":"C185","label":"correct","issue":"none","reason":"Minimum over weight_kg>0 (0 is unrecorded) finds one hero; LEFT JOIN count gives power count, 0 if none."}
+{"case":"C186","label":"correct","issue":"none","reason":"Max ANA among patients with CRE<1.5 is 4096; the ORDER BY DESC LIMIT 1 value is the same regardless of join duplicates."}
+{"case":"C187","label":"wrong","issue":"counts_rows_not_entities","reason":"Averages over 321 joined lab rows for only 20 male patients, weighting by number of lab tests: 74.69 versus 71.95 per patient."}
+{"case":"C188","label":"correct","issue":"none","reason":"The bond connects two atoms; the join returns both elements, c and cl."}
+{"case":"C189","label":"correct","issue":"none","reason":"Joins transactions with price/amount>29 for product 5 to August 2012 consumption; duplicate rows for repeat buyers are harmless."}
+{"case":"C190","label":"debatable","issue":"other","reason":"Uses sets.totalSetSize for total cards; actual card-row counts differ (expansion 14023 vs 14201). Otherwise includes all types, zero rows, sorted."}
+{"case":"C191","label":"correct","issue":"none","reason":"IN subquery counts each left-footed (ever) player once; average weight rounded to 1 decimal as asked."}
+{"case":"C192","label":"debatable","issue":"wrong_output_shape","reason":"Follows evidence baseSetSize and finds Fifth Edition uniquely, but returns only the set id, not the set name; 'overall' might mean totalSetSize."}
+{"case":"C193","label":"correct","issue":"none","reason":"Counts atoms in molecules with a '#' bond and a p or br atom using distinct molecule sets; no duplication."}
+{"case":"C194","label":"correct","issue":"none","reason":"Four printings tie at 27 rulings; DISTINCT name, artist, isPromo returns the two distinct combinations."}
+{"case":"C195","label":"wrong","issue":"counts_rows_not_entities","reason":"COUNT(T1.ID) over lab x examination joins counts 14 rows, but only 2 distinct patients qualify."}
+{"case":"C196","label":"correct","issue":"none","reason":"Averages recorded (>0) weights of George Lucas heroes having at least one power; no join duplication."}
+{"case":"C197","label":"correct","issue":"none","reason":"One member Sacha Harrison; 13 attended events dated 2019, with no duplicates (count equals distinct count)."}
+{"case":"C198","label":"correct","issue":"none","reason":"Join via connected returns the two bonded atoms' elements, c and o, for bond TR001_10_11."}
+{"case":"C199","label":"correct","issue":"none","reason":"LEFT JOIN counts ownerless posts as not made by high-reputation users, a natural reading; 2010 filter on CreaionDate and score>5 as stated."}
+{"case":"C200","label":"correct","issue":"none","reason":"Counts distinct majors among members whose major's department is Political Science Department."}
+{"case":"C201","label":"correct","issue":"none","reason":"Follows the evidence formula exactly; only 222 of 11465 posts lack owners, negligible effect on the percentage."}
+{"case":"C202","label":"wrong","issue":"counts_rows_not_entities","reason":"Evidence defines share of LAM customers; gold counts customer-month rows (59530 rows for 3611 customers), giving 98.53 vs about 98.25 by customer."}
+{"case":"C203","label":"correct","issue":"none","reason":"LIMIT 9,2 returns ranks 10 and 11 by K-12 enrolment (both 3868, 12th is lower); rate is free count over enrolment."}
+{"case":"C204","label":"correct","issue":"none","reason":"Unpivots away lineup for matches lost by 5+, counts distinct non-null players per season, ordered by season."}
+{"case":"C205","label":"correct","issue":"none","reason":"Blue skin colour among 203 female heroes: 5/203 = 2.46%; real division, inner joins lose no rows."}
+{"case":"C206","label":"wrong","issue":"ties_or_limit","reason":"Many heroes tie at Speed 100 (Air-Walker, Angela, Ardina, ...); LIMIT 1 returns one arbitrarily."}
+{"case":"C207","label":"debatable","issue":"wrong_output_shape","reason":"Returns one Admission value per lab row (10778 rows, mixed '+', '-', blank) with no patient id; the per-patient answer (120 inpatient, 169 outpatient) is not identified."}
+{"case":"C208","label":"correct","issue":"none","reason":"Sums Dues income of members who attended any 'Football game' event (two events); IN subquery avoids double counting; total 1100."}
+{"case":"C209","label":"correct","issue":"none","reason":"Max dob is Lance Stroll, Canadian; Chinese GP is his earliest race in the data. Logic relies on row order but output is right."}
+{"case":"C210","label":"correct","issue":"none","reason":"Bond TR001_3_4 joins two carbon atoms, so there is one distinct element; DISTINCT count gives 1."}
+{"case":"C211","label":"correct","issue":"none","reason":"Distinct patients with lab records by sex F and M: 252 and 47; excludes 3 blank-sex patients as the question asks for two lines."}
+{"case":"C212","label":"correct","issue":"none","reason":"Groups Japanese printings of boros cards by name and English type, sums rulings across printings with 0 default; foreign_data has no duplicate Japanese rows."}
+{"case":"C213","label":"wrong","issue":"other","reason":"Laboratory.DNA is TEXT, so DNA<8 is a string comparison matching '18', '10.2' etc. Numerically no patient with null Description has DNA<8; gold gives 4."}
+{"case":"C214","label":"correct","issue":"none","reason":"Last 2012/2013 match is 2013-03-16; latest attributes snapshot on or before it (2012-02-22) is Fast."}
+{"case":"C215","label":"correct","issue":"none","reason":"Benalish Knight has one distinct rules text; newline replaced by a space gives one line."}
+{"case":"C216","label":"wrong","issue":"counts_rows_not_entities","reason":"Joins atoms to bond rows, so each atom repeats once per single bond in its molecule: 2.68%. Distinct atoms in single-bond molecules give 3.48%."}
+{"case":"C217","label":"correct","issue":"none","reason":"Counts distinct patients with CRE>=1.5 and year-difference age under 70, exactly as the evidence defines."}
+{"case":"C218","label":"correct","issue":"none","reason":"Counts distinct drivers with status 'Withdrew' in the 1962 British GP: 4 drivers (5 result rows)."}
+{"case":"C219","label":"correct","issue":"none","reason":"Averages expense cost for members whose position is not 'Member', following the evidence; no duplication problem."}
+{"case":"C220","label":"correct","issue":"none","reason":"Share of European Grand Prix races at German circuits: one row per race, 12 of 23 = 52.17%."}
+{"case":"C221","label":"correct","issue":"none","reason":"Counts distinct constructors with a rank=1 fastest-lap result per nationality; LEFT JOIN keeps all 24 nationalities with 0 where none."}
+{"case":"C222","label":"wrong","issue":"ties_or_limit","reason":"TR430 and TR397 tie at 26 double bonds among carcinogenic molecules; LIMIT 1 returns only one."}
+{"case":"C223","label":"wrong","issue":"counts_rows_not_entities","reason":"COUNT(T1.ID) over repeated lab rows gives 780, but only 37 distinct SJS patients have normal TP."}
+{"case":"C224","label":"correct","issue":"none","reason":"connected is stored in both directions, so distinct atom_id with a chlorine partner counts each bonded atom once."}
+{"case":"C225","label":"correct","issue":"none","reason":"Three iodine atoms each have one bond, giving 1.0; the evidence formula matches the data."}
+{"case":"C226","label":"correct","issue":"none","reason":"Extra attendance join is an unstated condition, but both income recipients on 2019-09-09 (Harrison, Jacobs) attended events, so the result is identical."}
+{"case":"C227","label":"correct","issue":"none","reason":"TR377: 12 single bonds with 3 element pairs, 4 double bonds with 1 pair, label '-', ordered by count; verified against data."}
+{"case":"C228","label":"wrong","issue":"missing_condition","reason":"Unquoted 1997-01-01 evaluates to 1995, so Date > 1995 is always true for text dates and the filter is ineffective: 21 patients vs 4 with a proper date filter."}
+{"case":"C229","label":"wrong","issue":"other","reason":"EXCEPT returns the 9 event names that are NOT Meetings, not how many meetings have over 10 attendees (4)."}
+{"case":"C230","label":"correct","issue":"none","reason":"NOT EXISTS on GPT>=60 keeps patients without labs; grouped by sex M and F only, matching the evidence threshold."}
+{"case":"C231","label":"correct","issue":"none","reason":"Per-customer 2012 totals averaged per currency and subtracted (CZK minus EUR), rounded to 0 decimals: 14308."}
+{"case":"C232","label":"correct","issue":"none","reason":"Percentage of '=' bonds among all bonds of TR008, real division, rounded to 5 decimals."}
+{"case":"C233","label":"wrong","issue":"missing_condition","reason":"Top NumGE1500 row is the Los Angeles Unified district rollup (rtype D, no school); schools-only (rtype S) would give Lowell High, so gold names a district administrator."}
+{"case":"C234","label":"correct","issue":"none","reason":"Commander 2013 (id 37, 356 cards) is the unique maximum totalSetSize among commander sets."}
+{"case":"C235","label":"correct","issue":"none","reason":"Lists the 10 patients with T-BIL>=2.0 with their sex, grouped by sex then ID; matches the evidence."}
+{"case":"C236","label":"wrong","issue":"contradicts_evidence","reason":"Evidence says Total(price)/Total(amount) (22.5 for this customer), but gold uses SUM(price/amount) = 203.9; the top customer also comes from one monthly consumption row."}
+{"case":"C237","label":"correct","issue":"none","reason":"Filter on K-12 minus ages 5-17 over 30 and High Grade K or numeric 1-8 is right; 'Adult' and grades above 8 are excluded."}
+{"case":"C238","label":"wrong","issue":"ties_or_limit","reason":"Excludes teams with 0 home losses (Anderlecht, Dortmund, Napoli), the true minimum; many teams tie at 1, so LIMIT 1 is arbitrary."}
+{"case":"C239","label":"wrong","issue":"counts_rows_not_entities","reason":"Counts lab-test rows (11366 rows for 252 female patients), giving 6.12%; the question asks about patients, e.g. 39.7% of female patients with an abnormal TP result."}
+{"case":"C240","label":"debatable","issue":"wrong_aggregation_or_math","reason":"AVG of monthly rows (5519) is already a monthly average; gold divides by 12 (460) as the evidence formula prescribes, so it follows the evidence but double-scales."}
+{"case":"C241","label":"correct","issue":"none","reason":"Per closed event, SUM(spent)/SUM(amount); three October/September/November officers meetings tie at 1.01 and all three are returned."}
+{"case":"C242","label":"correct","issue":"none","reason":"Circuits with exactly 4 races dated 1990-2000: A1-Ring and Autódromo Juan y Oscar Gálvez; circuit names are unique."}
+{"case":"C243","label":"correct","issue":"none","reason":"Counts thrombotic examinations of SLE-named patients by symptom; 'CNS lupus' is the clear top with count 2, and no 'SLE susp' rows affect it."}
+{"case":"C244","label":"correct","issue":"none","reason":"Hamilton's positionOrder in the 2008 Chinese GP is 1, as the evidence defines final rank."}
+{"case":"C245","label":"correct","issue":"none","reason":"Exactly one post has that title; ViewCount is 60."}
+{"case":"C246","label":"correct","issue":"none","reason":"One patient matches PSS diagnosis, CRP '2+', CRE 1, LDH 123, and is female; CRP is a text column so '2+' is the right literal."}
+{"case":"C247","label":"correct","issue":"none","reason":"Highest anti-DNA among inpatients is 185 (SLE patient, 1988-04-25); completed-year age and diagnosis computed with birthday adjustment."}
+{"case":"C248","label":"correct","issue":"none","reason":"Female patients born after 1930 divided by all female patients, using real division as the evidence defines."}
+{"case":"C249","label":"debatable","issue":"other","reason":"'Top 5 in ascending order' may mean the 5 leagues with most goals shown ascending; gold returns the 5 lowest-scoring leagues (ASC LIMIT 5)."}
+{"case":"C250","label":"correct","issue":"none","reason":"Gold uses the question's date 2011-02-22 (Fast); evidence says 2012-02-22 but Willem II has no 2012 snapshot, so the evidence date is a typo."}
+{"case":"C251","label":"correct","issue":"none","reason":"Counts distinct atoms bonded to a chlorine atom, 271, same as direct neighbor count; the CASE picks the partner atom in either direction."}
+{"case":"C252","label":"correct","issue":"none","reason":"Distinct (molecule, element) pairs for molecules with a '#' bond lists each triple-bond molecule with every element it contains."}
+{"case":"C253","label":"correct","issue":"none","reason":"Jarno Trulli 1:11.328 is the unique minimum non-empty Q3 time among Italian drivers; times share one M:SS.mmm format so string MIN is valid."}
+{"case":"C254","label":"debatable","issue":"wrong_output_shape","reason":"Returns the Cartesian pairing of distinct elements with distinct bond types (6 rows), which implies element-bond links that do not exist; two separate lists is the other reading."}
+{"case":"C255","label":"debatable","issue":"other","reason":"Sums only the Vice President's expenses on 2019-11-19 (122.33); 'all expenses incurred on that date' could include another member's 6.00 expense (128.33)."}
+{"case":"C256","label":"correct","issue":"none","reason":"Non-charter LA County schools with free-meal share under 0.18% (ratio below 0.0018): one school; matches the stored percent column check."}
+{"case":"C257","label":"debatable","issue":"other","reason":"LIKE '%Education%' also catches 'Communicative Disorders and Deaf Education'; with the position filter it counts 2, the reading depends on what 'education major' means."}
+{"case":"C258","label":"correct","issue":"none","reason":"CDS 1100170109835 (stored with leading 0) is in Alameda; counts Virtual='F' schools: Santa Barbara 1, Alameda 0, ordered correctly."}
+{"case":"C259","label":"correct","issue":"none","reason":"14 molecules are non-carcinogenic with a metal atom and a single bond; DISTINCT, ORDER BY id and LIMIT 3 return the first three."}
+{"case":"C260","label":"correct","issue":"none","reason":"Distinct team_short_name for the attribute row with speed 31, dribbling 53, passing 32 returns the single team GLA."}
+{"case":"C261","label":"correct","issue":"none","reason":"Second-highest A15 (18782) is unique to one district; counts its 96 male clients."}
+{"case":"C262","label":"debatable","issue":"other","reason":"Counts transactions on accounts with any matching male client including disponents (19143); owners only gives 17195, depending on what 'held by' means."}
+{"case":"C263","label":"correct","issue":"none","reason":"Distinct female patients with normal SC170 and no symptoms in examination: 2, as the evidence requires."}
+{"case":"C264","label":"debatable","issue":"missing_condition","reason":"Question asks which toxic element, but nothing defines 'toxic'; gold returns all five elements (n, h, pb, s, c) of TR151 without selecting toxic ones."}
+{"case":"C265","label":"correct","issue":"none","reason":"Parking 10 of the November Speaker's 260 total budget = 3.846%; one event with that name, so no duplication."}
+{"case":"C266","label":"correct","issue":"none","reason":"Data uses 'Portuguese (Brazil)', not the evidence's 'Brasil'; gold uses the real value and counts the 7 Commander-block sets with that translation."}
+{"case":"C267","label":"correct","issue":"none","reason":"Filters to State Board of Education schools with their own (non-district) scores; the top is San Francisco Flex Academy at 501, with ties handled and MailStreet used."}

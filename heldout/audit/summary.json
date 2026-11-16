@@ -1,0 +1,141 @@
+{
+  "label_rates_random_samples": {
+    "minidev": {
+      "n": 100,
+      "wrong": 1,
+      "debatable": 5,
+      "wrong_pct": 1.0,
+      "wrong_ci95": [
+        0.2,
+        5.4
+      ],
+      "wrong_or_debatable_pct": 6.0,
+      "wrong_or_debatable_ci95": [
+        2.8,
+        12.5
+      ],
+      "issues": {
+        "other": 6
+      }
+    },
+    "heldout": {
+      "n": 100,
+      "wrong": 30,
+      "debatable": 13,
+      "wrong_pct": 30.0,
+      "wrong_ci95": [
+        21.9,
+        39.6
+      ],
+      "wrong_or_debatable_pct": 43.0,
+      "wrong_or_debatable_ci95": [
+        33.7,
+        52.8
+      ],
+      "issues": {
+        "counts_rows_not_entities": 10,
+        "other": 8,
+        "wrong_aggregation_or_math": 6,
+        "missing_condition": 6,
+        "wrong_column_or_table": 4,
+        "ties_or_limit": 4,
+        "wrong_output_shape": 2,
+        "contradicts_evidence": 2,
+        "unstated_filter": 1
+      }
+    }
+  },
+  "heldout_pairs_after_dropping_bad_gold": {
+    "fixed -> agent": {
+      "all": {
+        "only_a_correct": 24,
+        "only_b_correct": 34,
+        "net_questions_b_minus_a": 10,
+        "mcnemar_p": 0.237,
+        "discordant_dropped": 0
+      },
+      "drop_wrong": {
+        "only_a_correct": 20,
+        "only_b_correct": 26,
+        "net_questions_b_minus_a": 6,
+        "mcnemar_p": 0.4614,
+        "discordant_dropped": 12
+      },
+      "drop_wrong_or_debatable": {
+        "only_a_correct": 11,
+        "only_b_correct": 22,
+        "net_questions_b_minus_a": 11,
+        "mcnemar_p": 0.0801,
+        "discordant_dropped": 25
+      }
+    },
+    "agent -> checklist": {
+      "all": {
+        "only_a_correct": 28,
+        "only_b_correct": 20,
+        "net_questions_b_minus_a": -8,
+        "mcnemar_p": 0.3123,
+        "discordant_dropped": 0
+      },
+      "drop_wrong": {
+        "only_a_correct": 20,
+        "only_b_correct": 19,
+        "net_questions_b_minus_a": -1,
+        "mcnemar_p": 1.0,
+        "discordant_dropped": 9
+      },
+      "drop_wrong_or_debatable": {
+        "only_a_correct": 16,
+        "only_b_correct": 13,
+        "net_questions_b_minus_a": -3,
+        "mcnemar_p": 0.7111,
+        "discordant_dropped": 19
+      }
+    },
+    "fixed -> checklist": {
+      "all": {
+        "only_a_correct": 28,
+        "only_b_correct": 30,
+        "net_questions_b_minus_a": 2,
+        "mcnemar_p": 0.8957,
+        "discordant_dropped": 0
+      },
+      "drop_wrong": {
+        "only_a_correct": 21,
+        "only_b_correct": 26,
+        "net_questions_b_minus_a": 5,
+        "mcnemar_p": 0.5601,
+        "discordant_dropped": 11
+      },
+      "drop_wrong_or_debatable": {
+        "only_a_correct": 14,
+        "only_b_correct": 22,
+        "net_questions_b_minus_a": 8,
+        "mcnemar_p": 0.243,
+        "discordant_dropped": 22
+      }
+    }
+  },
+  "earlier_reading_overlap": {
+    "n": 3,
+    "agree_on_gold_problem": 2,
+    "cases": [
+      {
+        "question_id": 1225,
+        "earlier": "gold",
+        "auditor": "correct"
+      },
+      {
+        "question_id": 1113,
+        "earlier": "gold",
+        "auditor": "wrong"
+      },
+      {
+        "question_id": 881,
+        "earlier": "model",
+        "auditor": "correct"
+      }
+    ]
+  },
+  "auditor": "Claude Sonnet 5.5, three sessions, blind to benchmark; rubric heldout/audit/RUBRIC.md"
+}

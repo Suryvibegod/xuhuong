@@ -1,0 +1,95 @@
+{"case": "C081", "label": "correct", "issue": "none", "reason": "Emil 441 minus Charles 90 = 351; one row each, matches evidence."}
+{"case": "C082", "label": "correct", "issue": "none", "reason": "Splits descriptions into items, counts distinct kinds per member Oct-Nov 2019; max 7 (Sacha Harrison, 407.90), spending summed from expense, ties handled."}
+{"case": "C083", "label": "correct", "issue": "none", "reason": "Examination.Diagnosis='Behcet' with 1997 dates gives 3 distinct patients, same as via Patient.Diagnosis."}
+{"case": "C084", "label": "correct", "issue": "none", "reason": "Least 2012 LAM consumption is customer 47273 (0.74) with no tie."}
+{"case": "C085", "label": "wrong", "issue": "unstated_filter", "reason": "Joins client district to account district, dropping weekly-statement clients living elsewhere: 247 rows vs 282 via disp alone, so the percentage is computed on a subset."}
+{"case": "C086", "label": "wrong", "issue": "missing_condition", "reason": "Operator precedence: FG<=150 OR (FG>=450 AND born after 1980); birthday filter skips the low-FG branch, giving 75 instead of 3."}
+{"case": "C087", "label": "debatable", "issue": "counts_rows_not_entities", "reason": "No manager column exists; gold uses members who filed expenses on the event's budgets, returning duplicate rows (4 rows, 2 people) without DISTINCT."}
+{"case": "C088", "label": "correct", "issue": "none", "reason": "Four players rated 77 on that date; Laurent Ciman has the earliest birthday, no tie."}
+{"case": "C089", "label": "correct", "issue": "none", "reason": "10 of 19 distinct drivers have a non-null finishing position; shared-drive drivers counted once; 52.63 matches the evidence definition."}
+{"case": "C090", "label": "wrong", "issue": "wrong_column_or_table", "reason": "Uses the account's district, not the client's own district; 409 of 4500 owners differ. Also adds district name A2 beyond ID and district."}
+{"case": "C091", "label": "correct", "issue": "none", "reason": "Weight 0 and NULL both mean unrecorded; counts of No Colour minus Blue eyes in that group = 122."}
+{"case": "C092", "label": "correct", "issue": "none", "reason": "15 drivers with Q2 under 1:40.000; string comparison valid since all times are 1:3x, empty/NULL excluded."}
+{"case": "C093", "label": "wrong", "issue": "ties_or_limit", "reason": "Sacramento, Lake and Calaveras each have exactly 1 closed CEA school in the 1980s; LIMIT 1 returns an arbitrary one of three tied counties."}
+{"case": "C094", "label": "correct", "issue": "none", "reason": "35 female of 212 bad heroes = 16.51%, matches evidence formula (COUNT over joined bad heroes)."}
+{"case": "C095", "label": "debatable", "issue": "other", "reason": "Question says available 'just in Japanese' but gold counts any set with a Japanese translation and no MTGO code (22); evidence only says language='Japanese'."}
+{"case": "C096", "label": "wrong", "issue": "counts_rows_not_entities", "reason": "Joins Patient to many Laboratory and Examination rows: 40 rows but only 7 distinct patients; needs COUNT(DISTINCT ID)."}
+{"case": "C097", "label": "debatable", "issue": "other", "reason": "Player has no country; gold infers it from matches but only the home_player_8 slot. Result equals the all-22-slots answer (5 countries), so the reading is arbitrary yet harmless."}
+{"case": "C098", "label": "correct", "issue": "none", "reason": "Fastest Q3 is 1:35.554 by driver 1 (British), unique; ties handled by equality to MIN of same-format strings."}
+{"case": "C099", "label": "correct", "issue": "none", "reason": "Only one patient under 18 examined in 1990-1993 (one row), so 1 is right; matches evidence's year-difference definition."}
+{"case": "C100", "label": "correct", "issue": "none", "reason": "Returns eye, hair, skin colour ids for 5 female Dark Horse heroes, exactly as the evidence maps columns to *_colour_id."}
+{"case": "C101", "label": "correct", "issue": "none", "reason": "Two male Behcet patients (5408290, 5661800) examined 1995-1997 with Admission '-'; no duplicates."}
+{"case": "C102", "label": "correct", "issue": "none", "reason": "Joins hair colour Blue and gender Male to race; 3 matching heroes, one race each."}
+{"case": "C103", "label": "correct", "issue": "none", "reason": "Three SLE examinations in Oct 1993 with aCL IgM 3.1, 1.7, 1.7; average 2.17 rounds to 2.2."}
+{"case": "C104", "label": "correct", "issue": "none", "reason": "Single member in Lincolnton NC zip 28092: Dean O'Reilly, Member; first, last name and position returned."}
+{"case": "C105", "label": "correct", "issue": "none", "reason": "Max free-meal rate among 753 schools with SAT excellence rate over 0.3 is 0.905, using the evidence formulas."}
+{"case": "C106", "label": "wrong", "issue": "wrong_aggregation_or_math", "reason": "fastestLapSpeed is stored as text, so ORDER BY DESC puts '91.610' above '257.320'; the true fastest (257.32) belongs to a Brazilian driver, not Italian."}
+{"case": "C107", "label": "correct", "issue": "none", "reason": "Fastest 2017 Italian GP Q2 is 1:34.660 by driver 1, British; no tie, equality to MIN handles ties."}
+{"case": "C108", "label": "correct", "issue": "none", "reason": "DC 224 minus Marvel 387 = -163, matching the evidence's DC-minus-Marvel formula."}
+{"case": "C109", "label": "correct", "issue": "none", "reason": "Hydrogen atoms over all atoms in TR206 times 100 gives 45.4545, as the evidence formula says."}
+{"case": "C110", "label": "correct", "issue": "none", "reason": "budget.event_status equals event.status in all 52 rows; the single matching expense links to a Closed event."}
+{"case": "C111", "label": "correct", "issue": "none", "reason": "Query matches question and evidence; the DB has no 2008 Australian GP (races table lacks it), so 0 is the faithful answer."}
+{"case": "C112", "label": "correct", "issue": "none", "reason": "Splitting Food-budget descriptions: Water appears in 10 records, next is Pizza 7; case-insensitive merge of cookies gives 9, still Water on top."}
+{"case": "C113", "label": "correct", "issue": "none", "reason": "Patients with GOT>=60 are youngest at birthday 1987-12-05, a single patient (ID 3385021), so no tie."}
+{"case": "C114", "label": "correct", "issue": "none", "reason": "Closed budgets with negative remaining: September Speaker -23.06 is the most overspent; budget.event_status equals event.status."}
+{"case": "C115", "label": "correct", "issue": "none", "reason": "Earliest First Date (1991-05-07) among patients with abnormal SSA is ID 4413615; no tie."}
+{"case": "C116", "label": "correct", "issue": "none", "reason": "'At least five' is satisfied by 5 power names of male heroes."}
+{"case": "C117", "label": "correct", "issue": "none", "reason": "Real-valued division, three lowest free-meal rates (0.043, 0.070, 0.114) for continuation schools, NULLs excluded, no ties at the cutoff."}
+{"case": "C118", "label": "wrong", "issue": "other", "reason": "Picks one arbitrary account (ORDER BY A11 DESC LIMIT 1) in the oldest female client's district, regardless of gender or that client's own account; not the female clients' accounts asked."}
+{"case": "C119", "label": "correct", "issue": "none", "reason": "Distinct cards with NULL or asterisk power and a ruling containing 'triggered ability'; DISTINCT id handles join duplicates (1382)."}
+{"case": "C120", "label": "debatable", "issue": "other", "reason": "Average aCL IgM is computed only over Thrombosis=2 and ANA S rows rather than all examinations; the count is 1 under either reading."}
+{"case": "C121", "label": "debatable", "issue": "other", "reason": "Evidence-driven LIMIT 5 on q1 DESC: six drivers (incl. coulthard, no Q2) were actually eliminated in Q1 of race 20, so gold omits one; follows the evidence's '5 drivers'."}
+{"case": "C122", "label": "correct", "issue": "none", "reason": "Distinct drivers with a 1:27.xxx lap in race 161 with their url; nine rows is expected for 'who'."}
+{"case": "C123", "label": "correct", "issue": "none", "reason": "1239 schools with K-12 minus ages 5-17 enrollment over 30, one frpm row per school, with name and street."}
+{"case": "C124", "label": "wrong", "issue": "ties_or_limit", "reason": "TG=199 occurs in 23 lab rows across patients; LIMIT 1 picks an arbitrary one of the tied maximum-TG patients and its diagnosis."}
+{"case": "C125", "label": "correct", "issue": "none", "reason": "12 online-only of 1102 legendary-frame cards = 1.0889%, per evidence."}
+{"case": "C126", "label": "correct", "issue": "none", "reason": "83 heroes with blue eyes and Agility; hero-power pairs are unique, so count equals distinct heroes."}
+{"case": "C127", "label": "correct", "issue": "none", "reason": "Distinct elements of atoms in triple-bond ('#') bonds: n, c, y, p."}
+{"case": "C128", "label": "correct", "issue": "none", "reason": "Hl.m. Praha has 34 accounts with status A loans, next is 9; no tie."}
+{"case": "C129", "label": "correct", "issue": "none", "reason": "Ice Age sets with a non-null Italian translation: only CSP (ICE's Italian row has a NULL translation); count 1 is right."}
+{"case": "C130", "label": "correct", "issue": "none", "reason": "Among finishers with time recorded in race 592, Jean-Pierre Beltoise has the earliest dob (1937-04-26), no tie."}
+{"case": "C131", "label": "correct", "issue": "none", "reason": "Sets with a Japanese translation, share with isNonFoilOnly=1 computed over distinct sets via IN subquery: 11.57%."}
+{"case": "C132", "label": "correct", "issue": "none", "reason": "Canadian GP 2007-2017 with start time <=17:00 are 2007, 2008, 2010, 2011; winners by positionOrder=1 with finish times, requested columns only."}
+{"case": "C133", "label": "correct", "issue": "none", "reason": "SIPO amount over all Pisek VYDAJ amounts with non-blank k_symbol (blank ' ' and NULL excluded) = 93.31%."}
+{"case": "C134", "label": "correct", "issue": "none", "reason": "21 clients with 1994 cards, one row each; loans counted per account, categories and RANK() ties follow the stated definitions."}
+{"case": "C135", "label": "correct", "issue": "none", "reason": "Share of results with non-null time on 1983-07-16 follows the evidence formula: 17.24%."}
+{"case": "C136", "label": "correct", "issue": "none", "reason": "Marvel 387 minus DC 224 = 163, exactly the evidence's Marvel-minus-DC calculation."}
+{"case": "C137", "label": "wrong", "issue": "wrong_aggregation_or_math", "reason": "Joining votes to posts multiplies rows: 24 pairs / 8 votes = 3.0, but user 24 has 3 posts and 8 votes, so posts/votes is 0.375."}
+{"case": "C138", "label": "wrong", "issue": "counts_rows_not_entities", "reason": "Counts Laboratory rows (11366) not patients: 2.29% of rows vs 19.84% of female patients (50 of 252) having UA over 6.5."}
+{"case": "C139", "label": "correct", "issue": "none", "reason": "Averages lab rows per never-examined patient with 0 for patients lacking labs; rows equal distinct dates; F 11.13, M 12.56."}
+{"case": "C140", "label": "correct", "issue": "none", "reason": "Alphabetically first three distinct elements of TR000: c, cl, h."}
+{"case": "C141", "label": "correct", "issue": "none", "reason": "Peak 2013 month (Oct, 390.5M) minus peak 2012 month (Mar, 51.8M), rounded: 338,745,665; correct month grouping across all customers."}
+{"case": "C142", "label": "debatable", "issue": "other", "reason": "LIKE '%Provision 2%' also counts a 'Breakfast Provision 2' magnet school, which is arguably not an NSLP (lunch) Provision 2 program; multi-type entries are correctly excluded."}
+{"case": "C143", "label": "correct", "issue": "none", "reason": "Distinct element/label pairs for molecule TR060: five elements, label '-'."}
+{"case": "C144", "label": "correct", "issue": "none", "reason": "Distinct patient ID and GLU<180 pairs for patients with First Date in 1991; DISTINCT removes duplicate readings."}
+{"case": "C145", "label": "correct", "issue": "none", "reason": "Uses each player's latest attributes on or before 2015-01-01, left foot and low/medium attacking work rate, counting distinct players."}
+{"case": "C146", "label": "correct", "issue": "none", "reason": "Post 1595 has 233 favorites, a unique maximum among 2010 posts; owner display name joined."}
+{"case": "C147", "label": "correct", "issue": "none", "reason": "Female clients per district (all clients hold accounts), top nine by count; 9th (37) is not tied with the 10th (34)."}
+{"case": "C148", "label": "wrong", "issue": "missing_condition", "reason": "Only picks the youngest client's account (2836); ignores 'highest average salary': that client's district A11 is 8388, not the max 12541."}
+{"case": "C149", "label": "wrong", "issue": "counts_rows_not_entities", "reason": "Counts Player_Attributes rows (1569, many per player over time) instead of distinct players: only 189 distinct left-footed players with low attacking work rate."}
+{"case": "C150", "label": "correct", "issue": "none", "reason": "Only one Community Theater event in 2019; 17 attendance rows, 17 distinct members."}
+{"case": "C151", "label": "wrong", "issue": "wrong_column_or_table", "reason": "Selects chanceCreationShootingClass but the question asks defence aggression class; defenceAggressionClass is 'Press' on that date."}
+{"case": "C152", "label": "correct", "issue": "none", "reason": "Average weight over heroes with Strength 100 and weight>0 is 2,106,589 kg (Godzilla and King Kong outliers); correct as computed."}
+{"case": "C153", "label": "wrong", "issue": "counts_rows_not_entities", "reason": "Compares lab rows (M 320 vs F 41 -> True) not patients: 7 male and 7 female patients have CRE>=1.5, so 'more male patients' is False."}
+{"case": "C154", "label": "wrong", "issue": "counts_rows_not_entities", "reason": "Divides lab rows (560/918 = 61.0%) not patients; by distinct patients 62 of 68 = 91.18% with normal proteinuria have UA<=6.5."}
+{"case": "C155", "label": "correct", "issue": "none", "reason": "Distinct commenting users whose comment text contains 'http://', average age rounded to 2 decimals (33.24)."}
+{"case": "C156", "label": "correct", "issue": "none", "reason": "Share of single-bond rows whose molecule label is '+' as percentage with 5 decimals, per evidence formula (39.75203)."}
+{"case": "C157", "label": "wrong", "issue": "missing_condition", "reason": "Precedence bug: WHERE SSB='negative' OR '0' AND Diagnosis='SLE' drops the SLE filter and the '0' value; SLE with normal SSB gives 10 patients, not 29."}
+{"case": "C158", "label": "correct", "issue": "none", "reason": "Atoms absent from both connected columns (no NULLs): cl, h, k, na, zn."}
+{"case": "C159", "label": "correct", "issue": "none", "reason": "20 distinct attendees across the two 'Laugh Out Loud' events with first and last names."}
+{"case": "C160", "label": "correct", "issue": "none", "reason": "Seven 2017 races not on the 2000 calendar, 278 pit stops total/7 = 39.71; the two races lacking pit data count as zero, as 'all of those races' says."}
+{"case": "C161", "label": "correct", "issue": "none", "reason": "Rangers and Celtic tie for most away wins in Scotland Premier League 2009/2010; ties handled with MAX."}
+{"case": "C162", "label": "correct", "issue": "none", "reason": "Per-post average view count with title and each comment for '<humor>'-tagged posts, as in evidence; grouping by post and comment text keeps each row."}
+{"case": "C163", "label": "correct", "issue": "none", "reason": "Average cost of Elijah Allen's expenses dated in September or October (any year), per evidence month definition."}
+{"case": "C164", "label": "correct", "issue": "none", "reason": "Counts distinct patients born before 1976-10-09 (older than 50 on 2026-10-09) with any TG>=200 lab result."}
+{"case": "C165", "label": "correct", "issue": "none", "reason": "Average weight_kg of Female heroes excluding weight 0 and NULL (unknown) rounded to 2 decimals: 78.51."}
+{"case": "C166", "label": "wrong", "issue": "wrong_column_or_table", "reason": "Counts non-OWNER dispositions of South Bohemia clients and never touches the card table; credit-card ownership is ignored (accounts without a card: 296)."}
+{"case": "C167", "label": "correct", "issue": "none", "reason": "Member majoring in Interior Design who attended Community Theater: Amy Firth, via major, member, attendance and event joins."}
+{"case": "C168", "label": "correct", "issue": "none", "reason": "Five over-budget events; items split from all their purchases, case-folded: water, cookies, chips, pizza, posters, travel mug, parking = 7."}
+{"case": "C169", "label": "wrong", "issue": "counts_rows_not_entities", "reason": "Averages age over 46 lab rows, so repeat-tested patients weigh more: 47.65 vs 48.31 by distinct patients (26); question asks average age of patients."}
+{"case": "C170", "label": "debatable", "issue": "other", "reason": "Two State Special Schools in Fremont (Blind 40, Deaf 335 for 2014-2015); gold returns two unlabeled numbers though the question implies one school."}
+{"case": "C171", "label": "wrong", "issue": "contradicts_evidence", "reason": "Divides by Story Spotlight cards only (100%) not all cards (104/56822) as the evidence says, and never lists the card IDs the question asks for."}
+{"case": "C172", "label": "wrong", "issue": "wrong_aggregation_or_math", "reason": "SUM/COUNT is integer division, returning 69 instead of 69.82 for the average rating, and it averages over attribute rows."}
+{"case": "C173", "label": "correct", "issue": "none", "reason": "First month Jan 1993; among its account districts the largest population is Hl.m. Praha, 1,204,953; ties handled."}
+{"case": "C174", "label": "wrong", "issue": "counts_rows_not_entities", "reason": "Percentage over Player_Attributes rows (24.57%) not players: 4285 players born 1987-1992, 28.87% have a left-foot record."}
+{"case": "C175", "label": "correct", "issue": "none", "reason": "Average A11 over the 75 distinct account districts of female clients born before 1930: 9045.64."}
