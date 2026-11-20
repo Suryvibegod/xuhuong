@@ -232,6 +232,33 @@
       "sec_per_q": 69.71,
       "calls_per_q": 6.55,
       "sql_runs_per_q": 9.26
+    },
+    "heldout_agent_low_run2": {
+      "run_id": "76fba850-fe70-4acb-a348-e8068dbdb4dc",
+      "label": "Ember, Agent khám phá, low (lần 2)",
+      "n": 579,
+      "ex": 57.51,
+      "ex_by_difficulty": {
+        "challenging": {
+          "n": 126,
+          "ex": 49.21
+        },
+        "moderate": {
+          "n": 453,
+          "ex": 59.82
+        }
+      },
+      "outcomes": {
+        "correct": 333,
+        "wrong_result": 241,
+        "empty_result": 4,
+        "timeout": 1
+      },
+      "api_errors": 0,
+      "cost_usd_per_q": 0.001253,
+      "sec_per_q": 48.25,
+      "calls_per_q": 4.49,
+      "sql_runs_per_q": 5.33
     }
   },
   "pairs": {
@@ -349,27 +376,33 @@
       "ci95_pp": [
         0.0,
         5.6
-      ]
+      ],
+      "runs_a": 1,
+      "runs_b": 2
     },
     "heldout: agent low -> checklist low (mean of 2 runs)": {
       "n": 579,
-      "ex_a": 58.89,
+      "ex_a": 58.2,
       "ex_b": 57.51,
-      "diff_pp": -1.38,
+      "diff_pp": -0.69,
       "ci95_pp": [
-        -3.45,
-        0.78
-      ]
+        -2.42,
+        1.21
+      ],
+      "runs_a": 2,
+      "runs_b": 2
     },
     "heldout: one shot (mean of 2 runs) -> agent low": {
       "n": 579,
       "ex_a": 56.22,
-      "ex_b": 58.89,
-      "diff_pp": 2.68,
+      "ex_b": 58.2,
+      "diff_pp": 1.99,
       "ci95_pp": [
-        0.26,
-        5.01
-      ]
+        -0.17,
+        4.06
+      ],
+      "runs_a": 2,
+      "runs_b": 2
     }
   }
 }

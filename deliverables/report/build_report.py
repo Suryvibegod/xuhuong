@@ -494,6 +494,37 @@ def add_caption(doc, label, bold_title, body_text):
 # ==============================================================================
 
 
+def heldout_phrases():
+    """Wording for the follow-up results, derived from the confidence intervals in heldout/results.json."""
+    data = json.loads(HELDOUT_PATH.read_text(encoding="utf-8"))
+    audit = json.loads((HELDOUT_PATH.parent / "audit" / "summary.json").read_text(encoding="utf-8"))["label_rates_random_samples"]
+    avg = data["averaged"]
+    fa = avg["heldout: one shot (mean of 2 runs) -> agent low"]
+    ac = avg["heldout: agent low -> checklist low (mean of 2 runs)"]
+    md = avg["minidev: agent low -> checklist low (mean of runs 3 and 4)"]
+
+    def signed(v):
+        return ("+" if v > 0 else "−" if v < 0 else "") + fmt_comma(abs(v), 1)
+
+    def ci(x):
+        return f"khoảng tin cậy 95% từ {signed(x['ci95_pp'][0])} đến {signed(x['ci95_pp'][1])}"
+
+    fa_sure = fa["ci95_pp"][0] > 0
+    md_sure = md["ci95_pp"][0] > 0
+    return {
+        "fa": fa, "ac": ac, "md": md, "audit": audit, "signed": signed, "ci": ci,
+        "fa_sentence": (f"Agent hơn Viết một lần {signed(fa['diff_pp'])} điểm ({ci(fa)})"
+                        + ("" if fa_sure else ", tức là chưa đủ chắc chắn")),
+        "fa_short": (f"Agent vẫn hơn Viết một lần khoảng {fmt_comma(fa['diff_pp'], 1)} điểm" if fa_sure
+                     else f"Agent chỉ hơn Viết một lần khoảng {fmt_comma(fa['diff_pp'], 1)} điểm và chưa đủ chắc chắn"),
+        "ac_sentence": f"bảng tự kiểm làm EX thay đổi {signed(ac['diff_pp'])} điểm ({ci(ac)})",
+        "md_sentence": f"bảng tự kiểm tăng {signed(md['diff_pp'])} điểm ({ci(md)})" + ("" if md_sure else ", sát ngưỡng"),
+        "audit_sentence": f"{fmt_comma(audit['heldout']['wrong_pct'], 0)}% SQL chuẩn của bộ này bị đánh giá sai, so với {fmt_comma(audit['minidev']['wrong_pct'], 0)}% ở Mini-Dev",
+        "interaction_conclusion": ("lợi ích của tương tác lặp lại trên câu hỏi mới nhưng nhỏ hơn nhiều" if fa_sure
+                                   else "lợi ích của tương tác trên câu hỏi mới nhỏ hơn nhiều và chưa được khẳng định"),
+    }
+
+
 def add_heldout_section(doc, row_ember_chk_low):
     """4.9: follow-up of 14 to 17/11/2026, read from heldout/results.json, heldout/audit/summary.json and heldout/lenient.json."""
     data = json.loads(HELDOUT_PATH.read_text(encoding="utf-8"))
@@ -503,6 +534,9 @@ def add_heldout_section(doc, row_ember_chk_low):
     runs, pairs, avg = data["runs"], data["pairs"], data["averaged"]
     fx1, fx2 = runs["heldout_fixed_low"], runs["heldout_fixed_low_run2"]
     ag = runs["heldout_agent_low"]
+    ag2 = runs.get("heldout_agent_low_run2")
+    md_ag2 = runs.get("minidev_agent_low_run2")
+    HP = heldout_phrases()
     ck1, ck2 = runs["heldout_agent_checklist_low"], runs["heldout_agent_checklist_low_run2"]
     md_ag = runs["minidev_agent_low"]
     md3, md4 = runs["minidev_agent_checklist_low_run3"], runs["minidev_agent_checklist_low_run4"]
@@ -540,9 +574,9 @@ def add_heldout_section(doc, row_ember_chk_low):
     header = ["Cấu hình (Ember, low)", "Bộ câu hỏi", "EX (%) từng lần chạy", "USD/câu", "Lượt gọi/câu"]
     body = [
         ("Viết một lần", "Độc lập (579)", [fx1, fx2]),
-        ("Agent khám phá", "Độc lập (579)", [ag]),
+        ("Agent khám phá", "Độc lập (579)", [ag] + ([ag2] if ag2 else [])),
         ("Agent + bảng tự kiểm", "Độc lập (579)", [ck1, ck2]),
-        ("Agent khám phá", "Mini-Dev (500)", [md_ag]),
+        ("Agent khám phá", "Mini-Dev (500)", [md_ag] + ([md_ag2] if md_ag2 else [])),
         ("Agent + bảng tự kiểm", "Mini-Dev (500)", [md3, md4]),
     ]
     for c, text in enumerate(header):
@@ -566,15 +600,15 @@ def add_heldout_section(doc, row_ember_chk_low):
             p.paragraph_format.line_spacing = 1.05
             for run in p.runs:
                 set_run_font(run, size=8.5, bold=i == 0)
-    add_caption(doc, "Bảng 3", "Bảng tự kiểm tăng EX trên Mini-Dev nhưng không trên câu hỏi độc lập; Agent hơn Viết một lần ở cả hai bộ.",
-                "Ember, mức low; mỗi số là một lần chạy từ ngày 14 đến 17/11/2026. Hai lần chạy Agent không bảng tự kiểm khác trên bộ độc lập bị Meta API trả lỗi 404 khi khởi động và không có kết quả. "
+    add_caption(doc, "Bảng 3", "Bảng tự kiểm tăng EX trên Mini-Dev nhưng không trên câu hỏi độc lập; trên bộ độc lập ba cấu hình gần nhau.",
+                "Ember, mức low; mỗi số là một lần chạy từ ngày 14 đến 18/11/2026. Bốn lần khởi động khác bị Meta API trả lỗi 404 ngay ở bước kiểm tra kết nối, không có kết quả và được chạy lại. "
                 "Không ghi thời gian vì nhiều lượt chạy dùng chung hạn mức gọi API nên thời gian chủ yếu là chờ.")
     add_para(doc, (
-        f"So sánh theo từng câu (lấy trung bình các lần chạy của mỗi cấu hình, khoảng tin cậy 95% bootstrap): trên bộ độc lập, Agent hơn Viết một lần {signed(a_fa['diff_pp'])} điểm ({ci(a_fa)}), "
-        f"còn bảng tự kiểm làm EX thay đổi {signed(a_ac['diff_pp'])} điểm ({ci(a_ac)}). "
+        f"So sánh theo từng câu (lấy trung bình các lần chạy của mỗi cấu hình, khoảng tin cậy 95% bootstrap): trên bộ độc lập, {HP['fa_sentence']}, "
+        f"còn {HP['ac_sentence']}. "
         f"Trên Mini-Dev ở cùng mức low, bảng tự kiểm tăng {signed(a_md['diff_pp'])} điểm ({ci(a_md)}); từng cặp lần chạy cho {signed(p_md3['diff_pp'])} điểm (McNemar p = {fmt_comma(p_md3['mcnemar_p'], 2)}) "
         f"và {signed(p_md4['diff_pp'])} điểm (p = {fmt_comma(p_md4['mcnemar_p'], 2)}). "
-        f"Như vậy lợi ích của tương tác có lặp lại trên câu hỏi mới nhưng nhỏ hơn nhiều (khoảng {fmt_comma(a_fa['diff_pp'], 1)} điểm so với khoảng 15 điểm trên Mini-Dev), "
+        f"Như vậy {HP['interaction_conclusion']} (khoảng {fmt_comma(a_fa['diff_pp'], 1)} điểm so với khoảng 15 điểm trên Mini-Dev), "
         "còn lợi ích của bảng tự kiểm chỉ thấy trên chính bộ câu hỏi đã dùng để viết nó."
     ))
     mr, hr = rates["minidev"], rates["heldout"]
@@ -715,6 +749,7 @@ def build_report_doc(rows, summary_json, docx_path):
     # --------------------------------------------------------------------------
     # 2. TÓM TẮT (Executive Summary - dưới 180 từ)
     # --------------------------------------------------------------------------
+    HP = heldout_phrases()
     add_heading(doc, "Tóm tắt", level=1)
 
     abs_text = (
@@ -723,7 +758,7 @@ def build_report_doc(rows, summary_json, docx_path):
         f"Ba phát hiện chính gồm: (1) Tương tác là đòn bẩy lớn nhất, nâng EX của Ember từ {fmt_pct(row_ember_fix_med['ex_mean'])} ({row_ember_fix_med['runs']} lần chạy) lên {fmt_pct(row_ember_ref_med['ex_mean'])} và {fmt_pct(row_ember_agt_med['ex_mean'])}, Spark từ {fmt_pct(row_spark_fix_med['ex_mean'])} lên {fmt_pct(row_spark_agt_med['ex_mean'])}; "
         f"(2) Trong các cấu hình đã thử, tăng mức suy luận mang lại cải thiện nhỏ hơn thay đổi mức tương tác, đồng thời tăng chi phí; "
         f"(3) Bảng tự kiểm đưa Ember lên {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy, mức low) với {fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu. "
-        f"Trên 579 câu BIRD dev không thuộc Mini-Dev, Agent vẫn hơn Viết một lần nhưng chỉ khoảng 2,7 điểm, còn bảng tự kiểm không giúp; kiểm tra mù cho thấy 30% SQL chuẩn của bộ này sai, so với 1% ở Mini-Dev. "
+        f"Trên 579 câu BIRD dev không thuộc Mini-Dev, {HP['fa_short']}, còn bảng tự kiểm không giúp; kiểm tra mù cho thấy {HP['audit_sentence']}. "
         f"Cấu hình lựa chọn là Muse Ember 1.0 (Agent + bảng tự kiểm, low); phương án giá rẻ là Ember tự sửa lỗi ({fmt_pct(row_ember_ref_med['ex_mean'])}, {fmt_usd(row_ember_ref_med['cost_usd_per_q'])}/câu)."
     )
     add_para(doc, abs_text)
@@ -899,7 +934,7 @@ def build_report_doc(rows, summary_json, docx_path):
         f"Bảng tự kiểm mang lại lợi ích rõ rệt cho Muse Ember 1.0: ở mức suy luận medium, cấu hình Agent thuần đạt {fmt_pct(row_ember_agt_med['ex_mean'])} ({row_ember_agt_med['runs']} lần chạy, khoảng {fmt_pct(row_ember_agt_med['ex_min'])} đến {fmt_pct(row_ember_agt_med['ex_max'])}) được nâng lên {fmt_pct(row_ember_chk_med['ex_mean'])} ({row_ember_chk_med['runs']} lần chạy, khoảng {fmt_pct(row_ember_chk_med['ex_min'])} đến {fmt_pct(row_ember_chk_med['ex_max'])}) khi bổ sung bảng tự kiểm, với chi phí gần như tương đương ({fmt_usd(row_ember_chk_med['cost_usd_per_q'])} so với {fmt_usd(row_ember_agt_med['cost_usd_per_q'])}). "
         f"Đáng chú ý, tại mức suy luận low, Ember Agent + bảng tự kiểm đạt {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy, khoảng {fmt_pct(row_ember_chk_low['ex_min'])} đến {fmt_pct(row_ember_chk_low['ex_max'])}) và có chi phí rẻ hơn ({fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu); ngược lại, khi hạ xuống minimal, EX giảm còn {fmt_pct(row_ember_chk_min['ex_mean'])} ({row_ember_chk_min['runs']} lần chạy). "
         f"Trên Muse Spark 1.3, hiệu quả của bảng tự kiểm chưa thể hiện rõ trong lần chạy duy nhất hiện có: Agent + bảng tự kiểm mức low đạt {fmt_pct(row_spark_chk_low['ex_mean'])} ({row_spark_chk_low['runs']} lần chạy) so với Agent thuần mức medium đạt {fmt_pct(row_spark_agt_med['ex_mean'])} ({row_spark_agt_med['runs']} lần chạy); tuy nhiên do khác nhau về mức suy luận nên đây chưa phải là phép đối chiếu ngang hàng. "
-        f"Mục 4.9 so sánh lại ở cùng mức low: trên Mini-Dev bảng tự kiểm tăng khoảng 2,8 điểm, nhưng trên bộ câu hỏi độc lập không tăng."
+        f"Mục 4.9 so sánh lại ở cùng mức low: trên Mini-Dev {HP['md_sentence']}, nhưng trên bộ câu hỏi độc lập {HP['ac_sentence']}."
     ))
     add_para(doc, (
         f"Đối với kỹ thuật Bỏ phiếu ba lần (Vote of 3) trên Ember Agent + bảng tự kiểm (medium, {row_ember_vote['runs']} lần chạy), độ chính xác chỉ đạt {fmt_pct(row_ember_vote['ex_mean'])}, tương đương cấu hình đơn lẻ ở mức low nhưng đẩy chi phí lên {fmt_usd(row_ember_vote['cost_usd_per_q'])} và thời gian lên {fmt_sec(row_ember_vote['sec_per_q'])} cho mỗi câu hỏi (khoảng gấp 3 lần chi phí của một lượt chạy đơn ở mức low). Nguyên nhân là trong 387 trên tổng số 500 câu hỏi, cả ba lượt giải độc lập đều đã đồng thuận chung một kết quả nên cơ chế bỏ phiếu không mang lại giá trị gia tăng tương xứng với chi phí."
@@ -1108,7 +1143,7 @@ def build_report_doc(rows, summary_json, docx_path):
         f"Cấu hình được chọn: Nhóm chọn cấu hình Muse Ember 1.0, Agent + bảng tự kiểm, mức suy luận low. "
         f"Cấu hình này đạt độ chính xác {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy), chi phí ước tính {fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu, thời gian xử lý khoảng {fmt_sec(row_ember_chk_low['sec_per_q'])}/câu, trung bình {fmt_comma(row_ember_chk_low['calls_per_q'], 1)} lượt gọi mô hình và {fmt_comma(row_ember_chk_low['sql_runs_per_q'], 1)} lần thực thi SQL cho mỗi câu hỏi. "
         f"Lý do lựa chọn: đây là điểm có EX cao nhất trên đường biên Pareto; không có cấu hình nào trong thực nghiệm vừa chính xác hơn vừa có chi phí thấp hơn. Các nỗ lực tăng mức suy luận lên medium hay sử dụng Bỏ phiếu ba lần đều làm chi phí tăng cao mà chưa cho thấy cải thiện nhất quán trong các lượt chạy hiện có. Số lần lặp còn ít nên chưa thể kết luận về ý nghĩa thống kê. "
-        f"Trên bộ câu hỏi độc lập (mục 4.9), bảng tự kiểm không làm EX thay đổi có ý nghĩa, kể cả sau khi bỏ các câu có SQL chuẩn sai. Nhóm giữ cấu hình này vì nó là điểm tốt nhất đo được trên Mini-Dev và không kém hơn có ý nghĩa trên bộ độc lập, nhưng không coi lợi ích của bảng tự kiểm là tổng quát; phần lợi thế lặp lại được trên cả hai bộ là của Agent."
+        f"Trên bộ câu hỏi độc lập (mục 4.9), bảng tự kiểm không làm EX thay đổi có ý nghĩa, kể cả sau khi bỏ các câu có SQL chuẩn sai. Nhóm giữ cấu hình này vì nó là điểm tốt nhất đo được trên Mini-Dev và không kém hơn có ý nghĩa trên bộ độc lập, nhưng không coi lợi ích của bảng tự kiểm là tổng quát; phần lợi thế lớn và chắc chắn trên Mini-Dev là của Agent."
     ))
     add_para(doc, (
         f"Phương án thay thế giá rẻ: Trong trường hợp hệ thống bị giới hạn chặt chẽ về ngân sách hoặc ưu tiên thời gian phản hồi trung bình ngắn, cấu hình Muse Ember 1.0, Tự sửa lỗi, mức suy luận medium là một phương án trên đường biên: đạt {fmt_pct(row_ember_ref_med['ex_mean'])} ({row_ember_ref_med['runs']} lần chạy) với chi phí {fmt_usd(row_ember_ref_med['cost_usd_per_q'])} và thời gian {fmt_sec(row_ember_ref_med['sec_per_q'])} cho mỗi câu hỏi."
@@ -1151,7 +1186,7 @@ def build_report_doc(rows, summary_json, docx_path):
     add_heading(doc, "8. Các hạn chế của nghiên cứu", level=1)
     add_para(doc, "Bảy hạn chế cần lưu ý khi đọc kết quả:")
     add_para(doc, "1. Một số cấu hình chỉ được thực hiện 1 lần chạy đơn lẻ (được ghi chú rõ kèm theo mọi số liệu). Đối với các cấu hình lặp lại 2 đến 3 lần, khoảng dao động kết quả giữa các lần chạy nằm trong biên độ từ 1 đến 4 điểm phần trăm.")
-    add_para(doc, "2. Bảng tự kiểm được viết ra sau khi phân tích các lỗi của Agent trên chính 500 câu hỏi BIRD Mini-Dev, do đó mức cải thiện điểm số thu được có thể mang tính lạc quan. Kiểm tra trên 579 câu BIRD dev độc lập (mục 4.9) không thấy lợi ích của bảng tự kiểm; Agent hơn Viết một lần khoảng 2,7 điểm. Bộ độc lập có khoảng 30% SQL chuẩn sai theo đánh giá mù của một mô hình khác (không phải chuyên gia gán nhãn lại), nên số tuyệt đối trên bộ này thấp hơn thực tế. Mỗi cấu hình trên bộ độc lập có 1 đến 2 lần chạy.")
+    add_para(doc, "2. Bảng tự kiểm được viết ra sau khi phân tích các lỗi của Agent trên chính 500 câu hỏi BIRD Mini-Dev, do đó mức cải thiện điểm số thu được có thể mang tính lạc quan. Kiểm tra trên 579 câu BIRD dev độc lập (mục 4.9) không thấy lợi ích của bảng tự kiểm, và lợi ích của Agent ở đó nhỏ. Bộ độc lập có khoảng 30% SQL chuẩn sai theo đánh giá mù của một mô hình khác (không phải chuyên gia gán nhãn lại), nên số tuyệt đối trên bộ này thấp hơn thực tế. Mỗi cấu hình trên bộ độc lập có 2 lần chạy.")
     add_para(doc, f"3. Có {excluded_count} lượt chạy đã bị loại trừ vì API Meta trả về mã lỗi HTTP 404 ('model not found') cho toàn bộ 500 câu hỏi mà chưa rõ nguyên nhân hạ tầng; mỗi lượt lỗi đều đã được chạy thay thế bằng một lượt mới hợp lệ. Trong các lượt chạy được giữ lại, tối đa có 2 câu hỏi mỗi lượt bị lỗi quá hạn mức tốc độ (rate limit) và đều được tính là sai.")
     add_para(doc, "4. Mọi con số chi phí USD chỉ là ước tính dựa trên bảng giá công bố ngày 11/11/2026 [8] vì tài liệu không ghi rõ cách tính tiền token suy luận nội tại. Ngoài ra, thời gian chạy của mô hình Spark bao gồm cả thời gian chờ đợi hạn mức tốc độ (150 RPM).")
     add_para(doc, "5. Thước đo EX nghiêm ngặt chấm sai hoàn toàn các câu trả lời chỉ khác biệt ở chữ số thập phân cuối cùng.")
@@ -1164,7 +1199,7 @@ def build_report_doc(rows, summary_json, docx_path):
     add_heading(doc, "9. Kết luận và hướng phát triển", level=1)
     add_para(doc, (
         f"Trên 500 câu hỏi BIRD Mini-Dev, cho phép LLM tương tác trực tiếp với database làm độ chính xác thực thi tăng khoảng 15 đến 16 điểm phần trăm (từ Viết một lần lên Agent khám phá), nhiều hơn hẳn mức tăng có được khi nâng mức suy luận. "
-        f"Thêm bảng tự kiểm 5 điểm, Muse Ember 1.0 ở mức suy luận low đạt độ chính xác {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy) với chi phí {fmt_usd(row_ember_chk_low['cost_usd_per_q'])} và thời gian {fmt_sec(row_ember_chk_low['sec_per_q'])}/câu; đây là cấu hình nhóm chọn. Trên 579 câu BIRD dev độc lập, Agent vẫn hơn Viết một lần (khoảng 2,7 điểm, khoảng tin cậy 95% không chứa 0) nhưng bảng tự kiểm không giúp; kiểm tra mù cho thấy 30% SQL chuẩn của bộ này sai so với 1% ở Mini-Dev. Vì vậy lợi ích của tương tác lặp lại được trên câu hỏi mới, còn lợi ích của bảng tự kiểm chỉ thấy trên bộ câu hỏi đã dùng để viết nó. "
+        f"Thêm bảng tự kiểm 5 điểm, Muse Ember 1.0 ở mức suy luận low đạt độ chính xác {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy) với chi phí {fmt_usd(row_ember_chk_low['cost_usd_per_q'])} và thời gian {fmt_sec(row_ember_chk_low['sec_per_q'])}/câu; đây là cấu hình nhóm chọn. Trên 579 câu BIRD dev độc lập, {HP['fa_sentence']}, còn bảng tự kiểm không giúp; kiểm tra mù cho thấy {HP['audit_sentence']}. Vì vậy {HP['interaction_conclusion']}, một phần do nhãn; lợi ích của bảng tự kiểm chỉ thấy trên bộ câu hỏi đã dùng để viết nó. "
         f"Các hướng có thể làm tiếp: nhờ chuyên gia gán nhãn lại phần SQL chuẩn bị đánh giá sai để đo lại trên nhãn sạch, viết bảng tự kiểm từ một bộ câu hỏi riêng rồi đánh giá trên bộ khác, thử trên hệ quản trị CSDL khác SQLite (ví dụ PostgreSQL) với schema lớn hơn, và đưa bước hỏi lại người dùng (đã có trong demo) vào thực nghiệm."
     ))
 

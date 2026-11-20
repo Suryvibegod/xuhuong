@@ -23,17 +23,19 @@ RUNS = {
     "heldout_agent_checklist_low_run2": ("ad5b507e-c458-41b4-8472-95f38dbf01f0", "Ember, Agent + bảng tự kiểm, low (lần 2)"),
     "minidev_agent_low": ("f19ef6b3-9ee9-484d-afdf-aea5e3a83e17", "Ember, Agent khám phá, low (Mini-Dev)"),
     "minidev_agent_checklist_low_run4": ("b1238781-03e8-4875-8836-b5238b7e1103", "Ember, Agent + bảng tự kiểm, low (Mini-Dev, lần 4)"),
+    "heldout_agent_low_run2": ("76fba850-fe70-4acb-a348-e8068dbdb4dc", "Ember, Agent khám phá, low (lần 2)"),
+    "minidev_agent_low_run2": ("c3a21ca0-2c55-4810-b7ea-93b49abe0880", "Ember, Agent khám phá, low (Mini-Dev, lần 2)"),
 }
 PAIRS = [("heldout_fixed_low", "heldout_agent_low"), ("heldout_agent_low", "heldout_agent_checklist_low"),
          ("heldout_fixed_low", "heldout_agent_checklist_low"),
          ("heldout_fixed_low_run2", "heldout_agent_low"), ("heldout_agent_low", "heldout_agent_checklist_low_run2"),
          ("minidev_agent_low", "minidev_agent_checklist_low_run3"), ("minidev_agent_low", "minidev_agent_checklist_low_run4"),
          ("minidev_agent_checklist_low_run3", "minidev_agent_checklist_low_run4")]
-# Per question, the mean over the listed runs (0, 0.5 or 1) is compared; bootstrap interval only.
+# Per question, the mean over the listed runs (runs missing from the log dir are skipped) (0, 0.5 or 1) is compared; bootstrap interval only.
 AVERAGED = {
-    "minidev: agent low -> checklist low (mean of runs 3 and 4)": (["minidev_agent_low"], ["minidev_agent_checklist_low_run3", "minidev_agent_checklist_low_run4"]),
-    "heldout: agent low -> checklist low (mean of 2 runs)": (["heldout_agent_low"], ["heldout_agent_checklist_low", "heldout_agent_checklist_low_run2"]),
-    "heldout: one shot (mean of 2 runs) -> agent low": (["heldout_fixed_low", "heldout_fixed_low_run2"], ["heldout_agent_low"]),
+    "minidev: agent low -> checklist low (mean of runs 3 and 4)": (["minidev_agent_low", "minidev_agent_low_run2"], ["minidev_agent_checklist_low_run3", "minidev_agent_checklist_low_run4"]),
+    "heldout: agent low -> checklist low (mean of 2 runs)": (["heldout_agent_low", "heldout_agent_low_run2"], ["heldout_agent_checklist_low", "heldout_agent_checklist_low_run2"]),
+    "heldout: one shot (mean of 2 runs) -> agent low": (["heldout_fixed_low", "heldout_fixed_low_run2"], ["heldout_agent_low", "heldout_agent_low_run2"]),
 }
 
 
@@ -83,8 +85,10 @@ def main() -> None:
             out["pairs"][f"{a} -> {b}"] = compare(per_question[a], per_question[b])
     out["averaged"] = {}
     for name, (left, right) in AVERAGED.items():
-        if all(k in per_question for k in left + right):
-            out["averaged"][name] = averaged_compare(mean_of(per_question, left), mean_of(per_question, right))
+        left_ok, right_ok = [k for k in left if k in per_question], [k for k in right if k in per_question]
+        if left_ok and right_ok:
+            out["averaged"][name] = {**averaged_compare(mean_of(per_question, left_ok), mean_of(per_question, right_ok)),
+                                     "runs_a": len(left_ok), "runs_b": len(right_ok)}
     target = ROOT / "heldout" / "results.json"
     target.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {target}: {sorted(out['runs'])}")

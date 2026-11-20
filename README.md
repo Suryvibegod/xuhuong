@@ -73,14 +73,14 @@ read: 579 moderate and challenging BIRD dev questions not in Mini-Dev (`heldout/
 | Method | Held-out EX % (runs) | Mini-Dev EX % (runs) |
 |---|---|---|
 | One shot | 57.2, 55.3 | |
-| Agent | 58.9 | 79.4 |
+| Agent | 58.9, 57.5 | 79.4 |
 | Agent + checklist | 57.5, 57.5 | 82.0, 82.4 (plus 83.2, 85.2 earlier) |
 
-Paired per question (mean of runs, 95% bootstrap CI): held-out agent vs one shot +2.7 points (+0.3 to +5.0);
-held-out checklist −1.4 (−3.5 to +0.8); Mini-Dev checklist at low +2.8 (0.0 to +5.6). A blind audit of gold
+Paired per question (mean of runs, 95% bootstrap CI): held-out agent vs one shot +2.0 points (−0.2 to +4.1);
+held-out checklist −0.7 (−2.4 to +1.2); Mini-Dev checklist at low +2.8 (0.0 to +5.6). A blind audit of gold
 SQL by Claude Sonnet 5.5 (`heldout/audit/`) judged 30 of 100 random held-out gold queries wrong, against 1 of
-100 for Mini-Dev, most often for counting join-duplicated rows. Interaction gains reproduce on new questions
-but are smaller; the checklist's gain appears only on the set used to write it. Lenient scoring adds only 2 to
+100 for Mini-Dev, most often for counting join-duplicated rows. On new questions the interaction gain
+is much smaller and not established; the checklist's gain appears only on the set used to write it. Lenient scoring adds only 2 to
 4 questions per run (`heldout/lenient.json`). Numbers: `heldout/results.json`, built by
 `analysis/heldout_summary.py` from the run logs.
 

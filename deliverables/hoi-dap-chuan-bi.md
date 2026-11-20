@@ -35,25 +35,26 @@ Không, ở mọi phương pháp. Agent chỉ được chạy SELECT chỉ đọ
 **4. Bảng tự kiểm có bị "học tủ" trên chính tập test không?**
 Có dấu hiệu như vậy. Bảng được viết sau khi xem lỗi trên 500 câu Mini-Dev. Ở cùng mức low trên Mini-Dev, Agent
 không bảng đạt 79,4%, hai lần có bảng đạt 82,0% và 82,4%: tăng khoảng 2,8 điểm (khoảng tin cậy 95% từ 0,0 đến
-+5,6). Trên 579 câu BIRD dev không trùng Mini-Dev, Agent 58,9%, Agent + bảng 57,5% hai lần: −1,4 điểm (từ −3,5 đến
-+0,8), và vẫn không giúp sau khi bỏ các câu có đáp án chuẩn sai. Vì vậy nhóm nói rõ: lợi ích của bảng tự kiểm chỉ
-thấy trên bộ câu hỏi đã dùng để viết nó.
++5,6). Trên 579 câu BIRD dev không trùng Mini-Dev, Agent 58,9% và 57,5%, Agent + bảng 57,5% hai lần: −0,7 điểm
+(từ −2,4 đến +1,2), và vẫn không giúp sau khi bỏ các câu có đáp án chuẩn sai. Vì vậy nhóm nói rõ: lợi ích của bảng
+tự kiểm chỉ thấy trên bộ câu hỏi đã dùng để viết nó.
 
 **5. Trên câu hỏi mới, tương tác với database còn giúp không?**
-Có, nhưng ít hơn nhiều. Trên 579 câu độc lập, viết một lần đạt 57,2% và 55,3% (2 lần chạy), Agent 58,9%:
-Agent hơn khoảng 2,7 điểm, khoảng tin cậy 95% từ +0,3 đến +5,0 (không chứa 0). Trên Mini-Dev mức tăng khoảng 15 điểm.
-Một lý do: một mô hình khác (Claude Sonnet 5.5) đánh giá mù SQL chuẩn và thấy 30/100 câu ngẫu nhiên của bộ độc
-lập sai, so với 1/100 ở Mini-Dev. Lỗi hay gặp nhất là đếm số dòng sau JOIN thay vì số bệnh nhân. Ví dụ câu 1113 hỏi
-"defence aggression class" nhưng đáp án chuẩn lấy cột `chanceCreationShootingClass`. Khi đáp án sai thì cả câu
-trả lời đúng cũng bị chấm sai, nên lợi ích bị che bớt. Đây là đánh giá của một mô hình, không phải chuyên gia gán
-nhãn lại; nhóm đã đọc lại một số câu và thấy lý do kiểm chứng được trên dữ liệu. Cách chấm nới lỏng (làm tròn số,
-bỏ qua thứ tự cột) chỉ thêm 2 đến 4 câu mỗi lần chạy, nên nguyên nhân là nhãn, không phải độ khắt khe của EX.
+Có xu hướng giúp, nhưng ít và chưa chắc chắn. Trên 579 câu độc lập, viết một lần đạt 57,2% và 55,3%, Agent đạt
+58,9% và 57,5% (mỗi cấu hình 2 lần chạy): Agent hơn khoảng 2,0 điểm, khoảng tin cậy 95% từ −0,2 đến +4,1, tức là
+còn chạm 0. Trên Mini-Dev mức tăng khoảng 15 điểm. Một lý do: một mô hình khác (Claude Sonnet 5.5) đánh giá mù
+SQL chuẩn và thấy 30/100 câu ngẫu nhiên của bộ độc lập sai, so với 1/100 ở Mini-Dev. Lỗi hay gặp nhất là đếm số dòng
+sau JOIN thay vì số bệnh nhân. Ví dụ câu 1113 hỏi "defence aggression class" nhưng đáp án chuẩn lấy cột
+`chanceCreationShootingClass`. Khi bỏ các câu có đáp án sai hoặc còn tranh cãi, số câu chỉ Agent đúng so với chỉ
+viết một lần đúng là 22 và 11 (p = 0,08, tính trên lần chạy đầu). Đây là đánh giá của một mô hình, không phải chuyên
+gia gán nhãn lại. Cách chấm nới lỏng (làm tròn số, bỏ qua thứ tự cột) chỉ thêm 2 đến 4 câu mỗi lần chạy, nên khoảng
+cách giữa hai bộ chủ yếu do nhãn, không phải do độ khắt khe của EX.
 
 **6. Kết quả có ý nghĩa thống kê không?**
 Mini-Dev: khoảng cách khoảng 15 điểm giữa viết một lần và Agent lớn hơn nhiều so với dao động 1 đến 4 điểm giữa
 các lần chạy. Các khác biệt 2 đến 3 điểm được kiểm định theo từng câu (McNemar, bootstrap): bảng tự kiểm trên
-Mini-Dev nằm sát ngưỡng (khoảng tin cậy từ 0,0), Agent so với viết một lần trên bộ độc lập có ý nghĩa
-(từ +0,3 đến +5,0), bảng tự kiểm trên bộ độc lập không.
+Mini-Dev nằm sát ngưỡng (khoảng tin cậy từ 0,0), Agent so với viết một lần trên bộ độc lập chưa đạt (từ −0,2),
+bảng tự kiểm trên bộ độc lập không có tác dụng.
 
 **7. Vì sao chọn mức suy luận low?**
 Agent + bảng tự kiểm ở low đạt 84,2% (2 lần chạy: 83,2% và 85,2%) với 0,0022 USD/câu. Hai lần chạy lại ngày 14 và
