@@ -24,6 +24,8 @@ Hướng chung: đo lợi ích và chi phí của tương tác với database; �
 
 - 26/11: điền tên và mã số ba thành viên vào báo cáo, hai bộ slide, kịch bản và `project.json`. Kịch bản hai video được viết lại thành lời đọc, chia cho ba người (Tuấn, Hoàng, Nam), kèm thời lượng ước tính và chỉ dẫn cách nói từng slide: seminar khoảng 11 phút 30 giây, mini-project khoảng 19 phút 30 giây gồm 4 phút demo. Ghi chú người nói trong hai bộ slide được dựng lại từ kịch bản này; kiểm tra nhất quán và 11 bài test qua.
 
+- 26/11 (tối): rút gọn chữ trên hai bộ slide theo yêu cầu của nhóm: mỗi slide chỉ còn ý chính và con số (bảng, ô số lớn, gạch đầu dòng ngắn), cỡ chữ lớn hơn; toàn bộ lời nói nằm trong ghi chú người nói. Tiêu đề slide trong kịch bản được đồng bộ lại.
+
 ## Còn cần trước khi nộp
 
 1. Điền link hai video sau khi quay. Tên và mã số ba thành viên đã điền ngày 26/11 (báo cáo, hai bộ slide, kịch bản, `project.json`).

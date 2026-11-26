@@ -3,7 +3,7 @@
 Môn học: Những xu hướng mới trong lĩnh vực công nghệ thông tin (CO5179), HK261, lớp CH01, Trường Đại học Bách khoa TP.HCM (HCMUT).
 Nhóm thực hiện: Nhóm Tuấn và những người bạn: Nguyễn Minh Tuấn (2470574), Nguyễn Huy Hoàng (2570197), Lê Đức Hoàng Nam (2570113).
 
-File này là nguồn của ghi chú người nói trong cả hai bộ slide: mở PowerPoint ở chế độ Presenter View là thấy đúng phần lời của từng slide. Trong mỗi slide, dòng trong ngoặc vuông cho biết ai nói và nói trong bao lâu; đoạn giữa là lời đọc; dòng "Cách nói" ở cuối là chỉ dẫn, không đọc lên.
+Slide chỉ ghi ý chính và con số; toàn bộ lời nói nằm ở đây. File này là nguồn của ghi chú người nói trong cả hai bộ slide: mở PowerPoint ở chế độ Presenter View là thấy đúng phần lời của từng slide. Trong mỗi slide, dòng trong ngoặc vuông cho biết ai nói và nói trong bao lâu; đoạn giữa là lời đọc; dòng "Cách nói" ở cuối là chỉ dẫn, không đọc lên.
 
 ## Phân công
 
@@ -78,7 +78,7 @@ Em chào thầy và các bạn. Nhóm em là nhóm Tuấn và những người b
 
 (Cách nói: nhìn vào camera, nói chậm và rõ tên ba người. Không đọc lại tên đề tài từng chữ trên slide.)
 
-### Slide 2: Dữ liệu nằm trong database, nhưng đa số người cần dữ liệu không viết được SQL
+### Slide 2: Người cần dữ liệu thường không viết được SQL
 
 [Người nói: Tuấn · khoảng 50 giây]
 
@@ -86,7 +86,7 @@ Em chào thầy và các bạn. Nhóm em là nhóm Tuấn và những người b
 
 (Cách nói: chỉ lần lượt ba ô từ trái sang phải. Nhấn giọng ở câu "sai mà trông đúng" rồi dừng một nhịp.)
 
-### Slide 3: Bài toán Text-to-SQL: từ câu hỏi và cấu trúc bảng ra câu truy vấn chạy được
+### Slide 3: Bài toán: từ câu hỏi và cấu trúc bảng ra câu SQL chạy được
 
 [Người nói: Tuấn · khoảng 35 giây]
 
@@ -118,7 +118,7 @@ Vậy bài toán khó ở đâu? Bài khảo sát của Hong và cộng sự gom
 
 (Cách nói: chỉ vào cột "Số cột mỗi database" và đi từ trên xuống. Nhấn ở con số hơn 740 cột.)
 
-### Slide 7: Kết quả trong công bố Spider 2.0 cho thấy khoảng cách với tác vụ doanh nghiệp
+### Slide 7: Kết quả trong công bố Spider 2.0: khoảng cách với tác vụ doanh nghiệp
 
 [Người nói: Tuấn · khoảng 40 giây]
 
@@ -134,7 +134,7 @@ Em là Hoàng. Em trình bày phần hai: các hướng tiếp cận với mô h
 
 (Cách nói: slide chuyển phần, nói ngắn rồi sang slide sau ngay.)
 
-### Slide 9: Bản đồ phương pháp: phần lớn nằm ở cách dùng prompt, không ở huấn luyện lại
+### Slide 9: Bản đồ phương pháp: chủ yếu là cách dùng prompt
 
 [Người nói: Hoàng · khoảng 40 giây]
 
@@ -228,7 +228,7 @@ Em chào thầy và các bạn. Nhóm em là nhóm Tuấn và những người b
 
 (Cách nói: nhìn vào camera. Đọc tên đề tài như một câu hỏi, lên giọng ở "hay cho một agent tự khám phá database".)
 
-### Slide 2: Câu hỏi nghiên cứu: Đánh đổi thực tế giữa độ chính xác, chi phí và thời gian
+### Slide 2: Câu hỏi: tương tác với database được gì, tốn thêm gì?
 
 [Người nói: Hoàng · khoảng 50 giây]
 
@@ -236,15 +236,15 @@ Em là Hoàng, em xin trình bày câu hỏi nghiên cứu. Vấn đề thực t
 
 (Cách nói: giơ ngón tay đếm "một", "hai" khi nêu hai câu hỏi. Chỉ ô màu cam khi nói về việc chọn cấu hình.)
 
-### Slide 3: Thiết kế thực nghiệm: 500 câu hỏi BIRD Mini-Dev, 11 database, 30 lần chạy Meta
+### Slide 3: Thiết kế: 500 câu BIRD Mini-Dev, 11 database, 2 mô hình
 
 [Người nói: Hoàng · khoảng 1 phút 10 giây]
 
 Về thiết kế thực nghiệm. Nhóm em dùng bộ BIRD Mini-Dev bản tháng 10 năm 2026: 500 câu hỏi trên 11 database SQLite. Thước đo là độ chính xác thực thi, viết tắt là EX: chạy câu SQL của mô hình và câu SQL chuẩn, tính là đúng khi hai tập kết quả trùng nhau hoàn toàn. Prompt được giữ nguyên văn theo bản chính thức của benchmark, nên kết quả viết một lần so được với bảng điểm mà nhóm tác giả BIRD công bố. Mô hình không bao giờ được thấy câu SQL chuẩn, và mọi truy vấn đi qua kết nối chỉ đọc. Nhóm so sánh hai mô hình của Meta là Muse Spark 1.3 và Muse Ember 1.0, và thử thêm Gemini 3.8 Flash. Tổng cộng có 30 lượt chạy Meta và 2 lượt Gemini, mỗi lượt đủ 500 câu. Một số cấu hình được lặp lại hai đến ba lần, số còn lại mới chạy một lần, nên khi so sánh nhóm em sẽ nói rõ số lần chạy.
 
-(Cách nói: slide nhiều chữ, không đọc hết. Đi ba cột từ trái sang phải, mỗi cột hai câu. Nhấn ở "mô hình không bao giờ được thấy câu SQL chuẩn".)
+(Cách nói: đi ba cột từ trái sang phải, mỗi cột hai câu. Nhấn ở "mô hình không bao giờ được thấy câu SQL chuẩn".)
 
-### Slide 4: Ba mức tương tác với database: từ không chạm đến agent nhiều bước
+### Slide 4: Ba mức tương tác với database
 
 [Người nói: Hoàng · khoảng 55 giây]
 
@@ -252,7 +252,7 @@ Về thiết kế thực nghiệm. Nhóm em dùng bộ BIRD Mini-Dev bản thán
 
 (Cách nói: slide nền của cả bài, nói chậm. Chỉ từng ô theo mũi tên. Đọc tên công cụ là "run SQL" và "submit SQL".)
 
-### Slide 5: Hai cải tiến trên agent: bảng tự kiểm trước khi nộp và bỏ phiếu ba lần
+### Slide 5: Hai cải tiến trên agent: bảng tự kiểm và bỏ phiếu ba lần
 
 [Người nói: Hoàng · khoảng 55 giây]
 
@@ -268,7 +268,7 @@ Sau đây là phần kết quả. Mọi con số đều đo trên 500 câu của
 
 (Cách nói: slide chuyển phần, nói xong chuyển ngay.)
 
-### Slide 7: Mức tương tác là đòn bẩy lớn nhất: EX tăng 15 đến 16 điểm phần trăm
+### Slide 7: Tương tác là đòn bẩy lớn nhất: +15 đến 16 điểm EX
 
 [Người nói: Hoàng · khoảng 45 giây]
 
@@ -276,15 +276,15 @@ Kết quả đầu tiên, và cũng là kết quả quan trọng nhất: mức t
 
 (Cách nói: nói kết luận trước rồi mới chỉ biểu đồ. Di chuột theo ba cột đậm từ trái sang phải. Dừng một nhịp sau "15 đến 16 điểm phần trăm".)
 
-### Slide 8: Mức suy luận ảnh hưởng rất ít đến độ chính xác nhưng làm tăng mạnh chi phí
+### Slide 8: Mức suy luận là đòn bẩy yếu, nhưng làm tăng chi phí
 
 [Người nói: Hoàng · khoảng 40 giây]
 
-Ngược lại, tăng mức suy luận là đòn bẩy yếu hơn nhiều. Với viết một lần, đi từ low lên high, Spark chỉ thêm 2,2 điểm, Ember thêm 4,2 điểm. Còn với agent của Ember, là ba dòng màu cam: medium đạt 80,7%, high 80,8%, max 79,8%. Tức là chưa thấy cải thiện, trong khi chi phí mỗi câu tăng từ 0,0024 lên 0,0039 đô la, tức tăng 63%. Kết quả này khớp với một ý trong bài giảng: cho mô hình nghĩ lâu hơn không bù được việc nó không được nhìn vào dữ liệu.
+Ngược lại, tăng mức suy luận là đòn bẩy yếu hơn nhiều. Với viết một lần, đi từ low lên high, Spark chỉ thêm 2,2 điểm, Ember thêm 4,2 điểm. Còn với agent của Ember, là dòng màu cam: medium đạt 80,7%, high 80,8%, max 79,8%. Tức là chưa thấy cải thiện, trong khi chi phí mỗi câu tăng từ 0,0024 lên 0,0039 đô la, tức tăng 63%. Kết quả này khớp với một ý trong bài giảng: cho mô hình nghĩ lâu hơn không bù được việc nó không được nhìn vào dữ liệu.
 
-(Cách nói: không đọc cả bảng. Chỉ ba dòng màu cam và đọc ba con số EX. Nói "chưa thấy cải thiện", không nói "không có tác dụng", vì high và max mới chạy một lần.)
+(Cách nói: không đọc cả bảng. Chỉ dòng màu cam và đọc ba con số EX. Nói "chưa thấy cải thiện", không nói "không có tác dụng", vì high và max mới chạy một lần.)
 
-### Slide 9: Cơ chế tự sửa lỗi: cứu được phần lớn truy vấn lỗi cú pháp và rỗng
+### Slide 9: Tự sửa lỗi: +4,4 điểm, gần như không tốn thêm
 
 [Người nói: Hoàng · khoảng 50 giây]
 
@@ -292,7 +292,7 @@ Về cơ chế tự sửa lỗi. Trong ba lượt chạy của Ember, câu trả
 
 (Cách nói: chỉ ba ô số lớn theo thứ tự. Ô màu cam nói ý "gần như không tốn thêm". Dừng một nhịp trước khi mời Nam.)
 
-### Slide 10: Bảng tự kiểm: +3 điểm trên Mini-Dev, không lặp lại trên câu hỏi độc lập
+### Slide 10: Bảng tự kiểm: +3 điểm trên Mini-Dev, không giúp ở bộ độc lập
 
 [Người nói: Nam · khoảng 1 phút 40 giây]
 
@@ -300,7 +300,7 @@ Em là Nam. Em trình bày tiếp về bảng tự kiểm, và đây là chỗ n
 
 (Cách nói: slide dài nhất và dễ bị hỏi nhất, nói chậm. Nửa đầu chỉ ô trái, từ câu "Nhưng bảng này..." chuyển sang ô màu cam. Nói thẳng kết quả không như mong đợi, không né.)
 
-### Slide 11: Bỏ phiếu ba lần tốn gấp ba chi phí và thời gian nhưng không tăng độ chính xác
+### Slide 11: Bỏ phiếu ba lần: chi phí gấp ba, độ chính xác không đổi
 
 [Người nói: Nam · khoảng 40 giây]
 
@@ -308,7 +308,7 @@ Cải tiến thứ hai là bỏ phiếu ba lần, là dòng màu cam trong bản
 
 (Cách nói: so dòng màu cam với dòng đầu của bảng: cùng 84,2% nhưng chi phí gấp ba. Nhấn ở con số 387 trên 500.)
 
-### Slide 12: So sánh Ember và Spark ở mức medium: EX, chi phí và thời gian
+### Slide 12: Ember và Spark ở mức medium: EX, chi phí, thời gian
 
 [Người nói: Nam · khoảng 55 giây]
 
@@ -316,7 +316,7 @@ So sánh hai mô hình của Meta ở cùng mức medium. Về độ chính xác
 
 (Cách nói: đi ba cột: độ chính xác, chi phí, thời gian. Mỗi cột chỉ nêu một cặp số tiêu biểu, là dòng agent. Nói rõ câu lưu ý về giới hạn 150 yêu cầu.)
 
-### Slide 13: Mô hình Gemini 3.8 Flash (high): kết quả ban đầu và các đặc thù kỹ thuật
+### Slide 13: Gemini 3.8 Flash (high): kết quả bổ sung, không tính chi phí
 
 [Người nói: Nam · khoảng 45 giây]
 
@@ -324,7 +324,7 @@ Nhóm cũng thử thêm một mô hình ngoài Meta là Gemini 3.8 Flash ở m�
 
 (Cách nói: nói nhanh, đây là kết quả phụ. Hai con số ở ô trái, hai lưu ý ở ô phải.)
 
-### Slide 14: Vị trí trên bảng chuẩn công bố BIRD Mini-Dev: Agent đưa Ember đến gần Sonnet 5.5
+### Slide 14: Bảng điểm BIRD: agent đưa Ember đến gần Sonnet 5.5
 
 [Người nói: Nam · khoảng 45 giây]
 
@@ -332,7 +332,7 @@ Nhóm cũng thử thêm một mô hình ngoài Meta là Gemini 3.8 Flash ở m�
 
 (Cách nói: chỉ các cột màu cam từ dưới lên: Spark, Ember viết một lần, rồi Ember agent ở gần đầu bảng. Câu "không phải so sánh ngang hàng" phải nói rõ.)
 
-### Slide 15: Cấu hình đề xuất: Ember 1.0, Agent + bảng tự kiểm, mức suy luận low
+### Slide 15: Cấu hình đề xuất: Ember 1.0, agent + bảng tự kiểm, mức low
 
 [Người nói: Nam · khoảng 1 phút 10 giây]
 
@@ -340,15 +340,15 @@ Từ các kết quả trên, cấu hình nhóm đề xuất là Muse Ember 1.0, 
 
 (Cách nói: slide trả lời câu hỏi nghiên cứu, nói chắc giọng. Chỉ ba ô số lớn: độ chính xác, chi phí, thời gian. Hai câu cuối nói chậm.)
 
-### Slide 16: Phân tích lỗi: lỗi khi chạy giảm, lỗi logic vẫn chiếm 75/97 câu sai
+### Slide 16: Phân tích lỗi: lỗi khi chạy gần hết, lỗi logic còn 75/97 câu
 
 [Người nói: Nam · khoảng 50 giây]
 
 Cuối phần của em là phân tích lỗi, để biết tương tác giúp ở đâu. Nhóm so một lượt viết một lần với một lượt agent, cùng mô hình Ember. Số câu sai giảm từ 177 xuống 97. Nhóm lỗi lộ ra khi chạy, gồm lỗi thực thi, kết quả rỗng và quá thời gian, giảm từ 29 câu xuống còn 4 câu. Lỗi logic giảm từ 116 xuống 75 câu. Nhưng xin thầy và các bạn để ý: trong 97 câu agent còn sai, có 75 câu là lỗi logic hoặc hiểu sai câu hỏi. Tức là tương tác chữa tốt loại lỗi lộ ra khi chạy, còn hiểu đúng ý người hỏi vẫn là phần khó nhất. Em xin hết phần của mình. Mời bạn Tuấn chạy demo.
 
-(Cách nói: ô phải là viết một lần, ô trái là agent; nói từ phải sang trái để thấy mức giảm. Nhấn ở "75 trên 97".)
+(Cách nói: đọc bảng theo từng dòng, từ cột Viết một lần sang cột Agent. Nhấn ở dòng màu cam: 116 xuống 75, tức 75 trên 97 câu còn sai.)
 
-### Slide 17: Demo ứng dụng: Cơ sở dữ liệu Điện Máy Sao Việt và ba tình huống thử nghiệm
+### Slide 17: Demo: hỏi database bán lẻ Điện Máy Sao Việt bằng tiếng Việt
 
 [Người nói: Tuấn · khoảng 30 giây lời dẫn, rồi khoảng 4 phút demo]
 
@@ -370,7 +370,7 @@ Dự phòng: nếu mất mạng hoặc Meta báo lỗi, chuyển sang chế đ�
 
 (Cách nói: nói trong lúc chờ, không để im lặng quá năm giây. Không hứa trước phương pháp nào sẽ đúng hay sai. Xong bước 5 thì quay lại slide 18.)
 
-### Slide 18: Giới hạn nghiên cứu, ba kết luận đọng lại và tài liệu tham khảo
+### Slide 18: Giới hạn và ba kết luận
 
 [Người nói: Tuấn · khoảng 1 phút 20 giây]
 
