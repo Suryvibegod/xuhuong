@@ -83,5 +83,5 @@ uv run --locked --extra report python deliverables/report/build_report.py
 
 Thêm `--output-dir <thư mục>` để chọn nơi xuất. Dữ liệu mặc định nằm trong `experiments/`; có thể
 thay bằng `--data-dir <thư mục>`. Word trên Windows được dùng để xuất PDF. Nếu máy không có Word,
-dùng `--skip-pdf` để tạo DOCX và hình, rồi xuất PDF bằng phần mềm soạn thảo. Tên thành viên giữ là
-Thành viên 1, 2, 3 theo quyết định của nhóm; link video cần điền sau khi quay.
+dùng `--skip-pdf` để tạo DOCX và hình, rồi xuất PDF bằng phần mềm soạn thảo. Tên ba thành viên đã được
+điền ngày 26/11; link video cần điền sau khi quay.

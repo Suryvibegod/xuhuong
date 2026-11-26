@@ -138,7 +138,7 @@ s.addText("Text-to-SQL với LLM: viết một lần, tự sửa lỗi, hay agen
 s.addText(
   "Đánh đổi giữa độ chính xác, chi phí và thời gian\n" +
   "Báo cáo mini-project môn Những xu hướng mới trong lĩnh vực công nghệ thông tin (CO5179)\n" +
-  "Nhóm Tuấn và những người bạn: Thành viên 1, Thành viên 2, Thành viên 3\n" +
+  "Nhóm Tuấn và những người bạn: Nguyễn Minh Tuấn (2470574), Nguyễn Huy Hoàng (2570197), Lê Đức Hoàng Nam (2570113)\n" +
   "HK261 · Trường Đại học Bách khoa TP.HCM (HCMUT)",
   { placeholder: "body" }
 );

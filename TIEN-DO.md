@@ -22,9 +22,11 @@ Hướng chung: đo lợi ích và chi phí của tương tác với database; �
 - 16-17/11: khai thác thêm. Mini-Dev ở mức low: Agent không bảng 79,4%, có bảng 82,0% và 82,4% (bảng tự kiểm +2,8 điểm). Bộ độc lập: viết một lần lần 2 55,3%, Agent + bảng lần 2 57,5%; Agent hơn viết một lần +2,7 điểm khi mới có 1 lượt Agent. Kiểm tra mù SQL chuẩn (Claude Sonnet 5.5, `heldout/audit/`): sai 30% ở bộ độc lập so với 1% ở Mini-Dev. Cách chấm nới lỏng chỉ thêm vài câu mỗi lần chạy (`heldout/lenient.json`). Demo có thêm tuỳ chọn hỏi lại khi câu hỏi mơ hồ (Meta thật 3/3). Hai lần chạy lặp bị Meta trả 404 khi khởi động (không tốn phí).
 - 17-20/11: chạy lại hai lượt lặp. Tập độc lập, Agent lần 2: 57,5%; với 2 lượt mỗi cấu hình, Agent hơn viết một lần +2,0 điểm (KTC 95% −0,2 đến +4,1, chưa chắc chắn), bảng tự kiểm −0,7 (−2,4 đến +1,2). Lượt Mini-Dev Agent không bảng lần 2 chạy xong trên Modal nhưng log chỉ lấy được 363/500 câu (máy ngủ giữa chừng), nên không dùng. Câu chữ trong báo cáo và slide về bộ độc lập giờ sinh tự động từ khoảng tin cậy.
 
+- 26/11: điền tên và mã số ba thành viên vào báo cáo, hai bộ slide, kịch bản và `project.json`. Kịch bản hai video được viết lại thành lời đọc, chia cho ba người (Tuấn, Hoàng, Nam), kèm thời lượng ước tính và chỉ dẫn cách nói từng slide: seminar khoảng 11 phút 30 giây, mini-project khoảng 19 phút 30 giây gồm 4 phút demo. Ghi chú người nói trong hai bộ slide được dựng lại từ kịch bản này; kiểm tra nhất quán và 11 bài test qua.
+
 ## Còn cần trước khi nộp
 
-1. Điền link hai video sau khi quay. Tên thành viên giữ là Thành viên 1, 2, 3 theo quyết định của nhóm ngày 15/11.
+1. Điền link hai video sau khi quay. Tên và mã số ba thành viên đã điền ngày 26/11 (báo cáo, hai bộ slide, kịch bản, `project.json`).
 2. Quay hai video, trình bày đầu ra thực tế; không hứa một phương pháp nhất định sẽ thất bại.
 3. Xác nhận với giảng viên tỷ trọng mini-project (đề cương 70%, trang nộp 40%).
 4. Log thực nghiệm gốc chưa được kiểm toán lại trong checkout này. Báo cáo đang dùng bảng tổng hợp lịch sử có sẵn.

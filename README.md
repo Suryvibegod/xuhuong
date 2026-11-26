@@ -114,8 +114,8 @@ Decks and report are under `deliverables/`; see `DEMO.md` for launch instruction
 On Windows, `scripts/build_deliverables.ps1` runs the full build, including PDF export
 with Office, followed by the consistency and offline checks.
 Report PDF export requires Word on Windows; `--skip-pdf` builds DOCX and figures only.
-Decks can be exported to PDF with PowerPoint. Members are listed as Thành viên 1, 2 and 3 by the
-group's choice; the two video links remain placeholders until the videos are recorded.
+Decks can be exported to PDF with PowerPoint. The three members' names were filled in on
+2026-11-26; the two video links remain placeholders until the videos are recorded.
 
 ## Setup
 

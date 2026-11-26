@@ -14,7 +14,7 @@ const axis = { catAxisLabelColor: T.dk1, valAxisLabelColor: T.dk1, catAxisLabelF
 pres.addSection({ title: "Mở đầu" });
 let s = add("Mở đầu", "TITLE_DARK");
 s.addText("LLM làm việc với dữ liệu có cấu trúc: từ Text-to-SQL đến agent phân tích dữ liệu", { placeholder: "title" });
-s.addText("Seminar môn Những xu hướng mới trong lĩnh vực công nghệ thông tin (CO5179)\nNhóm Tuấn và những người bạn: Thành viên 1, Thành viên 2, Thành viên 3\nHK261 · Trường Đại học Bách khoa TP.HCM", { placeholder: "body" });
+s.addText("Seminar môn Những xu hướng mới trong lĩnh vực công nghệ thông tin (CO5179)\nNhóm Tuấn và những người bạn: Nguyễn Minh Tuấn (2470574), Nguyễn Huy Hoàng (2570197), Lê Đức Hoàng Nam (2570113)\nHK261 · Trường Đại học Bách khoa TP.HCM", { placeholder: "body" });
 s.addNotes(NOTES[0]);
 
 s = add("Mở đầu");

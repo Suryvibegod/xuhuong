@@ -703,7 +703,7 @@ def build_report_doc(rows, summary_json, docx_path):
     set_run_font(r2, size=12.5, bold=True)
     r3 = p_meta.add_run("Nhóm thực hiện:\t\t\tTuấn và những người bạn\n")
     set_run_font(r3, size=12.5, bold=True)
-    r4 = p_meta.add_run("Thành viên nhóm:\t\t\t1. Thành viên 1\n\t\t\t\t\t2. Thành viên 2\n\t\t\t\t\t3. Thành viên 3")
+    r4 = p_meta.add_run("Thành viên nhóm:\t\t\t1. Nguyễn Minh Tuấn - 2470574\n\t\t\t\t\t2. Nguyễn Huy Hoàng - 2570197\n\t\t\t\t\t3. Lê Đức Hoàng Nam - 2570113")
     set_run_font(r4, size=12.5)
 
     p_footer = doc.add_paragraph()

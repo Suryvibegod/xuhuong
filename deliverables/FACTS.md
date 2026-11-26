@@ -10,7 +10,7 @@ Do not add numbers, citations, model names or claims that are not here. If somet
 ## 1. Identity
 
 - Course: Những xu hướng mới trong lĩnh vực công nghệ thông tin (CO5179), HK261, lớp CH01, Trường Đại học Bách khoa TP.HCM (HCMUT). Lecturer in charge: Thoại Nam. The AI lecture (Lec 5) was given by Lê Thành Sách.
-- Group: "Tuấn và những người bạn". Members are named Thành viên 1, Thành viên 2, Thành viên 3 in every deliverable (the group's decision on 2026-11-15; keep exactly).
+- Group: "Tuấn và những người bạn". Members (given by the group on 2026-11-26, replacing the earlier placeholders): Nguyễn Minh Tuấn (2470574), Nguyễn Huy Hoàng (2570197), Lê Đức Hoàng Nam (2570113).
 - Mini-project title (Vietnamese): **Text-to-SQL với LLM: viết một lần, tự sửa lỗi, hay agent tự khám phá database? Đánh đổi giữa độ chính xác, chi phí và thời gian**
 - Deliverables for the mini-project: report (.docx), source code, slides, video link. Video link placeholder: `[điền link video mini-project]`.
 - Source code: GitHub repository `https://github.com/Suryvibegod/xuhuong` (branch `main`).
