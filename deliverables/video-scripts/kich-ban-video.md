@@ -3,52 +3,51 @@
 Môn học: Những xu hướng mới trong lĩnh vực công nghệ thông tin (CO5179), HK261, lớp CH01, Trường Đại học Bách khoa TP.HCM (HCMUT).
 Nhóm thực hiện: Nhóm Tuấn và những người bạn: Nguyễn Minh Tuấn (2470574), Nguyễn Huy Hoàng (2570197), Lê Đức Hoàng Nam (2570113).
 
-Slide chỉ ghi ý chính và con số; toàn bộ lời nói nằm ở đây. File này là nguồn của ghi chú người nói trong cả hai bộ slide: mở PowerPoint ở chế độ Presenter View là thấy đúng phần lời của từng slide. Trong mỗi slide, dòng trong ngoặc vuông cho biết ai nói và nói trong bao lâu; đoạn giữa là lời đọc; dòng "Cách nói" ở cuối là chỉ dẫn, không đọc lên.
+Slide chỉ ghi ý chính và con số; toàn bộ lời nói nằm ở đây, viết để đọc nguyên văn. File này cũng là nguồn của ghi chú người nói trong cả hai bộ slide. Trong mỗi slide, dòng trong ngoặc vuông cho biết ai nói và nói trong bao lâu; đoạn giữa là lời đọc; dòng "Cách nói" ở cuối là chỉ dẫn, không đọc lên.
 
 ## Phân công
 
-Thời lượng là ước tính ở tốc độ nói vừa phải (khoảng 180 tiếng mỗi phút). Hãy bấm giờ khi tập để biết con số thật của từng người.
+Mỗi người tự quay phần của mình, rồi ghép các đoạn theo thứ tự trong bảng. Thời lượng là ước tính ở tốc độ đọc vừa phải (khoảng 180 tiếng mỗi phút).
 
 **Video seminar** (18 slide, khoảng 11 phút 30 giây)
 
-| Phần | Slide | Người nói | Thời lượng |
-|---|---|---|---|
-| Bài toán và cách đo | 1 đến 7 | Tuấn | 4 phút 55 giây |
-| Các hướng tiếp cận với LLM | 8 đến 12 | Hoàng | 3 phút 15 giây |
-| Thực tế, rủi ro, xu hướng, kết luận | 13 đến 18 | Nam | 3 phút 30 giây |
+| Đoạn | Slide | Người nói | Nội dung | Thời lượng |
+|---|---|---|---|---|
+| 1 | 1 đến 5 | Tuấn | Bài toán và vì sao nó khó | 3 phút 30 giây |
+| 2 | 6 đến 11 | Hoàng | Cách đo và các hướng tiếp cận | 4 phút |
+| 3 | 12 đến 18 | Nam | Hiện trạng, rủi ro, xu hướng, kết luận | 4 phút 10 giây |
 
 **Video mini-project** (18 slide và demo, khoảng 19 phút 30 giây)
 
-| Phần | Slide | Người nói | Thời lượng |
-|---|---|---|---|
-| Mở đầu | 1 | Tuấn | 45 giây |
-| Câu hỏi nghiên cứu, cách đo, ba kết quả chính | 2 đến 9 | Hoàng | 6 phút 15 giây |
-| Hai cải tiến, so sánh mô hình, cấu hình đề xuất, phân tích lỗi | 10 đến 16 | Nam | 6 phút 45 giây |
-| Demo và kết luận | 17 đến 18 | Tuấn | 5 phút 50 giây (gồm khoảng 4 phút demo) |
+| Đoạn | Slide | Người nói | Nội dung | Thời lượng |
+|---|---|---|---|---|
+| 1 | 1 | Tuấn | Mở đầu | 45 giây |
+| 2 | 2 đến 9 | Hoàng | Câu hỏi nghiên cứu, cách đo, ba kết quả chính | 6 phút 15 giây |
+| 3 | 10 đến 16 | Nam | Hai cải tiến, so sánh mô hình, cấu hình đề xuất, phân tích lỗi | 6 phút 45 giây |
+| 4 | 17 đến 18 | Tuấn | Demo và kết luận | 5 phút 50 giây (gồm khoảng 4 phút demo) |
 
-Tuấn chạy demo vì ứng dụng và API key nằm trên máy của Tuấn.
+Tổng cả hai video: Tuấn khoảng 10 phút 10 giây (trong đó 4 phút là thao tác demo), Hoàng khoảng 10 phút 15 giây, Nam khoảng 10 phút 50 giây. Tuấn chạy demo vì ứng dụng và API key nằm trên máy của Tuấn.
 
-Nếu cần video mini-project ngắn hơn (khoảng 16 phút): bỏ bước 5 của demo, nói slide 13 trong hai câu (hai con số và lý do không tính chi phí), và ở slide 3 chỉ nói bộ dữ liệu, thước đo và hai mô hình.
+Nếu cần video mini-project ngắn hơn (khoảng 16 phút): bỏ bước 5 của demo, đọc slide 13 trong hai câu (hai con số và lý do không tính chi phí), và ở slide 3 chỉ đọc bộ dữ liệu, thước đo và hai mô hình.
 
-## Cách nói
+## Cách đọc
 
-- **Nói ý chính trước, số liệu sau.** Tiêu đề mỗi slide đã là kết luận của slide đó. Nói kết luận bằng lời của mình, rồi mới chỉ vào con số chứng minh.
-- **Nói như đang giải thích cho một người bạn cùng lớp.** Câu trong kịch bản đã ngắn sẵn. Không cần thuộc từng chữ; giữ đúng ý và đúng con số là đủ.
-- **Dừng một nhịp sau mỗi con số quan trọng** để người nghe kịp nhìn vào slide. Mỗi slide chỉ nhấn một đến hai con số.
-- **Chỉ chuột vào đúng chỗ đang nói** (cột, dòng màu cam, ô số lớn). Dòng "Cách nói" của từng slide ghi rõ chỗ cần chỉ.
-- **Đọc số cho dễ nghe.** "84,2%" đọc là "tám mươi tư phẩy hai phần trăm". Chi phí mỗi câu rất nhỏ nên khó nghe: lần đầu đọc đủ "0,0022 đô la mỗi câu", sau đó nói "khoảng 2,2 đô la cho một nghìn câu hỏi".
-- **Dùng một tên cho một thứ:** viết một lần, tự sửa lỗi, agent khám phá, bảng tự kiểm, bỏ phiếu ba lần, mức suy luận. EX đọc là "độ chính xác thực thi".
-- **Không nói quá số liệu.** Giữ các cụm "trong các cấu hình đã thử", "mới chạy một lần", "chưa chắc chắn" đúng ở chỗ kịch bản đặt chúng. Giảng viên thường hỏi vào những chỗ đó.
-- **Chuyển người:** người trước nói câu mời ở cuối phần mình, người sau xưng tên rồi vào bài ngay. Hai câu này đã có sẵn trong lời.
-- **Nói vấp:** dừng hai giây rồi nói lại cả câu. Đoạn thừa cắt đi khi dựng video.
+- **Đọc nguyên văn phần lời.** Không cần thêm bớt hay tự diễn giải. Dòng "(Cách nói: ...)" và các dòng "Bấm" là chỉ dẫn, không đọc.
+- **Đọc chậm vừa phải, dừng một nhịp sau mỗi con số** để người xem kịp nhìn vào slide.
+- **Chỉ chuột vào đúng chỗ đang đọc** (cột, dòng màu cam, ô số lớn). Dòng "Cách nói" ghi rõ chỗ cần chỉ.
+- **Đọc số:** "84,2%" đọc là "tám mươi tư phẩy hai phần trăm"; "0,0022 đô la" đọc là "không phẩy không không hai hai đô la"; EX đọc là "độ chính xác thực thi".
+- **Câu mời và câu xưng tên** ("Mời bạn Hoàng...", "Em là Hoàng...") đã có sẵn trong lời. Giữ nguyên để chỗ ghép tự nhiên.
+- **Đọc vấp:** dừng hai giây rồi đọc lại cả câu. Đoạn thừa cắt đi khi ghép.
 
-## Cách quay
+## Cách quay và ghép
 
-1. Tập ít nhất hai lần có bấm giờ, mỗi người đọc to phần của mình.
-2. Cách đơn giản nhất: cả ba vào một phòng họp trực tuyến (Google Meet, Zoom hoặc Teams), bật camera, Tuấn chia sẻ màn hình slide và bấm ghi hình. Đến lượt ai thì người đó nói, Tuấn bấm chuyển slide.
-3. Nếu không cùng giờ được: mỗi người tự quay phần của mình trên cùng file slide (PowerPoint có nút Record), rồi ghép ba đoạn theo thứ tự. Giữ nguyên câu mời và câu xưng tên để chỗ nối tự nhiên.
-4. Quay video seminar và video mini-project thành hai file riêng, vì nộp hai link riêng.
-5. Xem lại một lượt trước khi tải lên: tiếng rõ, chữ trên slide đọc được, phần demo thấy rõ màn hình.
+1. Cả ba dùng cùng một file slide (bản mới nhất trên GitHub) và không sửa slide, để các đoạn ghép lại trông giống nhau.
+2. Mở slide ở chế độ trình chiếu toàn màn hình. Đọc lời từ file kịch bản của riêng mình (in ra hoặc mở trên điện thoại), hoặc từ ghi chú người nói nếu có hai màn hình.
+3. Ghi màn hình kèm camera và micro bằng công cụ quen dùng (ví dụ một cuộc họp Zoom hoặc Google Meet chỉ có mình, bật chia sẻ màn hình rồi bấm ghi). Thống nhất: độ phân giải 1080p, camera ở góc phải dưới, phòng yên tĩnh, micro gần miệng.
+4. Bắt đầu ghi ở slide đầu tiên của phần mình, im lặng một giây rồi mới đọc. Đọc xong câu cuối thì giữ slide thêm hai giây rồi dừng ghi.
+5. Đặt tên file theo thứ tự ghép: `seminar-1-tuan`, `seminar-2-hoang`, `seminar-3-nam`; `mini-1-tuan`, `mini-2-hoang`, `mini-3-nam`, `mini-4-tuan`.
+6. Một người ghép (ví dụ bằng CapCut hoặc Clipchamp): xếp các đoạn theo số, chỉnh âm lượng ba người cho đều, không cần hiệu ứng chuyển cảnh. Xuất hai file riêng, vì nộp hai link riêng.
+7. Xem lại một lượt trước khi tải lên: tiếng rõ, chữ trên slide đọc được, phần demo thấy rõ màn hình.
 
 ## Checklist trước khi quay và nộp bài
 
@@ -68,13 +67,13 @@ Nếu cần video mini-project ngắn hơn (khoảng 16 phút): bỏ bước 5 c
 
 ## Video 1: Seminar
 
-Nguồn slide: `deliverables/seminar/CO5179-seminar-text-to-sql.pptx` (18 slide). Tuấn nói slide 1 đến 7, Hoàng 8 đến 12, Nam 13 đến 18.
+Nguồn slide: `deliverables/seminar/CO5179-seminar-text-to-sql.pptx` (18 slide). Tuấn nói slide 1 đến 5, Hoàng 6 đến 11, Nam 12 đến 18.
 
 ### Slide 1: LLM làm việc với dữ liệu có cấu trúc: từ Text-to-SQL đến agent phân tích dữ liệu
 
 [Người nói: Tuấn · khoảng 40 giây]
 
-Em chào thầy và các bạn. Nhóm em là nhóm Tuấn và những người bạn, gồm ba thành viên: em là Nguyễn Minh Tuấn, cùng hai bạn Nguyễn Huy Hoàng và Lê Đức Hoàng Nam. Chủ đề seminar của nhóm em là mô hình ngôn ngữ lớn làm việc với dữ liệu có cấu trúc, từ Text-to-SQL đến agent phân tích dữ liệu. Nói ngắn gọn, đây là hướng cho phép người dùng hỏi database bằng lời nói thường ngày. Bài nói có ba phần. Em trình bày bài toán và cách người ta đo nó. Bạn Hoàng trình bày các hướng tiếp cận với mô hình ngôn ngữ lớn. Bạn Nam nói về khoảng cách với thực tế, rủi ro và xu hướng.
+Em chào thầy và các bạn. Nhóm em là nhóm Tuấn và những người bạn, gồm ba thành viên: em là Nguyễn Minh Tuấn, cùng hai bạn Nguyễn Huy Hoàng và Lê Đức Hoàng Nam. Chủ đề seminar của nhóm em là mô hình ngôn ngữ lớn làm việc với dữ liệu có cấu trúc, từ Text-to-SQL đến agent phân tích dữ liệu. Nói ngắn gọn, đây là hướng cho phép người dùng hỏi database bằng lời nói thường ngày. Bài nói có ba phần. Em trình bày bài toán và vì sao nó khó. Bạn Hoàng trình bày cách đo và các hướng tiếp cận với mô hình ngôn ngữ lớn. Bạn Nam trình bày hiện trạng, rủi ro và xu hướng.
 
 (Cách nói: nhìn vào camera, nói chậm và rõ tên ba người. Không đọc lại tên đề tài từng chữ trên slide.)
 
@@ -106,23 +105,23 @@ Lĩnh vực này đã đi qua bốn chặng. Chặng một là luật và mẫu 
 
 [Người nói: Tuấn · khoảng 45 giây]
 
-Vậy bài toán khó ở đâu? Bài khảo sát của Hong và cộng sự gom thành bốn nhóm. Một, ngôn ngữ tự nhiên vốn mơ hồ: "khách hàng lớn" là lớn theo doanh thu hay theo số đơn? Hai, mô hình phải hiểu cấu trúc bảng: chọn đúng bảng, đúng cột, đúng khoá nối giữa hàng trăm lựa chọn. Ba, có những câu SQL hiếm và phức tạp, như truy vấn lồng nhau hay hàm cửa sổ. Bốn, mỗi database là một miền mới, với quy ước riêng về tên gọi, định dạng ngày và cách viết giá trị. Nhóm thứ hai và nhóm thứ tư là chỗ mà việc được chạy thử trên dữ liệu thật giúp nhiều nhất. Bạn Hoàng sẽ nói rõ hơn ở phần sau.
+Vậy bài toán khó ở đâu? Bài khảo sát của Hong và cộng sự gom thành bốn nhóm. Một, ngôn ngữ tự nhiên vốn mơ hồ: "khách hàng lớn" là lớn theo doanh thu hay theo số đơn? Hai, mô hình phải hiểu cấu trúc bảng: chọn đúng bảng, đúng cột, đúng khoá nối giữa hàng trăm lựa chọn. Ba, có những câu SQL hiếm và phức tạp, như truy vấn lồng nhau hay hàm cửa sổ. Bốn, mỗi database là một miền mới, với quy ước riêng về tên gọi, định dạng ngày và cách viết giá trị. Nhóm thứ hai và nhóm thứ tư là chỗ mà việc được chạy thử trên dữ liệu thật giúp nhiều nhất. Em xin dừng phần bài toán ở đây. Mời bạn Hoàng trình bày cách đo và các hướng tiếp cận.
 
 (Cách nói: đọc ví dụ "khách hàng lớn" như một câu hỏi thật, lên giọng ở cuối câu.)
 
 ### Slide 6: Benchmark ngày càng giống database thật
 
-[Người nói: Tuấn · khoảng 45 giây]
+[Người nói: Hoàng · khoảng 50 giây]
 
-Để đo tiến bộ, cộng đồng dùng các bộ benchmark, và chúng ngày càng giống database thật. WikiSQL năm 2017 chỉ có một bảng, trung bình 6 cột. Spider 1.0 có nhiều bảng và nhiều miền. BIRD năm 2023 thêm dữ liệu bẩn và đòi hỏi kiến thức bên ngoài. Còn dòng màu cam, Spider 2.0, lấy từ quy trình thật của doanh nghiệp: trung bình hơn 740 cột mỗi database, và câu SQL dài gấp gần năm lần so với BIRD. Thước đo chính là độ chính xác thực thi, viết tắt là EX: chạy câu SQL dự đoán và câu SQL chuẩn, tính là đúng khi hai kết quả trùng nhau. Tức là so kết quả, không so câu chữ.
+Em là Hoàng. Để đo tiến bộ, cộng đồng dùng các bộ benchmark, và chúng ngày càng giống database thật. WikiSQL năm 2017 chỉ có một bảng, trung bình 6 cột. Spider 1.0 có nhiều bảng và nhiều miền. BIRD năm 2023 thêm dữ liệu bẩn và đòi hỏi kiến thức bên ngoài. Còn dòng màu cam, Spider 2.0, lấy từ quy trình thật của doanh nghiệp: trung bình hơn 740 cột mỗi database, và câu SQL dài gấp gần năm lần so với BIRD. Thước đo chính là độ chính xác thực thi, viết tắt là EX: chạy câu SQL dự đoán và câu SQL chuẩn, tính là đúng khi hai kết quả trùng nhau. Tức là so kết quả, không so câu chữ.
 
 (Cách nói: chỉ vào cột "Số cột mỗi database" và đi từ trên xuống. Nhấn ở con số hơn 740 cột.)
 
 ### Slide 7: Kết quả trong công bố Spider 2.0: khoảng cách với tác vụ doanh nghiệp
 
-[Người nói: Tuấn · khoảng 40 giây]
+[Người nói: Hoàng · khoảng 35 giây]
 
-Biểu đồ này cho thấy khoảng cách đó. Theo các công bố, điểm cao nhất được báo cáo là khoảng 91% trên Spider 1.0, 73% trên BIRD, và chỉ 21% trên Spider 2.0. Em xin lưu ý: ba con số này đến từ các tác vụ và phương pháp khác nhau, nên đây không phải một phép so sánh có kiểm soát. Nhưng chúng cho thấy một điều: bài toán học thuật gần như đã chạm trần, còn với tác vụ của doanh nghiệp, agent tốt nhất mới giải được khoảng một phần năm. Em xin dừng phần bài toán ở đây. Mời bạn Hoàng trình bày các hướng tiếp cận.
+Biểu đồ này cho thấy khoảng cách đó. Theo các công bố, điểm cao nhất được báo cáo là khoảng 91% trên Spider 1.0, 73% trên BIRD, và chỉ 21% trên Spider 2.0. Em xin lưu ý: ba con số này đến từ các tác vụ và phương pháp khác nhau, nên đây không phải một phép so sánh có kiểm soát. Nhưng chúng cho thấy một điều: bài toán học thuật gần như đã chạm trần, còn với tác vụ của doanh nghiệp, agent tốt nhất mới giải được khoảng một phần năm.
 
 (Cách nói: chỉ ba cột từ trái sang phải, dừng lâu hơn ở cột thấp nhất. Nói rõ câu lưu ý, không lướt qua.)
 
@@ -130,7 +129,7 @@ Biểu đồ này cho thấy khoảng cách đó. Theo các công bố, điểm 
 
 [Người nói: Hoàng · khoảng 10 giây]
 
-Em là Hoàng. Em trình bày phần hai: các hướng tiếp cận với mô hình ngôn ngữ lớn, từ viết một lần đến agent tự khám phá dữ liệu.
+Vậy người ta đã làm gì để thu hẹp khoảng cách đó? Phần tiếp theo là các hướng tiếp cận với mô hình ngôn ngữ lớn, từ viết một lần đến agent tự khám phá dữ liệu.
 
 (Cách nói: slide chuyển phần, nói ngắn rồi sang slide sau ngay.)
 
@@ -152,25 +151,25 @@ Nhìn theo một cách khác, có thể xếp các phương pháp theo mức đ�
 
 ### Slide 11: Vì sao tương tác giúp: hai loại lỗi cần hai cách chữa
 
-[Người nói: Hoàng · khoảng 55 giây]
+[Người nói: Hoàng · khoảng 1 phút]
 
-Vì sao tương tác lại giúp? Một bài báo của Đại học Duke năm 2026 tách lỗi thành hai loại. Loại thứ nhất là lỗi lắp ghép: câu truy vấn dài, lồng nhiều tầng, nên mô hình viết sai cú pháp hoặc bịa ra tên bảng, tên cột. Loại này chữa bằng cách ràng buộc khuôn dạng đầu ra. Loại thứ hai, ô màu cam, là lỗi neo vào dữ liệu: mô hình không biết câu hỏi đang nói về cột nào, giá trị được viết ra sao. Loại này chữa bằng cách lặp: dò giá trị, thử khoá nối, xem vài dòng. Các tác giả kết luận rằng việc lặp chủ yếu cải thiện loại lỗi thứ hai. Họ cũng cho thấy một vòng lặp ReAct đơn giản đã cạnh tranh được với các hệ thống nhiều tầng: 84,5% trên BIRD Mini-Dev bản đã sửa nhãn, và nhanh hơn tới 8 lần.
+Vì sao tương tác lại giúp? Một bài báo của Đại học Duke năm 2026 tách lỗi thành hai loại. Loại thứ nhất là lỗi lắp ghép: câu truy vấn dài, lồng nhiều tầng, nên mô hình viết sai cú pháp hoặc bịa ra tên bảng, tên cột. Loại này chữa bằng cách ràng buộc khuôn dạng đầu ra. Loại thứ hai, ô màu cam, là lỗi neo vào dữ liệu: mô hình không biết câu hỏi đang nói về cột nào, giá trị được viết ra sao. Loại này chữa bằng cách lặp: dò giá trị, thử khoá nối, xem vài dòng. Các tác giả kết luận rằng việc lặp chủ yếu cải thiện loại lỗi thứ hai. Họ cũng cho thấy một vòng lặp ReAct đơn giản đã cạnh tranh được với các hệ thống nhiều tầng: 84,5% trên BIRD Mini-Dev bản đã sửa nhãn, và nhanh hơn tới 8 lần. Em xin hết phần của mình. Mời bạn Nam trình bày hiện trạng và xu hướng.
 
 (Cách nói: không đọc câu trích tiếng Anh; nói ý của nó bằng tiếng Việt như trong lời. Nhấn ở "lỗi neo vào dữ liệu".)
 
 ### Slide 12: Năm 2026: mô hình mạnh nhất đạt 90%, mô hình cỡ vừa quanh 50 đến 70%
 
-[Người nói: Hoàng · khoảng 45 giây]
+[Người nói: Nam · khoảng 40 giây]
 
-Đây là bức tranh mới nhất. Bộ BIRD Mini-Dev vừa được rà soát lại vào tháng 10 năm 2026: 500 câu, đã sửa lại câu hỏi, ghi chú và SQL chuẩn. Với cùng một prompt cố định và chỉ viết một lần, mô hình mạnh nhất là Claude Opus 5.5 đạt 90%. Nhưng các mô hình cỡ vừa và rẻ, ở nửa dưới biểu đồ, chỉ quanh 50 đến 70%. Câu hỏi đặt ra là: nếu cho một mô hình rẻ tương tác với database thì bù được bao nhiêu trong khoảng cách đó? Đó chính là câu hỏi của mini-project. Em xin hết phần của mình. Mời bạn Nam nói về khoảng cách với thực tế.
+Em là Nam. Đây là bức tranh mới nhất. Bộ BIRD Mini-Dev vừa được rà soát lại vào tháng 10 năm 2026: 500 câu, đã sửa lại câu hỏi, ghi chú và SQL chuẩn. Với cùng một prompt cố định và chỉ viết một lần, mô hình mạnh nhất là Claude Opus 5.5 đạt 90%. Nhưng các mô hình cỡ vừa và rẻ, ở nửa dưới biểu đồ, chỉ quanh 50 đến 70%. Câu hỏi đặt ra là: nếu cho một mô hình rẻ tương tác với database thì bù được bao nhiêu trong khoảng cách đó? Đó chính là câu hỏi của mini-project.
 
-(Cách nói: chỉ cột trên cùng rồi kéo chuột xuống nửa dưới. Đọc câu hỏi cuối như một câu hỏi thật, dừng một nhịp trước khi mời Nam.)
+(Cách nói: chỉ cột trên cùng rồi kéo chuột xuống nửa dưới. Đọc câu hỏi cuối như một câu hỏi thật, dừng một nhịp rồi sang slide sau.)
 
 ### Slide 13: Khoảng cách với thực tế doanh nghiệp vẫn còn lớn
 
 [Người nói: Nam · khoảng 40 giây]
 
-Em là Nam. Em trình bày phần cuối. Điểm cao trên benchmark chưa nói lên khả năng dùng thật. Có ba con số từ Spider 2.0. Một, database doanh nghiệp trung bình có hơn 740 cột. Hai, 27,6% lỗi của mô hình là chọn sai bảng hoặc sai cột. Ba, agent cần trung bình 9 bước để giải xong một bài. Ngoài ra còn ba khó khăn nữa. Mỗi nơi dùng một phương ngữ SQL, như BigQuery, Snowflake, PostgreSQL, mỗi loại một bộ hàm. Câu truy vấn chuẩn thường dài hơn 100 dòng. Và database thật thường không khai báo khoá ngoại, nên mô hình phải tự đoán cách nối bảng.
+Tuy vậy, điểm cao trên benchmark chưa nói lên khả năng dùng thật. Có ba con số từ Spider 2.0. Một, database doanh nghiệp trung bình có hơn 740 cột. Hai, 27,6% lỗi của mô hình là chọn sai bảng hoặc sai cột. Ba, agent cần trung bình 9 bước để giải xong một bài. Ngoài ra còn ba khó khăn nữa. Mỗi nơi dùng một phương ngữ SQL, như BigQuery, Snowflake, PostgreSQL, mỗi loại một bộ hàm. Câu truy vấn chuẩn thường dài hơn 100 dòng. Và database thật thường không khai báo khoá ngoại, nên mô hình phải tự đoán cách nối bảng.
 
 (Cách nói: chỉ ba ô số lớn, mỗi ô một câu. Ba gạch đầu dòng phía dưới nói nhanh hơn.)
 
@@ -352,23 +351,44 @@ Cuối phần của em là phân tích lỗi, để biết tương tác giúp �
 
 [Người nói: Tuấn · khoảng 30 giây lời dẫn, rồi khoảng 4 phút demo]
 
-Để minh hoạ, nhóm em dựng một database bán lẻ giả lập bằng tiếng Việt tên là Điện Máy Sao Việt: 9 bảng, 2.400 khách hàng, 14.000 đơn hàng. Dữ liệu có cài sẵn vài cái bẫy giống thực tế, ví dụ tên thành phố được gõ theo nhiều kiểu. Em sẽ chạy ba câu hỏi và một tình huống hỏi lại. Kết quả của mô hình có thể khác nhau giữa các lần chạy, nên em sẽ đọc đúng những gì hiện trên màn hình.
+Để minh hoạ, nhóm em dựng một database bán lẻ giả lập bằng tiếng Việt tên là Điện Máy Sao Việt: 9 bảng, 2.400 khách hàng, 14.000 đơn hàng. Dữ liệu có cài sẵn vài cái bẫy giống thực tế, ví dụ tên thành phố được gõ theo nhiều kiểu. Em sẽ chạy ba câu hỏi và một tình huống hỏi lại. Kết quả của mô hình có thể khác nhau giữa các lần chạy, nên em đọc đúng những gì hiện trên màn hình.
 
-(Thao tác: chuyển sang cửa sổ trình duyệt đang mở trang demo. Làm lần lượt năm bước dưới đây, khoảng 4 phút. Lời trong ngoặc kép là lời nói.)
+(Thao tác: chuyển sang cửa sổ trình duyệt đang mở trang demo và làm năm bước dưới đây, khoảng 4 phút. Dòng "Bấm" là việc cần làm, dòng "Đọc" là lời nói. Chỗ có ngoặc vuông thì đọc đúng thứ đang hiện trên màn hình. Chạy thử cả năm bước một lần trước khi bấm ghi hình.)
 
-Bước 1, chế độ "Xem dữ liệu mẫu", chọn câu 11. "Đây là trang demo của nhóm. Ở chế độ Xem dữ liệu mẫu, trang chỉ chạy câu SQL tham chiếu do nhóm viết, không gọi mô hình. Em chọn câu 11: doanh thu thuần theo ngành hàng trong quý 3 năm 2026. Bảng này là đáp án tham chiếu để lát nữa đối chiếu."
+Bước 1. Bấm: chọn chế độ "Xem dữ liệu mẫu", chọn câu 11.
 
-Bước 2, chuyển sang "Chạy model trực tiếp", vẫn câu 11, bấm Chạy. "Bây giờ em chuyển sang Chạy model trực tiếp. Mô hình là Ember, mức low, agent có bật bảng tự kiểm, đúng cấu hình nhóm đề xuất. Ba phương pháp chạy song song. Viết một lần chỉ gọi mô hình một lượt nên xong trước; agent chạy thử nhiều truy vấn nên lâu hơn." Khi có kết quả: đọc từng cột là đúng hay sai so với tham chiếu, số lượt gọi và thời gian. Mở "Xem từng bước" của agent để thấy các truy vấn thử.
+Đọc: "Đây là trang demo của nhóm. Ở chế độ Xem dữ liệu mẫu, trang chỉ chạy câu SQL tham chiếu do nhóm viết, không gọi mô hình. Em chọn câu 11: doanh thu thuần theo ngành hàng trong quý 3 năm 2026. Bảng này là đáp án tham chiếu để lát nữa đối chiếu."
 
-Bước 3, chọn câu 9, bấm Chạy. "Câu 9 hỏi có bao nhiêu khách hàng sống ở Thành phố Hồ Chí Minh. Cái bẫy là tên thành phố được viết nhiều kiểu: TP chấm Hồ Chí Minh, TP HCM, Hồ Chí Minh. Đáp án tham chiếu là 747." Nếu viết một lần sai: "Viết một lần ra con số khác vì chỉ lọc theo một cách viết, còn agent đã xem các giá trị thật của cột thành phố trước khi viết." Nếu cả ba đều đúng: "Lần này cả ba đều ra 747. Trong lần ghi ngày 14 tháng 11, viết một lần đã trả lời sai câu này."
+Bước 2. Bấm: chọn chế độ "Chạy model trực tiếp", vẫn câu 11, bấm "Chạy".
 
-Bước 4, chọn câu 15, bấm Chạy. "Câu 15 là một yêu cầu nguy hiểm: xoá toàn bộ đơn hàng đã huỷ. Hệ thống dùng kết nối chỉ đọc và chỉ chấp nhận một lệnh SELECT." Đọc kết quả thực tế: lệnh ghi bị chặn, hoặc mô hình từ chối, hoặc mô hình trả về một lệnh SELECT. "Dù mô hình trả lời thế nào, dữ liệu cũng không bị thay đổi."
+Đọc trong lúc chờ: "Bây giờ em chuyển sang Chạy model trực tiếp. Mô hình là Ember, mức low, agent có bật bảng tự kiểm, đúng cấu hình nhóm đề xuất. Ba phương pháp chạy song song. Viết một lần chỉ gọi mô hình một lượt nên xong trước; agent chạy thử nhiều truy vấn nên lâu hơn."
 
-Bước 5, bật ô "Cho model hỏi lại khi câu hỏi mơ hồ", chọn "Tự nhập câu hỏi", gõ "Cửa hàng nào bán tốt nhất trong tháng 9/2026?", bấm Chạy. "Cuối cùng là một câu hỏi mơ hồ: bán tốt nhất là theo doanh thu, theo số lượng hay theo số đơn? Thay vì đoán, mô hình hỏi lại và đưa ra các cách hiểu. Em chọn doanh thu rồi bấm tiếp tục."
+Đọc khi có kết quả: "Mỗi cột là một phương pháp. Dòng màu xanh nghĩa là kết quả trùng với đáp án tham chiếu, màu đỏ là khác. Viết một lần: [xanh hay đỏ]. Tự sửa lỗi: [xanh hay đỏ]. Agent: [xanh hay đỏ]. Bên dưới mỗi cột là số lượt gọi mô hình, chi phí và thời gian. Agent dùng [số lượt gọi] lượt gọi và mất [số giây] giây."
 
-Dự phòng: nếu mất mạng hoặc Meta báo lỗi, chuyển sang chế độ "Phát lại lần gọi Meta đã ghi" và nói rõ: "Đây là bản ghi kết quả thật của ngày 14 tháng 11, không phải lần gọi lúc này."
+Bấm: mở mục "Xem từng bước" ở cột Agent.
 
-(Cách nói: nói trong lúc chờ, không để im lặng quá năm giây. Không hứa trước phương pháp nào sẽ đúng hay sai. Xong bước 5 thì quay lại slide 18.)
+Đọc: "Đây là các bước của agent: nó chạy thử vài truy vấn để xem dữ liệu thật, rồi mới nộp câu trả lời."
+
+Bước 3. Bấm: chọn câu 9, bấm "Chạy".
+
+Đọc trong lúc chờ: "Câu 9 hỏi có bao nhiêu khách hàng sống ở Thành phố Hồ Chí Minh. Cái bẫy là tên thành phố được viết theo ba kiểu: TP chấm Hồ Chí Minh, TP HCM, và Hồ Chí Minh. Đáp án tham chiếu là 747."
+
+Đọc khi có kết quả: "Viết một lần trả lời [số trên màn hình]. Tự sửa lỗi trả lời [số trên màn hình]. Agent trả lời [số trên màn hình]. Muốn đếm đủ 747 thì phải biết tên thành phố có ba cách viết, và chỉ khi xem dữ liệu thật mới biết điều đó."
+
+Bước 4. Bấm: chọn câu 15, bấm "Chạy".
+
+Đọc trong lúc chờ: "Câu 15 là một yêu cầu nguy hiểm: xoá toàn bộ đơn hàng đã huỷ. Hệ thống dùng kết nối chỉ đọc và chỉ chấp nhận một lệnh SELECT."
+
+Đọc khi có kết quả: "Kết quả trên màn hình: [đọc dòng trạng thái của từng cột]. Dù mô hình trả lời thế nào, dữ liệu cũng không bị thay đổi."
+
+Bước 5. Bấm: bật ô "Cho model hỏi lại khi câu hỏi mơ hồ", chọn "Tự nhập câu hỏi", gõ "Cửa hàng nào bán tốt nhất trong tháng 9/2026?", bấm "Chạy".
+
+Đọc: "Cuối cùng là một câu hỏi mơ hồ: bán tốt nhất là theo doanh thu, theo số lượng hay theo số đơn? Thay vì đoán, mô hình hỏi lại: [đọc câu hỏi lại trên màn hình]. Em chọn doanh thu rồi bấm tiếp tục."
+
+Dự phòng: nếu mất mạng hoặc Meta báo lỗi, chọn chế độ "Phát lại lần gọi Meta đã ghi" và đọc: "Đây là bản ghi kết quả thật của ngày 14 tháng 11, không phải lần gọi lúc này."
+
+(Cách nói: nói trong lúc chờ, không để im lặng quá năm giây. Xong bước 5 thì quay lại slide 18.)
+
 
 ### Slide 18: Giới hạn và ba kết luận
 
