@@ -26,7 +26,7 @@ Hướng chung: đo lợi ích và chi phí của tương tác với database; �
 
 - 26/11 (tối): rút gọn chữ trên hai bộ slide theo yêu cầu của nhóm: mỗi slide chỉ còn ý chính và con số (bảng, ô số lớn, gạch đầu dòng ngắn), cỡ chữ lớn hơn; toàn bộ lời nói nằm trong ghi chú người nói. Tiêu đề slide trong kịch bản được đồng bộ lại.
 
-- 28-29/11: kịch bản viết để đọc nguyên văn và chia đều cho ba người (mỗi người khoảng 10 phút cho cả hai video; seminar: Tuấn slide 1-5, Hoàng 6-11, Nam 12-18; mini-project: Tuấn 1 và 17-18, Hoàng 2-9, Nam 10-16). Phần demo có dòng "Bấm" và "Đọc" cho từng bước. Mỗi người tự quay phần mình rồi ghép; hướng dẫn quay, đặt tên file và ghép nằm ở đầu kịch bản.
+- 28-29/11: kịch bản viết để đọc nguyên văn và chia đều cho ba người (mỗi người khoảng 10 phút cho cả hai video; seminar: Tuấn slide 1-5, Hoàng 6-11, Nam 12-18; mini-project, chia lại ngày 29/11 để mỗi người một đoạn liền mạch: Hoàng 1-8, Nam 9-15, Tuấn 16-18 gồm demo). Phần demo có dòng "Bấm" và "Đọc" cho từng bước. Mỗi người tự quay phần mình rồi ghép; hướng dẫn quay, đặt tên file và ghép nằm ở đầu kịch bản.
 
 ## Còn cần trước khi nộp
 

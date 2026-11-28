@@ -7,7 +7,7 @@ Slide chỉ ghi ý chính và con số; toàn bộ lời nói nằm ở đây, v
 
 ## Phân công
 
-Mỗi người tự quay phần của mình, rồi ghép các đoạn theo thứ tự trong bảng. Thời lượng là ước tính ở tốc độ đọc vừa phải (khoảng 180 tiếng mỗi phút).
+Mỗi video chỉ có ba đoạn: mỗi người quay một đoạn liền mạch, rồi nối ba đoạn theo thứ tự trong bảng. Thời lượng là ước tính ở tốc độ đọc vừa phải (khoảng 180 tiếng mỗi phút).
 
 **Video seminar** (18 slide, khoảng 11 phút 30 giây)
 
@@ -21,12 +21,11 @@ Mỗi người tự quay phần của mình, rồi ghép các đoạn theo thứ
 
 | Đoạn | Slide | Người nói | Nội dung | Thời lượng |
 |---|---|---|---|---|
-| 1 | 1 | Tuấn | Mở đầu | 45 giây |
-| 2 | 2 đến 9 | Hoàng | Câu hỏi nghiên cứu, cách đo, ba kết quả chính | 6 phút 15 giây |
-| 3 | 10 đến 16 | Nam | Hai cải tiến, so sánh mô hình, cấu hình đề xuất, phân tích lỗi | 6 phút 45 giây |
-| 4 | 17 đến 18 | Tuấn | Demo và kết luận | 5 phút 50 giây (gồm khoảng 4 phút demo) |
+| 1 | 1 đến 8 | Hoàng | Mở đầu, câu hỏi nghiên cứu, cách đo, hai kết quả đầu tiên | 6 phút 15 giây |
+| 2 | 9 đến 15 | Nam | Tự sửa lỗi, hai cải tiến, so sánh mô hình, cấu hình đề xuất | 6 phút 40 giây |
+| 3 | 16 đến 18 | Tuấn | Phân tích lỗi, demo, kết luận | 6 phút 40 giây (gồm khoảng 4 phút demo) |
 
-Tổng cả hai video: Tuấn khoảng 10 phút 10 giây (trong đó 4 phút là thao tác demo), Hoàng khoảng 10 phút 15 giây, Nam khoảng 10 phút 50 giây. Tuấn chạy demo vì ứng dụng và API key nằm trên máy của Tuấn.
+Tổng cả hai video: Tuấn khoảng 10 phút 10 giây (trong đó 4 phút là thao tác demo), Hoàng khoảng 10 phút 20 giây, Nam khoảng 10 phút 50 giây. Tuấn nói đoạn cuối của video mini-project vì demo chạy trên máy của Tuấn.
 
 Nếu cần video mini-project ngắn hơn (khoảng 16 phút): bỏ bước 5 của demo, đọc slide 13 trong hai câu (hai con số và lý do không tính chi phí), và ở slide 3 chỉ đọc bộ dữ liệu, thước đo và hai mô hình.
 
@@ -45,8 +44,8 @@ Nếu cần video mini-project ngắn hơn (khoảng 16 phút): bỏ bước 5 c
 2. Mở slide ở chế độ trình chiếu toàn màn hình. Đọc lời từ file kịch bản của riêng mình (in ra hoặc mở trên điện thoại), hoặc từ ghi chú người nói nếu có hai màn hình.
 3. Ghi màn hình kèm camera và micro bằng công cụ quen dùng (ví dụ một cuộc họp Zoom hoặc Google Meet chỉ có mình, bật chia sẻ màn hình rồi bấm ghi). Thống nhất: độ phân giải 1080p, camera ở góc phải dưới, phòng yên tĩnh, micro gần miệng.
 4. Bắt đầu ghi ở slide đầu tiên của phần mình, im lặng một giây rồi mới đọc. Đọc xong câu cuối thì giữ slide thêm hai giây rồi dừng ghi.
-5. Đặt tên file theo thứ tự ghép: `seminar-1-tuan`, `seminar-2-hoang`, `seminar-3-nam`; `mini-1-tuan`, `mini-2-hoang`, `mini-3-nam`, `mini-4-tuan`.
-6. Một người ghép (ví dụ bằng CapCut hoặc Clipchamp): xếp các đoạn theo số, chỉnh âm lượng ba người cho đều, không cần hiệu ứng chuyển cảnh. Xuất hai file riêng, vì nộp hai link riêng.
+5. Đặt tên file theo thứ tự ghép: `seminar-1-tuan`, `seminar-2-hoang`, `seminar-3-nam`; `mini-1-hoang`, `mini-2-nam`, `mini-3-tuan`.
+6. Một người ghép (ví dụ bằng CapCut hoặc Clipchamp): nối ba đoạn của mỗi video theo số, không phải cắt xen kẽ; chỉnh âm lượng ba người cho đều, không cần hiệu ứng chuyển cảnh. Xuất hai file riêng, vì nộp hai link riêng.
 7. Xem lại một lượt trước khi tải lên: tiếng rõ, chữ trên slide đọc được, phần demo thấy rõ màn hình.
 
 ## Checklist trước khi quay và nộp bài
@@ -217,21 +216,21 @@ Ba điều nhóm em muốn thầy và các bạn mang về. Một, độ khó n�
 
 ## Video 2: Mini-project
 
-Nguồn slide: `deliverables/miniproject-slides/CO5179-miniproject-slides.pptx` (18 slide). Tuấn nói slide 1, Hoàng 2 đến 9, Nam 10 đến 16, Tuấn chạy demo ở slide 17 và kết luận ở slide 18.
+Nguồn slide: `deliverables/miniproject-slides/CO5179-miniproject-slides.pptx` (18 slide). Hoàng nói slide 1 đến 8, Nam 9 đến 15, Tuấn 16 đến 18 (gồm demo ở slide 17).
 
 ### Slide 1: Text-to-SQL với LLM: viết một lần, tự sửa lỗi, hay agent tự khám phá database?
 
-[Người nói: Tuấn · khoảng 45 giây]
+[Người nói: Hoàng · khoảng 50 giây]
 
-Em chào thầy và các bạn. Nhóm em là nhóm Tuấn và những người bạn. Em là Nguyễn Minh Tuấn, cùng hai bạn Nguyễn Huy Hoàng và Lê Đức Hoàng Nam. Đề tài mini-project của nhóm em là Text-to-SQL với mô hình ngôn ngữ lớn: nên để mô hình viết một lần, cho nó tự sửa lỗi, hay cho một agent tự khám phá database? Nhóm em đo sự đánh đổi giữa độ chính xác, chi phí và thời gian trên 500 câu hỏi của bộ BIRD Mini-Dev. Bài trình bày gồm ba phần. Bạn Hoàng trình bày câu hỏi nghiên cứu, cách đo và các kết quả chính. Bạn Nam trình bày hai cải tiến, so sánh mô hình và cấu hình nhóm đề xuất. Cuối cùng em chạy demo và kết luận.
+Em chào thầy và các bạn. Nhóm em là nhóm Tuấn và những người bạn. Em là Nguyễn Huy Hoàng, cùng hai bạn Nguyễn Minh Tuấn và Lê Đức Hoàng Nam. Đề tài mini-project của nhóm em là Text-to-SQL với mô hình ngôn ngữ lớn: nên để mô hình viết một lần, cho nó tự sửa lỗi, hay cho một agent tự khám phá database? Nhóm em đo sự đánh đổi giữa độ chính xác, chi phí và thời gian trên 500 câu hỏi của bộ BIRD Mini-Dev. Bài trình bày gồm ba phần. Em trình bày câu hỏi nghiên cứu, cách đo và hai kết quả đầu tiên. Bạn Nam trình bày tự sửa lỗi, hai cải tiến, so sánh mô hình và cấu hình nhóm đề xuất. Cuối cùng bạn Tuấn phân tích lỗi, chạy demo và kết luận.
 
-(Cách nói: nhìn vào camera. Đọc tên đề tài như một câu hỏi, lên giọng ở "hay cho một agent tự khám phá database".)
+(Cách nói: nhìn vào camera, nói rõ tên ba người. Đọc tên đề tài như một câu hỏi, lên giọng ở "hay cho một agent tự khám phá database".)
 
 ### Slide 2: Câu hỏi: tương tác với database được gì, tốn thêm gì?
 
 [Người nói: Hoàng · khoảng 50 giây]
 
-Em là Hoàng, em xin trình bày câu hỏi nghiên cứu. Vấn đề thực tế là thế này: dữ liệu doanh nghiệp nằm trong database, nhưng phần lớn người cần dữ liệu không viết được SQL. Mô hình ngôn ngữ lớn có thể làm lớp phiên dịch. Rủi ro lớn nhất là câu SQL sai nhưng vẫn chạy và vẫn ra số. Vì vậy nhóm em hỏi hai điều. Một, nếu cho mô hình tương tác với database, tức là chạy thử, sửa lỗi, tự khám phá, thì độ chính xác tăng bao nhiêu? Hai, đổi lại phải tốn thêm bao nhiêu tiền và bao nhiêu thời gian cho mỗi câu hỏi? Từ số đo, nhóm chọn ra mô hình, phương pháp và mức suy luận cân bằng nhất. Hướng này bám theo bài giảng của thầy Sách: đi từ một mô hình đơn lẻ sang hệ thống có gọi công cụ và có tính agent.
+Trước hết là câu hỏi nghiên cứu. Vấn đề thực tế là thế này: dữ liệu doanh nghiệp nằm trong database, nhưng phần lớn người cần dữ liệu không viết được SQL. Mô hình ngôn ngữ lớn có thể làm lớp phiên dịch. Rủi ro lớn nhất là câu SQL sai nhưng vẫn chạy và vẫn ra số. Vì vậy nhóm em hỏi hai điều. Một, nếu cho mô hình tương tác với database, tức là chạy thử, sửa lỗi, tự khám phá, thì độ chính xác tăng bao nhiêu? Hai, đổi lại phải tốn thêm bao nhiêu tiền và bao nhiêu thời gian cho mỗi câu hỏi? Từ số đo, nhóm chọn ra mô hình, phương pháp và mức suy luận cân bằng nhất. Hướng này bám theo bài giảng của thầy Sách: đi từ một mô hình đơn lẻ sang hệ thống có gọi công cụ và có tính agent.
 
 (Cách nói: giơ ngón tay đếm "một", "hai" khi nêu hai câu hỏi. Chỉ ô màu cam khi nói về việc chọn cấu hình.)
 
@@ -277,25 +276,25 @@ Kết quả đầu tiên, và cũng là kết quả quan trọng nhất: mức t
 
 ### Slide 8: Mức suy luận là đòn bẩy yếu, nhưng làm tăng chi phí
 
-[Người nói: Hoàng · khoảng 40 giây]
+[Người nói: Hoàng · khoảng 45 giây]
 
-Ngược lại, tăng mức suy luận là đòn bẩy yếu hơn nhiều. Với viết một lần, đi từ low lên high, Spark chỉ thêm 2,2 điểm, Ember thêm 4,2 điểm. Còn với agent của Ember, là dòng màu cam: medium đạt 80,7%, high 80,8%, max 79,8%. Tức là chưa thấy cải thiện, trong khi chi phí mỗi câu tăng từ 0,0024 lên 0,0039 đô la, tức tăng 63%. Kết quả này khớp với một ý trong bài giảng: cho mô hình nghĩ lâu hơn không bù được việc nó không được nhìn vào dữ liệu.
+Ngược lại, tăng mức suy luận là đòn bẩy yếu hơn nhiều. Với viết một lần, đi từ low lên high, Spark chỉ thêm 2,2 điểm, Ember thêm 4,2 điểm. Còn với agent của Ember, là dòng màu cam: medium đạt 80,7%, high 80,8%, max 79,8%. Tức là chưa thấy cải thiện, trong khi chi phí mỗi câu tăng từ 0,0024 lên 0,0039 đô la, tức tăng 63%. Kết quả này khớp với một ý trong bài giảng: cho mô hình nghĩ lâu hơn không bù được việc nó không được nhìn vào dữ liệu. Em xin hết phần của mình. Mời bạn Nam trình bày tiếp.
 
 (Cách nói: không đọc cả bảng. Chỉ dòng màu cam và đọc ba con số EX. Nói "chưa thấy cải thiện", không nói "không có tác dụng", vì high và max mới chạy một lần.)
 
 ### Slide 9: Tự sửa lỗi: +4,4 điểm, gần như không tốn thêm
 
-[Người nói: Hoàng · khoảng 50 giây]
+[Người nói: Nam · khoảng 45 giây]
 
-Về cơ chế tự sửa lỗi. Trong ba lượt chạy của Ember, câu trả lời đầu tiên đúng 66,7%; sau khi sửa, con số là 71,1%, tức thêm 4,4 điểm. Trung bình mỗi lượt có 26 câu bị lỗi khi chạy hoặc ra kết quả rỗng, và mô hình sửa đúng được 22 câu. Ở Spark, với một lượt chạy, sửa đúng 17 trên 23 câu. Điểm hay của cách này là gần như không tốn thêm: trung bình chỉ 1,05 lượt gọi mỗi câu, chi phí vẫn khoảng 0,0009 đô la và thời gian 4,7 giây. Em xin hết phần của mình. Mời bạn Nam trình bày tiếp về bảng tự kiểm.
+Em là Nam. Em trình bày tiếp về cơ chế tự sửa lỗi. Trong ba lượt chạy của Ember, câu trả lời đầu tiên đúng 66,7%; sau khi sửa, con số là 71,1%, tức thêm 4,4 điểm. Trung bình mỗi lượt có 26 câu bị lỗi khi chạy hoặc ra kết quả rỗng, và mô hình sửa đúng được 22 câu. Ở Spark, với một lượt chạy, sửa đúng 17 trên 23 câu. Điểm hay của cách này là gần như không tốn thêm: trung bình chỉ 1,05 lượt gọi mỗi câu, chi phí vẫn khoảng 0,0009 đô la và thời gian 4,7 giây.
 
-(Cách nói: chỉ ba ô số lớn theo thứ tự. Ô màu cam nói ý "gần như không tốn thêm". Dừng một nhịp trước khi mời Nam.)
+(Cách nói: chỉ ba ô số lớn theo thứ tự. Ô màu cam nói ý "gần như không tốn thêm".)
 
 ### Slide 10: Bảng tự kiểm: +3 điểm trên Mini-Dev, không giúp ở bộ độc lập
 
-[Người nói: Nam · khoảng 1 phút 40 giây]
+[Người nói: Nam · khoảng 1 phút 35 giây]
 
-Em là Nam. Em trình bày tiếp về bảng tự kiểm, và đây là chỗ nhóm em phải nói thận trọng nhất. Ở ô bên trái, trên 500 câu Mini-Dev: thêm bảng tự kiểm, Ember tăng từ 80,7% lên 83,7% ở mức medium. Để so sánh ở cùng mức low, nhóm chạy lại: agent không có bảng đạt 79,4%, có bảng đạt 82,0% và 82,4%. Tức là bảng tự kiểm thêm khoảng 2,8 điểm. Nhưng bảng này được viết sau khi xem lỗi trên chính 500 câu đó. Vì vậy nhóm kiểm tra trên một bộ độc lập, là ô màu cam: 579 câu của tập BIRD dev mà nhóm chưa từng dùng, mỗi cấu hình chạy hai lần. Ở đó bảng tự kiểm không giúp: chênh lệch là âm 0,7 điểm. Agent chỉ hơn viết một lần khoảng 2 điểm, và khoảng tin cậy còn chạm số không, nên chưa chắc chắn. Một phần lý do là chất lượng nhãn. Nhóm cho một mô hình khác chấm mù 100 câu SQL chuẩn của mỗi bộ: khoảng 30% đáp án chuẩn của bộ độc lập bị đánh giá là sai, so với 1% ở Mini-Dev. Lỗi hay gặp nhất là đếm số dòng sau phép nối thay vì đếm số bệnh nhân. Kết luận của nhóm: lợi ích của tương tác rõ trên Mini-Dev và nhỏ hơn nhiều trên câu hỏi mới; còn lợi ích của bảng tự kiểm mới chỉ thấy trên bộ câu hỏi đã dùng để viết ra nó.
+Tiếp theo là bảng tự kiểm, và đây là chỗ nhóm em phải nói thận trọng nhất. Ở ô bên trái, trên 500 câu Mini-Dev: thêm bảng tự kiểm, Ember tăng từ 80,7% lên 83,7% ở mức medium. Để so sánh ở cùng mức low, nhóm chạy lại: agent không có bảng đạt 79,4%, có bảng đạt 82,0% và 82,4%. Tức là bảng tự kiểm thêm khoảng 2,8 điểm. Nhưng bảng này được viết sau khi xem lỗi trên chính 500 câu đó. Vì vậy nhóm kiểm tra trên một bộ độc lập, là ô màu cam: 579 câu của tập BIRD dev mà nhóm chưa từng dùng, mỗi cấu hình chạy hai lần. Ở đó bảng tự kiểm không giúp: chênh lệch là âm 0,7 điểm. Agent chỉ hơn viết một lần khoảng 2 điểm, và khoảng tin cậy còn chạm số không, nên chưa chắc chắn. Một phần lý do là chất lượng nhãn. Nhóm cho một mô hình khác chấm mù 100 câu SQL chuẩn của mỗi bộ: khoảng 30% đáp án chuẩn của bộ độc lập bị đánh giá là sai, so với 1% ở Mini-Dev. Lỗi hay gặp nhất là đếm số dòng sau phép nối thay vì đếm số bệnh nhân. Kết luận của nhóm: lợi ích của tương tác rõ trên Mini-Dev và nhỏ hơn nhiều trên câu hỏi mới; còn lợi ích của bảng tự kiểm mới chỉ thấy trên bộ câu hỏi đã dùng để viết ra nó.
 
 (Cách nói: slide dài nhất và dễ bị hỏi nhất, nói chậm. Nửa đầu chỉ ô trái, từ câu "Nhưng bảng này..." chuyển sang ô màu cam. Nói thẳng kết quả không như mong đợi, không né.)
 
@@ -333,17 +332,17 @@ Nhóm cũng thử thêm một mô hình ngoài Meta là Gemini 3.8 Flash ở m�
 
 ### Slide 15: Cấu hình đề xuất: Ember 1.0, agent + bảng tự kiểm, mức low
 
-[Người nói: Nam · khoảng 1 phút 10 giây]
+[Người nói: Nam · khoảng 1 phút 15 giây]
 
-Từ các kết quả trên, cấu hình nhóm đề xuất là Muse Ember 1.0, agent kèm bảng tự kiểm, mức suy luận low. Trên Mini-Dev, cấu hình này đạt 84,2% với hai lượt chạy đầu. Hai lượt chạy lại ngày 14 và 16 tháng 11 đạt 82,0% và 82,4%, nên trung bình bốn lượt khoảng 83,2%. Chi phí ước tính là 0,0022 đô la mỗi câu, tức khoảng 2,2 đô la cho một nghìn câu hỏi. Thời gian khoảng 16 giây mỗi câu. Trong các cấu hình đã đo, không có cấu hình nào vừa chính xác hơn vừa rẻ hơn. Nếu cần rẻ và nhanh, phương án thay thế là Ember tự sửa lỗi: 71,1%, khoảng 0,9 đô la cho một nghìn câu, và 4,7 giây mỗi câu. Nhóm giữ bảng tự kiểm vì nó cho kết quả tốt nhất trên Mini-Dev và không kém hơn trên bộ độc lập. Nhưng phần lợi ích lặp lại được là của agent, không phải của bảng tự kiểm.
+Từ các kết quả trên, cấu hình nhóm đề xuất là Muse Ember 1.0, agent kèm bảng tự kiểm, mức suy luận low. Trên Mini-Dev, cấu hình này đạt 84,2% với hai lượt chạy đầu. Hai lượt chạy lại ngày 14 và 16 tháng 11 đạt 82,0% và 82,4%, nên trung bình bốn lượt khoảng 83,2%. Chi phí ước tính là 0,0022 đô la mỗi câu, tức khoảng 2,2 đô la cho một nghìn câu hỏi. Thời gian khoảng 16 giây mỗi câu. Trong các cấu hình đã đo, không có cấu hình nào vừa chính xác hơn vừa rẻ hơn. Nếu cần rẻ và nhanh, phương án thay thế là Ember tự sửa lỗi: 71,1%, khoảng 0,9 đô la cho một nghìn câu, và 4,7 giây mỗi câu. Nhóm giữ bảng tự kiểm vì nó cho kết quả tốt nhất trên Mini-Dev và không kém hơn trên bộ độc lập. Nhưng phần lợi ích lặp lại được là của agent, không phải của bảng tự kiểm. Em xin hết phần của mình. Mời bạn Tuấn trình bày phân tích lỗi và chạy demo.
 
 (Cách nói: slide trả lời câu hỏi nghiên cứu, nói chắc giọng. Chỉ ba ô số lớn: độ chính xác, chi phí, thời gian. Hai câu cuối nói chậm.)
 
 ### Slide 16: Phân tích lỗi: lỗi khi chạy gần hết, lỗi logic còn 75/97 câu
 
-[Người nói: Nam · khoảng 50 giây]
+[Người nói: Tuấn · khoảng 50 giây]
 
-Cuối phần của em là phân tích lỗi, để biết tương tác giúp ở đâu. Nhóm so một lượt viết một lần với một lượt agent, cùng mô hình Ember. Số câu sai giảm từ 177 xuống 97. Nhóm lỗi lộ ra khi chạy, gồm lỗi thực thi, kết quả rỗng và quá thời gian, giảm từ 29 câu xuống còn 4 câu. Lỗi logic giảm từ 116 xuống 75 câu. Nhưng xin thầy và các bạn để ý: trong 97 câu agent còn sai, có 75 câu là lỗi logic hoặc hiểu sai câu hỏi. Tức là tương tác chữa tốt loại lỗi lộ ra khi chạy, còn hiểu đúng ý người hỏi vẫn là phần khó nhất. Em xin hết phần của mình. Mời bạn Tuấn chạy demo.
+Em là Tuấn. Em trình bày phân tích lỗi, để biết tương tác giúp ở đâu. Nhóm so một lượt viết một lần với một lượt agent, cùng mô hình Ember. Số câu sai giảm từ 177 xuống 97. Nhóm lỗi lộ ra khi chạy, gồm lỗi thực thi, kết quả rỗng và quá thời gian, giảm từ 29 câu xuống còn 4 câu. Lỗi logic giảm từ 116 xuống 75 câu. Nhưng xin thầy và các bạn để ý: trong 97 câu agent còn sai, có 75 câu là lỗi logic hoặc hiểu sai câu hỏi. Tức là tương tác chữa tốt loại lỗi lộ ra khi chạy, còn hiểu đúng ý người hỏi vẫn là phần khó nhất. Sau đây em chạy demo.
 
 (Cách nói: đọc bảng theo từng dòng, từ cột Viết một lần sang cột Agent. Nhấn ở dòng màu cam: 116 xuống 75, tức 75 trên 97 câu còn sai.)
 
