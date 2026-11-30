@@ -27,8 +27,8 @@ function createDeck(title, footer) {
   pres.defineSlideMaster({
     title: "TITLE_DARK", background: { color: C.text2 },
     objects: [
-      { placeholder: { options: { name: "title", type: "title", x: MX, y: 1.9, w: W - 2 * MX, h: 2.2, fontSize: 40, bold: true, color: C.background1, valign: "bottom", align: "left", margin: 0 }, text: "" } },
-      { placeholder: { options: { name: "body", type: "body", x: MX, y: 4.35, w: W - 2 * MX, h: 1.9, fontSize: 20, color: C.background2, valign: "top", margin: 0 }, text: "" } },
+      { placeholder: { options: { name: "title", type: "title", x: MX, y: 0.8, w: W - 2 * MX, h: 1.5, fontSize: 40, bold: true, color: C.background1, valign: "bottom", align: "left", margin: 0 }, text: "" } },
+      { placeholder: { options: { name: "body", type: "body", x: MX, y: 2.9, w: W - 2 * MX, h: 1.9, fontSize: 20, color: C.background2, valign: "top", align: "center", margin: 0 }, text: "" } },
     ],
   });
   pres.defineSlideMaster({

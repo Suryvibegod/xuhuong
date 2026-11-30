@@ -135,13 +135,8 @@ const bodyCell = (t, o = {}) => ({ text: t, options: { color: C.text1, align: "c
 pres.addSection({ title: "Mở đầu" });
 let s = add("Mở đầu", "TITLE_DARK");
 s.addText("Text-to-SQL với LLM: viết một lần, tự sửa lỗi, hay agent tự khám phá database?", { placeholder: "title" });
-s.addText(
-  "Đánh đổi giữa độ chính xác, chi phí và thời gian\n" +
-  "Báo cáo mini-project môn Những xu hướng mới trong lĩnh vực công nghệ thông tin (CO5179)\n" +
-  "Nhóm Tuấn và những người bạn: Nguyễn Minh Tuấn (2470574), Nguyễn Huy Hoàng (2570197), Lê Đức Hoàng Nam (2570113)\n" +
-  "HK261 · Trường Đại học Bách khoa TP.HCM (HCMUT)",
-  { placeholder: "body" }
-);
+s.addText("Nhóm Tuấn và những người bạn:\nNguyễn Minh Tuấn (2470574)\nNguyễn Huy Hoàng (2570197)\nLê Đức Hoàng Nam (2570113)", { placeholder: "body", align: "center" });
+s.addText("HK261 · Trường Đại học Bách khoa TP.HCM (HCMUT)", { x: MX, y: 6.0, w: W - 2 * MX, h: 0.45, fontSize: 20, color: C.background2, margin: 0, isTextBox: true, objectName: "Term line" });
 s.addNotes(NOTES[0]);
 
 // ================================================================ Slide 2: The question and why it matters
@@ -153,9 +148,9 @@ const stat = (name, x, y, w, h, big, label, o = {}) => {
 };
 
 s = add("Mở đầu");
-s.addText("Câu hỏi: tương tác với database được gì, tốn thêm gì?", { placeholder: "title" });
+s.addText("Câu hỏi nghiên cứu", { placeholder: "title" });
 card(s, C, "Problem", MX, 1.9, 3.75, 2.9, "Vấn đề",
-  "Người cần dữ liệu không viết được SQL.\nSQL sai vẫn chạy và vẫn ra số.",
+  "Người cần dữ liệu thường không viết được SQL.\nCâu SQL sai vẫn chạy và vẫn trả về kết quả.",
   { headSize: 24, bodySize: 22, headH: 0.65 }
 );
 card(s, C, "Question", MX + 4.1, 1.9, 3.75, 2.9, "Câu hỏi",
@@ -174,7 +169,7 @@ s.addNotes(NOTES[1]);
 
 // ================================================================ Slide 3: Setup at a glance
 s = add("Mở đầu");
-s.addText("Thiết kế: 500 câu BIRD Mini-Dev, 11 database, 2 mô hình", { placeholder: "title" });
+s.addText("Thiết kế thực nghiệm", { placeholder: "title" });
 card(s, C, "Dataset", MX, 1.9, 3.75, 3.6, "Dữ liệu và thước đo", [
   ...bullets([
     "BIRD Mini-Dev, bản 10/2026",
@@ -206,7 +201,7 @@ s.addNotes(NOTES[2]);
 s = add("Mở đầu");
 s.addText("Ba mức tương tác với database", { placeholder: "title" });
 const levels = [
-  ["Viết một lần", "Đọc prompt, viết SQL ngay.\nKhông chạm vào database.", "1 lượt gọi"],
+  ["Viết một lần", "Đọc prompt, viết SQL ngay.\nKhông truy cập database.", "1 lượt gọi"],
   ["Tự sửa lỗi", "Chạy thử câu SQL.\nLỗi hoặc rỗng thì sửa, tối đa 3 vòng.", "1 đến 4 lượt gọi"],
   ["Agent khám phá", "Tự chạy truy vấn để xem dữ liệu (run_sql), rồi nộp (submit_sql).\nTối đa 12 lượt.", "Nhiều lượt gọi"],
 ];
@@ -216,7 +211,7 @@ levels.forEach(([h, b, cost], i) => {
   s.addText(cost, { x: x + 0.22, y: 4.7, w: 3.36, h: 0.4, fontSize: 17, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: `Level ${i + 1} cost` });
   if (i < 2) arrow(s, C, `Level ${i + 1}`, x + 3.82, 3.4, 0.23);
 });
-s.addText("Cùng một prompt chính thức; chỉ khác quyền chạm vào database.",
+s.addText("Ba mức dùng cùng một prompt, chỉ khác quyền truy cập database.",
   { x: MX, y: 5.6, w: W - 2 * MX, h: 0.5, fontSize: 18, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Level trade-off note" }
 );
 source(s, C, "Nguồn: Wang và cộng sự (MAC-SQL, 2025); Lei và cộng sự (Spider 2.0, 2025)");
@@ -224,8 +219,8 @@ s.addNotes(NOTES[3]);
 
 // ================================================================ Slide 5: Two improvements
 s = add("Mở đầu");
-s.addText("Hai cải tiến trên agent: bảng tự kiểm và bỏ phiếu ba lần", { placeholder: "title" });
-card(s, C, "ChecklistCard", MX, 1.9, 6.8, 3.9, "Bảng tự kiểm: rà 5 điều trước khi nộp", [
+s.addText("Hai cải tiến thử thêm cho agent", { placeholder: "title" });
+card(s, C, "ChecklistCard", MX, 1.9, 6.8, 3.9, "Bảng tự kiểm: 5 mục cần rà trước khi nộp", [
   ...bullets([
     "Đủ điều kiện, không tự thêm bộ lọc",
     "Tính từ cột gốc",
@@ -247,13 +242,13 @@ s.addNotes(NOTES[4]);
 // ================================================================ Slide 6: Section divider (SECTION_DARK)
 pres.addSection({ title: "Kết quả" });
 s = add("Kết quả", "SECTION_DARK");
-s.addText("Kết quả thực nghiệm và phân tích đánh đổi", { placeholder: "title" });
+s.addText("Kết quả thực nghiệm", { placeholder: "title" });
 s.addText("Độ chính xác thực thi (EX), chi phí và thời gian trên 500 câu hỏi BIRD Mini-Dev", { placeholder: "body" });
 s.addNotes(NOTES[5]);
 
 // ================================================================ Slide 7: Interaction is the main lever
 s = add("Kết quả");
-s.addText("Tương tác là đòn bẩy lớn nhất: +15 đến 16 điểm EX", { placeholder: "title" });
+s.addText("Độ chính xác theo mức tương tác", { placeholder: "title" });
 const chartLevels = ["Viết một lần", "Tự sửa lỗi", "Agent khám phá"];
 const sparkInterVals = [spark_oneshot_med.ex_mean, spark_refine_med.ex_mean, spark_agent_med.ex_mean];
 const emberInterVals = [ember_oneshot_med.ex_mean, ember_refine_med.ex_mean, ember_agent_med.ex_mean];
@@ -283,7 +278,7 @@ s.addNotes(NOTES[6]);
 
 // ================================================================ Slide 8: Reasoning effort barely matters
 s = add("Kết quả");
-s.addText("Mức suy luận là đòn bẩy yếu, nhưng làm tăng chi phí", { placeholder: "title" });
+s.addText("Độ chính xác và chi phí theo mức suy luận", { placeholder: "title" });
 
 const sparkOneshotDiff = spark_oneshot_high.ex_mean - spark_oneshot_low.ex_mean;
 const emberOneshotDiff = ember_oneshot_high.ex_mean - ember_oneshot_low.ex_mean;
@@ -310,7 +305,7 @@ s.addNotes(NOTES[7]);
 
 // ================================================================ Slide 9: How self-repair helps
 s = add("Kết quả");
-s.addText("Tự sửa lỗi: +4,4 điểm, gần như không tốn thêm", { placeholder: "title" });
+s.addText("Hiệu quả của cơ chế tự sửa lỗi", { placeholder: "title" });
 
 stat("Stat1", MX, 1.9, 3.8, 2.2, "+4,4 điểm", `Ember: 66,7% → ${fmtPct(ember_refine_med.ex_mean)} (${fmtRuns(ember_refine_med.runs)})`, { size: 44 });
 stat("Stat2", MX + 4.07, 1.9, 3.8, 2.2, "22 / 26", "câu lỗi được sửa đúng mỗi lượt (Ember)", { size: 52 });
@@ -329,7 +324,7 @@ s.addNotes(NOTES[8]);
 
 // ================================================================ Slide 10: Checklist adds 3 points on Mini-Dev only
 s = add("Kết quả");
-s.addText("Bảng tự kiểm: +3 điểm trên Mini-Dev, không giúp ở bộ độc lập", { placeholder: "title" });
+s.addText("Bảng tự kiểm trên Mini-Dev và trên bộ câu hỏi độc lập", { placeholder: "title" });
 
 const emberChkGain = ember_chk_med.ex_mean - ember_agent_med.ex_mean;
 
@@ -357,7 +352,7 @@ s.addNotes(NOTES[9]);
 
 // ================================================================ Slide 11: Voting costs 3x for no gain
 s = add("Kết quả");
-s.addText("Bỏ phiếu ba lần: chi phí gấp ba, độ chính xác không đổi", { placeholder: "title" });
+s.addText("Chi phí và độ chính xác khi bỏ phiếu ba lần", { placeholder: "title" });
 
 const voteCostRatio = ember_vote_med.cost_usd_per_q / ember_chk_low.cost_usd_per_q;
 const voteTimeRatio = ember_vote_med.sec_per_q / ember_chk_low.sec_per_q;
@@ -383,7 +378,7 @@ s.addNotes(NOTES[10]);
 
 // ================================================================ Slide 12: Spark vs Ember
 s = add("Kết quả");
-s.addText("Ember và Spark ở mức medium: EX, chi phí, thời gian", { placeholder: "title" });
+s.addText("So sánh Ember và Spark ở mức medium", { placeholder: "title" });
 
 const pair = (a, b) => `${a}  ·  ${b}`;
 const cmpRow = (label, e, p, o = {}) => [
@@ -416,7 +411,7 @@ s.addNotes(NOTES[11]);
 
 // ================================================================ Slide 13: Gemini 3.8 Flash (high)
 s = add("Kết quả");
-s.addText("Gemini 3.8 Flash (high): kết quả bổ sung, không tính chi phí", { placeholder: "title" });
+s.addText("Kết quả bổ sung với Gemini 3.8 Flash", { placeholder: "title" });
 
 stat("GeminiOneShot", MX, 1.9, 3.8, 2.3, gemini_oneshot ? fmtPct(gemini_oneshot.ex_mean) : "–", "Viết một lần (1 lần chạy)", { size: 52 });
 stat("GeminiAgent", MX, 4.4, 3.8, 2.0, gemini_chk ? fmtPct(gemini_chk.ex_mean) : "–", "Agent + bảng tự kiểm (1 lần chạy)", { size: 52 });
@@ -433,7 +428,7 @@ s.addNotes(NOTES[12]);
 
 // ================================================================ Slide 14: Position against baseline
 s = add("Kết quả");
-s.addText("Bảng điểm BIRD: agent đưa Ember đến gần Sonnet 5.5", { placeholder: "title" });
+s.addText("So với bảng điểm BIRD Mini-Dev đã công bố", { placeholder: "title" });
 
 // Build entries sorted ascending by score so highest sits at the top of the horizontal bar chart
 const chartEntries = [
@@ -476,7 +471,7 @@ s.addChart(pres.charts.BAR, [
   ...axis, objectName: "Published baseline chart"
 });
 
-card(s, C, "BaselineNotes", MX + 8.2, 1.7, 3.73, 4.7, "Cách đọc", [
+card(s, C, "BaselineNotes", MX + 8.2, 1.7, 3.73, 4.7, "Nhận xét", [
   ...bullets([
     "Viết một lần: Spark cạnh DeepSeek; Ember giữa DeepSeek và Qwen",
     `Agent + bảng tự kiểm: Ember ${fmtPct(ember_chk_low.ex_mean)}`,
@@ -494,14 +489,14 @@ stat("PickStat1", MX, 1.9, 3.8, 2.1, fmtPct(ember_chk_low.ex_mean), `EX, ${fmtRu
 stat("PickStat2", MX + 4.07, 1.9, 3.8, 2.1, fmtUsd(ember_chk_low.cost_usd_per_q), "chi phí ước tính mỗi câu", { size: 40, labelSize: 16 });
 stat("PickStat3", MX + 8.14, 1.9, 3.8, 2.1, fmtSec(ember_chk_low.sec_per_q), `mỗi câu, khoảng ${fmtNum(ember_chk_low.calls_per_q, 1)} lượt gọi`, { size: 50, labelSize: 16 });
 
-card(s, C, "PickBest", MX, 4.2, 5.85, 2.2, "Vì sao chọn", [
+card(s, C, "PickBest", MX, 4.2, 5.85, 2.2, "Lý do chọn", [
   ...bullets([
     "Chưa cấu hình nào đã đo vừa chính xác hơn vừa rẻ hơn",
     "Lợi ích lặp lại được là của agent, không phải bảng tự kiểm"
   ], { fontSize: 17 })
 ], { headSize: 22, headH: 0.55, fill: C.accent2 });
 
-card(s, C, "PickCheap", MX + 6.07, 4.2, 5.86, 2.2, "Phương án rẻ: Ember tự sửa lỗi",
+card(s, C, "PickCheap", MX + 6.07, 4.2, 5.86, 2.2, "Phương án chi phí thấp: Ember tự sửa lỗi",
   `${fmtPct(ember_refine_med.ex_mean)} · ${fmtUsd(ember_refine_med.cost_usd_per_q)} · ${fmtSec(ember_refine_med.sec_per_q)} mỗi câu`,
   { headSize: 22, bodySize: 20, headH: 0.55 }
 );
@@ -510,13 +505,13 @@ s.addNotes(NOTES[14]);
 
 // ================================================================ Slide 16: Error analysis
 s = add("Kết quả");
-s.addText("Phân tích lỗi: lỗi khi chạy gần hết, lỗi logic còn 75/97 câu", { placeholder: "title" });
+s.addText("Phân tích lỗi của Ember", { placeholder: "title" });
 
 const ehi = { fill: { color: C.accent2 }, bold: true };
 const errRows = [
   [headCell("Nhóm lỗi (Ember, 500 câu)"), headCell("Viết một lần"), headCell("Agent")],
   [bodyCell("Sai logic hoặc hiểu sai câu hỏi", { align: "left", ...ehi }), bodyCell("116", ehi), bodyCell("75", ehi)],
-  [bodyCell("Lộ ra khi chạy: lỗi thực thi, rỗng, quá giờ", { align: "left" }), bodyCell("29"), bodyCell("4")],
+  [bodyCell("Phát hiện được khi chạy: lỗi thực thi, kết quả rỗng, quá thời gian", { align: "left" }), bodyCell("29"), bodyCell("4")],
   [bodyCell("Thừa hoặc thiếu dòng, cột", { align: "left" }), bodyCell("20"), bodyCell("5")],
   [bodyCell("Lệch chữ số cuối hoặc lệch 1 đến 2 đơn vị", { align: "left" }), bodyCell("12"), bodyCell("13")],
   [bodyCell("Tổng số câu sai", { align: "left", bold: true }), bodyCell("177", { bold: true }), bodyCell("97", { bold: true })],
@@ -525,7 +520,7 @@ s.addTable(errRows, {
   x: MX, y: 1.9, w: W - 2 * MX, colW: [7.2, 2.4, 2.33], rowH: 0.58, fontSize: 18,
   border: { type: "solid", color: "C9D6D3", pt: 0.75 }, objectName: "Error table"
 });
-s.addText("Tương tác chữa lỗi lộ ra khi chạy; hiểu đúng câu hỏi vẫn là phần khó nhất.",
+s.addText("Agent giảm mạnh lỗi phát hiện được khi chạy; phần lớn lỗi còn lại là hiểu sai câu hỏi.",
   { x: MX, y: 5.65, w: W - 2 * MX, h: 0.55, fontSize: 19, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Error insight" }
 );
 source(s, C, "Nguồn: phân loại tự động một lượt viết một lần và một lượt agent của Ember");
@@ -534,13 +529,13 @@ s.addNotes(NOTES[15]);
 // ================================================================ Slide 17: Demo
 pres.addSection({ title: "Demo và Tổng kết" });
 s = add("Demo và Tổng kết");
-s.addText("Demo: hỏi database bán lẻ Điện Máy Sao Việt bằng tiếng Việt", { placeholder: "title" });
+s.addText("Demo trên database bán lẻ Điện Máy Sao Việt", { placeholder: "title" });
 
 card(s, C, "DemoDB", MX, 1.9, 4.8, 3.7, "Database giả lập", [
   ...bullets([
     "9 bảng",
     "2.400 khách hàng, 14.000 đơn hàng",
-    "Có bẫy: tên thành phố viết nhiều kiểu"
+    "Tên thành phố được nhập theo nhiều cách viết"
   ], { fontSize: 22 })
 ], { headSize: 22, headH: 0.6 });
 
@@ -561,7 +556,7 @@ s.addNotes(NOTES[16]);
 
 // ================================================================ Slide 18: Limitations, Takeaways & References
 s = add("Demo và Tổng kết");
-s.addText("Giới hạn và ba kết luận", { placeholder: "title" });
+s.addText("Giới hạn và kết luận", { placeholder: "title" });
 
 card(s, C, "Limits", MX, 1.75, 5.85, 3.35, "Giới hạn", [
   ...bullets([
@@ -572,11 +567,11 @@ card(s, C, "Limits", MX, 1.75, 5.85, 3.35, "Giới hạn", [
   ], { fontSize: 17 })
 ], { headSize: 22, headH: 0.55 });
 
-card(s, C, "Takeaways", MX + 6.07, 1.75, 5.86, 3.35, "Ba kết luận", [
+card(s, C, "Takeaways", MX + 6.07, 1.75, 5.86, 3.35, "Kết luận", [
   ...bullets([
-    "Tương tác là đòn bẩy lớn nhất: +15 đến 16 điểm trên Mini-Dev",
+    "Cho mô hình tương tác với database: +15 đến 16 điểm EX trên Mini-Dev",
     `Đề xuất: Ember 1.0, agent + bảng tự kiểm, low (${fmtPct(ember_chk_low.ex_mean)} · ${fmtUsd(ember_chk_low.cost_usd_per_q)} · ${fmtSec(ember_chk_low.sec_per_q)})`,
-    "Dùng thật cần lớp kiểm soát: chỉ đọc, hiện SQL, đo chi phí"
+    "Triển khai thật cần kết nối chỉ đọc, hiển thị SQL và theo dõi chi phí"
   ], { fontSize: 17 })
 ], { headSize: 22, headH: 0.55, fill: C.accent2 });
 

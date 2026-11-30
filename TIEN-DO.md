@@ -28,6 +28,8 @@ Hướng chung: đo lợi ích và chi phí của tương tác với database; �
 
 - 28-29/11: kịch bản viết để đọc nguyên văn và chia đều cho ba người (mỗi người khoảng 10 phút cho cả hai video; seminar: Tuấn slide 1-5, Hoàng 6-11, Nam 12-18; mini-project, chia lại ngày 29/11 để mỗi người một đoạn liền mạch: Hoàng 1-8, Nam 9-15, Tuấn 16-18 gồm demo). Phần demo có dòng "Bấm" và "Đọc" cho từng bước. Mỗi người tự quay phần mình rồi ghép; hướng dẫn quay, đặt tên file và ghép nằm ở đầu kịch bản.
 
+- 30/11: trang đầu hai bộ slide theo bố cục nhóm tự sửa (tên nhóm và ba thành viên căn giữa, mỗi người một dòng; bỏ dòng phụ đề). Tiêu đề và nhãn trên slide đổi sang cách viết bình thường, bỏ kiểu khẩu hiệu ("đòn bẩy", "ba điều mang về", "cái giá"...); lời đọc sửa theo ở những chỗ nhắc tới các nhãn đó.
+
 ## Còn cần trước khi nộp
 
 1. Điền link hai video sau khi quay. Tên và mã số ba thành viên đã điền ngày 26/11 (báo cáo, hai bộ slide, kịch bản, `project.json`).
