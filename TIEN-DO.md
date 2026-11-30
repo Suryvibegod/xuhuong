@@ -30,6 +30,8 @@ Hướng chung: đo lợi ích và chi phí của tương tác với database; �
 
 - 30/11: trang đầu hai bộ slide theo bố cục nhóm tự sửa (tên nhóm và ba thành viên căn giữa, mỗi người một dòng; bỏ dòng phụ đề). Tiêu đề và nhãn trên slide đổi sang cách viết bình thường, bỏ kiểu khẩu hiệu ("đòn bẩy", "ba điều mang về", "cái giá"...); lời đọc sửa theo ở những chỗ nhắc tới các nhãn đó.
 
+- 01/12: viết lại toàn bộ lời đọc của hai video theo giọng nói bình thường của người thuyết trình (câu đầy đủ, bỏ kiểu câu khẩu hiệu và dấu hai chấm để "chốt ý"); số liệu và phân công không đổi. Thời lượng ước tính mới: seminar khoảng 13 phút 30 giây, mini-project khoảng 21 phút.
+
 ## Còn cần trước khi nộp
 
 1. Điền link hai video sau khi quay. Tên và mã số ba thành viên đã điền ngày 26/11 (báo cáo, hai bộ slide, kịch bản, `project.json`).

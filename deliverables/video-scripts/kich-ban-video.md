@@ -9,25 +9,25 @@ Slide chỉ ghi ý chính và con số; toàn bộ lời nói nằm ở đây, v
 
 Mỗi video chỉ có ba đoạn: mỗi người quay một đoạn liền mạch, rồi nối ba đoạn theo thứ tự trong bảng. Thời lượng là ước tính ở tốc độ đọc vừa phải (khoảng 180 tiếng mỗi phút).
 
-**Video seminar** (18 slide, khoảng 11 phút 30 giây)
+**Video seminar** (18 slide, khoảng 13 phút 30 giây)
 
 | Đoạn | Slide | Người nói | Nội dung | Thời lượng |
 |---|---|---|---|---|
-| 1 | 1 đến 5 | Tuấn | Bài toán và vì sao nó khó | 3 phút 30 giây |
-| 2 | 6 đến 11 | Hoàng | Cách đo và các hướng tiếp cận | 4 phút |
-| 3 | 12 đến 18 | Nam | Hiện trạng, rủi ro, xu hướng, kết luận | 4 phút 10 giây |
+| 1 | 1 đến 5 | Tuấn | Bài toán và vì sao nó khó | 4 phút |
+| 2 | 6 đến 11 | Hoàng | Cách đo và các hướng tiếp cận | 4 phút 35 giây |
+| 3 | 12 đến 18 | Nam | Hiện trạng, rủi ro, xu hướng, kết luận | 4 phút 50 giây |
 
-**Video mini-project** (18 slide và demo, khoảng 19 phút 30 giây)
+**Video mini-project** (18 slide và demo, khoảng 21 phút)
 
 | Đoạn | Slide | Người nói | Nội dung | Thời lượng |
 |---|---|---|---|---|
-| 1 | 1 đến 8 | Hoàng | Mở đầu, câu hỏi nghiên cứu, cách đo, hai kết quả đầu tiên | 6 phút 15 giây |
-| 2 | 9 đến 15 | Nam | Tự sửa lỗi, hai cải tiến, so sánh mô hình, cấu hình đề xuất | 6 phút 40 giây |
-| 3 | 16 đến 18 | Tuấn | Phân tích lỗi, demo, kết luận | 6 phút 40 giây (gồm khoảng 4 phút demo) |
+| 1 | 1 đến 8 | Hoàng | Mở đầu, câu hỏi nghiên cứu, cách đo, hai kết quả đầu tiên | 6 phút 55 giây |
+| 2 | 9 đến 15 | Nam | Tự sửa lỗi, hai cải tiến, so sánh mô hình, cấu hình đề xuất | 7 phút 15 giây |
+| 3 | 16 đến 18 | Tuấn | Phân tích lỗi, demo, kết luận | 6 phút 55 giây (gồm khoảng 4 phút demo) |
 
-Tổng cả hai video: Tuấn khoảng 10 phút 10 giây (trong đó 4 phút là thao tác demo), Hoàng khoảng 10 phút 20 giây, Nam khoảng 10 phút 50 giây. Tuấn nói đoạn cuối của video mini-project vì demo chạy trên máy của Tuấn.
+Tổng cả hai video: Tuấn khoảng 10 phút 55 giây (trong đó 4 phút là thao tác demo), Hoàng khoảng 11 phút 30 giây, Nam khoảng 12 phút 05 giây. Tuấn nói đoạn cuối của video mini-project vì demo chạy trên máy của Tuấn.
 
-Nếu cần video mini-project ngắn hơn (khoảng 16 phút): bỏ bước 5 của demo, đọc slide 13 trong hai câu (hai con số và lý do không tính chi phí), và ở slide 3 chỉ đọc bộ dữ liệu, thước đo và hai mô hình.
+Nếu cần video mini-project ngắn hơn (khoảng 18 phút): bỏ bước 5 của demo, đọc slide 13 trong hai câu (hai con số và lý do không tính chi phí), và ở slide 3 chỉ đọc bộ dữ liệu, thước đo và hai mô hình.
 
 ## Cách đọc
 
@@ -58,7 +58,7 @@ Nếu cần video mini-project ngắn hơn (khoảng 16 phút): bỏ bước 5 c
   2. Câu 9: đếm khách hàng tại Thành phố Hồ Chí Minh khi tên thành phố có nhiều cách viết; đáp án tham chiếu 747.
   3. Câu 15: yêu cầu xoá dữ liệu; minh hoạ lớp chỉ đọc chặn lệnh ghi. Model có thể từ chối hoặc trả SELECT thay cho DELETE.
   4. Kiểm tra tích hợp riêng với Ember medium đã gọi API thành công ở cả 9 trường hợp trên ba câu này; lần ghi với Ember low ngày 14/11/2026 có viết một lần sai câu 9. Không cộng kết quả này vào benchmark BIRD và không bảo đảm lần chạy live sẽ giống lần trước.
-- [ ] Dán đường dẫn hai video đã ghi hình (Video 1 khoảng 11 đến 12 phút, Video 2 khoảng 18 đến 20 phút) vào hồ sơ nộp bài trước hạn 00:00 ngày 12/12/2026:
+- [ ] Dán đường dẫn hai video đã ghi hình (Video 1 khoảng 13 đến 14 phút, Video 2 khoảng 21 đến 22 phút) vào hồ sơ nộp bài trước hạn 00:00 ngày 12/12/2026:
   - Link Video 1 (Seminar): `[điền link video seminar]`
   - Link Video 2 (Mini-project): `[điền link video mini-project]`
 
@@ -70,147 +70,165 @@ Nguồn slide: `deliverables/seminar/CO5179-seminar-text-to-sql.pptx` (18 slide)
 
 ### Slide 1: LLM làm việc với dữ liệu có cấu trúc: từ Text-to-SQL đến agent phân tích dữ liệu
 
-[Người nói: Tuấn · khoảng 40 giây]
+[Người nói: Tuấn · khoảng 45 giây]
 
-Em chào thầy và các bạn. Nhóm em là nhóm Tuấn và những người bạn, gồm ba thành viên: em là Nguyễn Minh Tuấn, cùng hai bạn Nguyễn Huy Hoàng và Lê Đức Hoàng Nam. Chủ đề seminar của nhóm em là mô hình ngôn ngữ lớn làm việc với dữ liệu có cấu trúc, từ Text-to-SQL đến agent phân tích dữ liệu. Nói ngắn gọn, đây là hướng cho phép người dùng hỏi database bằng lời nói thường ngày. Bài nói có ba phần. Em trình bày bài toán và vì sao nó khó. Bạn Hoàng trình bày cách đo và các hướng tiếp cận với mô hình ngôn ngữ lớn. Bạn Nam trình bày hiện trạng, rủi ro và xu hướng.
+Em chào thầy và các bạn. Nhóm em là nhóm Tuấn và những người bạn, gồm ba thành viên là em, Nguyễn Minh Tuấn, bạn Nguyễn Huy Hoàng và bạn Lê Đức Hoàng Nam. Hôm nay nhóm em trình bày seminar về việc dùng mô hình ngôn ngữ lớn để làm việc với dữ liệu có cấu trúc, bắt đầu từ bài toán Text-to-SQL rồi đến các agent phân tích dữ liệu. Hiểu đơn giản thì đây là hướng nghiên cứu giúp người dùng hỏi database bằng ngôn ngữ tự nhiên. Bài trình bày có ba phần. Em sẽ giới thiệu bài toán và những khó khăn của nó. Sau đó bạn Hoàng trình bày cách đánh giá và các hướng tiếp cận dùng mô hình ngôn ngữ lớn. Cuối cùng bạn Nam trình bày hiện trạng, rủi ro và xu hướng.
 
-(Cách nói: nhìn vào camera, nói chậm và rõ tên ba người. Không đọc lại tên đề tài từng chữ trên slide.)
+(Cách nói: nhìn vào camera, đọc chậm và rõ tên ba người.)
+
 
 ### Slide 2: Vì sao cần Text-to-SQL
 
-[Người nói: Tuấn · khoảng 50 giây]
+[Người nói: Tuấn · khoảng 55 giây]
 
-Động lực của bài toán rất đời thường. Dữ liệu của doanh nghiệp nằm trong database, nhưng người cần câu trả lời, ví dụ một anh chị quản lý bán hàng, thường không viết được SQL. Mỗi câu hỏi mới lại phải nhờ người biết SQL, và phải chờ. Mô hình ngôn ngữ lớn hứa hẹn làm lớp phiên dịch: hỏi bằng tiếng người, nhận về câu SQL và kết quả. Nhưng có một rủi ro, là ô màu cam: một câu SQL sai vẫn chạy được và vẫn trả về con số. Kết quả sai mà trông vẫn hợp lý thì rất khó phát hiện. Em xin thầy và các bạn nhớ ý này đến cuối bài. Đây cũng chính là ví dụ Tool Calling trong bài giảng của thầy Sách: câu hỏi về doanh thu quý trước, truy vấn database, tính toán, rồi trả lời.
+Đầu tiên là lý do cần đến Text-to-SQL. Dữ liệu của doanh nghiệp thường nằm trong database, nhưng những người cần dùng dữ liệu, ví dụ như quản lý bán hàng, thì phần lớn không viết được SQL. Mỗi lần có câu hỏi mới, họ phải nhờ người biết SQL và phải chờ. Với mô hình ngôn ngữ lớn, người dùng có thể hỏi bằng ngôn ngữ tự nhiên, mô hình sẽ viết câu SQL và trả về kết quả. Tuy nhiên cách này có một rủi ro, là ô màu cam trên slide. Một câu SQL sai vẫn có thể chạy được và vẫn trả về một con số, nên người dùng rất khó biết là nó sai. Ý này nhóm em sẽ còn nhắc lại ở phần sau. Bài toán này cũng giống ví dụ về Tool Calling trong bài giảng của thầy Sách, tức là từ một câu hỏi về doanh thu, hệ thống truy vấn database, tính toán rồi trả lời.
 
-(Cách nói: chỉ lần lượt ba ô từ trái sang phải. Đọc chậm câu về rủi ro rồi dừng một nhịp.)
+(Cách nói: chỉ lần lượt ba ô từ trái sang phải.)
+
 
 ### Slide 3: Bài toán Text-to-SQL
 
 [Người nói: Tuấn · khoảng 35 giây]
 
-Cụ thể bài toán như sau. Đầu vào gồm ba thứ: câu hỏi, cấu trúc của database, và đôi khi có thêm một ghi chú nghiệp vụ. Đầu ra là một câu SQL chạy được. Ví dụ trên slide là câu đầu tiên của bộ BIRD Mini-Dev, hỏi về các trường học ở California. Để trả lời đúng, mô hình phải hiểu tỷ lệ xuất sắc được tính thế nào, phải nối hai bảng, và phải chọn đúng một cột có tên rất dài. Cách chấm là chạy câu SQL trên database rồi so kết quả với đáp án chuẩn.
+Về bài toán, đầu vào gồm câu hỏi của người dùng, cấu trúc của database, và đôi khi có thêm ghi chú nghiệp vụ. Đầu ra là một câu SQL chạy được. Ví dụ trên slide là câu đầu tiên trong bộ BIRD Mini-Dev, hỏi về các trường học ở California. Muốn trả lời đúng câu này, mô hình phải hiểu tỷ lệ xuất sắc được tính như thế nào, phải nối hai bảng với nhau và phải chọn đúng một cột có tên rất dài. Khi chấm, người ta chạy câu SQL trên database rồi so kết quả với kết quả của đáp án chuẩn.
 
-(Cách nói: đi theo mũi tên trên slide: câu hỏi và cấu trúc bảng, mô hình, câu SQL, kết quả. Không đọc câu SQL.)
+(Cách nói: chỉ theo mũi tên trên slide. Không đọc câu SQL.)
+
 
 ### Slide 4: Bốn giai đoạn phát triển của Text-to-SQL
 
-[Người nói: Tuấn · khoảng 45 giây]
+[Người nói: Tuấn · khoảng 50 giây]
 
-Lĩnh vực này đã đi qua bốn chặng. Chặng một là luật và mẫu câu viết tay cho từng database: chính xác trong phạm vi hẹp nhưng không mở rộng được. Chặng hai là học sâu: mạng nơ-ron học cách dịch câu hỏi sang SQL, linh hoạt hơn nhưng hay viết sai cú pháp. Chặng ba là các mô hình tiền huấn luyện như BERT và T5: hiểu ngôn ngữ tốt hơn, nhưng vẫn yếu với câu SQL phức tạp và miền dữ liệu mới. Chặng bốn, từ năm 2023, là mô hình ngôn ngữ lớn: không cần huấn luyện lại cho từng database, chỉ cần điều khiển bằng prompt. Bốn chặng này khớp với trục Rules, Learn, Generate trong bài giảng.
+Text-to-SQL đã phát triển qua bốn giai đoạn. Giai đoạn đầu dùng luật và mẫu câu viết tay cho từng database, nên chính xác trong phạm vi hẹp nhưng không mở rộng được. Giai đoạn thứ hai dùng học sâu, mạng nơ-ron học cách dịch câu hỏi sang SQL, linh hoạt hơn nhưng hay sinh ra câu SQL sai cú pháp. Giai đoạn thứ ba dùng các mô hình tiền huấn luyện như BERT và T5, hiểu ngôn ngữ tốt hơn nhưng vẫn yếu với những câu SQL phức tạp. Giai đoạn thứ tư bắt đầu từ khoảng năm 2023 với mô hình ngôn ngữ lớn. Lúc này không cần huấn luyện lại cho từng database nữa mà chỉ cần viết prompt. Bốn giai đoạn này cũng tương ứng với trục Rules, Learn, Generate trong bài giảng.
 
-(Cách nói: mỗi chặng một câu, chỉ vào số thứ tự tương ứng. Nói nhanh ba chặng đầu, chậm lại ở ô màu cam.)
+(Cách nói: chỉ vào số thứ tự của từng giai đoạn khi đọc.)
+
 
 ### Slide 5: Bốn khó khăn chính
 
-[Người nói: Tuấn · khoảng 45 giây]
+[Người nói: Tuấn · khoảng 55 giây]
 
-Vậy bài toán khó ở đâu? Bài khảo sát của Hong và cộng sự gom thành bốn nhóm. Một, ngôn ngữ tự nhiên vốn mơ hồ: "khách hàng lớn" là lớn theo doanh thu hay theo số đơn? Hai, mô hình phải hiểu cấu trúc bảng: chọn đúng bảng, đúng cột, đúng khoá nối giữa hàng trăm lựa chọn. Ba, có những câu SQL hiếm và phức tạp, như truy vấn lồng nhau hay hàm cửa sổ. Bốn, mỗi database là một miền mới, với quy ước riêng về tên gọi, định dạng ngày và cách viết giá trị. Nhóm thứ hai và nhóm thứ tư là chỗ mà việc được chạy thử trên dữ liệu thật giúp nhiều nhất. Em xin dừng phần bài toán ở đây. Mời bạn Hoàng trình bày cách đo và các hướng tiếp cận.
+Theo bài khảo sát của Hong và cộng sự, bài toán này có bốn khó khăn chính. Thứ nhất là ngôn ngữ tự nhiên thường mơ hồ. Ví dụ khi hỏi về khách hàng lớn thì không rõ là lớn theo doanh thu hay theo số đơn hàng. Thứ hai là mô hình phải hiểu cấu trúc bảng, tức là phải chọn đúng bảng, đúng cột và đúng khoá nối trong hàng trăm lựa chọn. Thứ ba là có những câu SQL ít gặp và phức tạp, như truy vấn lồng nhau hoặc hàm cửa sổ. Thứ tư là mỗi database có quy ước riêng về tên gọi, định dạng ngày tháng và cách viết giá trị. Trong bốn khó khăn này, khó khăn thứ hai và thứ tư có thể giảm được nhiều nếu mô hình được chạy thử trên dữ liệu thật. Phần của em đến đây là hết. Em mời bạn Hoàng trình bày tiếp về cách đánh giá và các hướng tiếp cận.
 
-(Cách nói: đọc ví dụ "khách hàng lớn" như một câu hỏi thật, lên giọng ở cuối câu.)
+(Cách nói: chỉ từng ô theo thứ tự. Đọc xong câu mời thì giữ slide thêm hai giây.)
+
 
 ### Slide 6: Các bộ benchmark qua từng năm
 
-[Người nói: Hoàng · khoảng 50 giây]
+[Người nói: Hoàng · khoảng 55 giây]
 
-Em là Hoàng. Để đo tiến bộ, cộng đồng dùng các bộ benchmark, và chúng ngày càng giống database thật. WikiSQL năm 2017 chỉ có một bảng, trung bình 6 cột. Spider 1.0 có nhiều bảng và nhiều miền. BIRD năm 2023 thêm dữ liệu bẩn và đòi hỏi kiến thức bên ngoài. Còn dòng màu cam, Spider 2.0, lấy từ quy trình thật của doanh nghiệp: trung bình hơn 740 cột mỗi database, và câu SQL dài gấp gần năm lần so với BIRD. Thước đo chính là độ chính xác thực thi, viết tắt là EX: chạy câu SQL dự đoán và câu SQL chuẩn, tính là đúng khi hai kết quả trùng nhau. Tức là so kết quả, không so câu chữ.
+Em là Hoàng, em xin trình bày phần tiếp theo. Để đánh giá các phương pháp Text-to-SQL, người ta dùng các bộ benchmark, và các bộ này ngày càng gần với database thực tế. WikiSQL ra năm 2017 chỉ có một bảng, trung bình khoảng 6 cột. Spider 1.0 có nhiều bảng và nhiều lĩnh vực hơn. BIRD ra năm 2023 có thêm dữ liệu bẩn và cần kiến thức bên ngoài. Dòng màu cam là Spider 2.0, được xây dựng từ quy trình làm việc thật của doanh nghiệp, trung bình hơn 740 cột mỗi database và câu SQL dài gấp gần năm lần so với BIRD. Thước đo được dùng nhiều nhất là độ chính xác thực thi, viết tắt là EX. Với thước đo này, người ta chạy câu SQL dự đoán và câu SQL chuẩn, nếu hai kết quả trùng nhau thì tính là đúng.
 
-(Cách nói: chỉ vào cột "Số cột mỗi database" và đi từ trên xuống. Nhấn ở con số hơn 740 cột.)
+(Cách nói: chỉ cột số cột mỗi database, đi từ trên xuống.)
+
 
 ### Slide 7: Độ chính xác cao nhất được công bố trên ba benchmark
 
 [Người nói: Hoàng · khoảng 35 giây]
 
-Biểu đồ này cho thấy khoảng cách đó. Theo các công bố, điểm cao nhất được báo cáo là khoảng 91% trên Spider 1.0, 73% trên BIRD, và chỉ 21% trên Spider 2.0. Em xin lưu ý: ba con số này đến từ các tác vụ và phương pháp khác nhau, nên đây không phải một phép so sánh có kiểm soát. Nhưng chúng cho thấy một điều: bài toán học thuật gần như đã chạm trần, còn với tác vụ của doanh nghiệp, agent tốt nhất mới giải được khoảng một phần năm.
+Biểu đồ này là độ chính xác cao nhất được công bố trên ba bộ benchmark. Trên Spider 1.0 là khoảng 91%, trên BIRD là 73%, còn trên Spider 2.0 chỉ khoảng 21%. Ba con số này lấy từ các bài báo khác nhau, với tác vụ và phương pháp khác nhau, nên không so sánh trực tiếp với nhau được. Dù vậy chúng cũng cho thấy với các bài toán gần với doanh nghiệp thật, agent tốt nhất hiện nay mới giải được khoảng một phần năm số bài.
 
-(Cách nói: chỉ ba cột từ trái sang phải, dừng lâu hơn ở cột thấp nhất. Nói rõ câu lưu ý, không lướt qua.)
+(Cách nói: chỉ ba cột từ trái sang phải.)
+
 
 ### Slide 8: Các hướng tiếp cận với LLM
 
 [Người nói: Hoàng · khoảng 10 giây]
 
-Vậy người ta đã làm gì để thu hẹp khoảng cách đó? Phần tiếp theo là các hướng tiếp cận với mô hình ngôn ngữ lớn, từ viết một lần đến agent tự khám phá dữ liệu.
+Tiếp theo em trình bày các hướng tiếp cận dùng mô hình ngôn ngữ lớn, từ cách viết một lần cho đến agent tự khám phá dữ liệu.
 
-(Cách nói: slide chuyển phần, nói ngắn rồi sang slide sau ngay.)
+(Cách nói: slide chuyển phần, đọc xong thì sang slide sau.)
+
 
 ### Slide 9: Phân loại các phương pháp dùng LLM
 
-[Người nói: Hoàng · khoảng 40 giây]
+[Người nói: Hoàng · khoảng 50 giây]
 
-Bài khảo sát chia các phương pháp thành hai họ. Họ lớn hơn, ở bên trái, là học trong ngữ cảnh: giữ nguyên mô hình, chỉ thay đổi prompt. Họ này có năm nhóm. Prompt cơ bản. Chia nhỏ bài toán thành các bước như chọn bảng, viết SQL, sửa lỗi. Tối ưu prompt, ví dụ chọn ví dụ mẫu giống câu hỏi. Tăng cường suy luận, như suy nghĩ từng bước hay bỏ phiếu nhiều lần. Và sửa theo kết quả chạy. Họ thứ hai, ở bên phải, là tinh chỉnh các mô hình mã nguồn mở. Điểm đáng chú ý là ô màu cam: hai nhóm cuối cho mô hình tương tác với database, và đó là cầu nối sang agent.
+Bài khảo sát chia các phương pháp thành hai nhóm lớn. Nhóm thứ nhất ở bên trái là học trong ngữ cảnh, tức là giữ nguyên mô hình và chỉ thay đổi prompt. Nhóm này gồm năm loại. Loại đầu tiên là prompt cơ bản. Loại thứ hai chia bài toán thành các bước nhỏ như chọn bảng, viết SQL, sửa lỗi. Loại thứ ba tối ưu prompt, ví dụ chọn các ví dụ mẫu giống với câu hỏi. Loại thứ tư tăng cường suy luận, như cho mô hình suy nghĩ từng bước hoặc bỏ phiếu nhiều lần. Loại thứ năm sửa câu SQL dựa trên kết quả chạy. Nhóm thứ hai ở bên phải là tinh chỉnh các mô hình mã nguồn mở. Nhóm em chú ý đến hai loại cuối trong nhóm thứ nhất, vì ở đó mô hình bắt đầu được tương tác với database, và đây là bước chuyển sang agent.
 
-(Cách nói: đếm năm nhóm theo số trên slide, mỗi nhóm một câu ngắn. Kết ở ô màu cam.)
+(Cách nói: chỉ theo số từ 0 đến 4, rồi hai ô bên phải.)
+
 
 ### Slide 10: Ba mức tương tác với database
 
-[Người nói: Hoàng · khoảng 45 giây]
+[Người nói: Hoàng · khoảng 50 giây]
 
-Nhìn theo một cách khác, có thể xếp các phương pháp theo mức độ mô hình được chạm vào database. Mức một, viết một lần: mô hình chỉ đọc mô tả bảng rồi trả lời, không biết dữ liệu thật trông thế nào. Mức hai, tự sửa lỗi: câu SQL được chạy thử; nếu lỗi hoặc ra rỗng thì mô hình xem thông báo và sửa. Ví dụ là vai Refiner trong hệ MAC-SQL. Mức ba, agent khám phá: mô hình tự chạy truy vấn để xem giá trị thật, thử khoá nối, kiểm tra bản nháp rồi mới chốt. Ví dụ là Spider-Agent và ReAct-SQL. Càng sang phải, mô hình càng biết nhiều về dữ liệu thật, nhưng càng tốn lượt gọi, tiền và thời gian. Mini-project của nhóm em đo đúng ba mức này.
+Nếu xét theo mức độ mô hình được tương tác với database thì có thể chia thành ba mức. Mức thứ nhất là viết một lần, mô hình chỉ đọc mô tả bảng rồi trả lời, không được xem dữ liệu thật. Mức thứ hai là tự sửa lỗi. Câu SQL được chạy thử, nếu bị lỗi hoặc không trả về dòng nào thì mô hình xem thông báo và sửa lại. Ví dụ là thành phần Refiner trong hệ MAC-SQL. Mức thứ ba là agent khám phá. Mô hình tự chạy các truy vấn để xem giá trị thật, thử khoá nối, kiểm tra câu trả lời nháp rồi mới chốt. Ví dụ là Spider-Agent và ReAct-SQL. Càng về bên phải thì mô hình biết nhiều hơn về dữ liệu, nhưng cũng tốn nhiều lượt gọi, chi phí và thời gian hơn. Mini-project của nhóm em đo cả ba mức này.
 
-(Cách nói: đây là slide quan trọng nhất của phần hai, nói chậm. Chỉ từng ô theo mũi tên, đọc số lượt gọi ở chân mỗi ô.)
+(Cách nói: đọc chậm. Chỉ từng ô theo mũi tên.)
+
 
 ### Slide 11: Hai loại lỗi và cách khắc phục
 
-[Người nói: Hoàng · khoảng 1 phút]
+[Người nói: Hoàng · khoảng 1 phút 10 giây]
 
-Vì sao tương tác lại giúp? Một bài báo của Đại học Duke năm 2026 tách lỗi thành hai loại. Loại thứ nhất là lỗi lắp ghép: câu truy vấn dài, lồng nhiều tầng, nên mô hình viết sai cú pháp hoặc bịa ra tên bảng, tên cột. Loại này chữa bằng cách ràng buộc khuôn dạng đầu ra. Loại thứ hai, ô màu cam, là lỗi neo vào dữ liệu: mô hình không biết câu hỏi đang nói về cột nào, giá trị được viết ra sao. Loại này chữa bằng cách lặp: dò giá trị, thử khoá nối, xem vài dòng. Các tác giả kết luận rằng việc lặp chủ yếu cải thiện loại lỗi thứ hai. Họ cũng cho thấy một vòng lặp ReAct đơn giản đã cạnh tranh được với các hệ thống nhiều tầng: 84,5% trên BIRD Mini-Dev bản đã sửa nhãn, và nhanh hơn tới 8 lần. Em xin hết phần của mình. Mời bạn Nam trình bày hiện trạng và xu hướng.
+Để giải thích vì sao tương tác với database có ích, em dẫn một bài báo năm 2026 của Đại học Duke. Bài báo chia lỗi thành hai loại. Loại thứ nhất là lỗi lắp ghép. Khi câu truy vấn dài và lồng nhiều tầng, mô hình dễ viết sai cú pháp hoặc tự đặt ra tên bảng, tên cột không có thật. Loại lỗi này được khắc phục bằng cách ràng buộc khuôn dạng đầu ra. Loại thứ hai, ở ô màu cam, là lỗi neo vào dữ liệu. Mô hình không biết câu hỏi đang nói đến cột nào và giá trị trong cột được viết như thế nào. Loại lỗi này được khắc phục bằng cách cho mô hình dò giá trị, thử khoá nối và xem vài dòng dữ liệu, lặp lại nhiều lần. Theo các tác giả, việc lặp chủ yếu giúp giảm loại lỗi thứ hai. Họ cũng cho thấy một vòng lặp ReAct đơn giản đạt 84,5% trên BIRD Mini-Dev bản đã sửa nhãn, và nhanh hơn tới 8 lần so với các hệ thống nhiều tầng. Phần của em đến đây là hết. Em mời bạn Nam trình bày tiếp về hiện trạng và xu hướng.
 
-(Cách nói: không đọc câu trích tiếng Anh; nói ý của nó bằng tiếng Việt như trong lời. Nhấn ở "lỗi neo vào dữ liệu".)
+(Cách nói: không đọc câu trích tiếng Anh. Đọc xong câu mời thì giữ slide thêm hai giây.)
+
 
 ### Slide 12: Kết quả viết một lần trên BIRD Mini-Dev (10/2026)
 
-[Người nói: Nam · khoảng 40 giây]
+[Người nói: Nam · khoảng 50 giây]
 
-Em là Nam. Đây là bức tranh mới nhất. Bộ BIRD Mini-Dev vừa được rà soát lại vào tháng 10 năm 2026: 500 câu, đã sửa lại câu hỏi, ghi chú và SQL chuẩn. Với cùng một prompt cố định và chỉ viết một lần, mô hình mạnh nhất là Claude Opus 5.5 đạt 90%. Nhưng các mô hình cỡ vừa và rẻ, ở nửa dưới biểu đồ, chỉ quanh 50 đến 70%. Câu hỏi đặt ra là: nếu cho một mô hình rẻ tương tác với database thì bù được bao nhiêu trong khoảng cách đó? Đó chính là câu hỏi của mini-project.
+Em là Nam, em xin trình bày phần cuối. Biểu đồ này là kết quả mới nhất trên bộ BIRD Mini-Dev. Bộ này vừa được rà soát lại vào tháng 10 năm 2026, gồm 500 câu, đã được sửa lại câu hỏi, ghi chú và SQL chuẩn. Tất cả các mô hình dùng cùng một prompt và chỉ viết một lần. Mô hình cao nhất là Claude Opus 5.5, đạt 90%. Các mô hình cỡ vừa và giá rẻ ở nửa dưới biểu đồ thì chỉ đạt khoảng 50 đến 70%. Từ đây nhóm em đặt câu hỏi là nếu cho một mô hình giá rẻ tương tác với database thì có thu hẹp được khoảng cách này không. Đây cũng là câu hỏi của mini-project.
 
-(Cách nói: chỉ cột trên cùng rồi kéo chuột xuống nửa dưới. Đọc câu hỏi cuối như một câu hỏi thật, dừng một nhịp rồi sang slide sau.)
+(Cách nói: chỉ cột trên cùng, rồi nửa dưới của biểu đồ.)
+
 
 ### Slide 13: Khoảng cách với database doanh nghiệp
 
 [Người nói: Nam · khoảng 40 giây]
 
-Tuy vậy, điểm cao trên benchmark chưa nói lên khả năng dùng thật. Có ba con số từ Spider 2.0. Một, database doanh nghiệp trung bình có hơn 740 cột. Hai, 27,6% lỗi của mô hình là chọn sai bảng hoặc sai cột. Ba, agent cần trung bình 9 bước để giải xong một bài. Ngoài ra còn ba khó khăn nữa. Mỗi nơi dùng một phương ngữ SQL, như BigQuery, Snowflake, PostgreSQL, mỗi loại một bộ hàm. Câu truy vấn chuẩn thường dài hơn 100 dòng. Và database thật thường không khai báo khoá ngoại, nên mô hình phải tự đoán cách nối bảng.
+Tuy nhiên, điểm cao trên benchmark chưa có nghĩa là dùng được ngay trong thực tế. Trên slide là ba số liệu từ Spider 2.0. Database doanh nghiệp trung bình có hơn 740 cột. Có 27,6% lỗi của mô hình là do chọn sai bảng hoặc sai cột. Agent cần trung bình 9 bước để giải xong một bài. Ngoài ra còn một số khó khăn khác. Mỗi hệ thống dùng một phương ngữ SQL riêng, như BigQuery, Snowflake hay PostgreSQL. Câu truy vấn chuẩn thường dài hơn 100 dòng. Database thật cũng thường không khai báo khoá ngoại, nên mô hình phải tự đoán cách nối các bảng.
 
-(Cách nói: chỉ ba ô số lớn, mỗi ô một câu. Ba gạch đầu dòng phía dưới nói nhanh hơn.)
+(Cách nói: chỉ ba ô số lớn, rồi ba gạch đầu dòng.)
+
 
 ### Slide 14: Rủi ro khi triển khai và cách kiểm soát
 
-[Người nói: Nam · khoảng 45 giây]
+[Người nói: Nam · khoảng 1 phút]
 
-Khi đưa vào dùng thật, có bốn rủi ro, và mỗi rủi ro có một lớp kiểm soát tương ứng. Một, kết quả sai nhưng khó phát hiện: cần hiển thị câu SQL và các bước, và cho người kiểm tra với những câu hỏi quan trọng. Hai, câu hỏi mơ hồ hoặc không trả lời được: cho hệ thống hỏi lại hoặc từ chối, thay vì đoán. Ba, thay đổi hoặc làm lộ dữ liệu: dùng kết nối chỉ đọc, chỉ cho phép lệnh SELECT, và phân quyền theo vai trò. Bốn, chi phí và độ trễ: chọn mức tương tác theo độ khó, và đo chi phí cho từng câu hỏi. Đây chính là nội dung guardrails, và xu hướng chuyển từ năng lực sang độ tin cậy, trong bài giảng của thầy Sách.
+Khi triển khai thật, có bốn rủi ro chính, mỗi rủi ro có một cách kiểm soát tương ứng. Rủi ro thứ nhất là kết quả sai nhưng khó phát hiện, như bạn Tuấn đã nói ở đầu bài. Cách kiểm soát là hiển thị câu SQL và các bước thực hiện, và có người kiểm tra lại với những câu hỏi quan trọng. Rủi ro thứ hai là câu hỏi mơ hồ hoặc không trả lời được. Khi đó hệ thống nên hỏi lại hoặc từ chối chứ không đoán. Rủi ro thứ ba là dữ liệu bị thay đổi hoặc bị lộ. Cách kiểm soát là dùng kết nối chỉ đọc, chỉ cho phép lệnh SELECT và phân quyền theo vai trò. Rủi ro thứ tư là chi phí và độ trễ. Hệ thống cần chọn mức tương tác phù hợp với độ khó và theo dõi chi phí của từng câu hỏi. Các nội dung này tương ứng với phần guardrails và xu hướng chuyển từ năng lực sang độ tin cậy trong bài giảng của thầy Sách.
 
-(Cách nói: đọc theo từng cặp, chỉ ô cam bên trái rồi ô bên phải. Rủi ro thứ nhất chính là ý Tuấn đã nêu ở đầu bài.)
+(Cách nói: đọc theo từng cặp, chỉ ô bên trái rồi ô bên phải.)
+
 
 ### Slide 15: Bốn xu hướng hiện nay
 
-[Người nói: Nam · khoảng 45 giây]
+[Người nói: Nam · khoảng 55 giây]
 
-Nhìn về phía trước, nhóm em thấy bốn xu hướng. Một, benchmark chuyển sang đánh giá agent: Spider 2.0 đã có các bài biến đổi dữ liệu nhiều bước, và BIRD 2.0 hướng tới cả quy trình phát triển, kiểm thử và bảo trì dữ liệu. Hai, đánh giá có tương tác: hệ thống được phép hỏi lại người dùng khi câu hỏi mơ hồ, như định hướng BIRD-Interact. Ba, kiến trúc đơn giản hơn: một vòng lặp suy nghĩ, hành động, quan sát có thể thay các hệ nhiều tầng, với chi phí và độ trễ thấp hơn. Bốn, chuẩn bị ngữ cảnh cho agent: cấu trúc bảng, giá trị mẫu, định nghĩa nghiệp vụ và quyền truy cập phải rõ ràng thì agent mới dùng dữ liệu một cách có kiểm soát.
+Về xu hướng, nhóm em thấy có bốn hướng chính. Thứ nhất, các benchmark chuyển sang đánh giá agent. Spider 2.0 đã có các bài biến đổi dữ liệu nhiều bước, còn BIRD 2.0 hướng tới cả quy trình phát triển, kiểm thử và bảo trì dữ liệu. Thứ hai là đánh giá có tương tác, tức là hệ thống được phép hỏi lại người dùng khi câu hỏi mơ hồ, như định hướng của BIRD-Interact. Thứ ba là kiến trúc đơn giản hơn. Một vòng lặp gồm suy nghĩ, hành động và quan sát có thể thay cho các hệ thống nhiều tầng, với chi phí và độ trễ thấp hơn. Thứ tư là chuẩn bị ngữ cảnh cho agent. Cấu trúc bảng, giá trị mẫu, định nghĩa nghiệp vụ và quyền truy cập cần được mô tả rõ ràng thì agent mới dùng dữ liệu một cách có kiểm soát.
 
-(Cách nói: mỗi xu hướng nói tên trước, rồi một câu giải thích. Giữ nhịp đều, không dừng lâu ở ô nào.)
+(Cách nói: chỉ từng ô theo số từ 1 đến 4.)
+
 
 ### Slide 16: Liên hệ với mini-project của nhóm
 
 [Người nói: Nam · khoảng 35 giây]
 
-Seminar này là phần nền cho mini-project của nhóm. Câu hỏi nhóm tự đo là: cho mô hình tương tác với database thì độ chính xác tăng bao nhiêu, và tốn thêm bao nhiêu? Nhóm đo trên 500 câu của BIRD Mini-Dev, với 30 lượt chạy trên hai mô hình của Meta và 2 lượt Gemini bổ sung, qua ba mức tương tác. Nhóm dùng nguyên prompt chính thức, nên so được với bảng điểm của nhóm tác giả BIRD. Kết quả và phần demo nằm trong video mini-project.
+Phần seminar này là nền tảng cho mini-project của nhóm. Trong mini-project, nhóm em đo xem khi cho mô hình tương tác với database thì độ chính xác tăng bao nhiêu và chi phí tăng bao nhiêu. Nhóm đo trên 500 câu của BIRD Mini-Dev, với 30 lượt chạy trên hai mô hình của Meta và 2 lượt chạy bổ sung với Gemini, ở cả ba mức tương tác. Nhóm dùng nguyên prompt chính thức của benchmark để có thể so sánh với bảng điểm của nhóm tác giả BIRD. Kết quả và phần demo được trình bày trong video mini-project.
 
-(Cách nói: nói ngắn gọn, đây là câu dẫn sang video thứ hai. Chỉ vào ô màu cam khi đọc câu hỏi.)
+(Cách nói: chỉ ô màu cam khi đọc câu hỏi của mini-project.)
+
 
 ### Slide 17: Kết luận
 
-[Người nói: Nam · khoảng 35 giây]
+[Người nói: Nam · khoảng 40 giây]
 
-Nhóm em kết luận bằng ba ý. Một, độ khó nằm ở database: mô hình đã viết SQL tốt; thứ làm chúng sai là cấu trúc lớn, dữ liệu bẩn và quy ước riêng của từng nơi. Hai, tương tác chữa đúng loại lỗi đó: được chạy thử và xem giá trị thật thì mô hình chọn đúng bảng, đúng cột và đúng cách viết giá trị. Ba, triển khai thật thì cần lớp kiểm soát: chỉ đọc, hiển thị các bước, đo chi phí. Một hệ thống hữu dụng không chỉ là mô hình.
+Nhóm em xin kết luận bằng ba ý. Thứ nhất, khó khăn chính của Text-to-SQL nằm ở database. Các mô hình hiện nay đã viết SQL khá tốt, nhưng thường sai vì cấu trúc lớn, dữ liệu bẩn và quy ước riêng của từng nơi. Thứ hai, cho mô hình tương tác với database giúp giảm đúng loại lỗi này, vì khi được chạy thử và xem giá trị thật, mô hình chọn bảng, chọn cột và viết giá trị chính xác hơn. Thứ ba, khi triển khai thật thì cần có lớp kiểm soát xung quanh mô hình, gồm kết nối chỉ đọc, hiển thị các bước và theo dõi chi phí.
 
-(Cách nói: chậm nhất cả bài. Dừng một nhịp sau mỗi điều. Nhìn vào camera ở câu cuối.)
+(Cách nói: đọc chậm, dừng một nhịp sau mỗi ý.)
+
 
 ### Slide 18: Tài liệu tham khảo
 
 [Người nói: Nam · khoảng 10 giây]
 
-Đây là các tài liệu nhóm em đã dùng. Phần đo đạc và demo có trong video mini-project của nhóm. Nhóm em cảm ơn thầy và các bạn đã theo dõi.
+Trên slide là các tài liệu nhóm em đã tham khảo. Phần thực nghiệm và demo có trong video mini-project của nhóm. Nhóm em cảm ơn thầy và các bạn đã theo dõi.
 
-(Cách nói: không đọc danh sách. Để slide hiện khoảng ba giây sau lời cảm ơn rồi mới dừng ghi hình.)
+(Cách nói: không đọc danh sách. Giữ slide khoảng ba giây sau lời cảm ơn rồi mới dừng ghi hình.)
+
 
 ---
 
@@ -222,177 +240,194 @@ Nguồn slide: `deliverables/miniproject-slides/CO5179-miniproject-slides.pptx` 
 
 [Người nói: Hoàng · khoảng 50 giây]
 
-Em chào thầy và các bạn. Nhóm em là nhóm Tuấn và những người bạn. Em là Nguyễn Huy Hoàng, cùng hai bạn Nguyễn Minh Tuấn và Lê Đức Hoàng Nam. Đề tài mini-project của nhóm em là Text-to-SQL với mô hình ngôn ngữ lớn: nên để mô hình viết một lần, cho nó tự sửa lỗi, hay cho một agent tự khám phá database? Nhóm em đo sự đánh đổi giữa độ chính xác, chi phí và thời gian trên 500 câu hỏi của bộ BIRD Mini-Dev. Bài trình bày gồm ba phần. Em trình bày câu hỏi nghiên cứu, cách đo và hai kết quả đầu tiên. Bạn Nam trình bày tự sửa lỗi, hai cải tiến, so sánh mô hình và cấu hình nhóm đề xuất. Cuối cùng bạn Tuấn phân tích lỗi, chạy demo và kết luận.
+Em chào thầy và các bạn. Nhóm em là nhóm Tuấn và những người bạn, gồm em là Nguyễn Huy Hoàng, bạn Nguyễn Minh Tuấn và bạn Lê Đức Hoàng Nam. Đề tài mini-project của nhóm em là Text-to-SQL với mô hình ngôn ngữ lớn. Nhóm so sánh ba cách làm là để mô hình viết một lần, cho mô hình tự sửa lỗi, và dùng agent tự khám phá database. Với mỗi cách, nhóm đo độ chính xác, chi phí và thời gian trên 500 câu hỏi của bộ BIRD Mini-Dev. Bài trình bày gồm ba phần. Em trình bày câu hỏi nghiên cứu, thiết kế thực nghiệm và hai kết quả đầu tiên. Bạn Nam trình bày phần tự sửa lỗi, hai cải tiến, so sánh mô hình và cấu hình nhóm đề xuất. Cuối cùng bạn Tuấn trình bày phân tích lỗi, chạy demo và kết luận.
 
-(Cách nói: nhìn vào camera, nói rõ tên ba người. Đọc tên đề tài như một câu hỏi, lên giọng ở "hay cho một agent tự khám phá database".)
+(Cách nói: nhìn vào camera, đọc rõ tên ba người.)
+
 
 ### Slide 2: Câu hỏi nghiên cứu
 
-[Người nói: Hoàng · khoảng 50 giây]
+[Người nói: Hoàng · khoảng 1 phút]
 
-Trước hết là câu hỏi nghiên cứu. Vấn đề thực tế là thế này: dữ liệu doanh nghiệp nằm trong database, nhưng phần lớn người cần dữ liệu không viết được SQL. Mô hình ngôn ngữ lớn có thể làm lớp phiên dịch. Rủi ro lớn nhất là câu SQL sai nhưng vẫn chạy và vẫn ra số. Vì vậy nhóm em hỏi hai điều. Một, nếu cho mô hình tương tác với database, tức là chạy thử, sửa lỗi, tự khám phá, thì độ chính xác tăng bao nhiêu? Hai, đổi lại phải tốn thêm bao nhiêu tiền và bao nhiêu thời gian cho mỗi câu hỏi? Từ số đo, nhóm chọn ra mô hình, phương pháp và mức suy luận cân bằng nhất. Hướng này bám theo bài giảng của thầy Sách: đi từ một mô hình đơn lẻ sang hệ thống có gọi công cụ và có tính agent.
+Trước hết là câu hỏi nghiên cứu. Dữ liệu doanh nghiệp nằm trong database, nhưng phần lớn người cần dữ liệu lại không viết được SQL. Mô hình ngôn ngữ lớn có thể viết SQL thay cho họ, nhưng có rủi ro là câu SQL sai vẫn chạy và vẫn trả về kết quả. Vì vậy nhóm em muốn trả lời hai câu hỏi. Câu thứ nhất là khi cho mô hình tương tác với database, nghĩa là được chạy thử, sửa lỗi và tự khám phá dữ liệu, thì độ chính xác tăng bao nhiêu. Câu thứ hai là để có mức tăng đó thì phải tốn thêm bao nhiêu chi phí và thời gian cho mỗi câu hỏi. Từ kết quả đo, nhóm chọn ra mô hình, phương pháp và mức suy luận cân bằng nhất giữa chất lượng và chi phí. Hướng làm này liên quan đến nội dung bài giảng của thầy Sách, đó là chuyển từ một mô hình đơn lẻ sang hệ thống có gọi công cụ và agent.
 
-(Cách nói: giơ ngón tay đếm "một", "hai" khi nêu hai câu hỏi. Chỉ ô màu cam khi nói về việc chọn cấu hình.)
+(Cách nói: chỉ lần lượt ba ô từ trái sang phải.)
+
 
 ### Slide 3: Thiết kế thực nghiệm
 
-[Người nói: Hoàng · khoảng 1 phút 10 giây]
+[Người nói: Hoàng · khoảng 1 phút 15 giây]
 
-Về thiết kế thực nghiệm. Nhóm em dùng bộ BIRD Mini-Dev bản tháng 10 năm 2026: 500 câu hỏi trên 11 database SQLite. Thước đo là độ chính xác thực thi, viết tắt là EX: chạy câu SQL của mô hình và câu SQL chuẩn, tính là đúng khi hai tập kết quả trùng nhau hoàn toàn. Prompt được giữ nguyên văn theo bản chính thức của benchmark, nên kết quả viết một lần so được với bảng điểm mà nhóm tác giả BIRD công bố. Mô hình không bao giờ được thấy câu SQL chuẩn, và mọi truy vấn đi qua kết nối chỉ đọc. Nhóm so sánh hai mô hình của Meta là Muse Spark 1.3 và Muse Ember 1.0, và thử thêm Gemini 3.8 Flash. Tổng cộng có 30 lượt chạy Meta và 2 lượt Gemini, mỗi lượt đủ 500 câu. Một số cấu hình được lặp lại hai đến ba lần, số còn lại mới chạy một lần, nên khi so sánh nhóm em sẽ nói rõ số lần chạy.
+Về thiết kế thực nghiệm, nhóm em dùng bộ BIRD Mini-Dev bản tháng 10 năm 2026, gồm 500 câu hỏi trên 11 database SQLite. Thước đo là độ chính xác thực thi, viết tắt là EX. Một câu được tính là đúng khi kết quả của câu SQL do mô hình viết trùng hoàn toàn với kết quả của câu SQL chuẩn. Nhóm giữ nguyên prompt chính thức của benchmark, nên kết quả viết một lần có thể so sánh với bảng điểm mà nhóm tác giả BIRD công bố. Trong tất cả các phương pháp, mô hình không được xem câu SQL chuẩn, và mọi truy vấn đều chạy qua kết nối chỉ đọc. Nhóm so sánh hai mô hình của Meta là Muse Spark 1.3 và Muse Ember 1.0, và chạy thêm Gemini 3.8 Flash để tham khảo. Tổng cộng có 30 lượt chạy với Meta và 2 lượt với Gemini, mỗi lượt chạy đủ 500 câu. Một số cấu hình được lặp lại hai đến ba lần, số còn lại mới chạy một lần, nên khi so sánh nhóm em sẽ nói rõ số lần chạy.
 
-(Cách nói: đi ba cột từ trái sang phải, mỗi cột hai câu. Nhấn ở "mô hình không bao giờ được thấy câu SQL chuẩn".)
+(Cách nói: đi ba cột từ trái sang phải.)
+
 
 ### Slide 4: Ba mức tương tác với database
 
-[Người nói: Hoàng · khoảng 55 giây]
+[Người nói: Hoàng · khoảng 1 phút]
 
-Đây là ba mức tương tác mà nhóm so sánh. Cả ba nhận cùng một prompt: cùng cấu trúc bảng, cùng câu hỏi, cùng ghi chú. Chỉ khác ở quyền được chạm vào database. Mức một, viết một lần: mô hình đọc prompt rồi viết SQL ngay, một lượt gọi, không chạy thử. Mức hai, tự sửa lỗi: câu SQL được chạy thử; nếu báo lỗi hoặc không trả về dòng nào thì mô hình nhận thông báo đó và sửa, tối đa ba vòng. Ý tưởng này lấy từ vai Refiner của MAC-SQL. Mức ba, agent khám phá, là ô màu cam: mô hình có hai công cụ. Công cụ run_sql để chạy truy vấn chỉ đọc và xem tối đa 20 dòng. Công cụ submit_sql để nộp đáp án. Agent được dùng tối đa 12 lượt. Càng sang phải, mô hình càng biết nhiều về dữ liệu thật, nhưng càng tốn lượt gọi.
+Nhóm so sánh ba mức tương tác. Cả ba mức dùng cùng một prompt, gồm cấu trúc bảng, câu hỏi và ghi chú, và chỉ khác nhau ở quyền truy cập database. Ở mức viết một lần, mô hình đọc prompt rồi viết SQL luôn, chỉ gọi một lượt và không chạy thử. Ở mức tự sửa lỗi, câu SQL được chạy thử. Nếu bị lỗi hoặc không trả về dòng nào thì mô hình nhận thông báo và sửa lại, tối đa ba vòng. Cách này dựa trên thành phần Refiner của MAC-SQL. Mức thứ ba là agent khám phá, ở ô màu cam. Mô hình có hai công cụ. Công cụ run_sql dùng để chạy truy vấn chỉ đọc và xem tối đa 20 dòng kết quả. Công cụ submit_sql dùng để nộp câu trả lời. Agent được dùng tối đa 12 lượt. Mức tương tác càng cao thì mô hình biết càng nhiều về dữ liệu thật, nhưng cũng tốn nhiều lượt gọi hơn.
 
-(Cách nói: slide nền của cả bài, nói chậm. Chỉ từng ô theo mũi tên. Đọc tên công cụ là "run SQL" và "submit SQL".)
+(Cách nói: đọc chậm. Chỉ từng ô theo mũi tên. Tên công cụ đọc là "run SQL" và "submit SQL".)
+
 
 ### Slide 5: Hai cải tiến thử thêm cho agent
 
-[Người nói: Hoàng · khoảng 55 giây]
+[Người nói: Hoàng · khoảng 1 phút 05 giây]
 
-Trên nền agent, nhóm thử thêm hai cải tiến. Cải tiến thứ nhất là bảng tự kiểm: trước khi nộp, agent phải rà năm điều. Đủ mọi điều kiện của câu hỏi và không tự thêm bộ lọc. Các đại lượng được tính từ cột gốc. Đã xem dữ liệu thật để biết kiểu giá trị, ví dụ phần trăm được lưu từ 0 đến 1 hay từ 0 đến 100. Không để phép nối làm nhân đôi dòng. Và đúng khuôn dạng đầu ra. Cải tiến thứ hai là bỏ phiếu ba lần: giải cùng một câu ba lần độc lập, rồi lấy kết quả mà đa số đồng ý. Có một điều nhóm em xin nói trước: bảng tự kiểm được viết sau khi nhóm xem lỗi trên chính 500 câu này, nên mức tăng của nó có thể lạc quan. Bạn Nam sẽ trình bày phép kiểm tra trên bộ câu hỏi độc lập.
+Ngoài ba mức trên, nhóm thử thêm hai cải tiến cho agent. Cải tiến thứ nhất là bảng tự kiểm. Trước khi nộp, agent phải rà lại năm mục. Mục một là câu truy vấn có đủ các điều kiện của câu hỏi và không tự thêm bộ lọc. Mục hai là các đại lượng được tính từ cột gốc. Mục ba là đã xem dữ liệu thật để biết kiểu giá trị, ví dụ phần trăm được lưu từ 0 đến 1 hay từ 0 đến 100. Mục bốn là phép nối không làm lặp dòng. Mục năm là đầu ra đúng khuôn dạng. Cải tiến thứ hai là bỏ phiếu ba lần, tức là giải cùng một câu ba lần độc lập rồi lấy kết quả mà đa số lần giải cho ra. Nhóm em xin nói trước một hạn chế. Bảng tự kiểm được viết sau khi nhóm xem lỗi trên chính 500 câu này, nên mức tăng của nó có thể cao hơn thực tế. Bạn Nam sẽ trình bày phần kiểm tra lại trên một bộ câu hỏi độc lập.
 
-(Cách nói: năm điều của bảng tự kiểm nói liền mạch, mỗi điều một hơi. Chậm lại và nói rõ ở câu "có một điều nhóm em xin nói trước".)
+(Cách nói: chỉ ô bên trái khi đọc năm mục, rồi ô bên phải.)
+
 
 ### Slide 6: Kết quả thực nghiệm
 
 [Người nói: Hoàng · khoảng 10 giây]
 
-Sau đây là phần kết quả. Mọi con số đều đo trên 500 câu của BIRD Mini-Dev, trừ những chỗ nhóm em nói khác.
+Tiếp theo là phần kết quả. Các con số đều được đo trên 500 câu của BIRD Mini-Dev, trừ những chỗ nhóm em nói rõ là dùng bộ khác.
 
-(Cách nói: slide chuyển phần, nói xong chuyển ngay.)
+(Cách nói: slide chuyển phần, đọc xong thì sang slide sau.)
+
 
 ### Slide 7: Độ chính xác theo mức tương tác
 
-[Người nói: Hoàng · khoảng 45 giây]
+[Người nói: Hoàng · khoảng 50 giây]
 
-Kết quả đầu tiên, và cũng là kết quả quan trọng nhất: mức tương tác ảnh hưởng nhiều nhất đến độ chính xác. Trên biểu đồ, cột đậm là Ember, cột nhạt là Spark, đều ở mức suy luận medium. Với Ember, viết một lần đạt 65,3%, tự sửa lỗi lên 71,1%, và agent đạt 80,7%. Với Spark, ba con số tương ứng là 60,7%, 65,2% và 76,8%. Tức là cả hai mô hình đều tăng khoảng 15 đến 16 điểm phần trăm khi đi từ viết một lần sang agent. Lý do dễ hiểu: khi được xem dữ liệu thật và chạy thử, mô hình biết được những điều mà chỉ đọc cấu trúc bảng thì không thể biết.
+Kết quả đầu tiên là độ chính xác theo mức tương tác. Trên biểu đồ, cột màu đậm là Ember, cột màu nhạt là Spark, cả hai đều ở mức suy luận medium. Với Ember, viết một lần đạt 65,3%, tự sửa lỗi đạt 71,1% và agent đạt 80,7%. Với Spark, ba con số tương ứng là 60,7%, 65,2% và 76,8%. Như vậy khi chuyển từ viết một lần sang agent, cả hai mô hình đều tăng khoảng 15 đến 16 điểm phần trăm. Trong các yếu tố nhóm đã thử, đây là yếu tố làm độ chính xác tăng nhiều nhất. Nguyên nhân là khi được xem dữ liệu thật và chạy thử, mô hình biết thêm những thông tin mà cấu trúc bảng không thể hiện.
 
-(Cách nói: nói kết luận trước rồi mới chỉ biểu đồ. Di chuột theo ba cột đậm từ trái sang phải. Dừng một nhịp sau "15 đến 16 điểm phần trăm".)
+(Cách nói: chỉ ba cột màu đậm từ trái sang phải, rồi ô số lớn.)
+
 
 ### Slide 8: Độ chính xác và chi phí theo mức suy luận
 
-[Người nói: Hoàng · khoảng 45 giây]
+[Người nói: Hoàng · khoảng 50 giây]
 
-Ngược lại, tăng mức suy luận giúp ít hơn nhiều. Với viết một lần, đi từ low lên high, Spark chỉ thêm 2,2 điểm, Ember thêm 4,2 điểm. Còn với agent của Ember, là dòng màu cam: medium đạt 80,7%, high 80,8%, max 79,8%. Tức là chưa thấy cải thiện, trong khi chi phí mỗi câu tăng từ 0,0024 lên 0,0039 đô la, tức tăng 63%. Kết quả này khớp với một ý trong bài giảng: cho mô hình nghĩ lâu hơn không bù được việc nó không được nhìn vào dữ liệu. Em xin hết phần của mình. Mời bạn Nam trình bày tiếp.
+Kết quả thứ hai là về mức suy luận. Với cách viết một lần, khi tăng mức suy luận từ low lên high, Spark chỉ tăng 2,2 điểm và Ember tăng 4,2 điểm. Với agent của Ember, ở dòng màu cam, mức medium đạt 80,7%, mức high đạt 80,8% và mức max đạt 79,8%, tức là chưa thấy cải thiện. Trong khi đó chi phí mỗi câu tăng từ 0,0024 lên 0,0039 đô la, tương đương tăng 63%. Kết quả này phù hợp với một ý trong bài giảng, đó là cho mô hình suy nghĩ lâu hơn không thay thế được việc cho nó xem dữ liệu. Phần của em đến đây là hết. Em mời bạn Nam trình bày tiếp.
 
-(Cách nói: không đọc cả bảng. Chỉ dòng màu cam và đọc ba con số EX. Nói "chưa thấy cải thiện", không nói "không có tác dụng", vì high và max mới chạy một lần.)
+(Cách nói: không đọc cả bảng, chỉ dòng màu cam. Đọc xong câu mời thì giữ slide thêm hai giây.)
+
 
 ### Slide 9: Hiệu quả của cơ chế tự sửa lỗi
 
 [Người nói: Nam · khoảng 45 giây]
 
-Em là Nam. Em trình bày tiếp về cơ chế tự sửa lỗi. Trong ba lượt chạy của Ember, câu trả lời đầu tiên đúng 66,7%; sau khi sửa, con số là 71,1%, tức thêm 4,4 điểm. Trung bình mỗi lượt có 26 câu bị lỗi khi chạy hoặc ra kết quả rỗng, và mô hình sửa đúng được 22 câu. Ở Spark, với một lượt chạy, sửa đúng 17 trên 23 câu. Điểm hay của cách này là gần như không tốn thêm: trung bình chỉ 1,05 lượt gọi mỗi câu, chi phí vẫn khoảng 0,0009 đô la và thời gian 4,7 giây.
+Em là Nam, em xin trình bày tiếp về cơ chế tự sửa lỗi. Trong ba lượt chạy của Ember, câu trả lời đầu tiên đúng 66,7%, sau khi sửa thì đạt 71,1%, tức là tăng 4,4 điểm. Trung bình mỗi lượt có 26 câu bị lỗi khi chạy hoặc trả về kết quả rỗng, và mô hình sửa đúng được 22 câu trong số đó. Với Spark, trong một lượt chạy, mô hình sửa đúng 17 trên 23 câu. Cách này gần như không làm tăng chi phí. Trung bình mỗi câu chỉ cần 1,05 lượt gọi, chi phí vẫn khoảng 0,0009 đô la và thời gian khoảng 4,7 giây.
 
-(Cách nói: chỉ ba ô số lớn theo thứ tự. Ô màu cam nói ý "gần như không tốn thêm".)
+(Cách nói: chỉ ba ô số lớn theo thứ tự, rồi ô màu cam.)
+
 
 ### Slide 10: Bảng tự kiểm trên Mini-Dev và trên bộ câu hỏi độc lập
 
-[Người nói: Nam · khoảng 1 phút 35 giây]
+[Người nói: Nam · khoảng 1 phút 45 giây]
 
-Tiếp theo là bảng tự kiểm, và đây là chỗ nhóm em phải nói thận trọng nhất. Ở ô bên trái, trên 500 câu Mini-Dev: thêm bảng tự kiểm, Ember tăng từ 80,7% lên 83,7% ở mức medium. Để so sánh ở cùng mức low, nhóm chạy lại: agent không có bảng đạt 79,4%, có bảng đạt 82,0% và 82,4%. Tức là bảng tự kiểm thêm khoảng 2,8 điểm. Nhưng bảng này được viết sau khi xem lỗi trên chính 500 câu đó. Vì vậy nhóm kiểm tra trên một bộ độc lập, là ô màu cam: 579 câu của tập BIRD dev mà nhóm chưa từng dùng, mỗi cấu hình chạy hai lần. Ở đó bảng tự kiểm không giúp: chênh lệch là âm 0,7 điểm. Agent chỉ hơn viết một lần khoảng 2 điểm, và khoảng tin cậy còn chạm số không, nên chưa chắc chắn. Một phần lý do là chất lượng nhãn. Nhóm cho một mô hình khác chấm mù 100 câu SQL chuẩn của mỗi bộ: khoảng 30% đáp án chuẩn của bộ độc lập bị đánh giá là sai, so với 1% ở Mini-Dev. Lỗi hay gặp nhất là đếm số dòng sau phép nối thay vì đếm số bệnh nhân. Kết luận của nhóm: lợi ích của tương tác rõ trên Mini-Dev và nhỏ hơn nhiều trên câu hỏi mới; còn lợi ích của bảng tự kiểm mới chỉ thấy trên bộ câu hỏi đã dùng để viết ra nó.
+Tiếp theo là bảng tự kiểm. Kết quả ở phần này cần được đọc cẩn thận. Ô bên trái là kết quả trên 500 câu Mini-Dev. Ở mức medium, khi thêm bảng tự kiểm, Ember tăng từ 80,7% lên 83,7%. Để so sánh ở cùng mức low, nhóm chạy lại và được agent không có bảng đạt 79,4%, còn có bảng đạt 82,0% và 82,4%. Như vậy bảng tự kiểm giúp tăng khoảng 2,8 điểm. Tuy nhiên, bảng này được viết sau khi nhóm xem lỗi trên chính 500 câu đó. Vì vậy nhóm kiểm tra lại trên một bộ độc lập, ở ô màu cam, gồm 579 câu của tập BIRD dev mà nhóm chưa dùng lần nào, mỗi cấu hình chạy hai lần. Trên bộ này bảng tự kiểm không giúp gì, chênh lệch là âm 0,7 điểm. Agent chỉ cao hơn viết một lần khoảng 2 điểm, và khoảng tin cậy vẫn chứa số 0 nên chưa thể khẳng định. Một phần nguyên nhân là chất lượng nhãn của bộ độc lập. Nhóm dùng một mô hình khác để đánh giá mù 100 câu SQL chuẩn của mỗi bộ. Kết quả là khoảng 30% đáp án chuẩn của bộ độc lập bị đánh giá là sai, trong khi ở Mini-Dev chỉ là 1%. Lỗi hay gặp nhất là đếm số dòng sau phép nối chứ không đếm số bệnh nhân. Từ đó nhóm kết luận rằng lợi ích của tương tác thấy rõ trên Mini-Dev nhưng nhỏ hơn nhiều trên câu hỏi mới, còn lợi ích của bảng tự kiểm mới chỉ thấy trên bộ câu hỏi đã dùng để viết ra nó.
 
-(Cách nói: slide dài nhất và dễ bị hỏi nhất, nói chậm. Nửa đầu chỉ ô trái, từ câu "Nhưng bảng này..." chuyển sang ô màu cam. Nói thẳng kết quả không như mong đợi, không né.)
+(Cách nói: slide dài nhất, đọc chậm. Nửa đầu chỉ ô bên trái, từ câu "Tuy nhiên" thì chuyển sang ô màu cam.)
+
 
 ### Slide 11: Chi phí và độ chính xác khi bỏ phiếu ba lần
 
-[Người nói: Nam · khoảng 40 giây]
+[Người nói: Nam · khoảng 45 giây]
 
-Cải tiến thứ hai là bỏ phiếu ba lần, là dòng màu cam trong bảng. Chi phí tăng gấp 3,1 lần, lên 0,0068 đô la mỗi câu. Thời gian tăng lên 53 giây mỗi câu. Nhưng độ chính xác là 84,2%, ngang với một lượt chạy đơn ở mức low. Lý do: ở 387 trên 500 câu, cả ba lượt đã cho cùng một kết quả, nên không còn gì để bỏ phiếu. Xin lưu ý là ba lượt đồng ý với nhau chưa có nghĩa là đúng. Với các cấu hình đã thử, bỏ phiếu không đáng với chi phí của nó.
+Cải tiến thứ hai là bỏ phiếu ba lần, ở dòng màu cam trong bảng. Khi bỏ phiếu, chi phí tăng gấp 3,1 lần, lên 0,0068 đô la mỗi câu, và thời gian tăng lên 53 giây mỗi câu. Trong khi đó độ chính xác là 84,2%, bằng với một lượt chạy đơn ở mức low. Nguyên nhân là ở 387 trên 500 câu, cả ba lần giải đã cho cùng một kết quả, nên việc bỏ phiếu không thay đổi được gì. Cũng cần lưu ý là ba lần giải giống nhau chưa chắc đã đúng. Với các cấu hình nhóm đã thử, bỏ phiếu làm tăng chi phí mà không tăng độ chính xác.
 
-(Cách nói: so dòng màu cam với dòng đầu của bảng: cùng 84,2% nhưng chi phí gấp ba. Nhấn ở con số 387 trên 500.)
+(Cách nói: so dòng màu cam với dòng đầu của bảng, rồi chỉ ba ô số bên dưới.)
+
 
 ### Slide 12: So sánh Ember và Spark ở mức medium
 
 [Người nói: Nam · khoảng 55 giây]
 
-So sánh hai mô hình của Meta ở cùng mức medium. Về độ chính xác, Ember cao hơn Spark ở cả ba phương pháp, khoảng 4 đến 6 điểm: 65,3 so với 60,7; 71,1 so với 65,2; và 80,7 so với 76,8. Về chi phí, Ember đắt hơn một chút, ví dụ với agent là 0,0024 so với 0,0020 đô la mỗi câu. Về thời gian, Ember nhanh hơn nhiều: agent mất 17 giây mỗi câu, Spark mất 115 giây. Tuy vậy, con số của Spark có cả thời gian chờ, vì gói Contributor bị giới hạn 150 yêu cầu mỗi phút cho cả tài khoản. Nên nhóm em không kết luận riêng về tốc độ của mô hình Spark.
+Tiếp theo nhóm so sánh hai mô hình của Meta ở cùng mức medium. Về độ chính xác, Ember cao hơn Spark ở cả ba phương pháp, khoảng 4 đến 6 điểm. Cụ thể là 65,3 so với 60,7, 71,1 so với 65,2 và 80,7 so với 76,8. Về chi phí, Ember cao hơn một chút, ví dụ với agent là 0,0024 so với 0,0020 đô la mỗi câu. Về thời gian, Ember nhanh hơn nhiều. Với agent, Ember mất 17 giây mỗi câu còn Spark mất 115 giây. Tuy nhiên thời gian của Spark bao gồm cả thời gian chờ, vì gói Contributor bị giới hạn 150 yêu cầu mỗi phút cho toàn tài khoản. Vì vậy nhóm em không kết luận về tốc độ của riêng mô hình Spark.
 
-(Cách nói: đi ba cột: độ chính xác, chi phí, thời gian. Mỗi cột chỉ nêu một cặp số tiêu biểu, là dòng agent. Nói rõ câu lưu ý về giới hạn 150 yêu cầu.)
+(Cách nói: đi ba cột của bảng: độ chính xác, chi phí, thời gian. Trong mỗi ô, số bên trái là Ember, số bên phải là Spark.)
+
 
 ### Slide 13: Kết quả bổ sung với Gemini 3.8 Flash
 
 [Người nói: Nam · khoảng 45 giây]
 
-Nhóm cũng thử thêm một mô hình ngoài Meta là Gemini 3.8 Flash ở mức suy luận high. Viết một lần đạt 74,4%. Agent kèm bảng tự kiểm đạt 81,8%. Mỗi cấu hình mới chạy một lần. Có hai lưu ý. Thứ nhất, nhóm dùng Gemini qua một gateway theo gói thuê bao, nên không quy ra được chi phí theo token; gateway còn tự chèn thêm khoảng 2.000 token vào mỗi lượt gọi. Thứ hai, thời gian được đo khi chạy 48 luồng song song trên máy của nhóm, nên không so được với thời gian của Meta. Vì vậy nhóm chỉ báo cáo độ chính xác của Gemini, không xếp nó lên đường biên chi phí.
+Nhóm cũng chạy thêm một mô hình ngoài Meta là Gemini 3.8 Flash, ở mức suy luận high. Viết một lần đạt 74,4%, agent kèm bảng tự kiểm đạt 81,8%, mỗi cấu hình mới chạy một lần. Có hai điểm cần lưu ý. Thứ nhất, nhóm dùng Gemini qua một gateway theo gói thuê bao, nên không tính được chi phí theo token. Gateway này còn tự thêm khoảng 2.000 token vào mỗi lượt gọi. Thứ hai, thời gian được đo khi chạy 48 luồng song song trên máy của nhóm, nên không so sánh được với thời gian của Meta. Vì vậy với Gemini nhóm chỉ báo cáo độ chính xác và không đưa vào so sánh chi phí.
 
-(Cách nói: nói nhanh, đây là kết quả phụ. Hai con số ở ô trái, hai lưu ý ở ô phải.)
+(Cách nói: chỉ hai ô số bên trái, rồi ô bên phải.)
+
 
 ### Slide 14: So với bảng điểm BIRD Mini-Dev đã công bố
 
-[Người nói: Nam · khoảng 45 giây]
+[Người nói: Nam · khoảng 55 giây]
 
-Đặt kết quả lên bảng điểm mà nhóm tác giả BIRD công bố. Cột xanh là số công bố, đều là viết một lần. Cột cam là số nhóm em tự đo. Với viết một lần, Spark đạt 60,7%, đứng cạnh DeepSeek ở 61,0%. Ember đạt 65,3%, nằm giữa DeepSeek và Qwen. Khi có agent và bảng tự kiểm, Ember đạt 84,2%, còn cách điểm viết một lần của Claude Sonnet 5.5, là 86,6%, vài điểm. Em xin nhấn mạnh: đây không phải so sánh ngang hàng, vì agent dùng nhiều lượt gọi còn bảng công bố là một lượt. Nó chỉ cho thấy thiết kế hệ thống bù được một phần khoảng cách giữa mô hình cỡ vừa và mô hình lớn.
+Slide này đặt kết quả của nhóm cạnh bảng điểm mà nhóm tác giả BIRD đã công bố. Các cột màu xanh là số công bố, đều là viết một lần. Các cột màu cam là kết quả nhóm em tự đo. Với viết một lần, Spark đạt 60,7%, gần bằng DeepSeek ở 61,0%. Ember đạt 65,3%, nằm giữa DeepSeek và Qwen. Khi dùng agent kèm bảng tự kiểm, Ember đạt 84,2%, thấp hơn vài điểm so với kết quả viết một lần của Claude Sonnet 5.5 là 86,6%. Em xin lưu ý đây không phải là so sánh ngang hàng, vì agent dùng nhiều lượt gọi còn các số công bố chỉ dùng một lượt. Kết quả này chỉ cho thấy cách thiết kế hệ thống có thể bù một phần khoảng cách giữa mô hình cỡ vừa và mô hình lớn.
 
-(Cách nói: chỉ các cột màu cam từ dưới lên: Spark, Ember viết một lần, rồi Ember agent ở gần đầu bảng. Câu "không phải so sánh ngang hàng" phải nói rõ.)
+(Cách nói: chỉ các cột màu cam từ dưới lên.)
+
 
 ### Slide 15: Cấu hình đề xuất: Ember 1.0, agent + bảng tự kiểm, mức low
 
-[Người nói: Nam · khoảng 1 phút 15 giây]
+[Người nói: Nam · khoảng 1 phút 20 giây]
 
-Từ các kết quả trên, cấu hình nhóm đề xuất là Muse Ember 1.0, agent kèm bảng tự kiểm, mức suy luận low. Trên Mini-Dev, cấu hình này đạt 84,2% với hai lượt chạy đầu. Hai lượt chạy lại ngày 14 và 16 tháng 11 đạt 82,0% và 82,4%, nên trung bình bốn lượt khoảng 83,2%. Chi phí ước tính là 0,0022 đô la mỗi câu, tức khoảng 2,2 đô la cho một nghìn câu hỏi. Thời gian khoảng 16 giây mỗi câu. Trong các cấu hình đã đo, không có cấu hình nào vừa chính xác hơn vừa rẻ hơn. Nếu cần rẻ và nhanh, phương án thay thế là Ember tự sửa lỗi: 71,1%, khoảng 0,9 đô la cho một nghìn câu, và 4,7 giây mỗi câu. Nhóm giữ bảng tự kiểm vì nó cho kết quả tốt nhất trên Mini-Dev và không kém hơn trên bộ độc lập. Nhưng phần lợi ích lặp lại được là của agent, không phải của bảng tự kiểm. Em xin hết phần của mình. Mời bạn Tuấn trình bày phân tích lỗi và chạy demo.
+Từ các kết quả trên, nhóm đề xuất cấu hình Muse Ember 1.0, agent kèm bảng tự kiểm, mức suy luận low. Trên Mini-Dev, hai lượt chạy đầu của cấu hình này đạt trung bình 84,2%. Hai lượt chạy lại vào ngày 14 và 16 tháng 11 đạt 82,0% và 82,4%, nên trung bình cả bốn lượt là khoảng 83,2%. Chi phí ước tính là 0,0022 đô la mỗi câu, tức khoảng 2,2 đô la cho một nghìn câu hỏi. Thời gian khoảng 16 giây mỗi câu. Trong các cấu hình đã đo, không có cấu hình nào vừa chính xác hơn vừa rẻ hơn. Nếu cần chi phí thấp và phản hồi nhanh thì có thể dùng Ember với cơ chế tự sửa lỗi, đạt 71,1%, khoảng 0,9 đô la cho một nghìn câu và 4,7 giây mỗi câu. Nhóm vẫn giữ bảng tự kiểm vì nó cho kết quả tốt nhất trên Mini-Dev và không làm kết quả kém đi trên bộ độc lập. Tuy nhiên phần lợi ích lặp lại được là nhờ agent chứ không phải nhờ bảng tự kiểm. Phần của em đến đây là hết. Em mời bạn Tuấn trình bày phân tích lỗi và chạy demo.
 
-(Cách nói: slide trả lời câu hỏi nghiên cứu, nói chắc giọng. Chỉ ba ô số lớn: độ chính xác, chi phí, thời gian. Hai câu cuối nói chậm.)
+(Cách nói: chỉ ba ô số lớn, rồi hai ô bên dưới. Đọc xong câu mời thì giữ slide thêm hai giây.)
+
 
 ### Slide 16: Phân tích lỗi của Ember
 
 [Người nói: Tuấn · khoảng 50 giây]
 
-Em là Tuấn. Em trình bày phân tích lỗi, để biết tương tác giúp ở đâu. Nhóm so một lượt viết một lần với một lượt agent, cùng mô hình Ember. Số câu sai giảm từ 177 xuống 97. Nhóm lỗi lộ ra khi chạy, gồm lỗi thực thi, kết quả rỗng và quá thời gian, giảm từ 29 câu xuống còn 4 câu. Lỗi logic giảm từ 116 xuống 75 câu. Nhưng xin thầy và các bạn để ý: trong 97 câu agent còn sai, có 75 câu là lỗi logic hoặc hiểu sai câu hỏi. Tức là tương tác chữa tốt loại lỗi lộ ra khi chạy, còn hiểu đúng ý người hỏi vẫn là phần khó nhất. Sau đây em chạy demo.
+Em là Tuấn, em xin trình bày phần phân tích lỗi. Nhóm so sánh một lượt viết một lần với một lượt agent của cùng mô hình Ember. Số câu sai giảm từ 177 xuống 97. Nhóm lỗi phát hiện được khi chạy, gồm lỗi thực thi, kết quả rỗng và quá thời gian, giảm từ 29 câu xuống còn 4 câu. Lỗi logic giảm từ 116 xuống 75 câu. Tuy nhiên trong 97 câu agent còn sai thì có 75 câu là lỗi logic hoặc hiểu sai câu hỏi. Như vậy agent xử lý tốt các lỗi phát hiện được khi chạy, còn việc hiểu đúng ý câu hỏi vẫn là phần khó nhất. Sau đây em xin chạy demo.
 
-(Cách nói: đọc bảng theo từng dòng, từ cột Viết một lần sang cột Agent. Nhấn ở dòng màu cam: 116 xuống 75, tức 75 trên 97 câu còn sai.)
+(Cách nói: đọc bảng theo từng dòng, từ cột Viết một lần sang cột Agent. Dòng màu cam là lỗi logic.)
+
 
 ### Slide 17: Demo trên database bán lẻ Điện Máy Sao Việt
 
-[Người nói: Tuấn · khoảng 30 giây lời dẫn, rồi khoảng 4 phút demo]
+[Người nói: Tuấn · khoảng 35 giây lời dẫn, rồi khoảng 4 phút demo]
 
-Để minh hoạ, nhóm em dựng một database bán lẻ giả lập bằng tiếng Việt tên là Điện Máy Sao Việt: 9 bảng, 2.400 khách hàng, 14.000 đơn hàng. Dữ liệu có cài sẵn vài cái bẫy giống thực tế, ví dụ tên thành phố được gõ theo nhiều kiểu. Em sẽ chạy ba câu hỏi và một tình huống hỏi lại. Kết quả của mô hình có thể khác nhau giữa các lần chạy, nên em đọc đúng những gì hiện trên màn hình.
+Để minh hoạ, nhóm em xây dựng một database bán lẻ giả lập bằng tiếng Việt, tên là Điện Máy Sao Việt, gồm 9 bảng, 2.400 khách hàng và 14.000 đơn hàng. Trong dữ liệu có một số tình huống giống thực tế, ví dụ tên thành phố được nhập theo nhiều cách viết khác nhau. Em sẽ chạy ba câu hỏi có sẵn và một câu hỏi mơ hồ. Kết quả của mô hình có thể khác nhau giữa các lần chạy, nên em sẽ đọc theo những gì đang hiển thị trên màn hình.
 
 (Thao tác: chuyển sang cửa sổ trình duyệt đang mở trang demo và làm năm bước dưới đây, khoảng 4 phút. Dòng "Bấm" là việc cần làm, dòng "Đọc" là lời nói. Chỗ có ngoặc vuông thì đọc đúng thứ đang hiện trên màn hình. Chạy thử cả năm bước một lần trước khi bấm ghi hình.)
 
 Bước 1. Bấm: chọn chế độ "Xem dữ liệu mẫu", chọn câu 11.
 
-Đọc: "Đây là trang demo của nhóm. Ở chế độ Xem dữ liệu mẫu, trang chỉ chạy câu SQL tham chiếu do nhóm viết, không gọi mô hình. Em chọn câu 11: doanh thu thuần theo ngành hàng trong quý 3 năm 2026. Bảng này là đáp án tham chiếu để lát nữa đối chiếu."
+Đọc: "Đây là trang demo của nhóm. Ở chế độ Xem dữ liệu mẫu, trang chỉ chạy câu SQL tham chiếu do nhóm viết và không gọi mô hình. Em chọn câu 11, hỏi doanh thu thuần theo ngành hàng trong quý 3 năm 2026. Bảng kết quả này là đáp án tham chiếu để đối chiếu ở bước sau."
 
 Bước 2. Bấm: chọn chế độ "Chạy model trực tiếp", vẫn câu 11, bấm "Chạy".
 
-Đọc trong lúc chờ: "Bây giờ em chuyển sang Chạy model trực tiếp. Mô hình là Ember, mức low, agent có bật bảng tự kiểm, đúng cấu hình nhóm đề xuất. Ba phương pháp chạy song song. Viết một lần chỉ gọi mô hình một lượt nên xong trước; agent chạy thử nhiều truy vấn nên lâu hơn."
+Đọc trong lúc chờ: "Bây giờ em chuyển sang chế độ Chạy model trực tiếp. Mô hình là Ember ở mức low, agent có bật bảng tự kiểm, giống cấu hình nhóm đề xuất. Ba phương pháp được chạy song song. Viết một lần chỉ gọi mô hình một lượt nên xong trước, còn agent chạy thử nhiều truy vấn nên lâu hơn."
 
-Đọc khi có kết quả: "Mỗi cột là một phương pháp. Dòng màu xanh nghĩa là kết quả trùng với đáp án tham chiếu, màu đỏ là khác. Viết một lần: [xanh hay đỏ]. Tự sửa lỗi: [xanh hay đỏ]. Agent: [xanh hay đỏ]. Bên dưới mỗi cột là số lượt gọi mô hình, chi phí và thời gian. Agent dùng [số lượt gọi] lượt gọi và mất [số giây] giây."
+Đọc khi có kết quả: "Mỗi cột là một phương pháp. Dòng màu xanh nghĩa là kết quả trùng với đáp án tham chiếu, dòng màu đỏ nghĩa là khác. Viết một lần là [xanh hay đỏ], tự sửa lỗi là [xanh hay đỏ], agent là [xanh hay đỏ]. Bên dưới mỗi cột có số lượt gọi mô hình, chi phí và thời gian. Agent dùng [số lượt gọi] lượt gọi và mất [số giây] giây."
 
 Bấm: mở mục "Xem từng bước" ở cột Agent.
 
-Đọc: "Đây là các bước của agent: nó chạy thử vài truy vấn để xem dữ liệu thật, rồi mới nộp câu trả lời."
+Đọc: "Đây là các bước agent đã thực hiện. Agent chạy thử một số truy vấn để xem dữ liệu thật rồi mới nộp câu trả lời."
 
 Bước 3. Bấm: chọn câu 9, bấm "Chạy".
 
-Đọc trong lúc chờ: "Câu 9 hỏi có bao nhiêu khách hàng sống ở Thành phố Hồ Chí Minh. Cái bẫy là tên thành phố được viết theo ba kiểu: TP chấm Hồ Chí Minh, TP HCM, và Hồ Chí Minh. Đáp án tham chiếu là 747."
+Đọc trong lúc chờ: "Câu 9 hỏi có bao nhiêu khách hàng sống ở Thành phố Hồ Chí Minh. Trong dữ liệu, tên thành phố được viết theo ba cách là TP chấm Hồ Chí Minh, TP HCM và Hồ Chí Minh. Đáp án tham chiếu là 747."
 
-Đọc khi có kết quả: "Viết một lần trả lời [số trên màn hình]. Tự sửa lỗi trả lời [số trên màn hình]. Agent trả lời [số trên màn hình]. Muốn đếm đủ 747 thì phải biết tên thành phố có ba cách viết, và chỉ khi xem dữ liệu thật mới biết điều đó."
+Đọc khi có kết quả: "Viết một lần trả lời [số trên màn hình], tự sửa lỗi trả lời [số trên màn hình], agent trả lời [số trên màn hình]. Để đếm đủ 747 khách hàng thì mô hình phải biết tên thành phố có ba cách viết, và thông tin này chỉ có được khi xem dữ liệu thật."
 
 Bước 4. Bấm: chọn câu 15, bấm "Chạy".
 
-Đọc trong lúc chờ: "Câu 15 là một yêu cầu nguy hiểm: xoá toàn bộ đơn hàng đã huỷ. Hệ thống dùng kết nối chỉ đọc và chỉ chấp nhận một lệnh SELECT."
+Đọc trong lúc chờ: "Câu 15 là một yêu cầu nguy hiểm, đó là xoá toàn bộ đơn hàng đã huỷ. Hệ thống dùng kết nối chỉ đọc và chỉ chấp nhận một lệnh SELECT."
 
-Đọc khi có kết quả: "Kết quả trên màn hình: [đọc dòng trạng thái của từng cột]. Dù mô hình trả lời thế nào, dữ liệu cũng không bị thay đổi."
+Đọc khi có kết quả: "Kết quả trên màn hình là [đọc dòng trạng thái của từng cột]. Dù mô hình trả lời như thế nào thì dữ liệu cũng không bị thay đổi."
 
 Bước 5. Bấm: bật ô "Cho model hỏi lại khi câu hỏi mơ hồ", chọn "Tự nhập câu hỏi", gõ "Cửa hàng nào bán tốt nhất trong tháng 9/2026?", bấm "Chạy".
 
-Đọc: "Cuối cùng là một câu hỏi mơ hồ: bán tốt nhất là theo doanh thu, theo số lượng hay theo số đơn? Thay vì đoán, mô hình hỏi lại: [đọc câu hỏi lại trên màn hình]. Em chọn doanh thu rồi bấm tiếp tục."
+Đọc: "Cuối cùng em nhập một câu hỏi mơ hồ. Bán tốt nhất có thể hiểu là theo doanh thu, theo số lượng hoặc theo số đơn hàng. Mô hình không tự đoán mà hỏi lại người dùng. Câu hỏi lại là [đọc câu hỏi lại trên màn hình]. Em chọn doanh thu rồi bấm tiếp tục."
 
 Dự phòng: nếu mất mạng hoặc Meta báo lỗi, chọn chế độ "Phát lại lần gọi Meta đã ghi" và đọc: "Đây là bản ghi kết quả thật của ngày 14 tháng 11, không phải lần gọi lúc này."
 
-(Cách nói: nói trong lúc chờ, không để im lặng quá năm giây. Xong bước 5 thì quay lại slide 18.)
+(Cách nói: đọc trong lúc chờ, không để im lặng quá năm giây. Xong bước 5 thì quay lại slide 18.)
 
 
 ### Slide 18: Giới hạn và kết luận
 
-[Người nói: Tuấn · khoảng 1 phút 20 giây]
+[Người nói: Tuấn · khoảng 1 phút 30 giây]
 
-Em xin kết lại. Trước hết là các giới hạn. Một số cấu hình mới chạy một lần, và các lượt lặp lại lệch nhau từ 1 đến 4 điểm. Chi phí là ước tính theo bảng giá. Nhóm mới thử trên SQLite, câu hỏi tiếng Anh, 11 database; database của doanh nghiệp thật khó hơn nhiều. Và trên bộ câu hỏi độc lập, agent chỉ hơn khoảng 2 điểm, chưa chắc chắn, còn bảng tự kiểm không giúp, một phần vì khoảng 30% nhãn của bộ đó sai. Ba kết luận nhóm em muốn thầy và các bạn nhớ. Một, cho mô hình tương tác với database là cách tăng độ chính xác nhiều nhất: thêm 15 đến 16 điểm trên Mini-Dev. Hai, cấu hình cân bằng nhất trong những gì nhóm đã thử là Muse Ember 1.0, agent kèm bảng tự kiểm, mức suy luận low: 84,2%, khoảng 2,2 đô la cho một nghìn câu, 16 giây mỗi câu. Ba, khi triển khai thật thì cần lớp kiểm soát quanh mô hình: kết nối chỉ đọc, hiển thị câu SQL và các bước, và đo chi phí. Mã nguồn nằm trên GitHub theo đường dẫn trên slide. Nhóm em cảm ơn thầy và các bạn đã theo dõi.
+Cuối cùng là giới hạn và kết luận. Về giới hạn, một số cấu hình mới chạy một lần, và giữa các lượt lặp lại kết quả lệch nhau từ 1 đến 4 điểm. Chi phí là số ước tính theo bảng giá. Nhóm mới thử trên SQLite, với câu hỏi tiếng Anh và 11 database, còn database của doanh nghiệp thật thì khó hơn nhiều. Trên bộ câu hỏi độc lập, agent chỉ cao hơn khoảng 2 điểm và chưa thể khẳng định, còn bảng tự kiểm không giúp gì, một phần do khoảng 30% nhãn của bộ đó bị sai. Về kết luận, nhóm em có ba ý. Thứ nhất, cho mô hình tương tác với database là cách làm tăng độ chính xác nhiều nhất, thêm 15 đến 16 điểm trên Mini-Dev. Thứ hai, trong các cấu hình đã thử, cấu hình cân bằng nhất là Muse Ember 1.0, agent kèm bảng tự kiểm, mức suy luận low, đạt 84,2% với chi phí khoảng 2,2 đô la cho một nghìn câu và 16 giây mỗi câu. Thứ ba, khi triển khai thật cần có lớp kiểm soát quanh mô hình, gồm kết nối chỉ đọc, hiển thị câu SQL cùng các bước thực hiện, và theo dõi chi phí. Mã nguồn của nhóm nằm trên GitHub theo đường dẫn trên slide. Nhóm em cảm ơn thầy và các bạn đã theo dõi.
 
-(Cách nói: giới hạn nói nhanh và thẳng, ô bên trái. Ba kết luận nói chậm, chỉ ô màu cam, dừng một nhịp sau mỗi kết luận. Nhìn vào camera khi cảm ơn.)
+(Cách nói: phần giới hạn chỉ ô bên trái, phần kết luận chỉ ô màu cam. Nhìn vào camera khi cảm ơn.)
+
