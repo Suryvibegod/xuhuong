@@ -22,3 +22,5 @@ Claude Sonnet 5.5,Agent,high,1,90.0,90.0,90.0,0.0336,29.5,2.77,2.49,450,0,50,no
 Claude Sonnet 5.5,Agent + checklist,high,1,90.6,90.6,90.6,0.0365,30.4,2.86,2.65,453,0,47,yes
 Gemini 3.8 Flash (high),One shot,built in,1,74.4,74.4,74.4,,139.7,1.0,0.0,372,0,128,
 Gemini 3.8 Flash (high),Agent + checklist,built in,1,81.8,81.8,81.8,,188.1,11.53,12.4,409,0,91,
+Gemini 4 Hydrogen (xhigh),Agent,built in,1,91.2,91.2,91.2,,54.0,9.56,15.34,456,0,44,
+Gemini 4 Hydrogen (xhigh),Agent + checklist,built in,1,91.4,91.4,91.4,,56.2,9.8,15.77,457,0,43,

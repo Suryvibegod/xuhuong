@@ -1,0 +1,81 @@
+{
+ "model": "ag/gemini-4-hydrogen-xhigh",
+ "methods": {
+  "one_shot": {
+   "n": 409,
+   "ex": 88.75,
+   "question_ids": "0-408"
+  },
+  "self_repair": {
+   "n": 361,
+   "ex": 89.2,
+   "question_ids": "0-360"
+  },
+  "agent": {
+   "n": 500,
+   "ex": 91.2,
+   "question_ids": "0-499"
+  },
+  "agent_checklist": {
+   "n": 500,
+   "ex": 91.4,
+   "question_ids": "0-499"
+  }
+ },
+ "pairs": {
+  "one_shot -> self_repair": {
+   "n": 361,
+   "ex_a": 88.64,
+   "ex_b": 89.2,
+   "diff_pp": 0.55,
+   "only_a": 9,
+   "only_b": 11,
+   "mcnemar_p": 0.824
+  },
+  "one_shot -> agent": {
+   "n": 409,
+   "ex_a": 88.75,
+   "ex_b": 90.22,
+   "diff_pp": 1.47,
+   "only_a": 18,
+   "only_b": 24,
+   "mcnemar_p": 0.441
+  },
+  "one_shot -> agent_checklist": {
+   "n": 409,
+   "ex_a": 88.75,
+   "ex_b": 91.2,
+   "diff_pp": 2.44,
+   "only_a": 15,
+   "only_b": 25,
+   "mcnemar_p": 0.154
+  },
+  "self_repair -> agent": {
+   "n": 361,
+   "ex_a": 89.2,
+   "ex_b": 90.3,
+   "diff_pp": 1.11,
+   "only_a": 15,
+   "only_b": 19,
+   "mcnemar_p": 0.608
+  },
+  "self_repair -> agent_checklist": {
+   "n": 361,
+   "ex_a": 89.2,
+   "ex_b": 91.69,
+   "diff_pp": 2.49,
+   "only_a": 13,
+   "only_b": 22,
+   "mcnemar_p": 0.175
+  },
+  "agent -> agent_checklist": {
+   "n": 500,
+   "ex_a": 91.2,
+   "ex_b": 91.4,
+   "diff_pp": 0.2,
+   "only_a": 15,
+   "only_b": 16,
+   "mcnemar_p": 1.0
+  }
+ }
+}

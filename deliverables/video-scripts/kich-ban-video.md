@@ -17,17 +17,17 @@ Mỗi video chỉ có ba đoạn: mỗi người quay một đoạn liền mạc
 | 2 | 6 đến 11 | Hoàng | Cách đo và các hướng tiếp cận | 4 phút 35 giây |
 | 3 | 12 đến 18 | Nam | Hiện trạng, rủi ro, xu hướng, kết luận | 4 phút 50 giây |
 
-**Video mini-project** (18 slide và demo, khoảng 21 phút)
+**Video mini-project** (18 slide và demo, khoảng 21 phút 30 giây)
 
 | Đoạn | Slide | Người nói | Nội dung | Thời lượng |
 |---|---|---|---|---|
-| 1 | 1 đến 8 | Hoàng | Mở đầu, câu hỏi nghiên cứu, cách đo, hai kết quả đầu tiên | 7 phút 10 giây |
-| 2 | 9 đến 15 | Nam | Tự sửa lỗi, hai cải tiến, so sánh mô hình, cấu hình đề xuất | 7 phút 15 giây |
+| 1 | 1 đến 8 | Hoàng | Mở đầu, câu hỏi nghiên cứu, cách đo, hai kết quả đầu tiên | 7 phút 30 giây |
+| 2 | 9 đến 15 | Nam | Tự sửa lỗi, hai cải tiến, ba mốc mô hình, cấu hình đề xuất | 7 phút 25 giây |
 | 3 | 16 đến 18 | Tuấn | Phân tích lỗi, demo, kết luận | 6 phút 55 giây (gồm khoảng 4 phút demo) |
 
-Tổng cả hai video: Tuấn khoảng 10 phút 55 giây (trong đó 4 phút là thao tác demo), Hoàng khoảng 11 phút 45 giây, Nam khoảng 12 phút 05 giây. Tuấn nói đoạn cuối của video mini-project vì demo chạy trên máy của Tuấn.
+Tổng cả hai video: Tuấn khoảng 10 phút 55 giây (trong đó 4 phút là thao tác demo), Hoàng khoảng 12 phút 05 giây, Nam khoảng 12 phút 15 giây. Tuấn nói đoạn cuối của video mini-project vì demo chạy trên máy của Tuấn.
 
-Nếu cần video mini-project ngắn hơn (khoảng 18 phút): bỏ bước 5 của demo, đọc slide 13 trong hai câu (hai con số và lý do không tính chi phí), và ở slide 3 chỉ đọc bộ dữ liệu, thước đo và hai mô hình.
+Nếu cần video mini-project ngắn hơn (khoảng 18 phút): bỏ bước 5 của demo, đọc slide 13 trong hai câu (mức tăng ở ba mốc và câu chốt), và ở slide 3 chỉ đọc bộ dữ liệu, thước đo và ba mốc mô hình.
 
 ## Cách đọc
 
@@ -207,7 +207,7 @@ Về xu hướng, nhóm em thấy có bốn hướng chính. Thứ nhất, các 
 
 [Người nói: Nam · khoảng 35 giây]
 
-Phần seminar này là nền tảng cho mini-project của nhóm. Trong mini-project, nhóm em đo xem khi cho mô hình tương tác với database thì độ chính xác tăng bao nhiêu và chi phí tăng bao nhiêu. Nhóm đo trên 500 câu của BIRD Mini-Dev, với 30 lượt chạy trên hai mô hình của Meta, 4 lượt trên Claude Sonnet 5.5 và 2 lượt bổ sung với Gemini, ở cả ba mức tương tác. Nhóm dùng nguyên prompt chính thức của benchmark để có thể so sánh với bảng điểm của nhóm tác giả BIRD. Kết quả và phần demo được trình bày trong video mini-project.
+Phần seminar này là nền tảng cho mini-project của nhóm. Trong mini-project, nhóm em đo xem khi cho mô hình tương tác với database thì độ chính xác tăng bao nhiêu và chi phí tăng bao nhiêu. Nhóm đo trên 500 câu của BIRD Mini-Dev, ở cả ba mức tương tác và trên ba mốc mô hình: mốc giá rẻ là hai mô hình của Meta, mốc tầm trung là Gemini 3.8 Flash, và mốc mạnh là Claude Sonnet 5.5 và Gemini 4 Hydrogen. Nhóm dùng nguyên prompt chính thức của benchmark để có thể so sánh với bảng điểm của nhóm tác giả BIRD. Kết quả và phần demo được trình bày trong video mini-project.
 
 (Cách nói: chỉ ô màu cam khi đọc câu hỏi của mini-project.)
 
@@ -256,9 +256,9 @@ Trước hết là câu hỏi nghiên cứu. Dữ liệu doanh nghiệp nằm tr
 
 ### Slide 3: Thiết kế thực nghiệm
 
-[Người nói: Hoàng · khoảng 1 phút 15 giây]
+[Người nói: Hoàng · khoảng 1 phút 20 giây]
 
-Về thiết kế thực nghiệm, nhóm em dùng bộ BIRD Mini-Dev bản tháng 10 năm 2026, gồm 500 câu hỏi trên 11 database SQLite. Thước đo là độ chính xác thực thi, viết tắt là EX. Một câu được tính là đúng khi kết quả của câu SQL do mô hình viết trùng hoàn toàn với kết quả của câu SQL chuẩn. Nhóm giữ nguyên prompt chính thức của benchmark, nên kết quả viết một lần có thể so sánh với bảng điểm mà nhóm tác giả BIRD công bố. Trong tất cả các phương pháp, mô hình không được xem câu SQL chuẩn, và mọi truy vấn đều chạy qua kết nối chỉ đọc. Nhóm so sánh hai mô hình giá rẻ của Meta là Muse Spark 1.3 và Muse Ember 1.0, và chạy thêm Claude Sonnet 5.5 ở mức high cùng Gemini 3.8 Flash để đối chiếu. Tổng cộng có 30 lượt chạy với Meta, 4 lượt với Claude Sonnet 5.5 và 2 lượt với Gemini, mỗi lượt chạy đủ 500 câu. Một số cấu hình của Meta được lặp lại hai đến ba lần, số còn lại mới chạy một lần, nên khi so sánh nhóm em sẽ nói rõ số lần chạy.
+Về thiết kế thực nghiệm, nhóm em dùng bộ BIRD Mini-Dev bản tháng 10 năm 2026, gồm 500 câu hỏi trên 11 database SQLite. Thước đo là độ chính xác thực thi, viết tắt là EX. Một câu được tính là đúng khi kết quả của câu SQL do mô hình viết trùng hoàn toàn với kết quả của câu SQL chuẩn. Nhóm giữ nguyên prompt chính thức của benchmark, nên kết quả viết một lần có thể so sánh với bảng điểm mà nhóm tác giả BIRD công bố. Trong tất cả các phương pháp, mô hình không được xem câu SQL chuẩn, và mọi truy vấn đều chạy qua kết nối chỉ đọc. Nhóm so sánh ba mốc mô hình. Mốc giá rẻ là hai mô hình của Meta, Muse Spark 1.3 và Muse Ember 1.0. Mốc tầm trung là Gemini 3.8 Flash. Mốc mạnh là Claude Sonnet 5.5 ở mức high và Gemini 4 Hydrogen ở mức xhigh. Tổng cộng có 30 lượt chạy với Meta, 4 lượt với Claude Sonnet 5.5 và 6 lượt với Gemini. Một số cấu hình của Meta được lặp lại hai đến ba lần, số còn lại mới chạy một lần, nên khi so sánh nhóm em sẽ nói rõ số lần chạy.
 
 (Cách nói: đi ba cột từ trái sang phải.)
 
@@ -292,11 +292,11 @@ Tiếp theo là phần kết quả. Các con số đều được đo trên 500 
 
 ### Slide 7: Độ chính xác theo mức tương tác
 
-[Người nói: Hoàng · khoảng 1 phút 05 giây]
+[Người nói: Hoàng · khoảng 1 phút 20 giây]
 
-Kết quả đầu tiên là độ chính xác theo mức tương tác. Trên biểu đồ, cột màu đậm là Ember, cột màu nhạt là Spark, cả hai đều ở mức suy luận medium. Với Ember, viết một lần đạt 65,3%, tự sửa lỗi đạt 71,1% và agent đạt 80,7%. Với Spark, ba con số tương ứng là 60,7%, 65,2% và 76,8%. Như vậy khi chuyển từ viết một lần sang agent, cả hai mô hình đều tăng khoảng 15 đến 16 điểm phần trăm. Trong các yếu tố nhóm đã thử, đây là yếu tố làm độ chính xác tăng nhiều nhất. Nguyên nhân là khi được xem dữ liệu thật và chạy thử, mô hình biết thêm những thông tin mà cấu trúc bảng không thể hiện. Cột màu cam là Claude Sonnet 5.5 ở mức high, mỗi mức chạy một lần. Mô hình này viết một lần đã đạt 88,6%, tự sửa lỗi đạt 90,2% và agent đạt 90,0%. Vì viết một lần đã rất cao nên tương tác chỉ thêm khoảng 1,5 điểm. Tương tác giúp nhiều nhất ở mô hình giá rẻ.
+Kết quả đầu tiên là độ chính xác theo mức tương tác. Trên biểu đồ, cột màu đậm là Ember, cột màu nhạt là Spark, cả hai đều ở mức suy luận medium. Với Ember, viết một lần đạt 65,3%, tự sửa lỗi đạt 71,1% và agent đạt 80,7%. Với Spark, ba con số tương ứng là 60,7%, 65,2% và 76,8%. Như vậy khi chuyển từ viết một lần sang agent, cả hai mô hình đều tăng khoảng 15 đến 16 điểm phần trăm. Trong các yếu tố nhóm đã thử, đây là yếu tố làm độ chính xác tăng nhiều nhất. Nguyên nhân là khi được xem dữ liệu thật và chạy thử, mô hình biết thêm những thông tin mà cấu trúc bảng không thể hiện. Cột màu cam là Claude Sonnet 5.5 ở mức high, mỗi mức chạy một lần. Mô hình này viết một lần đã đạt 88,6%, tự sửa lỗi đạt 90,2% và agent đạt 90,0%. Cột màu xanh dương đậm là Gemini 4 Hydrogen ở mức xhigh, cũng thuộc mốc mạnh, với 88,8%, 89,2% và 91,2%. Ở hai mô hình mạnh, viết một lần đã rất cao nên tương tác chỉ thêm khoảng 1,5 điểm. Tương tác giúp nhiều nhất ở mô hình giá rẻ.
 
-(Cách nói: chỉ ba cột màu đậm từ trái sang phải, rồi ô số lớn, rồi ba cột màu cam.)
+(Cách nói: chỉ ba cột màu đậm từ trái sang phải, rồi ô số lớn, rồi ba cột màu cam và ba cột màu xanh dương đậm.)
 
 
 ### Slide 8: Độ chính xác và chi phí theo mức suy luận
@@ -344,20 +344,20 @@ Tiếp theo nhóm so sánh hai mô hình của Meta ở cùng mức medium. Về
 (Cách nói: đi ba cột của bảng: độ chính xác, chi phí, thời gian. Trong mỗi ô, số bên trái là Ember, số bên phải là Spark.)
 
 
-### Slide 13: Kết quả bổ sung: Gemini 3.8 Flash và Claude Sonnet 5.5
+### Slide 13: Ba mốc mô hình: tương tác thêm bao nhiêu điểm?
 
-[Người nói: Nam · khoảng 1 phút 05 giây]
+[Người nói: Nam · khoảng 1 phút 10 giây]
 
-Ngoài hai mô hình của Meta, nhóm chạy thêm hai mô hình khác là Gemini 3.8 Flash ở bên trái và Claude Sonnet 5.5 ở bên phải, đều ở mức suy luận high và mỗi cấu hình một lần chạy. Với Gemini 3.8 Flash, viết một lần đạt 74,4% và agent kèm bảng tự kiểm đạt 81,8%, tăng 7,4 điểm. Tuy nhiên nhóm dùng Gemini qua gateway thuê bao và chạy 48 luồng trên máy cục bộ, nên không tính được chi phí theo token và không so thời gian với Meta. Với Claude Sonnet 5.5, nhóm chạy đủ cả bốn phương pháp qua API chính thức. Viết một lần đã đạt 88,6% với 0,0152 đô la mỗi câu. Tự sửa lỗi tăng lên 90,2%, sửa đúng cả 5 trên 5 câu gặp lỗi, mà chi phí gần như không đổi là 0,0153 đô la. Khi chuyển sang agent, kết quả là 90,0% và 90,6% khi thêm bảng tự kiểm, tức chỉ nhích nhẹ và khoảng tin cậy 95% đều cắt số 0, trong khi chi phí tăng hơn gấp đôi lên 0,0365 đô la mỗi câu. Điều này cho thấy ở mô hình đầu bảng, tự sửa lỗi hợp lý hơn dùng agent đầy đủ.
+Slide này đặt các mô hình vào ba mốc để xem tương tác thêm được bao nhiêu điểm ở từng mốc. Mốc giá rẻ là hai mô hình của Meta. Từ viết một lần lên agent, Spark tăng 16,1 điểm và Ember tăng 15,5 điểm, thêm bảng tự kiểm thì Ember tăng 18,4 điểm. Mốc tầm trung là Gemini 3.8 Flash. Viết một lần đạt 74,4%, agent kèm bảng tự kiểm đạt 81,8%, tăng 7,4 điểm. Mốc mạnh gồm Claude Sonnet 5.5 và Gemini 4 Hydrogen. Sonnet viết một lần đã đạt 88,6%, agent kèm bảng tự kiểm đạt 90,6%, chỉ tăng 2 điểm, trong khi chi phí tăng hơn gấp đôi, từ 0,0152 lên 0,0365 đô la mỗi câu. Gemini 4 Hydrogen viết một lần đạt 88,8%, agent đạt 91,2% và agent kèm bảng tự kiểm đạt 91,4%. So trên cùng các câu, mức tăng là 1,5 đến 2,4 điểm, và kiểm định McNemar cho thấy mức tăng này chưa đủ chắc chắn. Như vậy mô hình càng mạnh thì tương tác càng ít thêm điểm. Gemini chạy qua gateway thuê bao nên nhóm không quy ra chi phí.
 
-(Cách nói: nửa đầu chỉ ô bên trái, từ "Với Claude Sonnet 5.5" chuyển sang ô màu cam bên phải.)
+(Cách nói: đọc theo từng hàng của bảng từ trên xuống, dừng ở hai hàng màu cam của mốc mạnh, rồi đọc câu in đậm bên dưới.)
 
 
 ### Slide 14: So với bảng điểm BIRD Mini-Dev đã công bố
 
-[Người nói: Nam · khoảng 55 giây]
+[Người nói: Nam · khoảng 1 phút]
 
-Slide này đặt kết quả của nhóm cạnh bảng điểm mà nhóm tác giả BIRD đã công bố. Các cột màu xanh là số công bố, đều là viết một lần. Các cột màu cam là kết quả nhóm em tự đo. Với viết một lần, Spark đạt 60,7% gần bằng DeepSeek, Ember đạt 65,3% nằm giữa DeepSeek và Qwen, còn Sonnet 5.5 ở mức high nhóm tự đo đạt 88,6%. Khi dùng agent kèm bảng tự kiểm, Ember đạt 84,2%, tiến sát nhóm đầu bảng với chi phí rất thấp, còn Sonnet 5.5 tự sửa lỗi và agent đạt 90,2% đến 90,6%, ngang mức công bố của Opus 5.5. Em xin lưu ý đây không phải là so sánh ngang hàng vì agent và tự sửa lỗi dùng nhiều lượt gọi, nhưng biểu đồ cho thấy cách thiết kế tương tác giúp mô hình giá rẻ bù lại phần lớn khoảng cách với mô hình lớn.
+Slide này đặt kết quả của nhóm cạnh bảng điểm mà nhóm tác giả BIRD đã công bố. Các cột màu xanh là số công bố, đều là viết một lần. Các cột màu cam là kết quả nhóm em tự đo. Với viết một lần, Spark đạt 60,7% gần bằng DeepSeek, Ember đạt 65,3% nằm giữa DeepSeek và Qwen, còn Sonnet 5.5 ở mức high nhóm tự đo đạt 88,6%. Khi dùng agent kèm bảng tự kiểm, Ember đạt 84,2%, tiến sát nhóm đầu bảng với chi phí rất thấp, còn Sonnet 5.5 tự sửa lỗi và agent đạt 90,2% đến 90,6%, ngang mức công bố của Opus 5.5. Gemini 4 Hydrogen agent kèm bảng tự kiểm đạt 91,4%, cao nhất trong các cấu hình nhóm em đo. Em xin lưu ý đây không phải là so sánh ngang hàng vì agent và tự sửa lỗi dùng nhiều lượt gọi, nhưng biểu đồ cho thấy cách thiết kế tương tác giúp mô hình giá rẻ bù lại phần lớn khoảng cách với mô hình lớn.
 
 (Cách nói: chỉ các cột màu cam từ dưới lên.)
 
@@ -427,7 +427,7 @@ Dự phòng: nếu mất mạng hoặc Meta báo lỗi, chọn chế độ "Phá
 
 [Người nói: Tuấn · khoảng 1 phút 30 giây]
 
-Cuối cùng là giới hạn và kết luận. Về giới hạn, một số cấu hình mới chạy một lần, và giữa các lượt lặp lại kết quả lệch nhau từ 1 đến 4 điểm. Chi phí là số ước tính theo bảng giá. Nhóm mới thử trên SQLite, với câu hỏi tiếng Anh và 11 database, còn database của doanh nghiệp thật thì khó hơn nhiều. Trên bộ câu hỏi độc lập, agent chỉ cao hơn khoảng 2 điểm và chưa thể khẳng định, còn bảng tự kiểm không giúp gì, một phần do khoảng 30% nhãn của bộ đó bị sai. Về kết luận, nhóm em có ba ý. Thứ nhất, cho mô hình tương tác với database giúp tăng mạnh ở mô hình giá rẻ, thêm 15 đến 16 điểm trên Mini-Dev, nhưng biên tăng thu hẹp trên mô hình đầu bảng như Claude Sonnet 5.5, nơi tự sửa lỗi đạt 90,2% hiệu quả hơn dùng agent đầy đủ. Thứ hai, cấu hình cân bằng chi phí nhất là Muse Ember 1.0, agent kèm bảng tự kiểm, mức suy luận low, đạt 84,2% với khoảng 2,2 đô la cho một nghìn câu và 16 giây mỗi câu. Thứ ba, khi triển khai thật cần có lớp kiểm soát quanh mô hình, gồm kết nối chỉ đọc, hiển thị câu SQL cùng các bước thực hiện, và theo dõi chi phí. Mã nguồn của nhóm nằm trên GitHub theo đường dẫn trên slide. Nhóm em cảm ơn thầy và các bạn đã theo dõi.
+Cuối cùng là giới hạn và kết luận. Về giới hạn, một số cấu hình mới chạy một lần, và giữa các lượt lặp lại kết quả lệch nhau từ 1 đến 4 điểm. Chi phí là số ước tính theo bảng giá. Nhóm mới thử trên SQLite, với câu hỏi tiếng Anh và 11 database, còn database của doanh nghiệp thật thì khó hơn nhiều. Trên bộ câu hỏi độc lập, agent chỉ cao hơn khoảng 2 điểm và chưa thể khẳng định, còn bảng tự kiểm không giúp gì, một phần do khoảng 30% nhãn của bộ đó bị sai. Về kết luận, nhóm em có ba ý. Thứ nhất, cho mô hình tương tác với database giúp nhiều nhất ở mốc giá rẻ, thêm 15 đến 16 điểm trên Mini-Dev, thêm khoảng 7 điểm ở mốc tầm trung, và chỉ thêm khoảng 1,4 đến 2,4 điểm ở mốc mạnh là Claude Sonnet 5.5 và Gemini 4 Hydrogen. Với mô hình mạnh, tự sửa lỗi như Sonnet 5.5 đạt 90,2% là lựa chọn hiệu quả hơn dùng agent đầy đủ. Thứ hai, cấu hình cân bằng chi phí nhất là Muse Ember 1.0, agent kèm bảng tự kiểm, mức suy luận low, đạt 84,2% với khoảng 2,2 đô la cho một nghìn câu và 16 giây mỗi câu. Thứ ba, khi triển khai thật cần có lớp kiểm soát quanh mô hình, gồm kết nối chỉ đọc, hiển thị câu SQL cùng các bước thực hiện, và theo dõi chi phí. Mã nguồn của nhóm nằm trên GitHub theo đường dẫn trên slide. Nhóm em cảm ơn thầy và các bạn đã theo dõi.
 
 (Cách nói: phần giới hạn chỉ ô bên trái, phần kết luận chỉ ô màu cam. Nhìn vào camera khi cảm ơn.)
 

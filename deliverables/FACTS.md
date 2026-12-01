@@ -41,8 +41,8 @@ Do not add numbers, citations, model names or claims that are not here. If somet
   - Bỏ phiếu ba lần (vote of 3): solve three times, execute the three final queries, keep the result shared by most attempts.
 - The model never sees the gold SQL or gold result in any method.
 - Safety layer: read-only SQLite connection, only a single SELECT-like statement is accepted, time limit per query.
-- Models: Muse Spark 1.3 (API id `muse-spark-1.3-contributor`, Meta Model API, Contributor mode) and Muse Ember 1.0 (`muse-ember-1.0`, Meta Model API). Two additional comparison models were run: Gemini 3.8 Flash at high thinking through the group's local gateway (section 6) and Claude Sonnet 5.5 at high reasoning effort through the Anthropic API (section 6b).
-- Runs: Meta runs executed on Modal (CPU), Gemini and Claude Sonnet 5.5 runs executed locally; each run is the full 500 questions. 36 valid runs total (30 Meta, 4 Claude Sonnet 5.5, 2 Gemini 3.8 Flash). Important Meta configurations were repeated 3 times because answers vary from run to run; Claude Sonnet 5.5 and Gemini configurations have 1 run each.
+- Models: Muse Spark 1.3 (API id `muse-spark-1.3-contributor`, Meta Model API, Contributor mode) and Muse Ember 1.0 (`muse-ember-1.0`, Meta Model API). Three additional comparison models were run: Gemini 3.8 Flash at high thinking through the group's local gateway (section 6), Claude Sonnet 5.5 at high reasoning effort through the Anthropic API (section 6b) and Gemini 4 Hydrogen at xhigh through the same gateway (section 6c). The slides group them into three tiers: giá rẻ (Spark, Ember), tầm trung (Gemini 3.8 Flash), mạnh (Sonnet 5.5, Gemini 4 Hydrogen).
+- Runs: Meta runs executed on Modal (CPU), Gemini and Claude Sonnet 5.5 runs executed locally; each run in results_table is the full 500 questions. 38 valid runs total (30 Meta, 4 Claude Sonnet 5.5, 2 Gemini 3.8 Flash, 2 Gemini 4 Hydrogen); two more Gemini 4 Hydrogen runs are partial (section 6c). Important Meta configurations were repeated 3 times because answers vary from run to run; Claude Sonnet 5.5 and Gemini configurations have 1 run each.
 - Prices used for cost estimates (USD per 1M tokens: input / cached input / output): Meta pricing read 2026-11-11: Spark 1.3 Contributor 0,10 / 0,002 / 0,20; Ember 1.0 0,10 / 0,004 / 0,50. Anthropic list pricing read 2026-12-01: Claude Sonnet 5.5 2,00 / 0,10 / 10,00. Costs are estimates: thinking/reasoning tokens are counted as output tokens here.
 
 ## 4. Results: where the numbers are
@@ -83,9 +83,18 @@ Do not add numbers, citations, model names or claims that are not here. If somet
 - Key finding: unlike Spark (+16,1 điểm) and Ember (+15,4 đến +18,9 điểm), a frontier reasoning model already starts at 88,6% one shot, so the interaction gain narrows sharply (+1,6 đến +2,0 điểm). Self-repair captures almost all of that gain (90,2%) at essentially one-shot cost and latency, while full Agent more than doubles cost (0,0336 đến 0,0365 USD/câu) and nearly triples latency (~30 s/câu) without a statistically distinguishable gain over self-repair.
 - Position on the Pareto frontier: Sonnet 5.5 one shot (88,6%, 0,0152 USD), self-repair (90,2%, 0,0153 USD) and agent + checklist (90,6%, 0,0365 USD) extend the high-accuracy end of the frontier, but cost ~7x to ~16x more per question than the chosen balanced configuration (Ember 1.0 agent + checklist low, 84,2%, 0,0022 USD).
 
+## 6c. Gemini 4 Hydrogen (xhigh)
+
+- Model `ag/gemini-4-hydrogen-xhigh` through the local gateway (subscription, no per-token price, so no cost), executed locally 2026-11-30 to 2026-12-01, 1 run per method.
+- Full 500 questions, 0 API errors: Agent 91,2% (456/500, 9,6 lượt gọi và 15,3 lượt SQL/câu, 54 s/câu); Agent + bảng tự kiểm 91,4% (457/500, 9,8 lượt gọi, 56 s/câu). These two are in results_table.
+- Partial, stopped when the gateway quota ran out (HTTP 403/503) and not resumed: viết một lần 88,8% on questions 0–408 (409 câu); tự sửa lỗi 89,2% on questions 0–360 (361 câu). Not in results_table; source `experiments/gemini4_summary.json` and `experiments/gemini4_records.csv`, built by `analysis/gemini4_partial.py`. Always state the question count next to these two numbers.
+- Paired comparisons on shared questions (exact McNemar): viết một lần → agent +1,5 điểm (409 câu, 18 vs 24 câu khác biệt, p = 0,44); viết một lần → agent + kiểm +2,4 (409 câu, p = 0,15); viết một lần → tự sửa lỗi +0,6 (361 câu, p = 0,82); agent → agent + kiểm +0,2 (500 câu, p = 1,0). None significant.
+- Key finding: same pattern as Sonnet 5.5. Strong models start near 89% one shot, so interaction adds only +1,4 to +2,4 points, against +15 to +16 for the Meta models and +7,4 for Gemini 3.8 Flash.
+
 ## 7. Limitations that must appear in the report
 
 - Some configurations have a single run (stated per number). Run-to-run range for repeated configurations is 1 to 4 points.
+- Gemini 4 Hydrogen viết một lần and tự sửa lỗi cover 409 and 361 of the 500 questions (gateway quota); compare them only pairwise on shared questions.
 - The checklist was written after reading the agent's errors on these same 500 questions, so its gain may be optimistic; it uses general rules, not question-specific hints. There is no held-out split in Mini-Dev.
 - 6 runs were excluded because the Meta API returned HTTP 404 ("model not found") for all 500 questions of the run; cause unknown; each was replaced by a new run. In kept runs, at most 2 questions per run failed on rate limiting and were scored as wrong.
 - Cost is an estimate (see pricing note). Spark timings include rate-limit waiting.

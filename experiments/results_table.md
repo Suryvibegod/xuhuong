@@ -23,6 +23,8 @@
 | Claude Sonnet 5.5 | Agent + checklist | high | 1 | 90.6 | 90.6-90.6 | 0.0365 | 30 | 2.9 | yes |
 | Gemini 3.8 Flash (high) | One shot | built in | 1 | 74.4 | 74.4-74.4 | n/a | 140 | 1.0 |  |
 | Gemini 3.8 Flash (high) | Agent + checklist | built in | 1 | 81.8 | 81.8-81.8 | n/a | 188 | 11.5 |  |
+| Gemini 4 Hydrogen (xhigh) | Agent | built in | 1 | 91.2 | 91.2-91.2 | n/a | 54 | 9.6 |  |
+| Gemini 4 Hydrogen (xhigh) | Agent + checklist | built in | 1 | 91.4 | 91.4-91.4 | n/a | 56 | 9.8 |  |
 
-Valid runs: 36. Runs excluded because the API failed for more than 1% of questions: 6.
+Valid runs: 38. Runs excluded because the API failed for more than 1% of questions: 6.
 Questions solved by at least one configuration in at least one run: 499 of 500.

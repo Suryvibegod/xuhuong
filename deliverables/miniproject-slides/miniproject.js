@@ -116,6 +116,13 @@ const sonnet_oneshot = getRow("Claude Sonnet 5.5", "One shot", "high");
 const sonnet_refine = getRow("Claude Sonnet 5.5", "Self-repair", "high");
 const sonnet_agent = getRow("Claude Sonnet 5.5", "Agent", "high");
 const sonnet_chk = getRow("Claude Sonnet 5.5", "Agent + checklist", "high");
+// Gemini 4 Hydrogen (xhigh): agent runs cover 500 questions; one shot and self-repair stopped at the gateway quota,
+// so their EX and the gains below come from experiments/gemini4_summary.json (pairs on shared questions).
+const G4 = JSON.parse(fs.readFileSync(path.join(__dirname, "../../experiments/gemini4_summary.json"), "utf8"));
+const g4_agent = getRow("Gemini 4 Hydrogen (xhigh)", "Agent");
+const g4_chk = getRow("Gemini 4 Hydrogen (xhigh)", "Agent + checklist");
+const g4_one = G4.methods.one_shot, g4_ref = G4.methods.self_repair;
+const g4_gain_agent = G4.pairs["one_shot -> agent"], g4_gain_chk = G4.pairs["one_shot -> agent_checklist"];
 
 // ---------------------------------------------------------------- Deck Setup
 const { pres, C } = createDeck(
@@ -188,12 +195,13 @@ card(s, C, "PromptSafety", MX + 4.1, 1.9, 3.75, 3.6, "Prompt và kiểm soát", 
     "Kết nối chỉ đọc, chỉ nhận SELECT"
   ], { fontSize: 21 })
 ], { headSize: 22, headH: 0.6 });
-card(s, C, "ModelsScale", MX + 8.2, 1.9, 3.75, 3.6, "Mô hình và quy mô", [
+card(s, C, "ModelsScale", MX + 8.2, 1.9, 3.75, 3.6, "Ba mốc mô hình", [
   ...bullets([
-    "Meta: Muse Spark 1.3 và Muse Ember 1.0",
-    "Thêm: Claude Sonnet 5.5 (high), Gemini 3.8 Flash",
-    "30 lượt Meta, 4 lượt Sonnet, 2 lượt Gemini (500 câu/lượt)"
-  ], { fontSize: 19 })
+    "Giá rẻ: Muse Spark 1.3, Muse Ember 1.0 (Meta)",
+    "Tầm trung: Gemini 3.8 Flash",
+    "Mạnh: Claude Sonnet 5.5, Gemini 4 Hydrogen",
+    "30 lượt Meta, 4 Sonnet, 6 Gemini"
+  ], { fontSize: 17 })
 ], { headSize: 22, headH: 0.6 });
 s.addText("Một số cấu hình lặp 2 đến 3 lần, số còn lại mới chạy 1 lần.",
   { x: MX, y: 5.75, w: W - 2 * MX, h: 0.5, fontSize: 17, italic: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Repeat note" }
@@ -264,9 +272,10 @@ const interSeries = [
 if (sonnet_oneshot && sonnet_refine && sonnet_agent) {
   interSeries.push({ name: "Claude Sonnet 5.5 (high)", labels: chartLevels, values: sonnetInterVals });
 }
+interSeries.push({ name: "Gemini 4 Hydrogen (xhigh)", labels: chartLevels, values: [g4_one.ex, g4_ref.ex, g4_agent.ex_mean] });
 
 s.addChart(pres.charts.BAR, interSeries, {
-  x: MX, y: 1.7, w: 7.6, h: 4.7, barDir: "col", chartColors: [T.accent4, T.accent1, T.accent2],
+  x: MX, y: 1.7, w: 7.6, h: 4.7, barDir: "col", chartColors: [T.accent4, T.accent1, T.accent2, T.accent6],
   showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0",
   valAxisMinVal: 0, valAxisMaxVal: 100,
   showLegend: true, legendPos: "t", legendFontSize: 13,
@@ -281,10 +290,11 @@ card(s, C, "InteractionNotes", MX + 7.9, 4.1, 4.03, 2.3, null, [
     `Spark: ${fmtNum(spark_oneshot_med.ex_mean)} → ${fmtNum(spark_refine_med.ex_mean)} → ${fmtPct(spark_agent_med.ex_mean)}`,
     ...(sonnet_oneshot && sonnet_refine && sonnet_agent
       ? [`Sonnet 5.5: ${fmtNum(sonnet_oneshot.ex_mean)} → ${fmtNum(sonnet_refine.ex_mean)} → ${fmtPct(sonnet_agent.ex_mean)}`] : []),
-  ], { fontSize: 17 }),
-  { text: `\nEmber ${ember_oneshot_med.runs} lần chạy mỗi mức; Spark ${spark_oneshot_med.runs}, ${spark_refine_med.runs}, ${spark_agent_med.runs} lần; Sonnet 1 lần.`, options: { fontSize: 12, color: C.accent4 } }
+    `Gemini 4 Hydrogen: ${fmtNum(g4_one.ex)} → ${fmtNum(g4_ref.ex)} → ${fmtPct(g4_agent.ex_mean)}`,
+  ], { fontSize: 15.5 }),
+  { text: `\nEmber ${ember_oneshot_med.runs} lần chạy mỗi mức; Spark ${spark_oneshot_med.runs}, ${spark_refine_med.runs}, ${spark_agent_med.runs} lần; Sonnet, Gemini 1 lần.`, options: { fontSize: 11, color: C.accent4 } }
 ]);
-source(s, C, "Nguồn: results_table.csv; Meta ở mức medium, Sonnet ở mức high; 500 câu BIRD Mini-Dev");
+source(s, C, `Nguồn: results_table.csv, gemini4_summary.json; 500 câu BIRD Mini-Dev (Gemini 4 Hydrogen viết một lần ${g4_one.n} câu, tự sửa lỗi ${g4_ref.n} câu)`);
 s.addNotes(NOTES[6]);
 
 // ================================================================ Slide 8: Reasoning effort barely matters
@@ -420,28 +430,38 @@ card(s, C, "CompCaveat", MX + 6.07, 4.65, 5.86, 1.7, "Thời gian của Spark",
 source(s, C, "Nguồn: results_table.csv; Ember 3 lần chạy mỗi phương pháp; Spark 3, 1, 1 lần");
 s.addNotes(NOTES[11]);
 
-// ================================================================ Slide 13: Gemini 3.8 Flash (high) & Claude Sonnet 5.5 (high)
+// ================================================================ Slide 13: Three model tiers
 s = add("Kết quả");
-s.addText("Kết quả bổ sung: Gemini 3.8 Flash và Claude Sonnet 5.5", { placeholder: "title" });
-
-card(s, C, "GeminiBox", MX, 1.9, 5.85, 4.45, "Gemini 3.8 Flash (high · 1 lần/cấu hình)", [
-  ...bullets([
-    `Viết một lần: ${gemini_oneshot ? fmtPct(gemini_oneshot.ex_mean) : "–"}`,
-    `Agent + bảng tự kiểm: ${gemini_chk ? fmtPct(gemini_chk.ex_mean) : "–"} (+7,4 điểm)`,
-    "Chạy qua gateway thuê bao: không quy ra chi phí được",
-    "48 luồng song song cục bộ: thời gian không so với Meta"
-  ], { fontSize: 19 })
-], { headSize: 21, headH: 0.6 });
-
-card(s, C, "SonnetBox", MX + 6.07, 1.9, 5.86, 4.45, "Claude Sonnet 5.5 (high · 1 lần/cấu hình)", [
-  ...bullets([
-    `Viết một lần: ${sonnet_oneshot ? fmtPct(sonnet_oneshot.ex_mean) : "–"} (${sonnet_oneshot ? fmtUsd(sonnet_oneshot.cost_usd_per_q) : "–"}/câu)`,
-    `Tự sửa lỗi: ${sonnet_refine ? fmtPct(sonnet_refine.ex_mean) : "–"} (${sonnet_refine ? fmtUsd(sonnet_refine.cost_usd_per_q) : "–"}/câu · sửa đúng 5/5)`,
-    `Agent: ${sonnet_agent ? fmtPct(sonnet_agent.ex_mean) : "–"} · Agent + kiểm: ${sonnet_chk ? fmtPct(sonnet_chk.ex_mean) : "–"} (${sonnet_chk ? fmtUsd(sonnet_chk.cost_usd_per_q) : "–"})`,
-    "Biên tăng từ Agent thu hẹp (+1,4 đến +2,0 điểm, KTC 95% cắt 0) nhưng chi phí tăng hơn gấp đôi"
-  ], { fontSize: 18 })
-], { headSize: 21, headH: 0.6, fill: C.accent2 });
-source(s, C, "Nguồn: results_table.csv; Anthropic API (1/12/2026) và gateway cục bộ Gemini");
+s.addText("Ba mốc mô hình: tương tác thêm bao nhiêu điểm?", { placeholder: "title" });
+const gainTxt = (...ds) => ds.filter(d => typeof d === "number").map(d => "+" + fmtNum(d, 1)).join(" / ") || "–";
+const exCell = (r) => (r ? fmtNum(r.ex_mean) : "–");
+const tierHead = ["Mốc", "Mô hình", "Viết một lần", "Agent", "Agent + kiểm", "Tăng (điểm)"].map(headCell);
+const tierRows = [
+  ["Giá rẻ", "Muse Spark 1.3 (medium)", exCell(spark_oneshot_med), exCell(spark_agent_med), "–",
+    gainTxt(spark_agent_med.ex_mean - spark_oneshot_med.ex_mean)],
+  ["Giá rẻ", "Muse Ember 1.0 (medium)", exCell(ember_oneshot_med), exCell(ember_agent_med), exCell(ember_chk_med),
+    gainTxt(ember_agent_med.ex_mean - ember_oneshot_med.ex_mean, ember_chk_med.ex_mean - ember_oneshot_med.ex_mean)],
+  ["Tầm trung", "Gemini 3.8 Flash (high)", exCell(gemini_oneshot), "–", exCell(gemini_chk),
+    gainTxt(gemini_chk.ex_mean - gemini_oneshot.ex_mean)],
+  ["Mạnh", "Claude Sonnet 5.5 (high)", exCell(sonnet_oneshot), exCell(sonnet_agent), exCell(sonnet_chk),
+    gainTxt(sonnet_agent.ex_mean - sonnet_oneshot.ex_mean, sonnet_chk.ex_mean - sonnet_oneshot.ex_mean)],
+  ["Mạnh", "Gemini 4 Hydrogen (xhigh)", fmtNum(g4_one.ex) + "*", exCell(g4_agent), exCell(g4_chk),
+    gainTxt(g4_gain_agent.diff_pp, g4_gain_chk.diff_pp) + "*"],
+];
+const tierFill = { "Giá rẻ": undefined, "Tầm trung": C.background2, "Mạnh": C.accent2 };
+s.addTable([tierHead, ...tierRows.map(r => r.map((t, i) => bodyCell(t, {
+  align: i < 2 ? "left" : "center", bold: i === 5, ...(tierFill[r[0]] ? { fill: { color: tierFill[r[0]] } } : {})
+})))], {
+  x: MX, y: 1.75, w: W - 2 * MX, colW: [1.55, 3.6, 1.75, 1.45, 1.85, 1.73], rowH: 0.56, fontSize: 17,
+  border: { type: "solid", color: "C9D6D3", pt: 0.75 }, objectName: "Model tier table"
+});
+s.addText("Mô hình càng mạnh, tương tác càng ít thêm điểm: khoảng +16 ở mốc giá rẻ, +7 ở mốc tầm trung, +1,4 đến 2,4 ở mốc mạnh.",
+  { x: MX, y: 5.3, w: W - 2 * MX, h: 0.7, fontSize: 18, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Tier insight" }
+);
+s.addText(`* Gemini 4 Hydrogen viết một lần chạy ${g4_one.n}/500 câu do hết hạn mức gateway; mức tăng so trên cùng ${g4_gain_agent.n} câu (McNemar p = ${fmtP(g4_gain_agent.mcnemar_p)} và ${fmtP(g4_gain_chk.mcnemar_p)}). Gemini chạy qua gateway thuê bao nên không quy ra chi phí.`,
+  { x: MX, y: 6.0, w: W - 2 * MX, h: 0.5, fontSize: 11.5, italic: true, color: C.accent4, margin: 0, isTextBox: true, objectName: "Tier footnote" }
+);
+source(s, C, "Nguồn: results_table.csv; gemini4_summary.json; 500 câu BIRD Mini-Dev; Meta medium, Sonnet high, Gemini mức có sẵn");
 s.addNotes(NOTES[12]);
 
 // ================================================================ Slide 14: Position against baseline
@@ -478,6 +498,7 @@ if (sonnet_refine) {
 if (sonnet_chk) {
   chartEntries.push({ label: "Claude Sonnet 5.5 (Agent + kiểm)*", score: sonnet_chk.ex_mean, isGroup: true });
 }
+chartEntries.push({ label: "Gemini 4 Hydrogen (Agent + kiểm)*", score: g4_chk.ex_mean, isGroup: true });
 
 chartEntries.sort((a, b) => a.score - b.score);
 
@@ -501,9 +522,9 @@ s.addChart(pres.charts.BAR, [
 card(s, C, "BaselineNotes", MX + 8.2, 1.7, 3.73, 4.7, "Nhận xét", [
   ...bullets([
     `Ember Agent + kiểm (${fmtPct(ember_chk_low.ex_mean)}) tiến sát nhóm đầu bảng với chi phí rất thấp`,
-    `Sonnet 5.5 high: ${fmtPct(sonnet_oneshot.ex_mean)} → ${fmtPct(sonnet_refine.ex_mean)} (tự sửa) → ${fmtPct(sonnet_chk.ex_mean)} (Agent)`,
+    `Mốc mạnh: Sonnet 5.5 ${fmtPct(sonnet_chk.ex_mean)} và Gemini 4 Hydrogen ${fmtPct(g4_chk.ex_mean)} với Agent + kiểm`,
     "Agent nhiều lượt gọi, bảng công bố một lượt nên không so ngang hàng"
-  ], { fontSize: 17 })
+  ], { fontSize: 16.5 })
 ], { headSize: 22, headH: 0.6 });
 source(s, C, "Nguồn: BIRD Mini-Dev (10/2026); results_table.csv; * nhóm tự đo");
 s.addNotes(NOTES[13]);
@@ -589,7 +610,7 @@ s.addText("Giới hạn và kết luận", { placeholder: "title" });
 
 card(s, C, "Limits", MX, 1.75, 5.85, 3.35, "Giới hạn", [
   ...bullets([
-    "Một số cấu hình mới chạy 1 lần; lặp lại lệch 1 đến 4 điểm",
+    "Một số cấu hình mới chạy 1 lần; lặp lại lệch 1 đến 4 điểm; Gemini 4 Hydrogen: 2 phương pháp chưa đủ 500 câu",
     "Chi phí là ước tính",
     "Chỉ SQLite, câu hỏi tiếng Anh, 11 database",
     `Bộ độc lập: agent ${fmtSigned(ho_fa.diff_pp)} điểm${sure(ho_fa) ? "" : ", chưa chắc chắn"}; bảng tự kiểm không giúp`
@@ -598,7 +619,7 @@ card(s, C, "Limits", MX, 1.75, 5.85, 3.35, "Giới hạn", [
 
 card(s, C, "Takeaways", MX + 6.07, 1.75, 5.86, 3.35, "Kết luận", [
   ...bullets([
-    "Tương tác giúp mạnh ở mô hình giá rẻ (+15 đến 16 điểm), thu hẹp ở Sonnet 5.5 (88,6% → 90,6%)",
+    "Tương tác thêm +15 đến 16 điểm ở mốc giá rẻ, +7 ở tầm trung, chỉ +1,4 đến 2,4 ở mốc mạnh (Sonnet 5.5, Gemini 4 Hydrogen)",
     `Đề xuất cân bằng: Ember 1.0 Agent + kiểm, low (${fmtPct(ember_chk_low.ex_mean)} · ${fmtUsd(ember_chk_low.cost_usd_per_q)})`,
     "Triển khai thật cần kết nối chỉ đọc, hiển thị SQL và theo dõi chi phí"
   ], { fontSize: 16.5 })

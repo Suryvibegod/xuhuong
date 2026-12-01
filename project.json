@@ -7,6 +7,6 @@
   "data": "experiments/results_table.csv",
   "summary": "experiments/summary.json",
   "narration": "deliverables/video-scripts/kich-ban-video.md",
-  "benchmark": {"questions": 500, "databases": 11, "valid_runs": 36, "meta_runs": 30, "sonnet_runs": 4, "gemini_runs": 2, "configurations": 23},
+  "benchmark": {"questions": 500, "databases": 11, "valid_runs": 38, "meta_runs": 30, "sonnet_runs": 4, "gemini_runs": 4, "configurations": 25},
   "evidence_policy": "Benchmark aggregates are imported historical results; live demo checks on synthetic data are separate. Original experiment logs have not been re-audited in this checkout."
 }

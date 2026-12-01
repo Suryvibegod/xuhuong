@@ -15,7 +15,8 @@ from pathlib import Path
 
 MODEL_NAMES = {"muse-spark-1.3-contributor": "Muse Spark 1.3", "muse-ember-1.0": "Muse Ember 1.0",
                "claude-sonnet-5-5": "Claude Sonnet 5.5",
-               "ag/gemini-3.8-flash-high": "Gemini 3.8 Flash (high)"}
+               "ag/gemini-3.8-flash-high": "Gemini 3.8 Flash (high)",
+               "ag/gemini-4-hydrogen-xhigh": "Gemini 4 Hydrogen (xhigh)"}
 VARIANT_NAMES = {"fixed": "One shot", "refine": "Self-repair", "agent": "Agent", "agent+checklist": "Agent + checklist",
                  "vote3": "Agent, vote of 3", "vote3+checklist": "Agent + checklist, vote of 3"}
 VARIANT_ORDER = list(VARIANT_NAMES)
