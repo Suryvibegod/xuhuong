@@ -41,7 +41,7 @@ Nếu cần video mini-project ngắn hơn (khoảng 18 phút): bỏ bước 5 c
 ## Cách quay và ghép
 
 1. Cả ba dùng cùng một file slide (bản mới nhất trên GitHub) và không sửa slide, để các đoạn ghép lại trông giống nhau.
-2. Mở slide ở chế độ trình chiếu toàn màn hình. Đọc lời từ file kịch bản của riêng mình (in ra hoặc mở trên điện thoại), hoặc từ ghi chú người nói nếu có hai màn hình.
+2. Mở slide ở chế độ trình chiếu toàn màn hình. Đọc lời từ file kịch bản của riêng mình trong thư mục `theo-nguoi/` (`kich-ban-tuan.md`, `kich-ban-hoang.md`, `kich-ban-nam.md`; in ra hoặc mở trên điện thoại), hoặc từ ghi chú người nói nếu có hai màn hình.
 3. Ghi màn hình kèm camera và micro bằng công cụ quen dùng (ví dụ một cuộc họp Zoom hoặc Google Meet chỉ có mình, bật chia sẻ màn hình rồi bấm ghi). Thống nhất: độ phân giải 1080p, camera ở góc phải dưới, phòng yên tĩnh, micro gần miệng.
 4. Bắt đầu ghi ở slide đầu tiên của phần mình, im lặng một giây rồi mới đọc. Đọc xong câu cuối thì im lặng một giây rồi dừng ghi. Hai khoảng lặng này chỉ để có chỗ cắt, sẽ bị cắt bỏ khi ghép.
 5. Đặt tên file theo thứ tự ghép: `seminar-1-tuan`, `seminar-2-hoang`, `seminar-3-nam`; `mini-1-hoang`, `mini-2-nam`, `mini-3-tuan`.
