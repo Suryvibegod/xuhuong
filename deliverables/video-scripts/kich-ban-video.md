@@ -7,25 +7,25 @@ Slide chỉ ghi ý chính và con số; toàn bộ lời nói nằm ở đây, v
 
 ## Phân công
 
-Mỗi video chỉ có ba đoạn: mỗi người quay một đoạn liền mạch, rồi nối ba đoạn theo thứ tự trong bảng. Thời lượng là ước tính ở tốc độ đọc vừa phải (khoảng 180 tiếng mỗi phút).
+Mỗi video chỉ có ba đoạn, mỗi người một đoạn liền mạch, thời lượng gần bằng nhau. Ba đoạn nối thẳng vào nhau theo thứ tự trong bảng, không có khoảng nghỉ: người trước kết bằng câu mời, người sau mở bằng câu xưng tên rồi vào nội dung ngay. Thời lượng là ước tính ở tốc độ đọc vừa phải (khoảng 180 tiếng mỗi phút).
 
-**Video seminar** (18 slide, khoảng 13 phút 30 giây)
-
-| Đoạn | Slide | Người nói | Nội dung | Thời lượng |
-|---|---|---|---|---|
-| 1 | 1 đến 5 | Tuấn | Bài toán và vì sao nó khó | 4 phút |
-| 2 | 6 đến 11 | Hoàng | Cách đo và các hướng tiếp cận | 4 phút 35 giây |
-| 3 | 12 đến 18 | Nam | Hiện trạng, rủi ro, xu hướng, kết luận | 4 phút 50 giây |
-
-**Video mini-project** (18 slide và demo, khoảng 21 phút 30 giây)
+**Video seminar** (18 slide, khoảng 13 phút 20 giây)
 
 | Đoạn | Slide | Người nói | Nội dung | Thời lượng |
 |---|---|---|---|---|
-| 1 | 1 đến 8 | Hoàng | Mở đầu, câu hỏi nghiên cứu, cách đo, hai kết quả đầu tiên | 7 phút 30 giây |
-| 2 | 9 đến 15 | Nam | Tự sửa lỗi, hai cải tiến, ba mốc mô hình, cấu hình đề xuất | 7 phút 25 giây |
+| 1 | 1 đến 6 | Tuấn | Bài toán, vì sao nó khó, các bộ benchmark | 4 phút 50 giây |
+| 2 | 7 đến 12 | Hoàng | Các hướng tiếp cận và kết quả mới nhất trên BIRD | 4 phút 25 giây |
+| 3 | 13 đến 18 | Nam | Khoảng cách với thực tế, rủi ro, xu hướng, kết luận | 4 phút 05 giây |
+
+**Video mini-project** (18 slide và demo, khoảng 22 phút)
+
+| Đoạn | Slide | Người nói | Nội dung | Thời lượng |
+|---|---|---|---|---|
+| 1 | 1 đến 8 | Hoàng | Mở đầu, câu hỏi nghiên cứu, cách đo, hai kết quả đầu tiên | 7 phút 35 giây |
+| 2 | 9 đến 15 | Nam | Tự sửa lỗi, hai cải tiến, ba mốc mô hình, cấu hình đề xuất | 7 phút 40 giây |
 | 3 | 16 đến 18 | Tuấn | Phân tích lỗi, demo, kết luận | 6 phút 55 giây (gồm khoảng 4 phút demo) |
 
-Tổng cả hai video: Tuấn khoảng 10 phút 55 giây (trong đó 4 phút là thao tác demo), Hoàng khoảng 12 phút 05 giây, Nam khoảng 12 phút 15 giây. Tuấn nói đoạn cuối của video mini-project vì demo chạy trên máy của Tuấn.
+Tổng cả hai video, ba người nói gần bằng nhau: Tuấn khoảng 11 phút 45 giây (trong đó 4 phút là thao tác demo), Hoàng khoảng 12 phút, Nam khoảng 11 phút 45 giây. Tuấn nói đoạn cuối của video mini-project vì demo chạy trên máy của Tuấn.
 
 Nếu cần video mini-project ngắn hơn (khoảng 18 phút): bỏ bước 5 của demo, đọc slide 13 trong hai câu (mức tăng ở ba mốc và câu chốt), và ở slide 3 chỉ đọc bộ dữ liệu, thước đo và ba mốc mô hình.
 
@@ -43,9 +43,9 @@ Nếu cần video mini-project ngắn hơn (khoảng 18 phút): bỏ bước 5 c
 1. Cả ba dùng cùng một file slide (bản mới nhất trên GitHub) và không sửa slide, để các đoạn ghép lại trông giống nhau.
 2. Mở slide ở chế độ trình chiếu toàn màn hình. Đọc lời từ file kịch bản của riêng mình (in ra hoặc mở trên điện thoại), hoặc từ ghi chú người nói nếu có hai màn hình.
 3. Ghi màn hình kèm camera và micro bằng công cụ quen dùng (ví dụ một cuộc họp Zoom hoặc Google Meet chỉ có mình, bật chia sẻ màn hình rồi bấm ghi). Thống nhất: độ phân giải 1080p, camera ở góc phải dưới, phòng yên tĩnh, micro gần miệng.
-4. Bắt đầu ghi ở slide đầu tiên của phần mình, im lặng một giây rồi mới đọc. Đọc xong câu cuối thì giữ slide thêm hai giây rồi dừng ghi.
+4. Bắt đầu ghi ở slide đầu tiên của phần mình, im lặng một giây rồi mới đọc. Đọc xong câu cuối thì im lặng một giây rồi dừng ghi. Hai khoảng lặng này chỉ để có chỗ cắt, sẽ bị cắt bỏ khi ghép.
 5. Đặt tên file theo thứ tự ghép: `seminar-1-tuan`, `seminar-2-hoang`, `seminar-3-nam`; `mini-1-hoang`, `mini-2-nam`, `mini-3-tuan`.
-6. Một người ghép (ví dụ bằng CapCut hoặc Clipchamp): nối ba đoạn của mỗi video theo số, không phải cắt xen kẽ; chỉnh âm lượng ba người cho đều, không cần hiệu ứng chuyển cảnh. Xuất hai file riêng, vì nộp hai link riêng.
+6. Một người ghép (ví dụ bằng CapCut hoặc Clipchamp): cắt khoảng lặng ở đầu và cuối mỗi đoạn, rồi nối ba đoạn của mỗi video theo số, sát nhau, không chèn khoảng đen hay hiệu ứng chuyển cảnh, để video chạy liền một mạch. Chỉnh âm lượng ba người cho đều. Xuất hai file riêng, vì nộp hai link riêng.
 7. Xem lại một lượt trước khi tải lên: tiếng rõ, chữ trên slide đọc được, phần demo thấy rõ màn hình.
 
 ## Checklist trước khi quay và nộp bài
@@ -72,7 +72,7 @@ Nguồn slide: `deliverables/seminar/CO5179-seminar-text-to-sql.pptx` (18 slide)
 
 [Người nói: Tuấn · khoảng 45 giây]
 
-Em chào thầy và các bạn. Nhóm em là nhóm Tuấn và những người bạn, gồm ba thành viên là em, Nguyễn Minh Tuấn, bạn Nguyễn Huy Hoàng và bạn Lê Đức Hoàng Nam. Hôm nay nhóm em trình bày seminar về việc dùng mô hình ngôn ngữ lớn để làm việc với dữ liệu có cấu trúc, bắt đầu từ bài toán Text-to-SQL rồi đến các agent phân tích dữ liệu. Hiểu đơn giản thì đây là hướng nghiên cứu giúp người dùng hỏi database bằng ngôn ngữ tự nhiên. Bài trình bày có ba phần. Em sẽ giới thiệu bài toán và những khó khăn của nó. Sau đó bạn Hoàng trình bày cách đánh giá và các hướng tiếp cận dùng mô hình ngôn ngữ lớn. Cuối cùng bạn Nam trình bày hiện trạng, rủi ro và xu hướng.
+Em chào thầy và các bạn. Nhóm em là nhóm Tuấn và những người bạn, gồm ba thành viên là em, Nguyễn Minh Tuấn, bạn Nguyễn Huy Hoàng và bạn Lê Đức Hoàng Nam. Hôm nay nhóm em trình bày seminar về việc dùng mô hình ngôn ngữ lớn để làm việc với dữ liệu có cấu trúc, bắt đầu từ bài toán Text-to-SQL rồi đến các agent phân tích dữ liệu. Hiểu đơn giản thì đây là hướng nghiên cứu giúp người dùng hỏi database bằng ngôn ngữ tự nhiên. Bài trình bày có ba phần. Em sẽ giới thiệu bài toán, những khó khăn của nó và các bộ benchmark. Sau đó bạn Hoàng trình bày các hướng tiếp cận dùng mô hình ngôn ngữ lớn và kết quả mới nhất trên BIRD. Cuối cùng bạn Nam trình bày khoảng cách với database thực tế, rủi ro và xu hướng.
 
 (Cách nói: nhìn vào camera, đọc chậm và rõ tên ba người.)
 
@@ -106,27 +106,27 @@ Text-to-SQL đã phát triển qua bốn giai đoạn. Giai đoạn đầu dùng
 
 ### Slide 5: Bốn khó khăn chính
 
-[Người nói: Tuấn · khoảng 55 giây]
+[Người nói: Tuấn · khoảng 50 giây]
 
-Theo bài khảo sát của Hong và cộng sự, bài toán này có bốn khó khăn chính. Thứ nhất là ngôn ngữ tự nhiên thường mơ hồ. Ví dụ khi hỏi về khách hàng lớn thì không rõ là lớn theo doanh thu hay theo số đơn hàng. Thứ hai là mô hình phải hiểu cấu trúc bảng, tức là phải chọn đúng bảng, đúng cột và đúng khoá nối trong hàng trăm lựa chọn. Thứ ba là có những câu SQL ít gặp và phức tạp, như truy vấn lồng nhau hoặc hàm cửa sổ. Thứ tư là mỗi database có quy ước riêng về tên gọi, định dạng ngày tháng và cách viết giá trị. Trong bốn khó khăn này, khó khăn thứ hai và thứ tư có thể giảm được nhiều nếu mô hình được chạy thử trên dữ liệu thật. Phần của em đến đây là hết. Em mời bạn Hoàng trình bày tiếp về cách đánh giá và các hướng tiếp cận.
+Theo bài khảo sát của Hong và cộng sự, bài toán này có bốn khó khăn chính. Thứ nhất là ngôn ngữ tự nhiên thường mơ hồ. Ví dụ khi hỏi về khách hàng lớn thì không rõ là lớn theo doanh thu hay theo số đơn hàng. Thứ hai là mô hình phải hiểu cấu trúc bảng, tức là phải chọn đúng bảng, đúng cột và đúng khoá nối trong hàng trăm lựa chọn. Thứ ba là có những câu SQL ít gặp và phức tạp, như truy vấn lồng nhau hoặc hàm cửa sổ. Thứ tư là mỗi database có quy ước riêng về tên gọi, định dạng ngày tháng và cách viết giá trị. Trong bốn khó khăn này, khó khăn thứ hai và thứ tư có thể giảm được nhiều nếu mô hình được chạy thử trên dữ liệu thật.
 
-(Cách nói: chỉ từng ô theo thứ tự. Đọc xong câu mời thì giữ slide thêm hai giây.)
+(Cách nói: chỉ từng ô theo thứ tự.)
 
 
 ### Slide 6: Các bộ benchmark qua từng năm
 
-[Người nói: Hoàng · khoảng 55 giây]
+[Người nói: Tuấn · khoảng 55 giây]
 
-Em là Hoàng, em xin trình bày phần tiếp theo. Để đánh giá các phương pháp Text-to-SQL, người ta dùng các bộ benchmark, và các bộ này ngày càng gần với database thực tế. WikiSQL ra năm 2017 chỉ có một bảng, trung bình khoảng 6 cột. Spider 1.0 có nhiều bảng và nhiều lĩnh vực hơn. BIRD ra năm 2023 có thêm dữ liệu bẩn và cần kiến thức bên ngoài. Dòng màu cam là Spider 2.0, được xây dựng từ quy trình làm việc thật của doanh nghiệp, trung bình hơn 740 cột mỗi database và câu SQL dài gấp gần năm lần so với BIRD. Thước đo được dùng nhiều nhất là độ chính xác thực thi, viết tắt là EX. Với thước đo này, người ta chạy câu SQL dự đoán và câu SQL chuẩn, nếu hai kết quả trùng nhau thì tính là đúng.
+Để đánh giá các phương pháp Text-to-SQL, người ta dùng các bộ benchmark, và các bộ này ngày càng gần với database thực tế. WikiSQL ra năm 2017 chỉ có một bảng, trung bình khoảng 6 cột. Spider 1.0 có nhiều bảng và nhiều lĩnh vực hơn. BIRD ra năm 2023 có thêm dữ liệu bẩn và cần kiến thức bên ngoài. Dòng màu cam là Spider 2.0, được xây dựng từ quy trình làm việc thật của doanh nghiệp, trung bình hơn 740 cột mỗi database và câu SQL dài gấp gần năm lần so với BIRD. Thước đo được dùng nhiều nhất là độ chính xác thực thi, viết tắt là EX. Với thước đo này, người ta chạy câu SQL dự đoán và câu SQL chuẩn, nếu hai kết quả trùng nhau thì tính là đúng. Phần của em đến đây là hết. Em mời bạn Hoàng trình bày tiếp.
 
 (Cách nói: chỉ cột số cột mỗi database, đi từ trên xuống.)
 
 
 ### Slide 7: Độ chính xác cao nhất được công bố trên ba benchmark
 
-[Người nói: Hoàng · khoảng 35 giây]
+[Người nói: Hoàng · khoảng 40 giây]
 
-Biểu đồ này là độ chính xác cao nhất được công bố trên ba bộ benchmark. Trên Spider 1.0 là khoảng 91%, trên BIRD là 73%, còn trên Spider 2.0 chỉ khoảng 21%. Ba con số này lấy từ các bài báo khác nhau, với tác vụ và phương pháp khác nhau, nên không so sánh trực tiếp với nhau được. Dù vậy chúng cũng cho thấy với các bài toán gần với doanh nghiệp thật, agent tốt nhất hiện nay mới giải được khoảng một phần năm số bài.
+Em là Hoàng, em xin trình bày phần tiếp theo. Biểu đồ này là độ chính xác cao nhất được công bố trên ba bộ benchmark. Trên Spider 1.0 là khoảng 91%, trên BIRD là 73%, còn trên Spider 2.0 chỉ khoảng 21%. Ba con số này lấy từ các bài báo khác nhau, với tác vụ và phương pháp khác nhau, nên không so sánh trực tiếp với nhau được. Dù vậy chúng cũng cho thấy với các bài toán gần với doanh nghiệp thật, agent tốt nhất hiện nay mới giải được khoảng một phần năm số bài.
 
 (Cách nói: chỉ ba cột từ trái sang phải.)
 
@@ -160,27 +160,27 @@ Nếu xét theo mức độ mô hình được tương tác với database thì 
 
 ### Slide 11: Hai loại lỗi và cách khắc phục
 
-[Người nói: Hoàng · khoảng 1 phút 10 giây]
+[Người nói: Hoàng · khoảng 1 phút 05 giây]
 
-Để giải thích vì sao tương tác với database có ích, em dẫn một bài báo năm 2026 của Đại học Duke. Bài báo chia lỗi thành hai loại. Loại thứ nhất là lỗi lắp ghép. Khi câu truy vấn dài và lồng nhiều tầng, mô hình dễ viết sai cú pháp hoặc tự đặt ra tên bảng, tên cột không có thật. Loại lỗi này được khắc phục bằng cách ràng buộc khuôn dạng đầu ra. Loại thứ hai, ở ô màu cam, là lỗi neo vào dữ liệu. Mô hình không biết câu hỏi đang nói đến cột nào và giá trị trong cột được viết như thế nào. Loại lỗi này được khắc phục bằng cách cho mô hình dò giá trị, thử khoá nối và xem vài dòng dữ liệu, lặp lại nhiều lần. Theo các tác giả, việc lặp chủ yếu giúp giảm loại lỗi thứ hai. Họ cũng cho thấy một vòng lặp ReAct đơn giản đạt 84,5% trên BIRD Mini-Dev bản đã sửa nhãn, và nhanh hơn tới 8 lần so với các hệ thống nhiều tầng. Phần của em đến đây là hết. Em mời bạn Nam trình bày tiếp về hiện trạng và xu hướng.
+Để giải thích vì sao tương tác với database có ích, em dẫn một bài báo năm 2026 của Đại học Duke. Bài báo chia lỗi thành hai loại. Loại thứ nhất là lỗi lắp ghép. Khi câu truy vấn dài và lồng nhiều tầng, mô hình dễ viết sai cú pháp hoặc tự đặt ra tên bảng, tên cột không có thật. Loại lỗi này được khắc phục bằng cách ràng buộc khuôn dạng đầu ra. Loại thứ hai, ở ô màu cam, là lỗi neo vào dữ liệu. Mô hình không biết câu hỏi đang nói đến cột nào và giá trị trong cột được viết như thế nào. Loại lỗi này được khắc phục bằng cách cho mô hình dò giá trị, thử khoá nối và xem vài dòng dữ liệu, lặp lại nhiều lần. Theo các tác giả, việc lặp chủ yếu giúp giảm loại lỗi thứ hai. Họ cũng cho thấy một vòng lặp ReAct đơn giản đạt 84,5% trên BIRD Mini-Dev bản đã sửa nhãn, và nhanh hơn tới 8 lần so với các hệ thống nhiều tầng.
 
-(Cách nói: không đọc câu trích tiếng Anh. Đọc xong câu mời thì giữ slide thêm hai giây.)
+(Cách nói: không đọc câu trích tiếng Anh.)
 
 
 ### Slide 12: Kết quả viết một lần trên BIRD Mini-Dev (10/2026)
 
-[Người nói: Nam · khoảng 50 giây]
+[Người nói: Hoàng · khoảng 50 giây]
 
-Em là Nam, em xin trình bày phần cuối. Biểu đồ này là kết quả mới nhất trên bộ BIRD Mini-Dev. Bộ này vừa được rà soát lại vào tháng 10 năm 2026, gồm 500 câu, đã được sửa lại câu hỏi, ghi chú và SQL chuẩn. Tất cả các mô hình dùng cùng một prompt và chỉ viết một lần. Mô hình cao nhất là Claude Opus 5.5, đạt 90%. Các mô hình cỡ vừa và giá rẻ ở nửa dưới biểu đồ thì chỉ đạt khoảng 50 đến 70%. Từ đây nhóm em đặt câu hỏi là nếu cho một mô hình giá rẻ tương tác với database thì có thu hẹp được khoảng cách này không. Đây cũng là câu hỏi của mini-project.
+Biểu đồ này là kết quả mới nhất trên bộ BIRD Mini-Dev. Bộ này vừa được rà soát lại vào tháng 10 năm 2026, gồm 500 câu, đã được sửa lại câu hỏi, ghi chú và SQL chuẩn. Tất cả các mô hình dùng cùng một prompt và chỉ viết một lần. Mô hình cao nhất là Claude Opus 5.5, đạt 90%. Các mô hình cỡ vừa và giá rẻ ở nửa dưới biểu đồ thì chỉ đạt khoảng 50 đến 70%. Từ đây nhóm em đặt câu hỏi là nếu cho một mô hình giá rẻ tương tác với database thì có thu hẹp được khoảng cách này không. Đây cũng là câu hỏi của mini-project. Phần của em đến đây là hết. Em mời bạn Nam trình bày tiếp.
 
 (Cách nói: chỉ cột trên cùng, rồi nửa dưới của biểu đồ.)
 
 
 ### Slide 13: Khoảng cách với database doanh nghiệp
 
-[Người nói: Nam · khoảng 40 giây]
+[Người nói: Nam · khoảng 45 giây]
 
-Tuy nhiên, điểm cao trên benchmark chưa có nghĩa là dùng được ngay trong thực tế. Trên slide là ba số liệu từ Spider 2.0. Database doanh nghiệp trung bình có hơn 740 cột. Có 27,6% lỗi của mô hình là do chọn sai bảng hoặc sai cột. Agent cần trung bình 9 bước để giải xong một bài. Ngoài ra còn một số khó khăn khác. Mỗi hệ thống dùng một phương ngữ SQL riêng, như BigQuery, Snowflake hay PostgreSQL. Câu truy vấn chuẩn thường dài hơn 100 dòng. Database thật cũng thường không khai báo khoá ngoại, nên mô hình phải tự đoán cách nối các bảng.
+Em là Nam, em xin trình bày phần cuối. Điểm cao trên benchmark chưa có nghĩa là dùng được ngay trong thực tế. Trên slide là ba số liệu từ Spider 2.0. Database doanh nghiệp trung bình có hơn 740 cột. Có 27,6% lỗi của mô hình là do chọn sai bảng hoặc sai cột. Agent cần trung bình 9 bước để giải xong một bài. Ngoài ra còn một số khó khăn khác. Mỗi hệ thống dùng một phương ngữ SQL riêng, như BigQuery, Snowflake hay PostgreSQL. Câu truy vấn chuẩn thường dài hơn 100 dòng. Database thật cũng thường không khai báo khoá ngoại, nên mô hình phải tự đoán cách nối các bảng.
 
 (Cách nói: chỉ ba ô số lớn, rồi ba gạch đầu dòng.)
 
@@ -305,7 +305,7 @@ Kết quả đầu tiên là độ chính xác theo mức tương tác. Trên bi
 
 Kết quả thứ hai là về mức suy luận. Với cách viết một lần, khi tăng mức suy luận từ low lên high, Spark chỉ tăng 2,2 điểm và Ember tăng 4,2 điểm. Với agent của Ember, ở dòng màu cam, mức medium đạt 80,7%, mức high đạt 80,8% và mức max đạt 79,8%, tức là chưa thấy cải thiện. Trong khi đó chi phí mỗi câu tăng từ 0,0024 lên 0,0039 đô la, tương đương tăng 63%. Kết quả này phù hợp với một ý trong bài giảng, đó là cho mô hình suy nghĩ lâu hơn không thay thế được việc cho nó xem dữ liệu. Phần của em đến đây là hết. Em mời bạn Nam trình bày tiếp.
 
-(Cách nói: không đọc cả bảng, chỉ dòng màu cam. Đọc xong câu mời thì giữ slide thêm hai giây.)
+(Cách nói: không đọc cả bảng, chỉ dòng màu cam.)
 
 
 ### Slide 9: Hiệu quả của cơ chế tự sửa lỗi
@@ -368,7 +368,7 @@ Slide này đặt kết quả của nhóm cạnh bảng điểm mà nhóm tác g
 
 Từ các kết quả trên, nhóm đề xuất cấu hình cân bằng chi phí là Muse Ember 1.0, agent kèm bảng tự kiểm, mức suy luận low. Trên Mini-Dev, hai lượt chạy đầu đạt trung bình 84,2%, hai lượt chạy lại đạt 82,0% và 82,4%, trung bình bốn lượt là 83,2%. Chi phí ước tính là 0,0022 đô la mỗi câu, tức khoảng 2,2 đô la cho một nghìn câu hỏi, rẻ hơn khoảng 7 lần so với Sonnet 5.5 tự sửa lỗi và 16 lần so với Sonnet 5.5 agent. Nếu cần tiết kiệm nhất và phản hồi nhanh thì dùng Ember tự sửa lỗi, đạt 71,1% với 0,0009 đô la và khoảng 4,7 giây mỗi câu. Ngược lại, nếu ngân sách rộng và ưu tiên độ chính xác cao nhất thì chọn Claude Sonnet 5.5 tự sửa lỗi, đạt 90,2% với 0,0153 đô la mỗi câu. Nhóm vẫn giữ bảng tự kiểm cho Ember vì nó cho kết quả tốt nhất trên Mini-Dev và không làm giảm điểm trên bộ độc lập, nhưng phần lợi ích lặp lại được là của agent chứ không phải của bảng tự kiểm. Phần của em đến đây là hết. Em mời bạn Tuấn trình bày phân tích lỗi và chạy demo.
 
-(Cách nói: chỉ ba ô số lớn, rồi hai ô bên dưới. Đọc xong câu mời thì giữ slide thêm hai giây.)
+(Cách nói: chỉ ba ô số lớn, rồi hai ô bên dưới.)
 
 
 ### Slide 16: Phân tích lỗi của Ember
