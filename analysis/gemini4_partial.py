@@ -5,7 +5,7 @@
 The agent runs cover all 500 questions. The one-shot and self-repair runs stopped when the gateway quota ran
 out (one shot: questions 0-408, self-repair: 0-360), so those two are compared pairwise on the shared
 questions only. Writes experiments/gemini4_records.csv (question, method, ex, outcome) and
-experiments/gemini4_summary.json (EX per method with its question count, paired McNemar comparisons).
+experiments/gemini4_summary.json (EX per method with its question count, EX of all four on their common questions, paired McNemar comparisons).
 """
 from __future__ import annotations
 
@@ -62,6 +62,15 @@ def main() -> int:
         d = data[m]
         summary["methods"][m] = {"n": len(d), "ex": round(100 * sum(r["ex"] for r in d.values()) / len(d), 2),
                                  "question_ids": f"{min(d)}-{max(d)}"}
+    # Normalized view: every method scored on the questions all four share (the slides use this).
+    common = sorted(set.intersection(*(set(data[m]) for m in METHODS)))
+    summary["common"] = {"n": len(common), "question_ids": f"{min(common)}-{max(common)}",
+                         "ex": {m: round(100 * sum(data[m][q]["ex"] for q in common) / len(common), 2) for m in METHODS},
+                         "mcnemar_p_from_one_shot": {}}
+    for m in METHODS[1:]:
+        only_a = sum(1 for q in common if data["one_shot"][q]["ex"] and not data[m][q]["ex"])
+        only_b = sum(1 for q in common if data[m][q]["ex"] and not data["one_shot"][q]["ex"])
+        summary["common"]["mcnemar_p_from_one_shot"][m] = round(mcnemar_p(only_a, only_b), 3)
     for a, b in [("one_shot", "self_repair"), ("one_shot", "agent"), ("one_shot", "agent_checklist"),
                  ("self_repair", "agent"), ("self_repair", "agent_checklist"), ("agent", "agent_checklist")]:
         qs = sorted(set(data[a]) & set(data[b]))

@@ -87,14 +87,15 @@ Do not add numbers, citations, model names or claims that are not here. If somet
 
 - Model `ag/gemini-4-hydrogen-xhigh` through the local gateway (subscription, no per-token price, so no cost), executed locally 2026-11-30 to 2026-12-01, 1 run per method.
 - Full 500 questions, 0 API errors: Agent 91,2% (456/500, 9,6 lượt gọi và 15,3 lượt SQL/câu, 54 s/câu); Agent + bảng tự kiểm 91,4% (457/500, 9,8 lượt gọi, 56 s/câu). These two are in results_table.
-- Partial, stopped when the gateway quota ran out (HTTP 403/503) and not resumed: viết một lần 88,8% on questions 0–408 (409 câu); tự sửa lỗi 89,2% on questions 0–360 (361 câu). Not in results_table; source `experiments/gemini4_summary.json` and `experiments/gemini4_records.csv`, built by `analysis/gemini4_partial.py`. Always state the question count next to these two numbers.
+- Partial, stopped when the gateway quota ran out (HTTP 403/503) and not resumed: viết một lần 88,8% on questions 0–408 (409 câu); tự sửa lỗi 89,2% on questions 0–360 (361 câu). Not in results_table; source `experiments/gemini4_summary.json` and `experiments/gemini4_records.csv`, built by `analysis/gemini4_partial.py`.
+- Normalized view used on slides 7 and 13: all four methods on the 361 questions they share (0–360): viết một lần 88,6%, tự sửa lỗi 89,2%, agent 90,3%, agent + bảng tự kiểm 91,7%; gains +1,7 and +3,0 điểm (McNemar p = 0,41 and 0,09). Slide 14 uses the full 500-question agent + checklist score (91,4%).
 - Paired comparisons on shared questions (exact McNemar): viết một lần → agent +1,5 điểm (409 câu, 18 vs 24 câu khác biệt, p = 0,44); viết một lần → agent + kiểm +2,4 (409 câu, p = 0,15); viết một lần → tự sửa lỗi +0,6 (361 câu, p = 0,82); agent → agent + kiểm +0,2 (500 câu, p = 1,0). None significant.
-- Key finding: same pattern as Sonnet 5.5. Strong models start near 89% one shot, so interaction adds only +1,4 to +2,4 points, against +15 to +16 for the Meta models and +7,4 for Gemini 3.8 Flash.
+- Key finding: same pattern as Sonnet 5.5. Strong models start near 89% one shot, so interaction adds only about +1,4 to +3,0 points, against +15 to +16 for the Meta models and +7,4 for Gemini 3.8 Flash.
 
 ## 7. Limitations that must appear in the report
 
 - Some configurations have a single run (stated per number). Run-to-run range for repeated configurations is 1 to 4 points.
-- Gemini 4 Hydrogen viết một lần and tự sửa lỗi cover 409 and 361 of the 500 questions (gateway quota); compare them only pairwise on shared questions.
+- Gemini 4 Hydrogen viết một lần and tự sửa lỗi cover 409 and 361 of the 500 questions (gateway quota); the slides compare the four methods on the 361 shared questions and say so in a footnote.
 - The checklist was written after reading the agent's errors on these same 500 questions, so its gain may be optimistic; it uses general rules, not question-specific hints. There is no held-out split in Mini-Dev.
 - 6 runs were excluded because the Meta API returned HTTP 404 ("model not found") for all 500 questions of the run; cause unknown; each was replaced by a new run. In kept runs, at most 2 questions per run failed on rate limiting and were scored as wrong.
 - Cost is an estimate (see pricing note). Spark timings include rate-limit waiting.

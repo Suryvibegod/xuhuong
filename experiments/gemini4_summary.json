@@ -77,5 +77,20 @@
    "only_b": 16,
    "mcnemar_p": 1.0
   }
+ },
+ "common": {
+  "n": 361,
+  "question_ids": "0-360",
+  "ex": {
+   "one_shot": 88.64,
+   "self_repair": 89.2,
+   "agent": 90.3,
+   "agent_checklist": 91.69
+  },
+  "mcnemar_p_from_one_shot": {
+   "self_repair": 0.824,
+   "agent": 0.405,
+   "agent_checklist": 0.09
+  }
  }
 }
