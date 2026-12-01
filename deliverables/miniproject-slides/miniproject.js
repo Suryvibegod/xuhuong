@@ -256,12 +256,17 @@ s.addText("Độ chính xác theo mức tương tác", { placeholder: "title" })
 const chartLevels = ["Viết một lần", "Tự sửa lỗi", "Agent khám phá"];
 const sparkInterVals = [spark_oneshot_med.ex_mean, spark_refine_med.ex_mean, spark_agent_med.ex_mean];
 const emberInterVals = [ember_oneshot_med.ex_mean, ember_refine_med.ex_mean, ember_agent_med.ex_mean];
-
-s.addChart(pres.charts.BAR, [
+const sonnetInterVals = [sonnet_oneshot, sonnet_refine, sonnet_agent].map(r => (r ? r.ex_mean : 0));
+const interSeries = [
   { name: "Muse Spark 1.3 (medium)", labels: chartLevels, values: sparkInterVals },
   { name: "Muse Ember 1.0 (medium)", labels: chartLevels, values: emberInterVals },
-], {
-  x: MX, y: 1.7, w: 7.6, h: 4.7, barDir: "col", chartColors: [T.accent4, T.accent1],
+];
+if (sonnet_oneshot && sonnet_refine && sonnet_agent) {
+  interSeries.push({ name: "Claude Sonnet 5.5 (high)", labels: chartLevels, values: sonnetInterVals });
+}
+
+s.addChart(pres.charts.BAR, interSeries, {
+  x: MX, y: 1.7, w: 7.6, h: 4.7, barDir: "col", chartColors: [T.accent4, T.accent1, T.accent2],
   showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0",
   valAxisMinVal: 0, valAxisMaxVal: 100,
   showLegend: true, legendPos: "t", legendFontSize: 13,
@@ -269,15 +274,17 @@ s.addChart(pres.charts.BAR, [
   barGapWidthPct: 60, ...axis, objectName: "Interaction lever chart"
 });
 
-stat("InteractionGain", MX + 7.9, 1.9, 4.03, 2.0, "+15 đến 16", "điểm EX, từ viết một lần sang agent", { size: 40 });
+stat("InteractionGain", MX + 7.9, 1.9, 4.03, 2.0, "+15 đến 16", "điểm EX với hai mô hình Meta, từ viết một lần sang agent", { size: 40 });
 card(s, C, "InteractionNotes", MX + 7.9, 4.1, 4.03, 2.3, null, [
   ...bullets([
     `Ember: ${fmtNum(ember_oneshot_med.ex_mean)} → ${fmtNum(ember_refine_med.ex_mean)} → ${fmtPct(ember_agent_med.ex_mean)}`,
     `Spark: ${fmtNum(spark_oneshot_med.ex_mean)} → ${fmtNum(spark_refine_med.ex_mean)} → ${fmtPct(spark_agent_med.ex_mean)}`,
-  ], { fontSize: 19 }),
-  { text: `\nEmber ${ember_oneshot_med.runs} lần chạy mỗi mức; Spark ${spark_oneshot_med.runs}, ${spark_refine_med.runs}, ${spark_agent_med.runs} lần.`, options: { fontSize: 13, color: C.accent4 } }
+    ...(sonnet_oneshot && sonnet_refine && sonnet_agent
+      ? [`Sonnet 5.5: ${fmtNum(sonnet_oneshot.ex_mean)} → ${fmtNum(sonnet_refine.ex_mean)} → ${fmtPct(sonnet_agent.ex_mean)}`] : []),
+  ], { fontSize: 17 }),
+  { text: `\nEmber ${ember_oneshot_med.runs} lần chạy mỗi mức; Spark ${spark_oneshot_med.runs}, ${spark_refine_med.runs}, ${spark_agent_med.runs} lần; Sonnet 1 lần.`, options: { fontSize: 12, color: C.accent4 } }
 ]);
-source(s, C, "Nguồn: results_table.csv; mức suy luận medium, 500 câu BIRD Mini-Dev");
+source(s, C, "Nguồn: results_table.csv; Meta ở mức medium, Sonnet ở mức high; 500 câu BIRD Mini-Dev");
 s.addNotes(NOTES[6]);
 
 // ================================================================ Slide 8: Reasoning effort barely matters

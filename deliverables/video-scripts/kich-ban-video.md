@@ -21,11 +21,11 @@ Mỗi video chỉ có ba đoạn: mỗi người quay một đoạn liền mạc
 
 | Đoạn | Slide | Người nói | Nội dung | Thời lượng |
 |---|---|---|---|---|
-| 1 | 1 đến 8 | Hoàng | Mở đầu, câu hỏi nghiên cứu, cách đo, hai kết quả đầu tiên | 6 phút 55 giây |
+| 1 | 1 đến 8 | Hoàng | Mở đầu, câu hỏi nghiên cứu, cách đo, hai kết quả đầu tiên | 7 phút 10 giây |
 | 2 | 9 đến 15 | Nam | Tự sửa lỗi, hai cải tiến, so sánh mô hình, cấu hình đề xuất | 7 phút 15 giây |
 | 3 | 16 đến 18 | Tuấn | Phân tích lỗi, demo, kết luận | 6 phút 55 giây (gồm khoảng 4 phút demo) |
 
-Tổng cả hai video: Tuấn khoảng 10 phút 55 giây (trong đó 4 phút là thao tác demo), Hoàng khoảng 11 phút 30 giây, Nam khoảng 12 phút 05 giây. Tuấn nói đoạn cuối của video mini-project vì demo chạy trên máy của Tuấn.
+Tổng cả hai video: Tuấn khoảng 10 phút 55 giây (trong đó 4 phút là thao tác demo), Hoàng khoảng 11 phút 45 giây, Nam khoảng 12 phút 05 giây. Tuấn nói đoạn cuối của video mini-project vì demo chạy trên máy của Tuấn.
 
 Nếu cần video mini-project ngắn hơn (khoảng 18 phút): bỏ bước 5 của demo, đọc slide 13 trong hai câu (hai con số và lý do không tính chi phí), và ở slide 3 chỉ đọc bộ dữ liệu, thước đo và hai mô hình.
 
@@ -292,11 +292,11 @@ Tiếp theo là phần kết quả. Các con số đều được đo trên 500 
 
 ### Slide 7: Độ chính xác theo mức tương tác
 
-[Người nói: Hoàng · khoảng 50 giây]
+[Người nói: Hoàng · khoảng 1 phút 05 giây]
 
-Kết quả đầu tiên là độ chính xác theo mức tương tác. Trên biểu đồ, cột màu đậm là Ember, cột màu nhạt là Spark, cả hai đều ở mức suy luận medium. Với Ember, viết một lần đạt 65,3%, tự sửa lỗi đạt 71,1% và agent đạt 80,7%. Với Spark, ba con số tương ứng là 60,7%, 65,2% và 76,8%. Như vậy khi chuyển từ viết một lần sang agent, cả hai mô hình đều tăng khoảng 15 đến 16 điểm phần trăm. Trong các yếu tố nhóm đã thử, đây là yếu tố làm độ chính xác tăng nhiều nhất. Nguyên nhân là khi được xem dữ liệu thật và chạy thử, mô hình biết thêm những thông tin mà cấu trúc bảng không thể hiện.
+Kết quả đầu tiên là độ chính xác theo mức tương tác. Trên biểu đồ, cột màu đậm là Ember, cột màu nhạt là Spark, cả hai đều ở mức suy luận medium. Với Ember, viết một lần đạt 65,3%, tự sửa lỗi đạt 71,1% và agent đạt 80,7%. Với Spark, ba con số tương ứng là 60,7%, 65,2% và 76,8%. Như vậy khi chuyển từ viết một lần sang agent, cả hai mô hình đều tăng khoảng 15 đến 16 điểm phần trăm. Trong các yếu tố nhóm đã thử, đây là yếu tố làm độ chính xác tăng nhiều nhất. Nguyên nhân là khi được xem dữ liệu thật và chạy thử, mô hình biết thêm những thông tin mà cấu trúc bảng không thể hiện. Cột màu cam là Claude Sonnet 5.5 ở mức high, mỗi mức chạy một lần. Mô hình này viết một lần đã đạt 88,6%, tự sửa lỗi đạt 90,2% và agent đạt 90,0%. Vì viết một lần đã rất cao nên tương tác chỉ thêm khoảng 1,5 điểm. Tương tác giúp nhiều nhất ở mô hình giá rẻ.
 
-(Cách nói: chỉ ba cột màu đậm từ trái sang phải, rồi ô số lớn.)
+(Cách nói: chỉ ba cột màu đậm từ trái sang phải, rồi ô số lớn, rồi ba cột màu cam.)
 
 
 ### Slide 8: Độ chính xác và chi phí theo mức suy luận
