@@ -225,7 +225,7 @@ pres.addSection({ title: "Kết luận" });
 s = add("Kết luận");
 s.addText("Liên hệ với mini-project của nhóm", { placeholder: "title" });
 card(s, C, "Question", MX, 1.85, 5.85, 2.1, "Câu hỏi của mini-project", "Tương tác với database: chính xác hơn bao nhiêu, tốn thêm bao nhiêu?", { headSize: 22, bodySize: 20, fill: C.accent2 });
-card(s, C, "Setup", MX, 4.15, 5.85, 2.15, "Cách đo", "500 câu BIRD Mini-Dev · 30 lượt Meta, 2 lượt Gemini · ba mức tương tác", { headSize: 22, bodySize: 19 });
+card(s, C, "Setup", MX, 4.15, 5.85, 2.15, "Cách đo", "500 câu BIRD Mini-Dev · 30 lượt Meta, 4 lượt Claude Sonnet 5.5, 2 lượt Gemini · ba mức tương tác", { headSize: 22, bodySize: 18 });
 card(s, C, "Why", MX + 6.07, 1.85, 5.86, 4.45, "Lý do chọn cách đo", [
   ...bullets(["Prompt chính thức: so được với bảng điểm BIRD", "Cùng đầu vào, chỉ khác quyền tương tác", "Thử cả trên mô hình giá rẻ", "Kết quả và demo: video mini-project"], { fontSize: 20 }),
 ], { headSize: 22 });

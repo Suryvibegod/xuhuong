@@ -32,7 +32,11 @@ rows = list(csv.DictReader((ROOT/project['data']).open(encoding='utf-8')))
 summary = json.loads((ROOT/project['summary']).read_text(encoding='utf-8'))
 assert len(rows) == len(summary['configs']) == project['benchmark']['configurations']
 assert sum(int(r['runs']) for r in rows) == project['benchmark']['valid_runs']
-assert sum(int(r['runs']) for r in rows if 'Gemini' not in r['model']) == project['benchmark']['meta_runs']
+assert sum(int(r['runs']) for r in rows if r['model'].startswith('Muse ')) == project['benchmark']['meta_runs']
+if 'sonnet_runs' in project['benchmark']:
+    assert sum(int(r['runs']) for r in rows if 'Sonnet' in r['model']) == project['benchmark']['sonnet_runs']
+if 'gemini_runs' in project['benchmark']:
+    assert sum(int(r['runs']) for r in rows if 'Gemini' in r['model']) == project['benchmark']['gemini_runs']
 assert any(r['model']=='Muse Ember 1.0' and r['variant']=='Agent + checklist' and r['effort']==chosen['reasoning_effort'] for r in rows)
 for path in [ROOT/'deliverables/report/build_report.py', *ROOT.glob('deliverables/**/*.js'),ROOT/'deliverables/FACTS.md']:
     assert not re.search(r'C:[/\\]Users[/\\]Admin',path.read_text(encoding='utf-8')), str(path)

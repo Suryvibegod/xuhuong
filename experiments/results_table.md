@@ -17,8 +17,12 @@
 | Muse Ember 1.0 | Agent + checklist | low | 2 | 84.2 | 83.2-85.2 | 0.0022 | 16 | 6.6 | yes |
 | Muse Ember 1.0 | Agent + checklist | medium | 3 | 83.7 | 83.4-84.0 | 0.0025 | 18 | 7.4 | no |
 | Muse Ember 1.0 | Agent + checklist, vote of 3 | medium | 1 | 84.2 | 84.2-84.2 | 0.0068 | 53 | 22.0 | no |
+| Claude Sonnet 5.5 | One shot | high | 1 | 88.6 | 88.6-88.6 | 0.0152 | 11 | 1.0 | yes |
+| Claude Sonnet 5.5 | Self-repair | high | 1 | 90.2 | 90.2-90.2 | 0.0153 | 11 | 1.0 | yes |
+| Claude Sonnet 5.5 | Agent | high | 1 | 90.0 | 90.0-90.0 | 0.0336 | 30 | 2.8 | no |
+| Claude Sonnet 5.5 | Agent + checklist | high | 1 | 90.6 | 90.6-90.6 | 0.0365 | 30 | 2.9 | yes |
 | Gemini 3.8 Flash (high) | One shot | built in | 1 | 74.4 | 74.4-74.4 | n/a | 140 | 1.0 |  |
 | Gemini 3.8 Flash (high) | Agent + checklist | built in | 1 | 81.8 | 81.8-81.8 | n/a | 188 | 11.5 |  |
 
-Valid runs: 32. Runs excluded because the API failed for more than 1% of questions: 6.
+Valid runs: 36. Runs excluded because the API failed for more than 1% of questions: 6.
 Questions solved by at least one configuration in at least one run: 499 of 500.

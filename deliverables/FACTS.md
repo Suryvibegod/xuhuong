@@ -41,9 +41,9 @@ Do not add numbers, citations, model names or claims that are not here. If somet
   - Bỏ phiếu ba lần (vote of 3): solve three times, execute the three final queries, keep the result shared by most attempts.
 - The model never sees the gold SQL or gold result in any method.
 - Safety layer: read-only SQLite connection, only a single SELECT-like statement is accepted, time limit per query.
-- Models: Muse Spark 1.3 (API id `muse-spark-1.3-contributor`, Meta Model API, Contributor mode) and Muse Ember 1.0 (`muse-ember-1.0`, Meta Model API). A third model, Gemini 3.8 Flash at high thinking, was run through the group's own local gateway (see section 6).
-- Runs: executed on Modal (CPU), each run is the full 500 questions. 30 valid Meta runs. Important configurations were repeated 3 times because answers vary from run to run.
-- Prices used for cost estimates (USD per 1M tokens: input / cached input / output), read from Meta's pricing page on 2026-11-11: Spark 1.3 Contributor 0,10 / 0,002 / 0,20; Ember 1.0 0,10 / 0,004 / 0,50. Costs are estimates: the page does not say how reasoning tokens are billed; they are counted as output tokens here.
+- Models: Muse Spark 1.3 (API id `muse-spark-1.3-contributor`, Meta Model API, Contributor mode) and Muse Ember 1.0 (`muse-ember-1.0`, Meta Model API). Two additional comparison models were run: Gemini 3.8 Flash at high thinking through the group's local gateway (section 6) and Claude Sonnet 5.5 at high reasoning effort through the Anthropic API (section 6b).
+- Runs: Meta runs executed on Modal (CPU), Gemini and Claude Sonnet 5.5 runs executed locally; each run is the full 500 questions. 36 valid runs total (30 Meta, 4 Claude Sonnet 5.5, 2 Gemini 3.8 Flash). Important Meta configurations were repeated 3 times because answers vary from run to run; Claude Sonnet 5.5 and Gemini configurations have 1 run each.
+- Prices used for cost estimates (USD per 1M tokens: input / cached input / output): Meta pricing read 2026-11-11: Spark 1.3 Contributor 0,10 / 0,002 / 0,20; Ember 1.0 0,10 / 0,004 / 0,50. Anthropic list pricing read 2026-12-01: Claude Sonnet 5.5 2,00 / 0,10 / 10,00. Costs are estimates: thinking/reasoning tokens are counted as output tokens here.
 
 ## 4. Results: where the numbers are
 
@@ -70,6 +70,18 @@ Do not add numbers, citations, model names or claims that are not here. If somet
 - The gateway adds about 2.000 prompt tokens of its own to every call, and the subscription has no per-token price. Report accuracy, seconds per question and calls per question only; write "không quy ra chi phí được" for cost. It is therefore not placed on the cost-accuracy frontier.
 - Two configurations only: viết một lần, and agent + bảng tự kiểm. Numbers: read the Gemini rows of results_table.md. If a Gemini row is missing there, write `[đang chạy, sẽ bổ sung]`.
 - Seconds per question for Gemini reflect 48 parallel workers through ten accounts and are not comparable with the Meta timings.
+
+## 6b. Claude Sonnet 5.5 (high)
+
+- Reached through the Anthropic Messages API (`claude-sonnet-5-5`, reasoning effort `high`), executed locally on 2026-12-01 across all four methods on the full 500 BIRD Mini-Dev SQLite questions (1 run each, 0 API errors across all 2.000 question calls).
+- Numbers (1 run each, from `results_table.md` and `summary.json`):
+  - Viết một lần: 88,6% (443/500), 0,0152 USD/câu (tổng 7,59 USD), 10,8 s/câu, 1,0 lượt gọi/câu.
+  - Tự sửa lỗi: 90,2% (451/500; câu trả lời đầu đúng 89,2%, sửa đúng 5/5 câu gặp lỗi/rỗng), 0,0153 USD/câu (tổng 7,64 USD), 10,9 s/câu, 1,01 lượt gọi/câu.
+  - Agent khám phá: 90,0% (450/500), 0,0336 USD/câu (tổng 16,79 USD), 29,5 s/câu, 2,77 lượt gọi và 2,49 lượt SQL/câu.
+  - Agent + bảng tự kiểm: 90,6% (453/500; 0 timeout, 0 lỗi thực thi, 0 kết quả rỗng), 0,0365 USD/câu (tổng 18,24 USD), 30,4 s/câu, 2,86 lượt gọi và 2,65 lượt SQL/câu.
+- Paired per-question comparisons (bootstrap 95% CI, 1 run each): one shot → self-repair +1,6 điểm (−0,8 đến +4,0); one shot → agent +1,4 (−1,6 đến +4,4); one shot → agent + bảng tự kiểm +2,0 (−1,2 đến +5,0); self-repair → agent −0,2 (−3,2 đến +3,0); self-repair → agent + bảng tự kiểm +0,4 (−2,6 đến +3,4); agent → agent + bảng tự kiểm +0,6 (−1,8 đến +3,0). Every 95% CI crosses 0.
+- Key finding: unlike Spark (+16,1 điểm) and Ember (+15,4 đến +18,9 điểm), a frontier reasoning model already starts at 88,6% one shot, so the interaction gain narrows sharply (+1,6 đến +2,0 điểm). Self-repair captures almost all of that gain (90,2%) at essentially one-shot cost and latency, while full Agent more than doubles cost (0,0336 đến 0,0365 USD/câu) and nearly triples latency (~30 s/câu) without a statistically distinguishable gain over self-repair.
+- Position on the Pareto frontier: Sonnet 5.5 one shot (88,6%, 0,0152 USD), self-repair (90,2%, 0,0153 USD) and agent + checklist (90,6%, 0,0365 USD) extend the high-accuracy end of the frontier, but cost ~7x to ~16x more per question than the chosen balanced configuration (Ember 1.0 agent + checklist low, 84,2%, 0,0022 USD).
 
 ## 7. Limitations that must appear in the report
 
@@ -120,3 +132,4 @@ Do not add numbers, citations, model names or claims that are not here. If somet
 6. Hong, Z. và cộng sự. Next-Generation Database Interfaces: A Survey of LLM-based Text-to-SQL. arXiv:2406.08426, 2024.
 7. Lê Thành Sách. Lecture Notes: AI, Generative AI, and Agentic AI. CO5179, HCMUT, 2026.
 8. Meta. Model API pricing and rate limits. dev.meta.ai/docs/pricing-rate-limits, truy cập 11/11/2026.
+9. Anthropic. Claude API pricing. docs.anthropic.com, truy cập 01/12/2026.

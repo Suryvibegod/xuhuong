@@ -135,15 +135,22 @@ def generate_figure1(rows):
         find_row(rows, "gemini", "Agent", None),
         find_row(rows, "gemini", "Agent + checklist", None)
     ]
+    sonnet_rows = [
+        find_row(rows, "sonnet", "One shot", "high"),
+        find_row(rows, "sonnet", "Self-repair", "high"),
+        find_row(rows, "sonnet", "Agent", "high"),
+        find_row(rows, "sonnet", "Agent + checklist", "high")
+    ]
 
     models_info = [
         ("Muse Spark 1.3", spark_rows, ofs.PALETTE["blue"]),
         ("Muse Ember 1.0", ember_rows, ofs.PALETTE["orange"]),
         ("Gemini 3.8 Flash (high)", gemini_rows, ofs.PALETTE["green"]),
+        ("Claude Sonnet 5.5 (high)", sonnet_rows, ofs.PALETTE["purple"]),
     ]
 
     x = np.arange(len(methods))
-    bar_w = 0.25
+    bar_w = 0.19
     legend_added = set()
 
     for i in range(len(methods)):
@@ -164,18 +171,18 @@ def generate_figure1(rows):
 
             if n_runs > 1:
                 yerr = [[mean_val - min_val], [max_val - mean_val]]
-                ax.errorbar(pos, mean_val, yerr=yerr, fmt="none", ecolor="black", elinewidth=0.8, capsize=2.5, capthick=0.8)
+                ax.errorbar(pos, mean_val, yerr=yerr, fmt="none", ecolor="black", elinewidth=0.8, capsize=2.2, capthick=0.8)
                 label_y = max_val + 1.8
             else:
                 label_y = mean_val + 1.8
 
             val_str = fmt_pct(mean_val, 1)
-            ax.text(pos, label_y, val_str, ha="center", va="bottom", fontsize=6.0, fontweight="bold", color="black")
+            ax.text(pos, label_y, val_str, ha="center", va="bottom", fontsize=5.3, fontweight="bold", color="black")
 
     ax.set_xticks(x, methods)
     ax.set_ylabel("Độ chính xác thực thi EX (%)")
-    ax.set_ylim(0, 105)
-    ax.legend(loc="upper left", fontsize=7, frameon=True, framealpha=0.95, edgecolor="#CCCCCC")
+    ax.set_ylim(0, 112)
+    ax.legend(loc="upper left", ncol=2, fontsize=6.5, frameon=True, framealpha=0.95, edgecolor="#CCCCCC")
 
     out_stem = str(FIGURES_DIR / "fig1_accuracy_by_method")
     ofs.save(fig, out_stem, formats=["png", "svg"])
@@ -207,8 +214,13 @@ def generate_figure2(rows):
     for r in priced_rows:
         cost = float(r["cost_usd_per_q"])
         ex = float(r["ex_mean"])
-        is_spark = "spark" in r["model"].lower()
-        color = ofs.PALETTE["blue"] if is_spark else ofs.PALETTE["orange"]
+        m_low = r["model"].lower()
+        if "spark" in m_low:
+            color = ofs.PALETTE["blue"]
+        elif "sonnet" in m_low:
+            color = ofs.PALETTE["purple"]
+        else:
+            color = ofs.PALETTE["orange"]
         marker = method_markers.get(r["variant"], "o")
         if r["on_frontier"].strip().lower() == "yes":
             frontier_pts.append((cost, ex))
@@ -223,23 +235,20 @@ def generate_figure2(rows):
     ax.scatter(c_cost, c_ex, s=160, facecolors="none", edgecolors=ofs.PALETTE["red"], linewidth=1.8, zorder=5)
 
     annotations = {
-        ("Muse Spark 1.3", "One shot", "low"): (0, 10, "center", "bottom", "Spark Viết 1 lần (low)"),
-        ("Muse Spark 1.3", "One shot", "medium"): (0, -10, "center", "top", "Spark Viết 1 lần (med)"),
-        ("Muse Spark 1.3", "One shot", "high"): (8, -4, "left", "top", "Spark Viết 1 lần (high)"),
-        ("Muse Spark 1.3", "Self-repair", "medium"): (-8, 6, "right", "bottom", "Spark Tự sửa (med)"),
-        ("Muse Spark 1.3", "Agent", "medium"): (8, -6, "left", "top", "Spark Agent (med)"),
-        ("Muse Spark 1.3", "Agent + checklist", "low"): (-6, -12, "right", "top", "Spark Agent+kiểm (low)"),
-        ("Muse Ember 1.0", "One shot", "low"): (8, 0, "left", "center", "Ember Viết 1 lần (low)"),
-        ("Muse Ember 1.0", "One shot", "medium"): (8, 0, "left", "center", "Ember Viết 1 lần (med)"),
-        ("Muse Ember 1.0", "One shot", "high"): (8, 4, "left", "bottom", "Ember Viết 1 lần (high)"),
-        ("Muse Ember 1.0", "Self-repair", "medium"): (-8, 6, "right", "bottom", "Ember Tự sửa (med)"),
-        ("Muse Ember 1.0", "Agent", "medium"): (-4, -12, "right", "top", "Ember Agent (med)"),
-        ("Muse Ember 1.0", "Agent", "high"): (0, 10, "center", "bottom", "Ember Agent (high)"),
-        ("Muse Ember 1.0", "Agent", "max"): (6, -10, "left", "top", "Ember Agent (max)"),
-        ("Muse Ember 1.0", "Agent + checklist", "minimal"): (-8, 6, "right", "bottom", "Ember Agent+kiểm (min)"),
-        ("Muse Ember 1.0", "Agent + checklist", "low"): (-12, 12, "right", "bottom", "Cấu hình chọn: Ember Agent+kiểm (low)"),
-        ("Muse Ember 1.0", "Agent + checklist", "medium"): (6, 12, "left", "bottom", "Ember Agent+kiểm (med)"),
-        ("Muse Ember 1.0", "Agent + checklist, vote of 3", "medium"): (0, 10, "center", "bottom", "Ember Bỏ phiếu 3 lần (med)"),
+        ("Muse Spark 1.3", "One shot", "low"): (0, -10, "center", "top", "Spark 1-lần (low)"),
+        ("Muse Spark 1.3", "Self-repair", "medium"): (-6, 8, "right", "bottom", "Spark Tự sửa (med)"),
+        ("Muse Spark 1.3", "Agent", "medium"): (6, -8, "left", "top", "Spark Agent (med)"),
+        ("Muse Spark 1.3", "Agent + checklist", "low"): (0, -14, "center", "top", "Spark Agent+kiểm"),
+        ("Muse Ember 1.0", "One shot", "high"): (6, 2, "left", "center", "Ember 1-lần (high)"),
+        ("Muse Ember 1.0", "Self-repair", "medium"): (-6, 8, "right", "bottom", "Ember Tự sửa (med)"),
+        ("Muse Ember 1.0", "Agent", "max"): (6, -8, "left", "top", "Ember Agent (max)"),
+        ("Muse Ember 1.0", "Agent + checklist", "minimal"): (-6, 8, "right", "bottom", "Ember Agent+kiểm (min)"),
+        ("Muse Ember 1.0", "Agent + checklist", "low"): (-10, 12, "right", "bottom", "Đề xuất: Ember Agent+kiểm (low)"),
+        ("Muse Ember 1.0", "Agent + checklist, vote of 3", "medium"): (0, -11, "center", "top", "Ember Bỏ phiếu 3 lần"),
+        ("Claude Sonnet 5.5", "One shot", "high"): (-6, -10, "right", "top", "Sonnet 1-lần (high)"),
+        ("Claude Sonnet 5.5", "Self-repair", "high"): (-6, 9, "right", "bottom", "Sonnet Tự sửa (high)"),
+        ("Claude Sonnet 5.5", "Agent", "high"): (0, -12, "center", "top", "Sonnet Agent (high)"),
+        ("Claude Sonnet 5.5", "Agent + checklist", "high"): (-6, 9, "right", "bottom", "Sonnet Agent+kiểm (high)"),
     }
 
     for r in priced_rows:
@@ -255,35 +264,36 @@ def generate_figure2(rows):
                 xytext=(dx, dy),
                 textcoords="offset points",
                 ha=ha, va=va,
-                fontsize=6.2 if is_chosen else 5.2,
+                fontsize=6.0 if is_chosen else 5.2,
                 fontweight="bold" if is_chosen else "normal",
                 color=ofs.PALETTE["red"] if is_chosen else "#222222",
-                arrowprops=dict(arrowstyle="->", color=ofs.PALETTE["red"], lw=0.9) if is_chosen else dict(arrowstyle="-", color="#AAAAAA", lw=0.4) if abs(dx) > 7 or abs(dy) > 7 else None,
+                arrowprops=dict(arrowstyle="->", color=ofs.PALETTE["red"], lw=0.9) if is_chosen else dict(arrowstyle="-", color="#AAAAAA", lw=0.4) if abs(dx) > 5 or abs(dy) > 7 else None,
                 zorder=6 if is_chosen else 4
             )
 
     ax.set_xscale("log")
-    xticks = [0.0004, 0.0007, 0.001, 0.0015, 0.002, 0.003, 0.005, 0.007]
+    xticks = [0.0004, 0.001, 0.002, 0.005, 0.015, 0.035]
     ax.set_xticks(xticks)
     ax.set_xticklabels([f"{t:.4f}".rstrip("0").rstrip(".").replace(".", ",") for t in xticks])
     ax.xaxis.set_minor_formatter(ticker.NullFormatter())
-    ax.set_xlim(0.00028, 0.0085)
-    ax.set_ylim(56, 89.5)
+    ax.set_xlim(0.00028, 0.065)
+    ax.set_ylim(55, 96.5)
     ax.grid(True, which="major", axis="both", alpha=0.6)
     ax.set_xlabel("Chi phí ước tính mỗi câu hỏi (USD, thang logarit)")
     ax.set_ylabel("Độ chính xác thực thi EX (%)")
 
     legend_elements = [
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=ofs.PALETTE["blue"], markeredgecolor="k", markersize=6, label="Muse Spark 1.3"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=ofs.PALETTE["orange"], markeredgecolor="k", markersize=6, label="Muse Ember 1.0"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=ofs.PALETTE["blue"], markeredgecolor="k", markersize=5.5, label="Muse Spark 1.3"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=ofs.PALETTE["orange"], markeredgecolor="k", markersize=5.5, label="Muse Ember 1.0"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=ofs.PALETTE["purple"], markeredgecolor="k", markersize=5.5, label="Claude Sonnet 5.5"),
         Line2D([0], [0], color="#7F7F7F", linestyle="--", linewidth=1.2, label="Đường biên Pareto"),
-        Line2D([0], [0], marker="o", color="k", linestyle="none", markersize=5, label="Viết một lần"),
-        Line2D([0], [0], marker="s", color="k", linestyle="none", markersize=5, label="Tự sửa lỗi"),
-        Line2D([0], [0], marker="^", color="k", linestyle="none", markersize=5, label="Agent khám phá"),
-        Line2D([0], [0], marker="D", color="k", linestyle="none", markersize=5, label="Agent + bảng tự kiểm"),
-        Line2D([0], [0], marker="P", color="k", linestyle="none", markersize=5, label="Bỏ phiếu ba lần"),
+        Line2D([0], [0], marker="o", color="k", linestyle="none", markersize=4.8, label="Viết một lần"),
+        Line2D([0], [0], marker="s", color="k", linestyle="none", markersize=4.8, label="Tự sửa lỗi"),
+        Line2D([0], [0], marker="^", color="k", linestyle="none", markersize=4.8, label="Agent khám phá"),
+        Line2D([0], [0], marker="D", color="k", linestyle="none", markersize=4.8, label="Agent + bảng tự kiểm"),
+        Line2D([0], [0], marker="P", color="k", linestyle="none", markersize=4.8, label="Bỏ phiếu ba lần"),
     ]
-    ax.legend(handles=legend_elements, loc="lower right", ncol=2, fontsize=6.0, frameon=True, framealpha=0.95, edgecolor="#CCCCCC")
+    ax.legend(handles=legend_elements, loc="lower right", ncol=2, fontsize=5.8, frameon=True, framealpha=0.95, edgecolor="#CCCCCC")
 
     out_stem = str(FIGURES_DIR / "fig3_accuracy_vs_cost")
     ofs.save(fig, out_stem, formats=["png", "svg"])
@@ -738,13 +748,21 @@ def build_report_doc(rows, summary_json, docx_path):
     row_gemini_fix = find_row(rows, "gemini", "One shot", None)
     row_gemini_chk = find_row(rows, "gemini", "Agent + checklist", None)
 
+    row_sonnet_fix = find_row(rows, "sonnet", "One shot", "high")
+    row_sonnet_ref = find_row(rows, "sonnet", "Self-repair", "high")
+    row_sonnet_agt = find_row(rows, "sonnet", "Agent", "high")
+    row_sonnet_chk = find_row(rows, "sonnet", "Agent + checklist", "high")
+
     total_runs = summary_json["n_runs"]
     meta_runs = sum(v["ex"]["n_runs"] for k, v in summary_json["configs"].items() if "muse" in k.lower())
+    sonnet_runs = sum(v["ex"]["n_runs"] for k, v in summary_json["configs"].items() if "sonnet" in k.lower())
+    gemini_runs = sum(v["ex"]["n_runs"] for k, v in summary_json["configs"].items() if "gemini" in k.lower())
     excluded_count = len(summary_json["excluded_runs"])
     solved_any = summary_json["solved_by_any_config"]
 
     ember_ref_cfg = summary_json["configs"]["muse-ember-1.0|refine|medium"]
     spark_ref_cfg = summary_json["configs"]["muse-spark-1.3-contributor|refine|medium"]
+    sonnet_ref_cfg = summary_json["configs"].get("claude-sonnet-5-5|refine|high")
 
     # --------------------------------------------------------------------------
     # 2. TÓM TẮT (Executive Summary - dưới 180 từ)
@@ -754,12 +772,12 @@ def build_report_doc(rows, summary_json, docx_path):
 
     abs_text = (
         f"Báo cáo khảo sát sự đánh đổi giữa độ chính xác thực thi (EX), chi phí và thời gian khi cho LLM tương tác với database trong bài toán Text-to-SQL. "
-        f"Thực nghiệm tiến hành trên 500 câu hỏi thuộc 11 database BIRD Mini-Dev (SQLite, 10/2026) qua ba mức tương tác (Viết một lần, Tự sửa lỗi, Agent khám phá) và hai cải tiến (Bảng tự kiểm, Bỏ phiếu ba lần) với Muse Spark 1.3, Muse Ember 1.0 và Gemini 3.8 Flash. "
-        f"Ba phát hiện chính gồm: (1) Tương tác là đòn bẩy lớn nhất, nâng EX của Ember từ {fmt_pct(row_ember_fix_med['ex_mean'])} ({row_ember_fix_med['runs']} lần chạy) lên {fmt_pct(row_ember_ref_med['ex_mean'])} và {fmt_pct(row_ember_agt_med['ex_mean'])}, Spark từ {fmt_pct(row_spark_fix_med['ex_mean'])} lên {fmt_pct(row_spark_agt_med['ex_mean'])}; "
-        f"(2) Trong các cấu hình đã thử, tăng mức suy luận mang lại cải thiện nhỏ hơn thay đổi mức tương tác, đồng thời tăng chi phí; "
-        f"(3) Bảng tự kiểm đưa Ember lên {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy, mức low) với {fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu. "
-        f"Trên 579 câu BIRD dev không thuộc Mini-Dev, {HP['fa_short']}, còn bảng tự kiểm không giúp; kiểm tra mù cho thấy {HP['audit_sentence']}. "
-        f"Cấu hình lựa chọn là Muse Ember 1.0 (Agent + bảng tự kiểm, low); phương án giá rẻ là Ember tự sửa lỗi ({fmt_pct(row_ember_ref_med['ex_mean'])}, {fmt_usd(row_ember_ref_med['cost_usd_per_q'])}/câu)."
+        f"Thực nghiệm tiến hành trên 500 câu hỏi thuộc 11 database BIRD Mini-Dev (SQLite, 10/2026) qua ba mức tương tác (Viết một lần, Tự sửa lỗi, Agent khám phá) và hai cải tiến (Bảng tự kiểm, Bỏ phiếu ba lần) với bốn mô hình: Muse Spark 1.3, Muse Ember 1.0, Claude Sonnet 5.5 (high) và Gemini 3.8 Flash (high). "
+        f"Các phát hiện chính gồm: (1) Trên hai mô hình giá rẻ của Meta, tương tác là đòn bẩy lớn nhất, nâng EX của Ember từ {fmt_pct(row_ember_fix_med['ex_mean'])} ({row_ember_fix_med['runs']} lần chạy) lên {fmt_pct(row_ember_ref_med['ex_mean'])} và {fmt_pct(row_ember_agt_med['ex_mean'])}, Spark từ {fmt_pct(row_spark_fix_med['ex_mean'])} lên {fmt_pct(row_spark_agt_med['ex_mean'])}; "
+        f"(2) Tăng mức suy luận mang lại cải thiện nhỏ hơn nhiều đồng thời làm tăng chi phí; "
+        f"(3) Ở mô hình đầu bảng Claude Sonnet 5.5 (high, 1 lần chạy mỗi phương pháp), Viết một lần đã đạt {fmt_pct(row_sonnet_fix['ex_mean'])}, Tự sửa lỗi lên {fmt_pct(row_sonnet_ref['ex_mean'])} ({fmt_usd(row_sonnet_ref['cost_usd_per_q'])}/câu), còn Agent ({fmt_pct(row_sonnet_agt['ex_mean'])} đến {fmt_pct(row_sonnet_chk['ex_mean'])}) làm chi phí tăng hơn gấp đôi mà chưa tách biệt rõ về độ chính xác. "
+        f"Trên 579 câu BIRD dev độc lập, {HP['fa_short']}, còn bảng tự kiểm không giúp; kiểm tra mù cho thấy {HP['audit_sentence']}. "
+        f"Cấu hình đề xuất cân bằng chi phí là Muse Ember 1.0 (Agent + bảng tự kiểm, low: {fmt_pct(row_ember_chk_low['ex_mean'])}, {fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu, rẻ hơn khoảng 7 lần so với Sonnet 5.5 tự sửa lỗi)."
     )
     add_para(doc, abs_text)
 
@@ -806,7 +824,7 @@ def build_report_doc(rows, summary_json, docx_path):
     add_para(doc, "• Bảng tự kiểm (Pre-submit checklist): Yêu cầu agent đối chiếu 5 quy tắc bắt buộc trước khi nộp bài: (1) Đảm bảo mọi điều kiện trong câu hỏi đều có mặt trong truy vấn và không tự ý thêm bộ lọc ngoài yêu cầu; (2) Tính toán các đại lượng định nghĩa đúng từ các cột gốc; (3) Xác nhận dạng giá trị và đơn vị trên dữ liệu thật (chuỗi hay số, phân số thập phân hay phần trăm, định dạng ngày tháng, giá trị NULL, chính tả); (4) Phân biệt rõ số dòng với số thực thể phân biệt, tránh nhân bản dòng do ghép bảng (JOIN); (5) Đảm bảo đúng khuôn dạng đầu ra: đúng thứ tự cột, không tự làm tròn hay định dạng nếu không được yêu cầu, giữ nguyên các giá trị đồng hạng (ties).")
     add_para(doc, "• Bỏ phiếu ba lần (Vote of 3): Thực hiện giải độc lập 3 lần, thực thi 3 câu truy vấn nộp cuối cùng và chọn kết quả có số phiếu đồng thuận cao nhất.")
     add_para(doc, "3.5 Lớp kiểm soát an toàn và tính minh bạch: Mọi truy vấn chạy trên SQLite đều đi qua kết nối chỉ đọc (read-only), chỉ chấp nhận duy nhất một câu lệnh SELECT, đi kèm giới hạn thời gian ngặt nghèo. Mô hình không bao giờ thấy câu SQL chuẩn hay kết quả chuẩn trong bất kỳ cấu hình nào.")
-    add_para(doc, f"3.6 Mô hình, Thực thi và Chi phí: Thí nghiệm so sánh hai mô hình qua Meta Model API là Muse Spark 1.3 (chế độ Contributor) và Muse Ember 1.0, chạy trên hạ tầng đám mây Modal (CPU) với đủ 500 câu hỏi mỗi lượt. Tổng cộng có {meta_runs} lượt chạy Meta hợp lệ (cùng {total_runs - meta_runs} lượt chạy Gemini, nâng tổng số lên {total_runs} lượt chạy hợp lệ). Một số cấu hình được lặp lại 2 đến 3 lần; các cấu hình còn lại mới có 1 lần chạy. Số lần lặp được ghi theo từng cấu hình. Chi phí ước tính áp dụng biểu giá Meta ngày 11/11/2026 [8] (USD trên 1 triệu token: input / cached input / output): Spark 1.3 Contributor là 0,10 / 0,002 / 0,20; Ember 1.0 là 0,10 / 0,004 / 0,50. Do Meta chưa tách riêng đơn giá cho token suy luận, các token suy luận được tính theo giá output token. Ngoài ra, mô hình thứ ba là Gemini 3.8 Flash (mức suy luận high) được vận hành trên máy cục bộ thông qua gateway tương thích OpenAI.")
+    add_para(doc, f"3.6 Mô hình, Thực thi và Chi phí: Thí nghiệm so sánh bốn mô hình từ ba nhà cung cấp với đủ 500 câu hỏi mỗi lượt, tổng cộng {total_runs} lượt chạy hợp lệ: {meta_runs} lượt Meta trên hạ tầng đám mây Modal (CPU) gồm Muse Spark 1.3 (chế độ Contributor) và Muse Ember 1.0; {sonnet_runs} lượt Claude Sonnet 5.5 (mức high) qua Anthropic Messages API chạy cục bộ; và {gemini_runs} lượt Gemini 3.8 Flash (mức suy luận tích hợp high) chạy cục bộ qua gateway tương thích OpenAI. Một số cấu hình Meta được lặp lại 2 đến 3 lần; các cấu hình còn lại (gồm cả Claude Sonnet 5.5 và Gemini 3.8 Flash) có 1 lần chạy mỗi cấu hình. Chi phí ước tính áp dụng biểu giá công bố (USD trên 1 triệu token: input / cached input / output): Meta ngày 11/11/2026 [8] với Spark 1.3 Contributor là 0,10 / 0,002 / 0,20 và Ember 1.0 là 0,10 / 0,004 / 0,50; Anthropic ngày 01/12/2026 [9] với Claude Sonnet 5.5 là 2,00 / 0,10 / 10,00. Các token suy luận nội tại được tính theo giá output token.")
 
     # --------------------------------------------------------------------------
     # 6. KẾT QUẢ THỰC NGHIỆM (Results)
@@ -899,8 +917,8 @@ def build_report_doc(rows, summary_json, docx_path):
     p_img1.paragraph_format.space_after = Pt(2)
     p_img1.paragraph_format.keep_with_next = True
     doc.add_picture(str(FIGURES_DIR / "fig1_accuracy_by_method.png"), width=Cm(14.5))
-    add_caption(doc, "Hình 1", "Cho mô hình tương tác với database giúp tăng khoảng 15 đến 16 điểm phần trăm EX.",
-                f"Độ chính xác thực thi EX (%) qua bốn phương pháp trên Muse Spark 1.3, Muse Ember 1.0 và Gemini 3.8 Flash (khi có dữ liệu). Các phương pháp Viết một lần, Tự sửa lỗi và Agent khám phá dùng mức suy luận medium cho Spark và Ember; riêng Agent + bảng tự kiểm dùng mức suy luận low cho Spark và Ember vì cả hai mô hình đều có số liệu ở mức này (Gemini giữ nguyên mức suy luận tích hợp sẵn). Thanh sai số (whisker) biểu diễn khoảng min đến max cho các cấu hình có hơn 1 lần chạy ({row_spark_fix_med['runs']} lần chạy cho Spark viết một lần; {row_ember_fix_med['runs']} lần chạy cho Ember viết một lần, tự sửa lỗi, agent; {row_ember_chk_low['runs']} lần chạy cho Ember agent + bảng tự kiểm; các cấu hình còn lại: 1 lần chạy).")
+    add_caption(doc, "Hình 1", "Tương tác với database giúp tăng mạnh ở mô hình giá rẻ (+15 đến 16 điểm) nhưng biên tăng thu hẹp ở mô hình đầu bảng.",
+                f"Độ chính xác thực thi EX (%) qua bốn phương pháp trên Muse Spark 1.3, Muse Ember 1.0, Gemini 3.8 Flash (high) và Claude Sonnet 5.5 (high). Các phương pháp Viết một lần, Tự sửa lỗi và Agent khám phá dùng mức suy luận medium cho Spark và Ember; riêng Agent + bảng tự kiểm dùng mức low cho Spark và Ember (Gemini dùng mức tích hợp sẵn; Claude Sonnet 5.5 dùng mức high). Thanh sai số biểu diễn khoảng min đến max cho các cấu hình có hơn 1 lần chạy ({row_spark_fix_med['runs']} lần cho Spark viết một lần; {row_ember_fix_med['runs']} lần cho Ember viết một lần, tự sửa lỗi, agent; {row_ember_chk_low['runs']} lần cho Ember agent + bảng tự kiểm; các cấu hình còn lại: 1 lần chạy).")
 
     # 6.3 Mức suy luận (Figure 3)
     add_heading(doc, "4.3 Mức suy luận (reasoning effort) là đòn bẩy yếu", level=2)
@@ -922,10 +940,16 @@ def build_report_doc(rows, summary_json, docx_path):
 
     # 6.4 Cơ chế tự sửa lỗi
     add_heading(doc, "4.4 Hiệu quả của cơ chế tự sửa lỗi", level=2)
+    sonnet_ref_note = ""
+    if sonnet_ref_cfg is not None and row_sonnet_ref is not None:
+        sonnet_ref_note = (
+            f" Trên Claude Sonnet 5.5 (high, 1 lần chạy), câu trả lời đầu tiên đã đúng {fmt_pct(sonnet_ref_cfg['refine_first_answer_ex']['mean'])}, chỉ có {int(sonnet_ref_cfg['repairs_tried_per_run'])} câu gặp lỗi/rỗng cần sửa và mô hình sửa đúng cả {int(sonnet_ref_cfg['repairs_fixed_per_run'])}/{int(sonnet_ref_cfg['repairs_tried_per_run'])} câu, đưa kết quả lên {fmt_pct(row_sonnet_ref['ex_mean'])}."
+        )
     add_para(doc, (
         f"So sánh theo cặp trên chính các lượt chạy của phương pháp Tự sửa lỗi cho thấy phản hồi thực thi sửa được một phần các lỗi lộ ra khi chạy thử (lỗi thực thi, kết quả rỗng). "
         f"Với Muse Ember 1.0 ({row_ember_ref_med['runs']} lần chạy ở mức medium), câu trả lời đầu tiên trước khi sửa đạt trung bình {fmt_pct(ember_ref_cfg['refine_first_answer_ex']['mean'])}, và câu trả lời cuối cùng sau sửa đạt {fmt_pct(row_ember_ref_med['ex_mean'])}; trung bình mỗi lượt chạy 500 câu có {fmt_comma(ember_ref_cfg['repairs_tried_per_run'], 1)} câu hỏi phải sửa và {fmt_comma(ember_ref_cfg['repairs_fixed_per_run'], 0)} câu trong số đó kết thúc đúng. "
         f"Với Muse Spark 1.3 ({row_spark_ref_med['runs']} lần chạy ở mức medium), kết quả ban đầu là {fmt_pct(spark_ref_cfg['refine_first_answer_ex']['mean'])} và kết quả cuối cùng nâng lên {fmt_pct(row_spark_ref_med['ex_mean'])}, trong đó {int(spark_ref_cfg['repairs_fixed_per_run'])} trên tổng số {int(spark_ref_cfg['repairs_tried_per_run'])} câu hỏi được sửa đã trở thành đáp án chính xác."
+        + sonnet_ref_note
     ))
 
     # 6.5 Bảng tự kiểm và bỏ phiếu
@@ -948,8 +972,8 @@ def build_report_doc(rows, summary_json, docx_path):
         f"Điểm cần lưu ý là bậc Contributor của Spark bị giới hạn tốc độ chung ở mức 150 yêu cầu mỗi phút cho toàn bộ tài khoản, do đó thời gian thực thi đo được của Spark bao gồm cả thời gian chờ phân phối lại luồng gọi API."
     ))
 
-    # 6.7 Gemini 3.8 Flash
-    add_heading(doc, "4.7 Kết quả mô hình Gemini 3.8 Flash (high)", level=2)
+    # 6.7 Gemini 3.8 Flash và Claude Sonnet 5.5
+    add_heading(doc, "4.7 Kết quả bổ sung: Gemini 3.8 Flash (high) và Claude Sonnet 5.5 (high)", level=2)
     if row_gemini_fix is not None:
         g_fix_str = (
             f"Với cấu hình Viết một lần (mức suy luận tích hợp high), Gemini 3.8 Flash đạt độ chính xác thực thi EX là {fmt_pct(row_gemini_fix['ex_mean'])} ({row_gemini_fix['runs']} lần chạy), thời gian trung bình {fmt_sec(row_gemini_fix['sec_per_q'])}/câu với {fmt_comma(row_gemini_fix['calls_per_q'], 1)} lượt gọi mô hình/câu."
@@ -965,9 +989,20 @@ def build_report_doc(rows, summary_json, docx_path):
         g_chk_str = " Cấu hình Agent + bảng tự kiểm của Gemini 3.8 Flash hiện tại [đang chạy, sẽ bổ sung]."
 
     add_para(doc, (
-        f"Mô hình Gemini 3.8 Flash (mã ag/gemini-3.8-flash-high) được truy cập qua gateway cục bộ tương thích OpenAI của nhóm nghiên cứu. Do gateway tự động chèn thêm khoảng 2.000 token dẫn nhập vào mỗi lần gọi và thuê bao sử dụng không tính phí theo từng token, chi phí của mô hình này được ghi nhận là 'không quy ra chi phí được' và không đặt lên đường biên Pareto. Ngoài ra, thời gian mỗi câu hỏi phản ánh việc chạy 48 luồng song song qua 10 tài khoản trên máy cục bộ, nên không thể so sánh trực tiếp về tốc độ với các lượt chạy của Meta trên Modal. "
+        f"Gemini 3.8 Flash (high). Mô hình Gemini 3.8 Flash (mã ag/gemini-3.8-flash-high) được truy cập qua gateway cục bộ tương thích OpenAI của nhóm nghiên cứu. Do gateway tự động chèn thêm khoảng 2.000 token dẫn nhập vào mỗi lần gọi và thuê bao sử dụng không tính phí theo từng token, chi phí của mô hình này được ghi nhận là 'không quy ra chi phí được' và không đặt lên đường biên Pareto. Ngoài ra, thời gian mỗi câu hỏi phản ánh việc chạy 48 luồng song song qua 10 tài khoản trên máy cục bộ, nên không thể so sánh trực tiếp về tốc độ với các lượt chạy của Meta trên Modal. "
         + g_fix_str + g_chk_str
     ))
+
+    if all(x is not None for x in (row_sonnet_fix, row_sonnet_ref, row_sonnet_agt, row_sonnet_chk)):
+        add_para(doc, (
+            f"Claude Sonnet 5.5 (high). Để kiểm chứng liệu lợi ích từ tương tác có giữ nguyên trên một mô hình suy luận đầu bảng hay không, nhóm chạy đủ cả bốn phương pháp với Claude Sonnet 5.5 (mức suy luận high, Anthropic Messages API, 1 lần chạy mỗi phương pháp trên đủ 500 câu, 0 lỗi API). "
+            f"Kết quả: Viết một lần đạt {fmt_pct(row_sonnet_fix['ex_mean'])} ({fmt_usd(row_sonnet_fix['cost_usd_per_q'])}/câu, {fmt_sec(row_sonnet_fix['sec_per_q'])}/câu); "
+            f"Tự sửa lỗi đạt {fmt_pct(row_sonnet_ref['ex_mean'])} ({fmt_usd(row_sonnet_ref['cost_usd_per_q'])}/câu, {fmt_sec(row_sonnet_ref['sec_per_q'])}/câu, trung bình 1,01 lượt gọi/câu); "
+            f"Agent khám phá đạt {fmt_pct(row_sonnet_agt['ex_mean'])} ({fmt_usd(row_sonnet_agt['cost_usd_per_q'])}/câu, {fmt_sec(row_sonnet_agt['sec_per_q'])}/câu); "
+            f"và Agent + bảng tự kiểm đạt {fmt_pct(row_sonnet_chk['ex_mean'])} ({fmt_usd(row_sonnet_chk['cost_usd_per_q'])}/câu, {fmt_sec(row_sonnet_chk['sec_per_q'])}/câu, 0 lỗi thực thi và 0 timeout). "
+            f"Khác biệt lớn so với hai mô hình Meta là biên tăng từ Agent thu hẹp mạnh: so sánh ghép cặp theo từng câu (bootstrap 95% CI) cho thấy Viết một lần lên Tự sửa lỗi là +1,6 điểm (−0,8 đến +4,0), lên Agent + bảng tự kiểm là +2,0 điểm (−1,2 đến +5,0), còn Tự sửa lỗi sang Agent (−0,2 điểm, −3,2 đến +3,0) hay Agent + bảng tự kiểm (+0,4 điểm, −2,6 đến +3,4) đều cắt qua 0. "
+            f"Trong khi đó, Agent trên Sonnet 5.5 làm chi phí tăng hơn gấp đôi ({fmt_usd(row_sonnet_ref['cost_usd_per_q'])} lên {fmt_usd(row_sonnet_chk['cost_usd_per_q'])}/câu) và thời gian gần gấp ba lần. Như vậy, ở mô hình đầu bảng, Tự sửa lỗi là phương án hợp lý hơn Agent đầy đủ."
+        ))
 
     # 6.8 Vị trí tương quan với bảng công bố BIRD
     add_heading(doc, "4.8 Vị trí tương quan với bảng công bố chuẩn của BIRD", level=2)
@@ -996,7 +1031,10 @@ def build_report_doc(rows, summary_json, docx_path):
 
     baselines_data = [
         ("Trần thực nghiệm (Empirical Upper Bound)", "99,6", "Bảng công bố BIRD Mini-Dev (hợp các mô hình)"),
+        (f"Claude Sonnet 5.5 (Agent + bảng tự kiểm, high)", fmt_comma(row_sonnet_chk["ex_mean"], 1), f"Thực nghiệm của nhóm (Agent nhiều lượt gọi, {row_sonnet_chk['runs']} lần chạy)"),
+        (f"Claude Sonnet 5.5 (Tự sửa lỗi, high)", fmt_comma(row_sonnet_ref["ex_mean"], 1), f"Thực nghiệm của nhóm (Tự sửa lỗi, {row_sonnet_ref['runs']} lần chạy)"),
         ("Claude Opus 5.5", "90,0", "Bảng công bố BIRD Mini-Dev (Viết một lần)"),
+        (f"Claude Sonnet 5.5 (Viết một lần, high)", fmt_comma(row_sonnet_fix["ex_mean"], 1), f"Thực nghiệm của nhóm (Viết một lần, {row_sonnet_fix['runs']} lần chạy)"),
         ("GPT-6.1 Sol", "88,0", "Bảng công bố BIRD Mini-Dev (Viết một lần)"),
         ("Claude Sonnet 5.5", "86,6", "Bảng công bố BIRD Mini-Dev (Viết một lần)"),
         (f"Muse Ember 1.0 (Agent + bảng tự kiểm, low)", fmt_comma(row_ember_chk_low["ex_mean"], 1), f"Thực nghiệm của nhóm (Agent nhiều lượt gọi, {row_ember_chk_low['runs']} lần chạy)"),
@@ -1037,12 +1075,12 @@ def build_report_doc(rows, summary_json, docx_path):
                 "Các dòng nền xanh nhạt là kết quả tự đo của nhóm. Lưu ý rằng các cấu hình Agent và Tự sửa lỗi sử dụng nhiều lượt gọi mô hình kết hợp thực thi SQL, trong khi các điểm số công bố trên thẻ dữ liệu là kết quả Viết một lần.")
 
     gemini_pos_text = (
-        f"còn Gemini 3.8 Flash ({fmt_pct(row_gemini_fix['ex_mean'])}) cao hơn Qwen3.8-Flash-Next."
+        f"Gemini 3.8 Flash ({fmt_pct(row_gemini_fix['ex_mean'])}) cao hơn Qwen3.8-Flash-Next, còn Claude Sonnet 5.5 ở mức suy luận high do nhóm tự đo đạt {fmt_pct(row_sonnet_fix['ex_mean'])} (nhỉnh hơn mức công bố 86,6% nhờ cấu hình suy luận high)."
         if row_gemini_fix else "trong khi cấu hình Gemini đang được bổ sung."
     )
     add_para(doc, (
         f"Ở chế độ Viết một lần (cùng điều kiện so sánh một lượt gọi), Muse Spark 1.3 ({fmt_pct(row_spark_fix_med['ex_mean'])}) xếp ngang cạnh DeepSeek-V4.1-Flash (61,0%), Muse Ember 1.0 ({fmt_pct(row_ember_fix_med['ex_mean'])}) đứng giữa Qwen3.8-Flash-Next (70,2%) và DeepSeek-V4.1-Flash, {gemini_pos_text} "
-        f"Khi áp dụng Agent và bảng tự kiểm, mô hình Muse Ember 1.0 đạt {fmt_pct(row_ember_chk_low['ex_mean'])}, còn cách điểm Viết một lần của Claude Sonnet 5.5 (86,6%) vài điểm phần trăm. Dù đây là phép đối chiếu giữa phương pháp nhiều lượt gọi và một lượt gọi, kết quả gợi ý lợi ích của tương tác trong phạm vi đã thử; không suy ra ưu thế tổng quát về năng lực hoặc chi phí giữa các model."
+        f"Khi áp dụng Agent và bảng tự kiểm, mô hình giá rẻ Muse Ember 1.0 đạt {fmt_pct(row_ember_chk_low['ex_mean'])}, thu hẹp đáng kể khoảng cách tới các mô hình đầu bảng, trong khi Claude Sonnet 5.5 Tự sửa lỗi và Agent + bảng tự kiểm đạt {fmt_pct(row_sonnet_ref['ex_mean'])} đến {fmt_pct(row_sonnet_chk['ex_mean'])} (ngang và nhỉnh hơn điểm Viết một lần của Claude Opus 5.5 ở mức 90,0%). Dù đây là phép đối chiếu giữa phương pháp nhiều lượt gọi và một lượt gọi, kết quả làm rõ hai chiều đánh đổi: thiết kế tương tác giúp mô hình cỡ vừa tiến sát nhóm đầu bảng với chi phí rất thấp, còn trên mô hình đầu bảng biên lợi ích nhỏ hơn nhiều."
     ))
 
     add_heldout_section(doc, row_ember_chk_low)
@@ -1122,12 +1160,15 @@ def build_report_doc(rows, summary_json, docx_path):
     priced_rows = [r for r in rows if r["cost_usd_per_q"] and float(r["cost_usd_per_q"]) > 0]
     frontier_rows = [r for r in priced_rows if r["on_frontier"].strip().lower() == "yes"]
     add_para(doc, (
-        f"Hình 3 biểu diễn quan hệ giữa chi phí ước tính mỗi câu hỏi (USD) và độ chính xác thực thi EX (%) cho {len(priced_rows)} cấu hình có biểu giá của hai mô hình Meta. Đường nét đứt là đường biên Pareto gồm {len(frontier_rows)} cấu hình không bị chi phối: "
+        f"Hình 3 biểu diễn quan hệ giữa chi phí ước tính mỗi câu hỏi (USD) và độ chính xác thực thi EX (%) cho {len(priced_rows)} cấu hình có biểu giá của ba mô hình (Muse Spark 1.3, Muse Ember 1.0 và Claude Sonnet 5.5). Đường nét đứt là đường biên Pareto gồm {len(frontier_rows)} cấu hình không bị chi phối: "
         f"(1) Spark Viết một lần, low ({fmt_pct(row_spark_fix_low['ex_mean'])}, {fmt_usd(row_spark_fix_low['cost_usd_per_q'])}); "
         f"(2) Spark Tự sửa lỗi, medium ({fmt_pct(row_spark_ref_med['ex_mean'])}, {fmt_usd(row_spark_ref_med['cost_usd_per_q'])}); "
         f"(3) Ember Tự sửa lỗi, medium ({fmt_pct(row_ember_ref_med['ex_mean'])}, {fmt_usd(row_ember_ref_med['cost_usd_per_q'])}); "
-        f"(4) Ember Agent + bảng tự kiểm, minimal ({fmt_pct(row_ember_chk_min['ex_mean'])}, {fmt_usd(row_ember_chk_min['cost_usd_per_q'])}); và "
-        f"(5) Ember Agent + bảng tự kiểm, low ({fmt_pct(row_ember_chk_low['ex_mean'])}, {fmt_usd(row_ember_chk_low['cost_usd_per_q'])})."
+        f"(4) Ember Agent + bảng tự kiểm, minimal ({fmt_pct(row_ember_chk_min['ex_mean'])}, {fmt_usd(row_ember_chk_min['cost_usd_per_q'])}); "
+        f"(5) Ember Agent + bảng tự kiểm, low ({fmt_pct(row_ember_chk_low['ex_mean'])}, {fmt_usd(row_ember_chk_low['cost_usd_per_q'])}); "
+        f"(6) Claude Sonnet 5.5 Viết một lần, high ({fmt_pct(row_sonnet_fix['ex_mean'])}, {fmt_usd(row_sonnet_fix['cost_usd_per_q'])}); "
+        f"(7) Claude Sonnet 5.5 Tự sửa lỗi, high ({fmt_pct(row_sonnet_ref['ex_mean'])}, {fmt_usd(row_sonnet_ref['cost_usd_per_q'])}); và "
+        f"(8) Claude Sonnet 5.5 Agent + bảng tự kiểm, high ({fmt_pct(row_sonnet_chk['ex_mean'])}, {fmt_usd(row_sonnet_chk['cost_usd_per_q'])})."
     ))
 
     p_img2 = doc.add_paragraph()
@@ -1136,17 +1177,18 @@ def build_report_doc(rows, summary_json, docx_path):
     p_img2.paragraph_format.space_after = Pt(2)
     p_img2.paragraph_format.keep_with_next = True
     doc.add_picture(str(FIGURES_DIR / "fig3_accuracy_vs_cost.png"), width=Cm(14.5))
-    add_caption(doc, "Hình 3", "Muse Ember 1.0 với bảng tự kiểm ở mức suy luận low là điểm chính xác nhất trên đường biên chi phí và độ chính xác.",
-                f"Quan hệ giữa chi phí ước tính mỗi câu hỏi (USD, trục hoành thang logarit) và độ chính xác thực thi EX (%) cho {len(priced_rows)} cấu hình của Muse Spark 1.3 và Muse Ember 1.0. Đường nét đứt nối các cấu hình không bị chi phối (không có cấu hình nào vừa rẻ hơn vừa chính xác hơn). Điểm khoanh tròn đỏ là cấu hình được lựa chọn ({fmt_pct(row_ember_chk_low['ex_mean'])}, trung bình {row_ember_chk_low['runs']} lần chạy); phương án rẻ hơn trên đường biên là Ember Tự sửa lỗi ({fmt_pct(row_ember_ref_med['ex_mean'])}, trung bình {row_ember_ref_med['runs']} lần chạy).")
+    add_caption(doc, "Hình 3", "Muse Ember 1.0 (Agent + bảng tự kiểm, low) là điểm cân bằng chi phí; Claude Sonnet 5.5 (Tự sửa lỗi, high) mở rộng đầu trên của đường biên với chi phí gấp khoảng 7 lần.",
+                f"Quan hệ giữa chi phí ước tính mỗi câu hỏi (USD, trục hoành thang logarit) và độ chính xác thực thi EX (%) cho {len(priced_rows)} cấu hình có biểu giá của Muse Spark 1.3, Muse Ember 1.0 và Claude Sonnet 5.5. Đường nét đứt nối các cấu hình không bị chi phối. Điểm khoanh tròn đỏ là cấu hình cân bằng chi phí được chọn ({fmt_pct(row_ember_chk_low['ex_mean'])}, trung bình {row_ember_chk_low['runs']} lần chạy); đầu trên của đường biên là Claude Sonnet 5.5 Tự sửa lỗi ({fmt_pct(row_sonnet_ref['ex_mean'])}, {fmt_usd(row_sonnet_ref['cost_usd_per_q'])}) và Agent + bảng tự kiểm ({fmt_pct(row_sonnet_chk['ex_mean'])}, {fmt_usd(row_sonnet_chk['cost_usd_per_q'])}).")
 
     add_para(doc, (
-        f"Cấu hình được chọn: Nhóm chọn cấu hình Muse Ember 1.0, Agent + bảng tự kiểm, mức suy luận low. "
+        f"Cấu hình đề xuất cân bằng chi phí: Nhóm giữ cấu hình Muse Ember 1.0, Agent + bảng tự kiểm, mức suy luận low. "
         f"Cấu hình này đạt độ chính xác {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy), chi phí ước tính {fmt_usd(row_ember_chk_low['cost_usd_per_q'])}/câu, thời gian xử lý khoảng {fmt_sec(row_ember_chk_low['sec_per_q'])}/câu, trung bình {fmt_comma(row_ember_chk_low['calls_per_q'], 1)} lượt gọi mô hình và {fmt_comma(row_ember_chk_low['sql_runs_per_q'], 1)} lần thực thi SQL cho mỗi câu hỏi. "
-        f"Lý do lựa chọn: đây là điểm có EX cao nhất trên đường biên Pareto; không có cấu hình nào trong thực nghiệm vừa chính xác hơn vừa có chi phí thấp hơn. Các nỗ lực tăng mức suy luận lên medium hay sử dụng Bỏ phiếu ba lần đều làm chi phí tăng cao mà chưa cho thấy cải thiện nhất quán trong các lượt chạy hiện có. Số lần lặp còn ít nên chưa thể kết luận về ý nghĩa thống kê. "
-        f"Trên bộ câu hỏi độc lập (mục 4.9), bảng tự kiểm không làm EX thay đổi có ý nghĩa, kể cả sau khi bỏ các câu có SQL chuẩn sai. Nhóm giữ cấu hình này vì nó là điểm tốt nhất đo được trên Mini-Dev và không kém hơn có ý nghĩa trên bộ độc lập, nhưng không coi lợi ích của bảng tự kiểm là tổng quát; phần lợi thế lớn và chắc chắn trên Mini-Dev là của Agent."
+        f"Lý do lựa chọn: đây là điểm có EX cao nhất trong phân khúc chi phí thấp trên đường biên Pareto; không có cấu hình nào trong thực nghiệm vừa chính xác hơn vừa rẻ hơn. So với Claude Sonnet 5.5 Tự sửa lỗi ({fmt_pct(row_sonnet_ref['ex_mean'])}, {fmt_usd(row_sonnet_ref['cost_usd_per_q'])}/câu), Ember low thấp hơn khoảng 6 điểm nhưng rẻ hơn khoảng 7 lần (và rẻ hơn khoảng 16 lần so với Sonnet Agent + bảng tự kiểm). "
+        f"Trên bộ câu hỏi độc lập (mục 4.9), bảng tự kiểm không làm EX thay đổi có ý nghĩa, kể cả sau khi bỏ các câu có SQL chuẩn sai. Nhóm giữ cấu hình này vì nó là điểm tốt nhất đo được trên Mini-Dev trong tầm giá thấp và không kém hơn có ý nghĩa trên bộ độc lập, nhưng không coi lợi ích của bảng tự kiểm là tổng quát; phần lợi thế lớn và chắc chắn trên Mini-Dev là của Agent."
     ))
     add_para(doc, (
-        f"Phương án thay thế giá rẻ: Trong trường hợp hệ thống bị giới hạn chặt chẽ về ngân sách hoặc ưu tiên thời gian phản hồi trung bình ngắn, cấu hình Muse Ember 1.0, Tự sửa lỗi, mức suy luận medium là một phương án trên đường biên: đạt {fmt_pct(row_ember_ref_med['ex_mean'])} ({row_ember_ref_med['runs']} lần chạy) với chi phí {fmt_usd(row_ember_ref_med['cost_usd_per_q'])} và thời gian {fmt_sec(row_ember_ref_med['sec_per_q'])} cho mỗi câu hỏi."
+        f"Hai phương án thay thế theo ngân sách: (1) Khi ưu tiên chi phí rất thấp và phản hồi nhanh: Muse Ember 1.0, Tự sửa lỗi, mức medium đạt {fmt_pct(row_ember_ref_med['ex_mean'])} ({row_ember_ref_med['runs']} lần chạy) với {fmt_usd(row_ember_ref_med['cost_usd_per_q'])} và {fmt_sec(row_ember_ref_med['sec_per_q'])}/câu. "
+        f"(2) Khi ngân sách rộng và ưu tiên độ chính xác tối đa: Claude Sonnet 5.5, Tự sửa lỗi, mức high đạt {fmt_pct(row_sonnet_ref['ex_mean'])} (1 lần chạy) với {fmt_usd(row_sonnet_ref['cost_usd_per_q'])} và {fmt_sec(row_sonnet_ref['sec_per_q'])}/câu, hợp lý hơn nhiều so với Sonnet Agent + bảng tự kiểm (chỉ tăng +0,4 điểm nhưng đắt gấp 2,4 lần)."
     ))
 
     # --------------------------------------------------------------------------
@@ -1188,7 +1230,7 @@ def build_report_doc(rows, summary_json, docx_path):
     add_para(doc, "1. Một số cấu hình chỉ được thực hiện 1 lần chạy đơn lẻ (được ghi chú rõ kèm theo mọi số liệu). Đối với các cấu hình lặp lại 2 đến 3 lần, khoảng dao động kết quả giữa các lần chạy nằm trong biên độ từ 1 đến 4 điểm phần trăm.")
     add_para(doc, "2. Bảng tự kiểm được viết ra sau khi phân tích các lỗi của Agent trên chính 500 câu hỏi BIRD Mini-Dev, do đó mức cải thiện điểm số thu được có thể mang tính lạc quan. Kiểm tra trên 579 câu BIRD dev độc lập (mục 4.9) không thấy lợi ích của bảng tự kiểm, và lợi ích của Agent ở đó nhỏ. Bộ độc lập có khoảng 30% SQL chuẩn sai theo đánh giá mù của một mô hình khác (không phải chuyên gia gán nhãn lại), nên số tuyệt đối trên bộ này thấp hơn thực tế. Mỗi cấu hình trên bộ độc lập có 2 lần chạy.")
     add_para(doc, f"3. Có {excluded_count} lượt chạy đã bị loại trừ vì API Meta trả về mã lỗi HTTP 404 ('model not found') cho toàn bộ 500 câu hỏi mà chưa rõ nguyên nhân hạ tầng; mỗi lượt lỗi đều đã được chạy thay thế bằng một lượt mới hợp lệ. Trong các lượt chạy được giữ lại, tối đa có 2 câu hỏi mỗi lượt bị lỗi quá hạn mức tốc độ (rate limit) và đều được tính là sai.")
-    add_para(doc, "4. Mọi con số chi phí USD chỉ là ước tính dựa trên bảng giá công bố ngày 11/11/2026 [8] vì tài liệu không ghi rõ cách tính tiền token suy luận nội tại. Ngoài ra, thời gian chạy của mô hình Spark bao gồm cả thời gian chờ đợi hạn mức tốc độ (150 RPM).")
+    add_para(doc, "4. Mọi con số chi phí USD chỉ là ước tính dựa trên bảng giá Meta ngày 11/11/2026 [8] và bảng giá Anthropic ngày 01/12/2026 [9], với token suy luận nội tại tính như token đầu ra. Ngoài ra, thời gian chạy của mô hình Spark bao gồm cả thời gian chờ đợi hạn mức tốc độ (150 RPM).")
     add_para(doc, "5. Thước đo EX nghiêm ngặt chấm sai hoàn toàn các câu trả lời chỉ khác biệt ở chữ số thập phân cuối cùng.")
     add_para(doc, "6. Nghiên cứu chỉ đánh giá trong phạm vi CSDL SQLite, câu hỏi tiếng Anh trên 11 database học thuật. Hệ thống doanh nghiệp thực tế có hàng trăm cột và nhiều phương ngữ SQL phức tạp hơn rất nhiều (điển hình trên Spider 2.0, agent tốt nhất chỉ đạt 21,3% [3]).")
     add_para(doc, "7. Chế độ Contributor mode cho phép Meta sử dụng dữ liệu prompt để huấn luyện mô hình; do đó nhóm chỉ sử dụng dữ liệu benchmark công khai và dữ liệu bán lẻ nhân tạo cho toàn bộ thí nghiệm.")
@@ -1198,8 +1240,9 @@ def build_report_doc(rows, summary_json, docx_path):
     # --------------------------------------------------------------------------
     add_heading(doc, "9. Kết luận và hướng phát triển", level=1)
     add_para(doc, (
-        f"Trên 500 câu hỏi BIRD Mini-Dev, cho phép LLM tương tác trực tiếp với database làm độ chính xác thực thi tăng khoảng 15 đến 16 điểm phần trăm (từ Viết một lần lên Agent khám phá), nhiều hơn hẳn mức tăng có được khi nâng mức suy luận. "
-        f"Thêm bảng tự kiểm 5 điểm, Muse Ember 1.0 ở mức suy luận low đạt độ chính xác {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy) với chi phí {fmt_usd(row_ember_chk_low['cost_usd_per_q'])} và thời gian {fmt_sec(row_ember_chk_low['sec_per_q'])}/câu; đây là cấu hình nhóm chọn. Trên 579 câu BIRD dev độc lập, {HP['fa_sentence']}, còn bảng tự kiểm không giúp; kiểm tra mù cho thấy {HP['audit_sentence']}. Vì vậy {HP['interaction_conclusion']}, một phần do nhãn; lợi ích của bảng tự kiểm chỉ thấy trên bộ câu hỏi đã dùng để viết nó. "
+        f"Trên 500 câu hỏi BIRD Mini-Dev, cho phép LLM tương tác trực tiếp với database làm độ chính xác thực thi tăng khoảng 15 đến 16 điểm phần trăm trên hai mô hình giá rẻ của Meta (từ Viết một lần lên Agent khám phá), nhiều hơn hẳn mức tăng có được khi nâng mức suy luận. "
+        f"Ngược lại, trên mô hình đầu bảng Claude Sonnet 5.5 (high, 1 lần chạy mỗi phương pháp), Viết một lần đã đạt {fmt_pct(row_sonnet_fix['ex_mean'])} và Tự sửa lỗi đạt {fmt_pct(row_sonnet_ref['ex_mean'])} ({fmt_usd(row_sonnet_ref['cost_usd_per_q'])}/câu), nên Agent không tạo ra mức tăng lớn tương xứng với chi phí gấp hơn hai lần. "
+        f"Với ngân sách tối ưu, Muse Ember 1.0 (Agent + bảng tự kiểm, low) đạt {fmt_pct(row_ember_chk_low['ex_mean'])} ({row_ember_chk_low['runs']} lần chạy) ở mức {fmt_usd(row_ember_chk_low['cost_usd_per_q'])} và {fmt_sec(row_ember_chk_low['sec_per_q'])}/câu (rẻ hơn khoảng 7 lần so với Sonnet tự sửa lỗi); đây là cấu hình cân bằng nhóm chọn. Trên 579 câu BIRD dev độc lập, {HP['fa_sentence']}, còn bảng tự kiểm không giúp; kiểm tra mù cho thấy {HP['audit_sentence']}. Vì vậy {HP['interaction_conclusion']}, một phần do nhãn; lợi ích của bảng tự kiểm chỉ thấy trên bộ câu hỏi đã dùng để viết nó. "
         f"Các hướng có thể làm tiếp: nhờ chuyên gia gán nhãn lại phần SQL chuẩn bị đánh giá sai để đo lại trên nhãn sạch, viết bảng tự kiểm từ một bộ câu hỏi riêng rồi đánh giá trên bộ khác, thử trên hệ quản trị CSDL khác SQLite (ví dụ PostgreSQL) với schema lớn hơn, và đưa bước hỏi lại người dùng (đã có trong demo) vào thực nghiệm."
     ))
 
@@ -1215,7 +1258,8 @@ def build_report_doc(rows, summary_json, docx_path):
         "Lu, J. và cộng sự. Iteration Without Elaboration: A Simple ReAct Architecture Suffices for Text-to-SQL Generation. arXiv:2608.22651, 2026.",
         "Hong, Z. và cộng sự. Next-Generation Database Interfaces: A Survey of LLM-based Text-to-SQL. arXiv:2406.08426, 2024.",
         "Lê Thành Sách. Lecture Notes: AI, Generative AI, and Agentic AI. CO5179, HCMUT, 2026.",
-        "Meta. Model API pricing and rate limits. dev.meta.ai/docs/pricing-rate-limits, truy cập 11/11/2026."
+        "Meta. Model API pricing and rate limits. dev.meta.ai/docs/pricing-rate-limits, truy cập 11/11/2026.",
+        "Anthropic. Claude API pricing. docs.anthropic.com, truy cập 01/12/2026."
     ]
     for idx, ref_text in enumerate(refs, 1):
         p_ref = doc.add_paragraph()
@@ -1273,6 +1317,12 @@ def build_report_doc(rows, summary_json, docx_path):
         ("Ember Agent+kiểm (low)", "muse-ember-1.0|agent+checklist|low"),
         ("Ember Agent+kiểm (med)", "muse-ember-1.0|agent+checklist|medium"),
     ]
+    if "claude-sonnet-5-5|fixed|high" in summary_json["configs"]:
+        col_defs.append(("Sonnet 1-lần", "claude-sonnet-5-5|fixed|high"))
+    if "claude-sonnet-5-5|refine|high" in summary_json["configs"]:
+        col_defs.append(("Sonnet Tự sửa", "claude-sonnet-5-5|refine|high"))
+    if "claude-sonnet-5-5|agent+checklist|high" in summary_json["configs"]:
+        col_defs.append(("Sonnet Agent+kiểm", "claude-sonnet-5-5|agent+checklist|high"))
     if "ag/gemini-3.8-flash-high|fixed|None" in summary_json["configs"]:
         col_defs.append(("Gemini 1-lần", "ag/gemini-3.8-flash-high|fixed|None"))
     if "ag/gemini-3.8-flash-high|agent+checklist|None" in summary_json["configs"]:
@@ -1285,7 +1335,8 @@ def build_report_doc(rows, summary_json, docx_path):
     set_row_header(t4.rows[0])
     set_row_cant_split(t4.rows[0])
 
-    t4_widths = [Cm(3.1)] + [Cm(1.25)] * len(col_defs)
+    col_w = round(13.2 / len(col_defs), 2)
+    t4_widths = [Cm(2.8)] + [Cm(col_w)] * len(col_defs)
     set_col_widths(t4, t4_widths)
 
     h4 = ["Database"] + [c[0] for c in col_defs]

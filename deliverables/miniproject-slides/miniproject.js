@@ -112,6 +112,10 @@ const AUDIT = JSON.parse(fs.readFileSync(path.join(__dirname, "../../heldout/aud
 const fmtSigned = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + fmtNum(Math.abs(n), 1);
 const fmtP = (n) => n.toFixed(2).replace(".", ",");
 const gemini_chk = getRow("Gemini 3.8 Flash (high)", "Agent + checklist");
+const sonnet_oneshot = getRow("Claude Sonnet 5.5", "One shot", "high");
+const sonnet_refine = getRow("Claude Sonnet 5.5", "Self-repair", "high");
+const sonnet_agent = getRow("Claude Sonnet 5.5", "Agent", "high");
+const sonnet_chk = getRow("Claude Sonnet 5.5", "Agent + checklist", "high");
 
 // ---------------------------------------------------------------- Deck Setup
 const { pres, C } = createDeck(
@@ -186,10 +190,10 @@ card(s, C, "PromptSafety", MX + 4.1, 1.9, 3.75, 3.6, "Prompt và kiểm soát", 
 ], { headSize: 22, headH: 0.6 });
 card(s, C, "ModelsScale", MX + 8.2, 1.9, 3.75, 3.6, "Mô hình và quy mô", [
   ...bullets([
-    "Muse Spark 1.3 và Muse Ember 1.0",
-    "Thêm: Gemini 3.8 Flash (high)",
-    "30 lượt Meta, 2 lượt Gemini; mỗi lượt đủ 500 câu"
-  ], { fontSize: 21 })
+    "Meta: Muse Spark 1.3 và Muse Ember 1.0",
+    "Thêm: Claude Sonnet 5.5 (high), Gemini 3.8 Flash",
+    "30 lượt Meta, 4 lượt Sonnet, 2 lượt Gemini (500 câu/lượt)"
+  ], { fontSize: 19 })
 ], { headSize: 22, headH: 0.6 });
 s.addText("Một số cấu hình lặp 2 đến 3 lần, số còn lại mới chạy 1 lần.",
   { x: MX, y: 5.75, w: W - 2 * MX, h: 0.5, fontSize: 17, italic: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Repeat note" }
@@ -409,21 +413,28 @@ card(s, C, "CompCaveat", MX + 6.07, 4.65, 5.86, 1.7, "Thời gian của Spark",
 source(s, C, "Nguồn: results_table.csv; Ember 3 lần chạy mỗi phương pháp; Spark 3, 1, 1 lần");
 s.addNotes(NOTES[11]);
 
-// ================================================================ Slide 13: Gemini 3.8 Flash (high)
+// ================================================================ Slide 13: Gemini 3.8 Flash (high) & Claude Sonnet 5.5 (high)
 s = add("Kết quả");
-s.addText("Kết quả bổ sung với Gemini 3.8 Flash", { placeholder: "title" });
+s.addText("Kết quả bổ sung: Gemini 3.8 Flash và Claude Sonnet 5.5", { placeholder: "title" });
 
-stat("GeminiOneShot", MX, 1.9, 3.8, 2.3, gemini_oneshot ? fmtPct(gemini_oneshot.ex_mean) : "–", "Viết một lần (1 lần chạy)", { size: 52 });
-stat("GeminiAgent", MX, 4.4, 3.8, 2.0, gemini_chk ? fmtPct(gemini_chk.ex_mean) : "–", "Agent + bảng tự kiểm (1 lần chạy)", { size: 52 });
-
-card(s, C, "GeminiCaveats", MX + 4.07, 1.9, 7.86, 4.5, "Vì sao không xếp theo chi phí", [
+card(s, C, "GeminiBox", MX, 1.9, 5.85, 4.45, "Gemini 3.8 Flash (high · 1 lần/cấu hình)", [
   ...bullets([
-    "Chạy qua gateway theo gói thuê bao: không có giá theo token",
-    "Gateway chèn thêm khoảng 2.000 token mỗi lượt gọi",
-    "48 luồng song song trên máy nhóm: thời gian không so được với Meta"
-  ], { fontSize: 22 })
-], { headSize: 22, headH: 0.6 });
-source(s, C, "Nguồn: results_table.csv; gateway cục bộ ag/gemini-3.8-flash-high");
+    `Viết một lần: ${gemini_oneshot ? fmtPct(gemini_oneshot.ex_mean) : "–"}`,
+    `Agent + bảng tự kiểm: ${gemini_chk ? fmtPct(gemini_chk.ex_mean) : "–"} (+7,4 điểm)`,
+    "Chạy qua gateway thuê bao: không quy ra chi phí được",
+    "48 luồng song song cục bộ: thời gian không so với Meta"
+  ], { fontSize: 19 })
+], { headSize: 21, headH: 0.6 });
+
+card(s, C, "SonnetBox", MX + 6.07, 1.9, 5.86, 4.45, "Claude Sonnet 5.5 (high · 1 lần/cấu hình)", [
+  ...bullets([
+    `Viết một lần: ${sonnet_oneshot ? fmtPct(sonnet_oneshot.ex_mean) : "–"} (${sonnet_oneshot ? fmtUsd(sonnet_oneshot.cost_usd_per_q) : "–"}/câu)`,
+    `Tự sửa lỗi: ${sonnet_refine ? fmtPct(sonnet_refine.ex_mean) : "–"} (${sonnet_refine ? fmtUsd(sonnet_refine.cost_usd_per_q) : "–"}/câu · sửa đúng 5/5)`,
+    `Agent: ${sonnet_agent ? fmtPct(sonnet_agent.ex_mean) : "–"} · Agent + kiểm: ${sonnet_chk ? fmtPct(sonnet_chk.ex_mean) : "–"} (${sonnet_chk ? fmtUsd(sonnet_chk.cost_usd_per_q) : "–"})`,
+    "Biên tăng từ Agent thu hẹp (+1,4 đến +2,0 điểm, KTC 95% cắt 0) nhưng chi phí tăng hơn gấp đôi"
+  ], { fontSize: 18 })
+], { headSize: 21, headH: 0.6, fill: C.accent2 });
+source(s, C, "Nguồn: results_table.csv; Anthropic API (1/12/2026) và gateway cục bộ Gemini");
 s.addNotes(NOTES[12]);
 
 // ================================================================ Slide 14: Position against baseline
@@ -440,7 +451,7 @@ const chartEntries = [
   { label: "Muse Ember 1.0 (Viết một lần)*", score: ember_oneshot_med.ex_mean, isGroup: true },
   { label: "Qwen3.8-Flash-Next", score: 70.2, isGroup: false },
   { label: "Muse Ember 1.0 (Agent + kiểm)*", score: ember_chk_low.ex_mean, isGroup: true },
-  { label: "Claude Sonnet 5.5", score: 86.6, isGroup: false },
+  { label: "Claude Sonnet 5.5 (công bố)", score: 86.6, isGroup: false },
   { label: "GPT-6.1 Sol", score: 88.0, isGroup: false },
   { label: "Claude Opus 5.5", score: 90.0, isGroup: false },
 ];
@@ -450,6 +461,15 @@ if (gemini_oneshot) {
 }
 if (gemini_chk) {
   chartEntries.push({ label: "Gemini 3.8 Flash (Agent + kiểm)*", score: gemini_chk.ex_mean, isGroup: true });
+}
+if (sonnet_oneshot) {
+  chartEntries.push({ label: "Claude Sonnet 5.5 (Viết 1 lần, high)*", score: sonnet_oneshot.ex_mean, isGroup: true });
+}
+if (sonnet_refine) {
+  chartEntries.push({ label: "Claude Sonnet 5.5 (Tự sửa lỗi, high)*", score: sonnet_refine.ex_mean, isGroup: true });
+}
+if (sonnet_chk) {
+  chartEntries.push({ label: "Claude Sonnet 5.5 (Agent + kiểm)*", score: sonnet_chk.ex_mean, isGroup: true });
 }
 
 chartEntries.sort((a, b) => a.score - b.score);
@@ -462,21 +482,21 @@ s.addChart(pres.charts.BAR, [
   { name: "Công bố chuẩn (Viết một lần)", labels: baseLabels, values: pubVals },
   { name: "Kết quả nhóm tự đo", labels: baseLabels, values: groupVals },
 ], {
-  x: MX, y: 1.6, w: 7.9, h: 4.8, barDir: "bar", barOverlapPct: 100, barGapWidthPct: 40,
+  x: MX, y: 1.55, w: 7.9, h: 4.9, barDir: "bar", barOverlapPct: 100, barGapWidthPct: 32,
   chartColors: [T.accent1, T.accent2],
   showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0",
   valAxisMinVal: 0, valAxisMaxVal: 100,
   showLegend: true, legendPos: "t", legendFontSize: 12,
   showTitle: true, title: "BIRD Mini-Dev (SQLite), prompt cố định: EX (%)", titleFontSize: 13, titleColor: T.dk1,
-  ...axis, objectName: "Published baseline chart"
+  ...axis, catAxisLabelFontSize: 10.5, dataLabelFontSize: 10.5, objectName: "Published baseline chart"
 });
 
 card(s, C, "BaselineNotes", MX + 8.2, 1.7, 3.73, 4.7, "Nhận xét", [
   ...bullets([
-    "Viết một lần: Spark cạnh DeepSeek; Ember giữa DeepSeek và Qwen",
-    `Agent + bảng tự kiểm: Ember ${fmtPct(ember_chk_low.ex_mean)}`,
-    "Không ngang hàng: agent nhiều lượt gọi, bảng công bố một lượt"
-  ], { fontSize: 18 })
+    `Ember Agent + kiểm (${fmtPct(ember_chk_low.ex_mean)}) tiến sát nhóm đầu bảng với chi phí rất thấp`,
+    `Sonnet 5.5 high: ${fmtPct(sonnet_oneshot.ex_mean)} → ${fmtPct(sonnet_refine.ex_mean)} (tự sửa) → ${fmtPct(sonnet_chk.ex_mean)} (Agent)`,
+    "Agent nhiều lượt gọi, bảng công bố một lượt nên không so ngang hàng"
+  ], { fontSize: 17 })
 ], { headSize: 22, headH: 0.6 });
 source(s, C, "Nguồn: BIRD Mini-Dev (10/2026); results_table.csv; * nhóm tự đo");
 s.addNotes(NOTES[13]);
@@ -486,21 +506,23 @@ s = add("Kết quả");
 s.addText("Cấu hình đề xuất: Ember 1.0, agent + bảng tự kiểm, mức low", { placeholder: "title" });
 
 stat("PickStat1", MX, 1.9, 3.8, 2.1, fmtPct(ember_chk_low.ex_mean), `EX, ${fmtRuns(ember_chk_low.runs)}; chạy lại: ${fmtNum(md_chk3.ex, 1)}% và ${fmtPct(md_chk4.ex)}`, { size: 50, labelSize: 16 });
-stat("PickStat2", MX + 4.07, 1.9, 3.8, 2.1, fmtUsd(ember_chk_low.cost_usd_per_q), "chi phí ước tính mỗi câu", { size: 40, labelSize: 16 });
+stat("PickStat2", MX + 4.07, 1.9, 3.8, 2.1, fmtUsd(ember_chk_low.cost_usd_per_q), "rẻ hơn ~7 lần so với Sonnet tự sửa lỗi", { size: 40, labelSize: 16 });
 stat("PickStat3", MX + 8.14, 1.9, 3.8, 2.1, fmtSec(ember_chk_low.sec_per_q), `mỗi câu, khoảng ${fmtNum(ember_chk_low.calls_per_q, 1)} lượt gọi`, { size: 50, labelSize: 16 });
 
-card(s, C, "PickBest", MX, 4.2, 5.85, 2.2, "Lý do chọn", [
+card(s, C, "PickBest", MX, 4.2, 5.85, 2.2, "Lý do chọn (cân bằng chi phí)", [
   ...bullets([
-    "Chưa cấu hình nào đã đo vừa chính xác hơn vừa rẻ hơn",
+    "Tốt nhất trong phân khúc giá rẻ trên đường biên Pareto",
     "Lợi ích lặp lại được là của agent, không phải bảng tự kiểm"
   ], { fontSize: 17 })
-], { headSize: 22, headH: 0.55, fill: C.accent2 });
+], { headSize: 21, headH: 0.55, fill: C.accent2 });
 
-card(s, C, "PickCheap", MX + 6.07, 4.2, 5.86, 2.2, "Phương án chi phí thấp: Ember tự sửa lỗi",
-  `${fmtPct(ember_refine_med.ex_mean)} · ${fmtUsd(ember_refine_med.cost_usd_per_q)} · ${fmtSec(ember_refine_med.sec_per_q)} mỗi câu`,
-  { headSize: 22, bodySize: 20, headH: 0.55 }
-);
-source(s, C, "Nguồn: results_table.csv; heldout/results.json; chi phí theo biểu giá Meta 11/11/2026");
+card(s, C, "PickCheap", MX + 6.07, 4.2, 5.86, 2.2, "Hai phương án thay thế theo ngân sách", [
+  ...bullets([
+    `Tiết kiệm nhất: Ember tự sửa lỗi (${fmtPct(ember_refine_med.ex_mean)} · ${fmtUsd(ember_refine_med.cost_usd_per_q)} · ${fmtSec(ember_refine_med.sec_per_q)})`,
+    `Ngân sách cao: Sonnet 5.5 tự sửa lỗi (${fmtPct(sonnet_refine.ex_mean)} · ${fmtUsd(sonnet_refine.cost_usd_per_q)} · ${fmtSec(sonnet_refine.sec_per_q)})`
+  ], { fontSize: 16 })
+], { headSize: 21, headH: 0.55 });
+source(s, C, "Nguồn: results_table.csv; heldout/results.json; bảng giá Meta (11/11) và Anthropic (1/12/2026)");
 s.addNotes(NOTES[14]);
 
 // ================================================================ Slide 16: Error analysis
@@ -569,16 +591,16 @@ card(s, C, "Limits", MX, 1.75, 5.85, 3.35, "Giới hạn", [
 
 card(s, C, "Takeaways", MX + 6.07, 1.75, 5.86, 3.35, "Kết luận", [
   ...bullets([
-    "Cho mô hình tương tác với database: +15 đến 16 điểm EX trên Mini-Dev",
-    `Đề xuất: Ember 1.0, agent + bảng tự kiểm, low (${fmtPct(ember_chk_low.ex_mean)} · ${fmtUsd(ember_chk_low.cost_usd_per_q)} · ${fmtSec(ember_chk_low.sec_per_q)})`,
+    "Tương tác giúp mạnh ở mô hình giá rẻ (+15 đến 16 điểm), thu hẹp ở Sonnet 5.5 (88,6% → 90,6%)",
+    `Đề xuất cân bằng: Ember 1.0 Agent + kiểm, low (${fmtPct(ember_chk_low.ex_mean)} · ${fmtUsd(ember_chk_low.cost_usd_per_q)})`,
     "Triển khai thật cần kết nối chỉ đọc, hiển thị SQL và theo dõi chi phí"
-  ], { fontSize: 17 })
+  ], { fontSize: 16.5 })
 ], { headSize: 22, headH: 0.55, fill: C.accent2 });
 
 card(s, C, "ProjectInfo", MX, 5.25, W - 2 * MX, 1.2, null,
   "Mã nguồn: github.com/Suryvibegod/xuhuong\n" +
-  "Tài liệu: BIRD (arXiv:2305.03111) · BIRD Mini-Dev (10/2026) · Spider 2.0 (arXiv:2411.07763) · MAC-SQL (arXiv:2312.11242) · ReAct-SQL (arXiv:2608.22651) · Hong và cộng sự (arXiv:2406.08426) · Lê Thành Sách (CO5179, 2026) · Meta API Pricing (11/11/2026)",
-  { bodySize: 13, fill: C.background2 }
+  "Tài liệu: BIRD (arXiv:2305.03111) · BIRD Mini-Dev (10/2026) · Spider 2.0 (arXiv:2411.07763) · MAC-SQL (arXiv:2312.11242) · ReAct-SQL (arXiv:2608.22651) · Hong và cộng sự (arXiv:2406.08426) · Lê Thành Sách (CO5179, 2026) · Meta Pricing (11/11/2026) · Anthropic Pricing (1/12/2026)",
+  { bodySize: 12.5, fill: C.background2 }
 );
 source(s, C, "Nguồn: số liệu thực nghiệm của nhóm");
 s.addNotes(NOTES[17]);

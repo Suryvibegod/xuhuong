@@ -207,7 +207,7 @@ Về xu hướng, nhóm em thấy có bốn hướng chính. Thứ nhất, các 
 
 [Người nói: Nam · khoảng 35 giây]
 
-Phần seminar này là nền tảng cho mini-project của nhóm. Trong mini-project, nhóm em đo xem khi cho mô hình tương tác với database thì độ chính xác tăng bao nhiêu và chi phí tăng bao nhiêu. Nhóm đo trên 500 câu của BIRD Mini-Dev, với 30 lượt chạy trên hai mô hình của Meta và 2 lượt chạy bổ sung với Gemini, ở cả ba mức tương tác. Nhóm dùng nguyên prompt chính thức của benchmark để có thể so sánh với bảng điểm của nhóm tác giả BIRD. Kết quả và phần demo được trình bày trong video mini-project.
+Phần seminar này là nền tảng cho mini-project của nhóm. Trong mini-project, nhóm em đo xem khi cho mô hình tương tác với database thì độ chính xác tăng bao nhiêu và chi phí tăng bao nhiêu. Nhóm đo trên 500 câu của BIRD Mini-Dev, với 30 lượt chạy trên hai mô hình của Meta, 4 lượt trên Claude Sonnet 5.5 và 2 lượt bổ sung với Gemini, ở cả ba mức tương tác. Nhóm dùng nguyên prompt chính thức của benchmark để có thể so sánh với bảng điểm của nhóm tác giả BIRD. Kết quả và phần demo được trình bày trong video mini-project.
 
 (Cách nói: chỉ ô màu cam khi đọc câu hỏi của mini-project.)
 
@@ -258,7 +258,7 @@ Trước hết là câu hỏi nghiên cứu. Dữ liệu doanh nghiệp nằm tr
 
 [Người nói: Hoàng · khoảng 1 phút 15 giây]
 
-Về thiết kế thực nghiệm, nhóm em dùng bộ BIRD Mini-Dev bản tháng 10 năm 2026, gồm 500 câu hỏi trên 11 database SQLite. Thước đo là độ chính xác thực thi, viết tắt là EX. Một câu được tính là đúng khi kết quả của câu SQL do mô hình viết trùng hoàn toàn với kết quả của câu SQL chuẩn. Nhóm giữ nguyên prompt chính thức của benchmark, nên kết quả viết một lần có thể so sánh với bảng điểm mà nhóm tác giả BIRD công bố. Trong tất cả các phương pháp, mô hình không được xem câu SQL chuẩn, và mọi truy vấn đều chạy qua kết nối chỉ đọc. Nhóm so sánh hai mô hình của Meta là Muse Spark 1.3 và Muse Ember 1.0, và chạy thêm Gemini 3.8 Flash để tham khảo. Tổng cộng có 30 lượt chạy với Meta và 2 lượt với Gemini, mỗi lượt chạy đủ 500 câu. Một số cấu hình được lặp lại hai đến ba lần, số còn lại mới chạy một lần, nên khi so sánh nhóm em sẽ nói rõ số lần chạy.
+Về thiết kế thực nghiệm, nhóm em dùng bộ BIRD Mini-Dev bản tháng 10 năm 2026, gồm 500 câu hỏi trên 11 database SQLite. Thước đo là độ chính xác thực thi, viết tắt là EX. Một câu được tính là đúng khi kết quả của câu SQL do mô hình viết trùng hoàn toàn với kết quả của câu SQL chuẩn. Nhóm giữ nguyên prompt chính thức của benchmark, nên kết quả viết một lần có thể so sánh với bảng điểm mà nhóm tác giả BIRD công bố. Trong tất cả các phương pháp, mô hình không được xem câu SQL chuẩn, và mọi truy vấn đều chạy qua kết nối chỉ đọc. Nhóm so sánh hai mô hình giá rẻ của Meta là Muse Spark 1.3 và Muse Ember 1.0, và chạy thêm Claude Sonnet 5.5 ở mức high cùng Gemini 3.8 Flash để đối chiếu. Tổng cộng có 30 lượt chạy với Meta, 4 lượt với Claude Sonnet 5.5 và 2 lượt với Gemini, mỗi lượt chạy đủ 500 câu. Một số cấu hình của Meta được lặp lại hai đến ba lần, số còn lại mới chạy một lần, nên khi so sánh nhóm em sẽ nói rõ số lần chạy.
 
 (Cách nói: đi ba cột từ trái sang phải.)
 
@@ -344,20 +344,20 @@ Tiếp theo nhóm so sánh hai mô hình của Meta ở cùng mức medium. Về
 (Cách nói: đi ba cột của bảng: độ chính xác, chi phí, thời gian. Trong mỗi ô, số bên trái là Ember, số bên phải là Spark.)
 
 
-### Slide 13: Kết quả bổ sung với Gemini 3.8 Flash
+### Slide 13: Kết quả bổ sung: Gemini 3.8 Flash và Claude Sonnet 5.5
 
-[Người nói: Nam · khoảng 45 giây]
+[Người nói: Nam · khoảng 1 phút 05 giây]
 
-Nhóm cũng chạy thêm một mô hình ngoài Meta là Gemini 3.8 Flash, ở mức suy luận high. Viết một lần đạt 74,4%, agent kèm bảng tự kiểm đạt 81,8%, mỗi cấu hình mới chạy một lần. Có hai điểm cần lưu ý. Thứ nhất, nhóm dùng Gemini qua một gateway theo gói thuê bao, nên không tính được chi phí theo token. Gateway này còn tự thêm khoảng 2.000 token vào mỗi lượt gọi. Thứ hai, thời gian được đo khi chạy 48 luồng song song trên máy của nhóm, nên không so sánh được với thời gian của Meta. Vì vậy với Gemini nhóm chỉ báo cáo độ chính xác và không đưa vào so sánh chi phí.
+Ngoài hai mô hình của Meta, nhóm chạy thêm hai mô hình khác là Gemini 3.8 Flash ở bên trái và Claude Sonnet 5.5 ở bên phải, đều ở mức suy luận high và mỗi cấu hình một lần chạy. Với Gemini 3.8 Flash, viết một lần đạt 74,4% và agent kèm bảng tự kiểm đạt 81,8%, tăng 7,4 điểm. Tuy nhiên nhóm dùng Gemini qua gateway thuê bao và chạy 48 luồng trên máy cục bộ, nên không tính được chi phí theo token và không so thời gian với Meta. Với Claude Sonnet 5.5, nhóm chạy đủ cả bốn phương pháp qua API chính thức. Viết một lần đã đạt 88,6% với 0,0152 đô la mỗi câu. Tự sửa lỗi tăng lên 90,2%, sửa đúng cả 5 trên 5 câu gặp lỗi, mà chi phí gần như không đổi là 0,0153 đô la. Khi chuyển sang agent, kết quả là 90,0% và 90,6% khi thêm bảng tự kiểm, tức chỉ nhích nhẹ và khoảng tin cậy 95% đều cắt số 0, trong khi chi phí tăng hơn gấp đôi lên 0,0365 đô la mỗi câu. Điều này cho thấy ở mô hình đầu bảng, tự sửa lỗi hợp lý hơn dùng agent đầy đủ.
 
-(Cách nói: chỉ hai ô số bên trái, rồi ô bên phải.)
+(Cách nói: nửa đầu chỉ ô bên trái, từ "Với Claude Sonnet 5.5" chuyển sang ô màu cam bên phải.)
 
 
 ### Slide 14: So với bảng điểm BIRD Mini-Dev đã công bố
 
 [Người nói: Nam · khoảng 55 giây]
 
-Slide này đặt kết quả của nhóm cạnh bảng điểm mà nhóm tác giả BIRD đã công bố. Các cột màu xanh là số công bố, đều là viết một lần. Các cột màu cam là kết quả nhóm em tự đo. Với viết một lần, Spark đạt 60,7%, gần bằng DeepSeek ở 61,0%. Ember đạt 65,3%, nằm giữa DeepSeek và Qwen. Khi dùng agent kèm bảng tự kiểm, Ember đạt 84,2%, thấp hơn vài điểm so với kết quả viết một lần của Claude Sonnet 5.5 là 86,6%. Em xin lưu ý đây không phải là so sánh ngang hàng, vì agent dùng nhiều lượt gọi còn các số công bố chỉ dùng một lượt. Kết quả này chỉ cho thấy cách thiết kế hệ thống có thể bù một phần khoảng cách giữa mô hình cỡ vừa và mô hình lớn.
+Slide này đặt kết quả của nhóm cạnh bảng điểm mà nhóm tác giả BIRD đã công bố. Các cột màu xanh là số công bố, đều là viết một lần. Các cột màu cam là kết quả nhóm em tự đo. Với viết một lần, Spark đạt 60,7% gần bằng DeepSeek, Ember đạt 65,3% nằm giữa DeepSeek và Qwen, còn Sonnet 5.5 ở mức high nhóm tự đo đạt 88,6%. Khi dùng agent kèm bảng tự kiểm, Ember đạt 84,2%, tiến sát nhóm đầu bảng với chi phí rất thấp, còn Sonnet 5.5 tự sửa lỗi và agent đạt 90,2% đến 90,6%, ngang mức công bố của Opus 5.5. Em xin lưu ý đây không phải là so sánh ngang hàng vì agent và tự sửa lỗi dùng nhiều lượt gọi, nhưng biểu đồ cho thấy cách thiết kế tương tác giúp mô hình giá rẻ bù lại phần lớn khoảng cách với mô hình lớn.
 
 (Cách nói: chỉ các cột màu cam từ dưới lên.)
 
@@ -366,7 +366,7 @@ Slide này đặt kết quả của nhóm cạnh bảng điểm mà nhóm tác g
 
 [Người nói: Nam · khoảng 1 phút 20 giây]
 
-Từ các kết quả trên, nhóm đề xuất cấu hình Muse Ember 1.0, agent kèm bảng tự kiểm, mức suy luận low. Trên Mini-Dev, hai lượt chạy đầu của cấu hình này đạt trung bình 84,2%. Hai lượt chạy lại vào ngày 14 và 16 tháng 11 đạt 82,0% và 82,4%, nên trung bình cả bốn lượt là khoảng 83,2%. Chi phí ước tính là 0,0022 đô la mỗi câu, tức khoảng 2,2 đô la cho một nghìn câu hỏi. Thời gian khoảng 16 giây mỗi câu. Trong các cấu hình đã đo, không có cấu hình nào vừa chính xác hơn vừa rẻ hơn. Nếu cần chi phí thấp và phản hồi nhanh thì có thể dùng Ember với cơ chế tự sửa lỗi, đạt 71,1%, khoảng 0,9 đô la cho một nghìn câu và 4,7 giây mỗi câu. Nhóm vẫn giữ bảng tự kiểm vì nó cho kết quả tốt nhất trên Mini-Dev và không làm kết quả kém đi trên bộ độc lập. Tuy nhiên phần lợi ích lặp lại được là nhờ agent chứ không phải nhờ bảng tự kiểm. Phần của em đến đây là hết. Em mời bạn Tuấn trình bày phân tích lỗi và chạy demo.
+Từ các kết quả trên, nhóm đề xuất cấu hình cân bằng chi phí là Muse Ember 1.0, agent kèm bảng tự kiểm, mức suy luận low. Trên Mini-Dev, hai lượt chạy đầu đạt trung bình 84,2%, hai lượt chạy lại đạt 82,0% và 82,4%, trung bình bốn lượt là 83,2%. Chi phí ước tính là 0,0022 đô la mỗi câu, tức khoảng 2,2 đô la cho một nghìn câu hỏi, rẻ hơn khoảng 7 lần so với Sonnet 5.5 tự sửa lỗi và 16 lần so với Sonnet 5.5 agent. Nếu cần tiết kiệm nhất và phản hồi nhanh thì dùng Ember tự sửa lỗi, đạt 71,1% với 0,0009 đô la và khoảng 4,7 giây mỗi câu. Ngược lại, nếu ngân sách rộng và ưu tiên độ chính xác cao nhất thì chọn Claude Sonnet 5.5 tự sửa lỗi, đạt 90,2% với 0,0153 đô la mỗi câu. Nhóm vẫn giữ bảng tự kiểm cho Ember vì nó cho kết quả tốt nhất trên Mini-Dev và không làm giảm điểm trên bộ độc lập, nhưng phần lợi ích lặp lại được là của agent chứ không phải của bảng tự kiểm. Phần của em đến đây là hết. Em mời bạn Tuấn trình bày phân tích lỗi và chạy demo.
 
 (Cách nói: chỉ ba ô số lớn, rồi hai ô bên dưới. Đọc xong câu mời thì giữ slide thêm hai giây.)
 
@@ -427,7 +427,7 @@ Dự phòng: nếu mất mạng hoặc Meta báo lỗi, chọn chế độ "Phá
 
 [Người nói: Tuấn · khoảng 1 phút 30 giây]
 
-Cuối cùng là giới hạn và kết luận. Về giới hạn, một số cấu hình mới chạy một lần, và giữa các lượt lặp lại kết quả lệch nhau từ 1 đến 4 điểm. Chi phí là số ước tính theo bảng giá. Nhóm mới thử trên SQLite, với câu hỏi tiếng Anh và 11 database, còn database của doanh nghiệp thật thì khó hơn nhiều. Trên bộ câu hỏi độc lập, agent chỉ cao hơn khoảng 2 điểm và chưa thể khẳng định, còn bảng tự kiểm không giúp gì, một phần do khoảng 30% nhãn của bộ đó bị sai. Về kết luận, nhóm em có ba ý. Thứ nhất, cho mô hình tương tác với database là cách làm tăng độ chính xác nhiều nhất, thêm 15 đến 16 điểm trên Mini-Dev. Thứ hai, trong các cấu hình đã thử, cấu hình cân bằng nhất là Muse Ember 1.0, agent kèm bảng tự kiểm, mức suy luận low, đạt 84,2% với chi phí khoảng 2,2 đô la cho một nghìn câu và 16 giây mỗi câu. Thứ ba, khi triển khai thật cần có lớp kiểm soát quanh mô hình, gồm kết nối chỉ đọc, hiển thị câu SQL cùng các bước thực hiện, và theo dõi chi phí. Mã nguồn của nhóm nằm trên GitHub theo đường dẫn trên slide. Nhóm em cảm ơn thầy và các bạn đã theo dõi.
+Cuối cùng là giới hạn và kết luận. Về giới hạn, một số cấu hình mới chạy một lần, và giữa các lượt lặp lại kết quả lệch nhau từ 1 đến 4 điểm. Chi phí là số ước tính theo bảng giá. Nhóm mới thử trên SQLite, với câu hỏi tiếng Anh và 11 database, còn database của doanh nghiệp thật thì khó hơn nhiều. Trên bộ câu hỏi độc lập, agent chỉ cao hơn khoảng 2 điểm và chưa thể khẳng định, còn bảng tự kiểm không giúp gì, một phần do khoảng 30% nhãn của bộ đó bị sai. Về kết luận, nhóm em có ba ý. Thứ nhất, cho mô hình tương tác với database giúp tăng mạnh ở mô hình giá rẻ, thêm 15 đến 16 điểm trên Mini-Dev, nhưng biên tăng thu hẹp trên mô hình đầu bảng như Claude Sonnet 5.5, nơi tự sửa lỗi đạt 90,2% hiệu quả hơn dùng agent đầy đủ. Thứ hai, cấu hình cân bằng chi phí nhất là Muse Ember 1.0, agent kèm bảng tự kiểm, mức suy luận low, đạt 84,2% với khoảng 2,2 đô la cho một nghìn câu và 16 giây mỗi câu. Thứ ba, khi triển khai thật cần có lớp kiểm soát quanh mô hình, gồm kết nối chỉ đọc, hiển thị câu SQL cùng các bước thực hiện, và theo dõi chi phí. Mã nguồn của nhóm nằm trên GitHub theo đường dẫn trên slide. Nhóm em cảm ơn thầy và các bạn đã theo dõi.
 
 (Cách nói: phần giới hạn chỉ ô bên trái, phần kết luận chỉ ô màu cam. Nhìn vào camera khi cảm ơn.)
 

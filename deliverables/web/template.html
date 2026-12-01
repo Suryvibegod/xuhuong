@@ -73,7 +73,7 @@ a { color: var(--teal) }
     <div class="figure"><svg id="chart-methods" viewBox="0 0 900 300" role="img" aria-label="EX theo phương pháp"></svg>
       <div class="caption">Muse Ember 1.0 trên 500 câu BIRD Mini-Dev (SQLite). Mỗi số là trung bình các lần chạy; thanh mảnh là khoảng giữa lần thấp nhất và cao nhất. Chi phí là ước tính theo bảng giá Meta ngày 11/11/2026.</div></div>
     <div class="figure"><svg id="chart-frontier" viewBox="0 0 900 340" role="img" aria-label="Chi phí và độ chính xác"></svg>
-      <div class="caption">Mỗi điểm là một cấu hình của Muse Spark 1.3 hoặc Muse Ember 1.0. Đường nối các cấu hình không bị cấu hình nào vừa rẻ hơn vừa chính xác hơn. Cấu hình đề xuất: Ember, Agent + bảng tự kiểm, mức low.</div></div>
+      <div class="caption">Mỗi điểm là một cấu hình có biểu giá của Muse Spark 1.3, Muse Ember 1.0 hoặc Claude Sonnet 5.5. Đường nối các cấu hình không bị cấu hình nào vừa rẻ hơn vừa chính xác hơn. Cấu hình cân bằng đề xuất: Ember, Agent + bảng tự kiểm, mức low (rẻ hơn ~7 lần so với Sonnet 5.5 tự sửa lỗi).</div></div>
   </section>
 
   <section>
@@ -155,19 +155,22 @@ function drawMethods() {
 function drawFrontier() {
   const svg = document.getElementById("chart-frontier"); svg.replaceChildren();
   const pts = D.table.filter(r => r.usd && !r.model.includes("Gemini"));
-  const x0 = 70, x1 = 870, y0 = 300, y1 = 20, lx = Math.log10, cmin = 0.0003, cmax = 0.008, emin = 55, emax = 88;
+  const x0 = 70, x1 = 870, y0 = 300, y1 = 20, lx = Math.log10, cmin = 0.0003, cmax = 0.05, emin = 55, emax = 95;
   const sx = c => x0 + (lx(c) - lx(cmin)) / (lx(cmax) - lx(cmin)) * (x1 - x0), sy = e => y0 - (e - emin) / (emax - emin) * (y0 - y1);
-  [0.0005, 0.001, 0.002, 0.004].forEach(c => { svg.append(el("line", { x1: sx(c), x2: sx(c), y1: y1, y2: y0, stroke: css("--line") })); svg.append(el("text", { x: sx(c), y: y0 + 20, "text-anchor": "middle", class: "svg-muted", "font-size": 12 }, String(c).replace(".", ",") + " USD")); });
-  [60, 70, 80].forEach(e => { svg.append(el("line", { x1: x0, x2: x1, y1: sy(e), y2: sy(e), stroke: css("--line") })); svg.append(el("text", { x: x0 - 8, y: sy(e) + 4, "text-anchor": "end", class: "svg-muted", "font-size": 12 }, `${e}%`)); });
+  [0.0005, 0.001, 0.002, 0.005, 0.015, 0.035].forEach(c => { svg.append(el("line", { x1: sx(c), x2: sx(c), y1: y1, y2: y0, stroke: css("--line") })); svg.append(el("text", { x: sx(c), y: y0 + 20, "text-anchor": "middle", class: "svg-muted", "font-size": 12 }, String(c).replace(".", ",") + " USD")); });
+  [60, 70, 80, 90].forEach(e => { svg.append(el("line", { x1: x0, x2: x1, y1: sy(e), y2: sy(e), stroke: css("--line") })); svg.append(el("text", { x: x0 - 8, y: sy(e) + 4, "text-anchor": "end", class: "svg-muted", "font-size": 12 }, `${e}%`)); });
   const fr = pts.filter(p => p.frontier).sort((a, b) => a.usd - b.usd);
   svg.append(el("polyline", { points: fr.map(p => `${sx(p.usd)},${sy(p.ex)}`).join(" "), fill: "none", stroke: css("--amber"), "stroke-width": 2, "stroke-dasharray": "6 4" }));
   pts.forEach(p => {
-    const isBest = p === best, spark = p.model.includes("Spark");
-    svg.append(el("circle", { cx: sx(p.usd), cy: sy(p.ex), r: isBest ? 8 : 5.5, fill: isBest ? css("--amber") : spark ? css("--surface") : css("--teal"), stroke: spark ? css("--muted") : css("--teal"), "stroke-width": 2 }));
+    const isBest = p === best, spark = p.model.includes("Spark"), sonnet = p.model.includes("Sonnet");
+    svg.append(el("circle", { cx: sx(p.usd), cy: sy(p.ex), r: isBest ? 8 : 5.5, fill: isBest ? css("--amber") : sonnet ? css("--good") : spark ? css("--surface") : css("--teal"), stroke: spark ? css("--muted") : sonnet ? css("--good") : css("--teal"), "stroke-width": 2 }));
   });
-  svg.append(el("text", { x: sx(best.usd) - 12, y: sy(best.ex) - 12, "text-anchor": "end", class: "svg-text", "font-size": 13, "font-weight": 700 }, `Đề xuất · ${vn(best.ex)}%`));
+  svg.append(el("text", { x: sx(best.usd) - 10, y: sy(best.ex) - 12, "text-anchor": "end", class: "svg-text", "font-size": 13, "font-weight": 700 }, `Đề xuất · ${vn(best.ex)}%`));
+  const sref = row("Sonnet", "Self-repair", "high");
+  if (sref) svg.append(el("text", { x: sx(sref.usd) - 8, y: sy(sref.ex) - 10, "text-anchor": "end", class: "svg-text", "font-size": 12.5, "font-weight": 600 }, `Sonnet tự sửa · ${vn(sref.ex)}%`));
   svg.append(el("circle", { cx: 90, cy: 34, r: 5.5, fill: css("--teal") })); svg.append(el("text", { x: 102, y: 38, class: "svg-text", "font-size": 12.5 }, "Ember 1.0"));
   svg.append(el("circle", { cx: 190, cy: 34, r: 5.5, fill: css("--surface"), stroke: css("--muted"), "stroke-width": 2 })); svg.append(el("text", { x: 202, y: 38, class: "svg-text", "font-size": 12.5 }, "Spark 1.3"));
+  svg.append(el("circle", { cx: 290, cy: 34, r: 5.5, fill: css("--good") })); svg.append(el("text", { x: 302, y: 38, class: "svg-text", "font-size": 12.5 }, "Sonnet 5.5"));
   svg.append(el("text", { x: x1, y: y0 + 38, "text-anchor": "end", class: "svg-muted", "font-size": 12 }, "Chi phí mỗi câu (thang logarit)"));
 }
 

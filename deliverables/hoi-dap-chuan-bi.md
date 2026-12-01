@@ -71,9 +71,7 @@ gấp khoảng ba lần chi phí. Ở 387/500 câu cả ba lượt đã đồng 
 như token đầu ra; vì vậy mọi con số USD là ước tính.
 
 **10. So với Claude, GPT thì sao?**
-Bảng công bố là điểm viết một lần: Claude Opus 5.5 90,0%, Sonnet 5.5 86,6%. Ember viết một lần 65,3% nằm giữa
-Qwen3.8-Flash-Next và DeepSeek-V4.1-Flash. Ember + Agent đạt 84,2% nhưng dùng nhiều lượt gọi, nên đây không phải
-so sánh ngang hàng.
+Nhóm đã tự đo thêm **Claude Sonnet 5.5 (mức high)** trên cả 4 phương pháp (mỗi cấu hình 1 lần chạy, 500 câu Mini-Dev, 0 lỗi API): Viết một lần đạt **88,6%** (0,0152 USD/câu), Tự sửa lỗi **90,2%** (0,0153 USD/câu, sửa đúng 5/5 câu lỗi), Agent **90,0%** (0,0336 USD/câu) và Agent + bảng tự kiểm **90,6%** (0,0365 USD/câu). So với bảng công bố của BIRD (Viết một lần: Opus 5.5 90,0%, GPT-6.1 Sol 88,0%, Sonnet 5.5 86,6%), kết quả cho thấy hai ý: (1) ở mô hình đầu bảng, Viết một lần đã rất cao nên lợi ích từ Agent thu hẹp hẳn (chỉ tăng +1,4 đến +2,0 điểm, KTC 95% đều cắt 0) trong khi chi phí tăng hơn gấp đôi, nên Tự sửa lỗi (90,2%) hợp lý hơn Agent; (2) Ember + Agent + bảng tự kiểm (84,2%, 0,0022 USD/câu) vẫn rẻ hơn khoảng 7 lần so với Sonnet tự sửa lỗi và 16 lần so với Sonnet Agent.
 
 **11. Đưa vào doanh nghiệp có an toàn không?**
 Mọi truy vấn chạy trên kết nối chỉ đọc, chỉ nhận một câu SELECT, có giới hạn thời gian; demo câu 15 cho thấy DELETE
