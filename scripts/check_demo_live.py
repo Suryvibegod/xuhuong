@@ -11,19 +11,21 @@ from t2s.config import RunConfig, api_settings, load_env
 from t2s.db import execute
 from t2s.demo import load_questions, make_example, render_schema
 from t2s.evaluate import gold_rows, judge
-from t2s.llm import LLM
+from t2s.llm import make_llm
 from t2s.methods import METHODS
 
-parser = argparse.ArgumentParser(description='Check the three demo methods against the real Meta API')
+parser = argparse.ArgumentParser(description='Check the three demo methods against the real model API (Meta, or Claude with --model claude-...)')
 parser.add_argument('--output', type=Path, default=Path('results/demo-live-check.json'))
 project = json.loads(Path('project.json').read_text(encoding='utf-8'))
 recommended = project['recommended']
+parser.add_argument('--model', default=recommended['model'])
 parser.add_argument('--effort', default=recommended['reasoning_effort'])
 parser.add_argument('--no-checklist', action='store_true')
 parser.add_argument('--workers', type=int, default=3, choices=(1,2,3))
 args = parser.parse_args()
 load_env()
-cfg = RunConfig(model=recommended['model'], reasoning_effort=args.effort)
+cfg = RunConfig(model=args.model, reasoning_effort=args.effort,
+                api_key_env='ANTHROPIC_API_KEY' if args.model.startswith('claude-') else 'META_API_KEY')
 key, url = api_settings(cfg)
 db = build_retail_db.DB_PATH
 if not db.exists():
@@ -35,12 +37,12 @@ def check(item):
     q, method = item
     config = RunConfig(method=method, model=cfg.model, reasoning_effort=args.effort)
     config.agent['checklist'] = recommended['checklist'] and not args.no_checklist
-    client = LLM(key,url,config.model,config.reasoning_effort,config.max_completion_tokens,config.seed,max_retries=2,request_timeout_s=90)
+    client = make_llm(key,url,config.model,config.reasoning_effort,config.max_completion_tokens,config.seed,max_retries=2,request_timeout_s=180)
     example = make_example(db,schema,q['question'],q['evidence'],q['SQL'] or '')
     record = {'question_id': q['question_id'], 'method':method,'model':config.model,'reasoning_effort':args.effort,'checklist':config.agent['checklist'] if method=='agent' else False}
     try:
         answer = METHODS[method](example, client, config)
-        record.update(api_ok=True, calls=answer.usage.calls, sql=answer.sql)
+        record.update(api_ok=True, calls=answer.usage.calls, cost_usd=answer.usage.cost_usd(config.model), sql=answer.sql)
         if example.gold_sql:
             verdict = judge(db,answer.sql,gold_rows(db,example.gold_sql),30)
             record['outcome'] = verdict.outcome

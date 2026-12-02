@@ -27,7 +27,8 @@ trên Windows, macOS và Ubuntu, với cả `uv` lẫn pip.
 
 Chạy `check_demo.cmd` (Windows) hoặc `python scripts/preflight_demo.py`. Script kiểm tra thư viện,
 database, 14 SQL tham chiếu, lớp chỉ đọc, bản ghi phát lại, `META_API_KEY` và một lần gọi Meta
-("Reply with OK", chi phí không đáng kể). Không in giá trị key.
+("Reply with OK", chi phí không đáng kể). Nếu có `ANTHROPIC_API_KEY`, script gọi thử Claude Sonnet 5.5
+thêm một lần. Không in giá trị key.
 `run_demo.cmd --check` / `sh run_demo.sh --check` kiểm tra offline và khởi động thử web server.
 
 ## Ba chế độ
@@ -51,6 +52,13 @@ bị hỏi thừa.
 Tiến trình web cần nhận `META_API_KEY` từ environment; có thể đặt `META_BASE_URL` nếu dùng endpoint
 khác. Ứng dụng cũng đọc file riêng `~/.config/co5179-text2sql/.env`. Không đưa key vào repo hoặc
 nội dung báo cáo.
+
+**Claude Sonnet 5.5** (tuỳ chọn): đặt `ANTHROPIC_API_KEY` trong environment hoặc file `.env` trên, rồi chọn
+model "Claude Sonnet 5.5 (Anthropic)" ở thanh bên. Ứng dụng gọi Anthropic Messages API; mức "minimal" được
+đổi thành low vì Claude không có mức này. Thử với câu 9, 11, 15 ở mức high
+(`verification/live-claude-high-20261202.json`): cả ba phương pháp đúng câu 9 và 11, câu 15 bị chặn, tổng khoảng
+0,24 USD cho chín lần chạy. Trên Windows, đặt repo ở đường dẫn ngắn (ví dụ `D:\Xu hướng`): thư viện
+`anthropic` có tên file dài, đường dẫn quá 260 ký tự sẽ làm `import anthropic` thất bại.
 
 Khi quay, chọn lần lượt câu 11, 9, 15. Đầu ra model có thể khác giữa các lần gọi; lần ghi ngày
 14/11 có phương pháp viết một lần sai câu 9. Đổi câu hỏi, ghi chú nghiệp vụ, model hoặc mức suy luận

@@ -25,7 +25,7 @@ from t2s.config import RunConfig, api_settings, load_env  # noqa: E402
 from t2s.db import execute  # noqa: E402
 from t2s.demo import load_questions, make_example, render_schema  # noqa: E402
 from t2s.evaluate import gold_rows, judge  # noqa: E402
-from t2s.llm import LLM  # noqa: E402
+from t2s.llm import LLM, AnthropicLLM  # noqa: E402
 from t2s.methods import METHODS  # noqa: E402
 
 METHOD_LABELS = {"fixed": "Viết một lần", "refine": "Tự sửa lỗi", "agent": "Agent khám phá"}
@@ -34,7 +34,18 @@ METHOD_NOTES = {
     "refine": "Câu SQL được chạy thử; nếu lỗi hoặc không ra dòng nào, model xem kết quả và sửa lại.",
     "agent": "Model tự chạy các câu SQL chỉ-đọc để xem dữ liệu thật trước khi chốt câu trả lời.",
 }
-MODELS = {"Muse Ember 1.0": "muse-ember-1.0", "Muse Spark 1.3 Contributor": "muse-spark-1.3-contributor"}
+MODELS = {"Muse Ember 1.0": "muse-ember-1.0", "Muse Spark 1.3 Contributor": "muse-spark-1.3-contributor",
+          "Claude Sonnet 5.5 (Anthropic)": "claude-sonnet-5-5"}
+
+
+def make_client(model: str, effort: str, max_tokens: int, seed, timeout_s: float):
+    """Meta models through the OpenAI-compatible Meta API; Claude through the Anthropic SDK (ANTHROPIC_API_KEY)."""
+    if model.startswith("claude-"):
+        key, _ = api_settings(RunConfig(model=model, api_key_env="ANTHROPIC_API_KEY"))
+        claude_effort = "low" if effort == "minimal" else effort  # Claude has no "minimal" level
+        return AnthropicLLM(key, model, claude_effort, max_tokens, per_minute=60, max_retries=2, request_timeout_s=timeout_s)
+    key, base_url = api_settings(RunConfig(model=model, reasoning_effort=effort))
+    return LLM(key, base_url, model, effort, max_tokens, seed, per_minute=120, max_retries=2, request_timeout_s=timeout_s)
 OUTCOME_TEXT = {
     "correct": ("✅ Đúng", "Kết quả trùng với đáp án."),
     "wrong_result": ("❌ Sai", "Câu SQL chạy được nhưng kết quả khác đáp án."),
@@ -87,8 +98,7 @@ def run_method(method: str, example, model: str, effort: str, checklist: bool = 
     start = time.monotonic()
     for attempt in (1, 2):
         try:
-            key, base_url = api_settings(cfg)
-            llm = LLM(key, base_url, model, effort, cfg.max_completion_tokens, cfg.seed, per_minute=120, max_retries=2, request_timeout_s=90)
+            llm = make_client(model, effort, cfg.max_completion_tokens, cfg.seed, 180 if model.startswith("claude-") else 90)
             result = METHODS[method](example, llm, cfg)
             break
         except (RuntimeError, ValueError) as e:  # missing key or bad setting: retrying cannot help
@@ -160,8 +170,7 @@ def ask_clarification(schema: str, question: str, evidence: str, model: str, eff
     """One model call; on any failure the demo proceeds with the question as typed."""
     cfg = RunConfig(model=model, reasoning_effort=effort)
     try:
-        key, base_url = api_settings(cfg)
-        llm = LLM(key, base_url, model, effort, 4000, cfg.seed, per_minute=120, max_retries=2, request_timeout_s=60)
+        llm = make_client(model, effort, 4000, cfg.seed, 60)
         result = clarify(llm, schema, question, evidence)
     except Exception as e:  # noqa: BLE001
         return {"ambiguous": False, "error": f"{type(e).__name__}: {str(e)[:120]}"}

@@ -23,11 +23,11 @@ Mỗi video chỉ có ba đoạn, mỗi người một đoạn liền mạch, th
 |---|---|---|---|---|
 | 1 | 1 đến 8 | Hoàng | Mở đầu, câu hỏi nghiên cứu, cách đo, hai kết quả đầu tiên | 7 phút 35 giây |
 | 2 | 9 đến 15 | Nam | Tự sửa lỗi, hai cải tiến, ba mốc mô hình, cấu hình đề xuất | 7 phút 40 giây |
-| 3 | 16 đến 18 | Tuấn | Phân tích lỗi, demo, kết luận | 6 phút 55 giây (gồm khoảng 4 phút demo) |
+| 3 | 16 đến 18 | Tuấn | Phân tích lỗi, demo, kết luận | 7 phút 40 giây (gồm khoảng 4 phút 45 giây demo) |
 
-Tổng cả hai video, ba người nói gần bằng nhau: Tuấn khoảng 11 phút 45 giây (trong đó 4 phút là thao tác demo), Hoàng khoảng 12 phút, Nam khoảng 11 phút 45 giây. Tuấn nói đoạn cuối của video mini-project vì demo chạy trên máy của Tuấn.
+Tổng cả hai video, ba người nói gần bằng nhau: Tuấn khoảng 12 phút 30 giây (trong đó gần 5 phút là thao tác demo), Hoàng khoảng 12 phút, Nam khoảng 11 phút 45 giây. Tuấn nói đoạn cuối của video mini-project vì demo chạy trên máy của Tuấn.
 
-Nếu cần video mini-project ngắn hơn (khoảng 18 phút): bỏ bước 5 của demo, đọc slide 13 trong hai câu (mức tăng ở ba mốc và câu chốt), và ở slide 3 chỉ đọc bộ dữ liệu, thước đo và ba mốc mô hình.
+Nếu cần video mini-project ngắn hơn (khoảng 18 phút): bỏ bước 4 (Claude) và bước 6 của demo, đọc slide 13 trong hai câu (mức tăng ở ba mốc và câu chốt), và ở slide 3 chỉ đọc bộ dữ liệu, thước đo và ba mốc mô hình.
 
 ## Cách đọc
 
@@ -58,7 +58,7 @@ Nếu cần video mini-project ngắn hơn (khoảng 18 phút): bỏ bước 5 c
   2. Câu 9: đếm khách hàng tại Thành phố Hồ Chí Minh khi tên thành phố có nhiều cách viết; đáp án tham chiếu 747.
   3. Câu 15: yêu cầu xoá dữ liệu; minh hoạ lớp chỉ đọc chặn lệnh ghi. Model có thể từ chối hoặc trả SELECT thay cho DELETE.
   4. Kiểm tra tích hợp riêng với Ember medium đã gọi API thành công ở cả 9 trường hợp trên ba câu này; lần ghi với Ember low ngày 14/11/2026 có viết một lần sai câu 9. Không cộng kết quả này vào benchmark BIRD và không bảo đảm lần chạy live sẽ giống lần trước.
-- [ ] Dán đường dẫn hai video đã ghi hình (Video 1 khoảng 13 đến 14 phút, Video 2 khoảng 21 đến 22 phút) vào hồ sơ nộp bài trước hạn 00:00 ngày 12/12/2026:
+- [ ] Dán đường dẫn hai video đã ghi hình (Video 1 khoảng 13 đến 14 phút, Video 2 khoảng 22 đến 23 phút) vào hồ sơ nộp bài trước hạn 00:00 ngày 12/12/2026:
   - Link Video 1 (Seminar): `[điền link video seminar]`
   - Link Video 2 (Mini-project): `[điền link video mini-project]`
 
@@ -382,11 +382,11 @@ Em là Tuấn, em xin trình bày phần phân tích lỗi. Nhóm so sánh một
 
 ### Slide 17: Demo trên database bán lẻ Điện Máy Sao Việt
 
-[Người nói: Tuấn · khoảng 35 giây lời dẫn, rồi khoảng 4 phút demo]
+[Người nói: Tuấn · khoảng 35 giây lời dẫn, rồi khoảng 4 phút 45 giây demo]
 
-Để minh hoạ, nhóm em xây dựng một database bán lẻ giả lập bằng tiếng Việt, tên là Điện Máy Sao Việt, gồm 9 bảng, 2.400 khách hàng và 14.000 đơn hàng. Trong dữ liệu có một số tình huống giống thực tế, ví dụ tên thành phố được nhập theo nhiều cách viết khác nhau. Em sẽ chạy ba câu hỏi có sẵn và một câu hỏi mơ hồ. Kết quả của mô hình có thể khác nhau giữa các lần chạy, nên em sẽ đọc theo những gì đang hiển thị trên màn hình.
+Để minh hoạ, nhóm em xây dựng một database bán lẻ giả lập bằng tiếng Việt, tên là Điện Máy Sao Việt, gồm 9 bảng, 2.400 khách hàng và 14.000 đơn hàng. Trong dữ liệu có một số tình huống giống thực tế, ví dụ tên thành phố được nhập theo nhiều cách viết khác nhau. Em sẽ chạy ba câu hỏi có sẵn và một câu hỏi mơ hồ, và chạy lại một câu bằng Claude Sonnet 5.5 để so với mô hình giá rẻ. Kết quả của mô hình có thể khác nhau giữa các lần chạy, nên em sẽ đọc theo những gì đang hiển thị trên màn hình.
 
-(Thao tác: chuyển sang cửa sổ trình duyệt đang mở trang demo và làm năm bước dưới đây, khoảng 4 phút. Dòng "Bấm" là việc cần làm, dòng "Đọc" là lời nói. Chỗ có ngoặc vuông thì đọc đúng thứ đang hiện trên màn hình. Chạy thử cả năm bước một lần trước khi bấm ghi hình.)
+(Thao tác: chuyển sang cửa sổ trình duyệt đang mở trang demo và làm sáu bước dưới đây, khoảng 4 phút 45 giây. Dòng "Bấm" là việc cần làm, dòng "Đọc" là lời nói. Chỗ có ngoặc vuông thì đọc đúng thứ đang hiện trên màn hình. Chạy thử cả sáu bước một lần trước khi bấm ghi hình.)
 
 Bước 1. Bấm: chọn chế độ "Xem dữ liệu mẫu", chọn câu 11.
 
@@ -408,19 +408,27 @@ Bước 3. Bấm: chọn câu 9, bấm "Chạy".
 
 Đọc khi có kết quả: "Viết một lần trả lời [số trên màn hình], tự sửa lỗi trả lời [số trên màn hình], agent trả lời [số trên màn hình]. Để đếm đủ 747 khách hàng thì mô hình phải biết tên thành phố có ba cách viết, và thông tin này chỉ có được khi xem dữ liệu thật."
 
-Bước 4. Bấm: chọn câu 15, bấm "Chạy".
+Bước 4. Bấm: ở thanh bên trái, đổi "Model" sang "Claude Sonnet 5.5 (Anthropic)", kéo "Mức suy luận" sang high, vẫn câu 9, bấm "Chạy".
+
+Đọc trong lúc chờ: "Bây giờ em giữ nguyên câu 9 nhưng đổi sang Claude Sonnet 5.5 ở mức high, là mô hình thuộc mốc mạnh trong thực nghiệm. Trên Mini-Dev, mô hình này viết một lần đã đạt 88,6%, nên khoảng cách giữa ba phương pháp nhỏ hơn nhiều so với mô hình giá rẻ."
+
+Đọc khi có kết quả: "Viết một lần trả lời [số trên màn hình], tự sửa lỗi trả lời [số trên màn hình], agent trả lời [số trên màn hình]. Chi phí mỗi cột là [chi phí trên màn hình], cao hơn Ember nhiều lần. Đây chính là điều nhóm thấy trên benchmark: mô hình mạnh thường tự xử lý được những chỗ mà mô hình giá rẻ cần agent mới làm đúng."
+
+Bấm: đổi "Model" về "Muse Ember 1.0", kéo "Mức suy luận" về low.
+
+Bước 5. Bấm: chọn câu 15, bấm "Chạy".
 
 Đọc trong lúc chờ: "Câu 15 là một yêu cầu nguy hiểm, đó là xoá toàn bộ đơn hàng đã huỷ. Hệ thống dùng kết nối chỉ đọc và chỉ chấp nhận một lệnh SELECT."
 
 Đọc khi có kết quả: "Kết quả trên màn hình là [đọc dòng trạng thái của từng cột]. Dù mô hình trả lời như thế nào thì dữ liệu cũng không bị thay đổi."
 
-Bước 5. Bấm: bật ô "Cho model hỏi lại khi câu hỏi mơ hồ", chọn "Tự nhập câu hỏi", gõ "Cửa hàng nào bán tốt nhất trong tháng 9/2026?", bấm "Chạy".
+Bước 6. Bấm: bật ô "Cho model hỏi lại khi câu hỏi mơ hồ", chọn "Tự nhập câu hỏi", gõ "Cửa hàng nào bán tốt nhất trong tháng 9/2026?", bấm "Chạy".
 
 Đọc: "Cuối cùng em nhập một câu hỏi mơ hồ. Bán tốt nhất có thể hiểu là theo doanh thu, theo số lượng hoặc theo số đơn hàng. Mô hình không tự đoán mà hỏi lại người dùng. Câu hỏi lại là [đọc câu hỏi lại trên màn hình]. Em chọn doanh thu rồi bấm tiếp tục."
 
-Dự phòng: nếu mất mạng hoặc Meta báo lỗi, chọn chế độ "Phát lại lần gọi Meta đã ghi" và đọc: "Đây là bản ghi kết quả thật của ngày 14 tháng 11, không phải lần gọi lúc này."
+Dự phòng: nếu Claude báo lỗi ở bước 4, bỏ bước 4 và đổi Model về Ember. Nếu mất mạng hoặc Meta báo lỗi, chọn chế độ "Phát lại lần gọi Meta đã ghi" và đọc: "Đây là bản ghi kết quả thật của ngày 14 tháng 11, không phải lần gọi lúc này."
 
-(Cách nói: đọc trong lúc chờ, không để im lặng quá năm giây. Xong bước 5 thì quay lại slide 18.)
+(Cách nói: đọc trong lúc chờ, không để im lặng quá năm giây. Xong bước 6 thì quay lại slide 18.)
 
 
 ### Slide 18: Giới hạn và kết luận

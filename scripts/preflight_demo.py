@@ -1,4 +1,4 @@
-"""Kiểm tra nhanh trước giờ demo: thư viện, database, lớp chỉ đọc, bản ghi phát lại, API key và một lần gọi Meta.
+"""Kiểm tra nhanh trước giờ demo: thư viện, database, lớp chỉ đọc, bản ghi phát lại, API key, một lần gọi Meta và một lần gọi Claude (nếu có key).
 
     check_demo.cmd                 (Windows, tự chọn Python chạy được)
     python scripts/preflight_demo.py [--no-api]
@@ -115,6 +115,22 @@ def main() -> int:
             check(True, f"Gọi được Meta ({cfg.model}, {cfg.reasoning_effort}) trong {time.monotonic() - start:.1f} giây")
         except Exception as e:
             check(False, f"Không gọi được Meta: {type(e).__name__}: {str(e)[:160]}. Dùng chế độ phát lại khi demo.")
+
+    # Claude Sonnet 5.5 is optional in the demo: a missing key is a note, not a failure.
+    import os
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        print("[CHÚ Ý] Chưa có ANTHROPIC_API_KEY: demo vẫn chạy với Meta, chỉ không chọn được Claude Sonnet 5.5", flush=True)
+    elif args.no_api:
+        check(True, "Đã có ANTHROPIC_API_KEY (không in giá trị)")
+    else:
+        start = time.monotonic()
+        try:
+            from t2s.llm import AnthropicLLM
+            AnthropicLLM(os.environ["ANTHROPIC_API_KEY"], "claude-sonnet-5-5", "low", 200, max_retries=1,
+                         request_timeout_s=60).chat([{"role": "user", "content": "Reply with OK"}])
+            check(True, f"Gọi được Claude Sonnet 5.5 trong {time.monotonic() - start:.1f} giây")
+        except Exception as e:
+            check(False, f"Không gọi được Claude: {type(e).__name__}: {str(e)[:160]}. Khi demo bỏ bước chạy Claude.")
 
     if args.serve:
         serve_check()

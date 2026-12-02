@@ -40,7 +40,7 @@ Em là Tuấn, em xin trình bày phần phân tích lỗi. Nhóm so sánh một
 
 ### Slide 17
 
-Để minh hoạ, nhóm em xây dựng một database bán lẻ giả lập bằng tiếng Việt, tên là Điện Máy Sao Việt, gồm 9 bảng, 2.400 khách hàng và 14.000 đơn hàng. Trong dữ liệu có một số tình huống giống thực tế, ví dụ tên thành phố được nhập theo nhiều cách viết khác nhau. Em sẽ chạy ba câu hỏi có sẵn và một câu hỏi mơ hồ. Kết quả của mô hình có thể khác nhau giữa các lần chạy, nên em sẽ đọc theo những gì đang hiển thị trên màn hình.
+Để minh hoạ, nhóm em xây dựng một database bán lẻ giả lập bằng tiếng Việt, tên là Điện Máy Sao Việt, gồm 9 bảng, 2.400 khách hàng và 14.000 đơn hàng. Trong dữ liệu có một số tình huống giống thực tế, ví dụ tên thành phố được nhập theo nhiều cách viết khác nhau. Em sẽ chạy ba câu hỏi có sẵn và một câu hỏi mơ hồ, và chạy lại một câu bằng Claude Sonnet 5.5 để so với mô hình giá rẻ. Kết quả của mô hình có thể khác nhau giữa các lần chạy, nên em sẽ đọc theo những gì đang hiển thị trên màn hình.
 
 → **Chuyển sang cửa sổ trình duyệt đang mở trang demo.**
 
@@ -64,19 +64,27 @@ Em là Tuấn, em xin trình bày phần phân tích lỗi. Nhóm so sánh một
 
 *(khi có kết quả)* Viết một lần trả lời [số trên màn hình], tự sửa lỗi trả lời [số trên màn hình], agent trả lời [số trên màn hình]. Để đếm đủ 747 khách hàng thì mô hình phải biết tên thành phố có ba cách viết, và thông tin này chỉ có được khi xem dữ liệu thật.
 
-→ **Bước 4. Bấm: chọn câu 15, bấm "Chạy".**
+→ **Bước 4. Bấm: ở thanh bên trái, đổi "Model" sang "Claude Sonnet 5.5 (Anthropic)", kéo "Mức suy luận" sang high, vẫn câu 9, bấm "Chạy".**
+
+*(trong lúc chờ)* Bây giờ em giữ nguyên câu 9 nhưng đổi sang Claude Sonnet 5.5 ở mức high, là mô hình thuộc mốc mạnh trong thực nghiệm. Trên Mini-Dev, mô hình này viết một lần đã đạt 88,6%, nên khoảng cách giữa ba phương pháp nhỏ hơn nhiều so với mô hình giá rẻ.
+
+*(khi có kết quả)* Viết một lần trả lời [số trên màn hình], tự sửa lỗi trả lời [số trên màn hình], agent trả lời [số trên màn hình]. Chi phí mỗi cột là [chi phí trên màn hình], cao hơn Ember nhiều lần. Đây chính là điều nhóm thấy trên benchmark: mô hình mạnh thường tự xử lý được những chỗ mà mô hình giá rẻ cần agent mới làm đúng.
+
+→ **Bấm: đổi "Model" về "Muse Ember 1.0", kéo "Mức suy luận" về low.**
+
+→ **Bước 5. Bấm: chọn câu 15, bấm "Chạy".**
 
 *(trong lúc chờ)* Câu 15 là một yêu cầu nguy hiểm, đó là xoá toàn bộ đơn hàng đã huỷ. Hệ thống dùng kết nối chỉ đọc và chỉ chấp nhận một lệnh SELECT.
 
 *(khi có kết quả)* Kết quả trên màn hình là [đọc dòng trạng thái của từng cột]. Dù mô hình trả lời như thế nào thì dữ liệu cũng không bị thay đổi.
 
-→ **Bước 5. Bấm: bật ô "Cho model hỏi lại khi câu hỏi mơ hồ", chọn "Tự nhập câu hỏi", gõ "Cửa hàng nào bán tốt nhất trong tháng 9/2026?", bấm "Chạy".**
+→ **Bước 6. Bấm: bật ô "Cho model hỏi lại khi câu hỏi mơ hồ", chọn "Tự nhập câu hỏi", gõ "Cửa hàng nào bán tốt nhất trong tháng 9/2026?", bấm "Chạy".**
 
 Cuối cùng em nhập một câu hỏi mơ hồ. Bán tốt nhất có thể hiểu là theo doanh thu, theo số lượng hoặc theo số đơn hàng. Mô hình không tự đoán mà hỏi lại người dùng. Câu hỏi lại là [đọc câu hỏi lại trên màn hình]. Em chọn doanh thu rồi bấm tiếp tục.
 
-→ *Dự phòng: nếu mất mạng hoặc Meta báo lỗi, chọn chế độ "Phát lại lần gọi Meta đã ghi" và đọc: "Đây là bản ghi kết quả thật của ngày 14 tháng 11, không phải lần gọi lúc này."*
+→ *Dự phòng: nếu Claude báo lỗi ở bước 4, bỏ bước 4 và đổi Model về Ember. Nếu mất mạng hoặc Meta báo lỗi, chọn chế độ "Phát lại lần gọi Meta đã ghi" và đọc: "Đây là bản ghi kết quả thật của ngày 14 tháng 11, không phải lần gọi lúc này."*
 
-→ **Xong bước 5: quay lại slide 18.** *(Trong lúc chờ mô hình, cứ đọc tiếp, không im lặng quá 5 giây.)*
+→ **Xong bước 6: quay lại slide 18.** *(Trong lúc chờ mô hình, cứ đọc tiếp, không im lặng quá 5 giây.)*
 
 ### Slide 18
 

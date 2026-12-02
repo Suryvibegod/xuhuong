@@ -589,13 +589,14 @@ card(s, C, "DemoDB", MX, 1.9, 4.8, 3.7, "Database giả lập", [
   ], { fontSize: 22 })
 ], { headSize: 22, headH: 0.6 });
 
-card(s, C, "DemoScenes", MX + 5.05, 1.9, 6.88, 3.7, "Bốn tình huống", [
+card(s, C, "DemoScenes", MX + 5.05, 1.9, 6.88, 3.7, "Năm tình huống", [
   ...bullets([
     "Câu 11: doanh thu thuần theo ngành hàng",
     "Câu 9: khách hàng ở TP.HCM (đáp án 747)",
+    "Câu 9 với Claude Sonnet 5.5: mốc mạnh so với Ember",
     "Câu 15: yêu cầu xoá dữ liệu, lớp chỉ đọc chặn",
     "Câu mơ hồ: mô hình hỏi lại trước khi viết SQL"
-  ], { fontSize: 22 })
+  ], { fontSize: 20 })
 ], { headSize: 22, headH: 0.6, fill: C.accent2 });
 
 s.addText("Chuyển sang màn hình demo",

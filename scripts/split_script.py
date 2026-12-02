@@ -40,7 +40,7 @@ def readable(paras: list[str]) -> list[str]:
             out.append("→ **Chuyển sang cửa sổ trình duyệt đang mở trang demo.**")
             continue
         if p.startswith("(Cách nói") and "quay lại slide 18" in p:
-            out.append("→ **Xong bước 5: quay lại slide 18.** *(Trong lúc chờ mô hình, cứ đọc tiếp, không im lặng quá 5 giây.)*")
+            out.append("→ **Xong bước 6: quay lại slide 18.** *(Trong lúc chờ mô hình, cứ đọc tiếp, không im lặng quá 5 giây.)*")
             continue
         if p.startswith(("[Người nói", "(Cách nói", "(Thao tác")):
             continue

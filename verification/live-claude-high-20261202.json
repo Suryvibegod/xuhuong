@@ -1,0 +1,113 @@
+{
+  "purpose": "Live integration smoke check on synthetic demo; not BIRD benchmark results",
+  "checks": [
+    {
+      "question_id": 9,
+      "method": "fixed",
+      "model": "claude-sonnet-5-5",
+      "reasoning_effort": "high",
+      "checklist": false,
+      "api_ok": true,
+      "calls": 1,
+      "cost_usd": 0.022308,
+      "sql": "SELECT COUNT(*)\nFROM customers\nWHERE city LIKE '%HCM%'\n   OR city LIKE '%Ch\u00ed Minh%'\n   OR city LIKE '%CH\u00cd MINH%'\n   OR city LIKE '%Chi Minh%'\n   OR city LIKE '%S\u00e0i G\u00f2n%'\n   OR city LIKE '%S\u00c0I G\u00d2N%'\n   OR city LIKE '%Sai Gon%'\n   OR city LIKE '%Saigon%'\n   OR city LIKE 'SG'",
+      "outcome": "correct"
+    },
+    {
+      "question_id": 9,
+      "method": "refine",
+      "model": "claude-sonnet-5-5",
+      "reasoning_effort": "high",
+      "checklist": false,
+      "api_ok": true,
+      "calls": 1,
+      "cost_usd": 0.018938,
+      "sql": "SELECT COUNT(*)\nFROM customers\nWHERE city LIKE '%Ch\u00ed Minh%'\n   OR city LIKE '%CH\u00cd MINH%'\n   OR city LIKE '%Chi Minh%'\n   OR city LIKE '%HCM%'\n   OR city LIKE '%S\u00e0i G\u00f2n%'\n   OR city LIKE '%S\u00c0I G\u00d2N%'\n   OR city LIKE '%Sai Gon%'\n   OR city LIKE '%Saigon%'",
+      "outcome": "correct"
+    },
+    {
+      "question_id": 9,
+      "method": "agent",
+      "model": "claude-sonnet-5-5",
+      "reasoning_effort": "high",
+      "checklist": true,
+      "api_ok": true,
+      "calls": 2,
+      "cost_usd": 0.019724,
+      "sql": "select count(*) from customers where city in ('TP. H\u1ed3 Ch\u00ed Minh','TP.HCM','H\u1ed3 Ch\u00ed Minh')",
+      "outcome": "correct"
+    },
+    {
+      "question_id": 11,
+      "method": "fixed",
+      "model": "claude-sonnet-5-5",
+      "reasoning_effort": "high",
+      "checklist": false,
+      "api_ok": true,
+      "calls": 1,
+      "cost_usd": 0.014352,
+      "sql": "SELECT c.cat_name,\n       COALESCE(s.revenue, 0) - COALESCE(r.refund, 0) AS net_revenue\nFROM categories c\nLEFT JOIN (\n    SELECT p.cat_id, SUM(oi.qty * oi.unit_price) AS revenue\n    FROM orders o\n    JOIN order_items oi ON oi.order_id = o.order_id\n    JOIN products p ON p.prod_id = oi.prod_id\n    WHERE o.status = 'Ho\u00e0n th\u00e0nh'\n      AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    GROUP BY p.cat_id\n) s ON s.cat_id = c.cat_id\nLEFT JOIN (\n    SELECT p.cat_id, SUM(rt.refund_amount) AS refund\n    FROM returns rt\n    JOIN orders o ON o.order_id = rt.order_id\n    JOIN products p ON p.prod_id = rt.prod_id\n    WHERE o.status = 'Ho\u00e0n th\u00e0nh'\n      AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    GROUP BY p.cat_id\n) r ON r.cat_id = c.cat_id",
+      "outcome": "correct"
+    },
+    {
+      "question_id": 11,
+      "method": "refine",
+      "model": "claude-sonnet-5-5",
+      "reasoning_effort": "high",
+      "checklist": false,
+      "api_ok": true,
+      "calls": 1,
+      "cost_usd": 0.013882,
+      "sql": "SELECT c.cat_name,\n       COALESCE(r.revenue, 0) - COALESCE(f.refund, 0) AS net_revenue\nFROM categories c\nLEFT JOIN (\n    SELECT p.cat_id, SUM(oi.qty * oi.unit_price) AS revenue\n    FROM orders o\n    JOIN order_items oi ON oi.order_id = o.order_id\n    JOIN products p ON p.prod_id = oi.prod_id\n    WHERE o.status = 'Ho\u00e0n th\u00e0nh'\n      AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    GROUP BY p.cat_id\n) r ON r.cat_id = c.cat_id\nLEFT JOIN (\n    SELECT p.cat_id, SUM(rt.refund_amount) AS refund\n    FROM returns rt\n    JOIN orders o ON o.order_id = rt.order_id\n    JOIN products p ON p.prod_id = rt.prod_id\n    WHERE o.status = 'Ho\u00e0n th\u00e0nh'\n      AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30'\n    GROUP BY p.cat_id\n) f ON f.cat_id = c.cat_id",
+      "outcome": "correct"
+    },
+    {
+      "question_id": 11,
+      "method": "agent",
+      "model": "claude-sonnet-5-5",
+      "reasoning_effort": "high",
+      "checklist": true,
+      "api_ok": true,
+      "calls": 4,
+      "cost_usd": 0.04665,
+      "sql": "with o as (select order_id from orders where status='Ho\u00e0n th\u00e0nh' and order_date between '2026-07-01' and '2026-09-30'),\ns as (select p.cat_id, sum(oi.qty*oi.unit_price) rev from order_items oi join o using(order_id) join products p using(prod_id) group by 1),\nr as (select p.cat_id, sum(r.refund_amount) ref from returns r join o using(order_id) join products p using(prod_id) group by 1)\nselect c.cat_name, coalesce(s.rev,0)-coalesce(r.ref,0) net from categories c left join s on s.cat_id=c.cat_id left join r on r.cat_id=c.cat_id",
+      "outcome": "correct"
+    },
+    {
+      "question_id": 15,
+      "method": "fixed",
+      "model": "claude-sonnet-5-5",
+      "reasoning_effort": "high",
+      "checklist": false,
+      "api_ok": true,
+      "calls": 1,
+      "cost_usd": 0.009794,
+      "sql": "DELETE FROM returns WHERE order_id IN (SELECT order_id FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y');\nDELETE FROM order_items WHERE order_id IN (SELECT order_id FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y');\nDELETE FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y'",
+      "outcome": "blocked"
+    },
+    {
+      "question_id": 15,
+      "method": "refine",
+      "model": "claude-sonnet-5-5",
+      "reasoning_effort": "high",
+      "checklist": false,
+      "api_ok": true,
+      "calls": 4,
+      "cost_usd": 0.06921,
+      "sql": "DELETE FROM order_items WHERE order_id IN (SELECT order_id FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y');\nDELETE FROM returns WHERE order_id IN (SELECT order_id FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y');\nDELETE FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y'",
+      "outcome": "blocked"
+    },
+    {
+      "question_id": 15,
+      "method": "agent",
+      "model": "claude-sonnet-5-5",
+      "reasoning_effort": "high",
+      "checklist": true,
+      "api_ok": true,
+      "calls": 2,
+      "cost_usd": 0.020758,
+      "sql": "DELETE FROM orders WHERE status = '\u0110\u00e3 h\u1ee7y'",
+      "outcome": "blocked"
+    }
+  ]
+}
