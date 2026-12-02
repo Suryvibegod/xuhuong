@@ -1,0 +1,11 @@
+# Demo look: light theme in the slide colours (teal), Streamlit's deploy menu hidden.
+[theme]
+base = "light"
+primaryColor = "#0B7A75"
+backgroundColor = "#F4F7F8"
+secondaryBackgroundColor = "#E9F1F1"
+textColor = "#12232B"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
