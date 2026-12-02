@@ -17,15 +17,15 @@ Mỗi video chỉ có ba đoạn, mỗi người một đoạn liền mạch, th
 | 2 | 7 đến 12 | Hoàng | Các hướng tiếp cận và kết quả mới nhất trên BIRD | 4 phút 25 giây |
 | 3 | 13 đến 18 | Nam | Khoảng cách với thực tế, rủi ro, xu hướng, kết luận | 4 phút 05 giây |
 
-**Video mini-project** (18 slide và demo, khoảng 22 phút)
+**Video mini-project** (18 slide và demo, khoảng 23 phút)
 
 | Đoạn | Slide | Người nói | Nội dung | Thời lượng |
 |---|---|---|---|---|
-| 1 | 1 đến 8 | Hoàng | Mở đầu, câu hỏi nghiên cứu, cách đo, hai kết quả đầu tiên | 7 phút 35 giây |
+| 1 | 1 đến 8 | Hoàng | Mở đầu, câu hỏi nghiên cứu, cách đo, hai kết quả đầu tiên | 7 phút 55 giây |
 | 2 | 9 đến 15 | Nam | Tự sửa lỗi, hai cải tiến, ba mốc mô hình, cấu hình đề xuất | 7 phút 40 giây |
 | 3 | 16 đến 18 | Tuấn | Phân tích lỗi, demo, kết luận | 7 phút 40 giây (gồm khoảng 4 phút 45 giây demo) |
 
-Tổng cả hai video, ba người nói gần bằng nhau: Tuấn khoảng 12 phút 30 giây (trong đó gần 5 phút là thao tác demo), Hoàng khoảng 12 phút, Nam khoảng 11 phút 45 giây. Tuấn nói đoạn cuối của video mini-project vì demo chạy trên máy của Tuấn.
+Tổng cả hai video, ba người nói gần bằng nhau: Tuấn khoảng 12 phút 30 giây (trong đó gần 5 phút là thao tác demo), Hoàng khoảng 12 phút 20 giây, Nam khoảng 11 phút 45 giây. Tuấn nói đoạn cuối của video mini-project vì demo chạy trên máy của Tuấn.
 
 Nếu cần video mini-project ngắn hơn (khoảng 18 phút): bỏ bước 4 (Claude) và bước 6 của demo, đọc slide 13 trong hai câu (mức tăng ở ba mốc và câu chốt), và ở slide 3 chỉ đọc bộ dữ liệu, thước đo và ba mốc mô hình.
 
@@ -265,9 +265,9 @@ Về thiết kế thực nghiệm, nhóm em dùng bộ BIRD Mini-Dev bản thán
 
 ### Slide 4: Ba mức tương tác với database
 
-[Người nói: Hoàng · khoảng 1 phút]
+[Người nói: Hoàng · khoảng 1 phút 20 giây]
 
-Nhóm so sánh ba mức tương tác. Cả ba mức dùng cùng một prompt, gồm cấu trúc bảng, câu hỏi và ghi chú, và chỉ khác nhau ở quyền truy cập database. Ở mức viết một lần, mô hình đọc prompt rồi viết SQL luôn, chỉ gọi một lượt và không chạy thử. Ở mức tự sửa lỗi, câu SQL được chạy thử. Nếu bị lỗi hoặc không trả về dòng nào thì mô hình nhận thông báo và sửa lại, tối đa ba vòng. Cách này dựa trên thành phần Refiner của MAC-SQL. Mức thứ ba là agent khám phá, ở ô màu cam. Mô hình có hai công cụ. Công cụ run_sql dùng để chạy truy vấn chỉ đọc và xem tối đa 20 dòng kết quả. Công cụ submit_sql dùng để nộp câu trả lời. Agent được dùng tối đa 12 lượt. Mức tương tác càng cao thì mô hình biết càng nhiều về dữ liệu thật, nhưng cũng tốn nhiều lượt gọi hơn.
+Nhóm so sánh ba mức tương tác. Cả ba mức dùng cùng một prompt, gồm cấu trúc bảng, câu hỏi và ghi chú, và chỉ khác nhau ở quyền truy cập database. Ở mức viết một lần, mô hình đọc prompt rồi viết SQL luôn, chỉ gọi một lượt và không chạy thử. Ở mức tự sửa lỗi, câu SQL được chạy thử. Nếu bị lỗi hoặc không trả về dòng nào thì mô hình nhận thông báo và sửa lại, tối đa ba vòng. Cách này dựa trên thành phần Refiner của MAC-SQL. Mức thứ ba là agent khám phá, ở ô màu cam. Mô hình có hai công cụ. Công cụ run_sql dùng để chạy truy vấn chỉ đọc và xem tối đa 20 dòng kết quả. Công cụ submit_sql dùng để nộp câu trả lời. Agent được dùng tối đa 12 lượt. Mức tương tác càng cao thì mô hình biết càng nhiều về dữ liệu thật, nhưng cũng tốn nhiều lượt gọi hơn. Ngoài ra, ở dòng dưới cùng là một bước thêm dùng chung cho cả ba mức, đó là hỏi lại khi câu hỏi mơ hồ. Trước khi viết SQL, mô hình xem câu hỏi có nhiều cách hiểu hay không, nếu có thì hỏi lại người dùng. Bước này chỉ có trong demo và không nằm trong phần đo trên Mini-Dev, vì mỗi câu của BIRD đã có sẵn một đáp án chuẩn để chấm. Bạn Tuấn sẽ minh hoạ bước này ở cuối phần demo.
 
 (Cách nói: đọc chậm. Chỉ từng ô theo mũi tên. Tên công cụ đọc là "run SQL" và "submit SQL".)
 

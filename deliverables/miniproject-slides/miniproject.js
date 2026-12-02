@@ -219,13 +219,20 @@ const levels = [
 ];
 levels.forEach(([h, b, cost], i) => {
   const x = MX + i * 4.07;
-  card(s, C, `Level ${i + 1}`, x, 1.9, 3.8, 3.4, h, b, { headSize: 24, bodySize: 22, headH: 0.65, fill: i === 2 ? C.accent2 : undefined });
-  s.addText(cost, { x: x + 0.22, y: 4.7, w: 3.36, h: 0.4, fontSize: 17, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: `Level ${i + 1} cost` });
-  if (i < 2) arrow(s, C, `Level ${i + 1}`, x + 3.82, 3.4, 0.23);
+  card(s, C, `Level ${i + 1}`, x, 1.75, 3.8, 3.2, h, b, { headSize: 24, bodySize: 21, headH: 0.6, fill: i === 2 ? C.accent2 : undefined });
+  s.addText(cost, { x: x + 0.22, y: 4.42, w: 3.36, h: 0.4, fontSize: 17, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: `Level ${i + 1} cost` });
+  if (i < 2) arrow(s, C, `Level ${i + 1}`, x + 3.82, 3.15, 0.23);
 });
 s.addText("Ba mức dùng cùng một prompt, chỉ khác quyền truy cập database.",
-  { x: MX, y: 5.6, w: W - 2 * MX, h: 0.5, fontSize: 18, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Level trade-off note" }
+  { x: MX, y: 5.08, w: W - 2 * MX, h: 0.4, fontSize: 17, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Level trade-off note" }
 );
+// Ask-back step: shared by all three levels, demo only (not part of the Mini-Dev measurement).
+s.addShape("roundRect", { x: MX, y: 5.58, w: W - 2 * MX, h: 0.82, rectRadius: 0.12, fill: { color: C.background1 },
+  line: { color: C.accent1, width: 1.5, dashType: "dash" }, objectName: "Ask-back card" });
+s.addText([
+  { text: "+ Bước thêm, dùng chung cho cả ba mức: ", options: { bold: true, color: C.accent1 } },
+  { text: "câu hỏi mơ hồ thì model hỏi lại người dùng trước khi viết SQL. Chỉ có trong demo, không đo trên Mini-Dev.", options: { color: C.text1 } },
+], { x: MX + 0.25, y: 5.58, w: W - 2 * MX - 0.5, h: 0.82, fontSize: 17, valign: "middle", margin: 0, isTextBox: true, objectName: "Ask-back text" });
 source(s, C, "Nguồn: Wang và cộng sự (MAC-SQL, 2025); Lei và cộng sự (Spider 2.0, 2025)");
 s.addNotes(NOTES[3]);
 
