@@ -36,4 +36,7 @@ fi
 if [ "$1" = "--check" ]; then
     exec "$PY" scripts/preflight_demo.py --no-api --serve
 fi
+# Streamlit asks for an e-mail on its first interactive start; an empty credentials file skips that prompt.
+mkdir -p "$HOME/.streamlit"
+[ -f "$HOME/.streamlit/credentials.toml" ] || printf '[general]\nemail = ""\n' > "$HOME/.streamlit/credentials.toml"
 exec "$PY" -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.headless false --browser.gatherUsageStats false --global.developmentMode false
